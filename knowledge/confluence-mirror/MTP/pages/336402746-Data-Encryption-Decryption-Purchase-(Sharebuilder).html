@@ -1,0 +1,39 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=336402746 | id 336402746 | title: Data Encryption/Decryption - Purchase (Sharebuilder) | version 10 | modified 2025-08-06T08:39:06.147-04:00 by Shankar Satijani | created 2025-08-05T15:12:40.927-04:00 by Max Shakirov -->
+<h1>Data Encryption/Decryption - Purchase (Sharebuilder)</h1>
+<p>Ascensus is partnering with Sharebuilder to create a purchase experience that could be initiated at the partner site/portal and propagated forward to Onboarding experience in order to complete. To make this happen, Ascensus has built an Onboarding endpoint to accept purchase data from Sharebuilder. Portion of data that we receive from Sharebuilder could be potentially encrypted, such as bank account number or bank routing number. Hence Onboarding as a project has implemented decryption mechanism in case if data is obscured from view in order to process before mentioned fields to get their raw true value.</p><h1 id="DataEncryption/DecryptionPurchase(Sharebuilder)-DataSample">Data Sample</h1><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Purchase Data with Encryption</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: js; gutter: false; theme: Confluence" data-theme="Confluence">{
+    &quot;businessName&quot;: &quot;Acme Corporation LLC&quot;,
+    &quot;businessAddressZipCode&quot;: &quot;19123&quot;,
+    &quot;existingPlan&quot;: false,
+    &quot;partnerEstimatedAsset&quot;: 250000.00,
+    &quot;partnerEstimatedPPTCount&quot;: 15,
+    &quot;businessAddressLine1&quot;: &quot;123 Main Street&quot;,
+    &quot;businessAddressLine2&quot;: &quot;Suite 400&quot;,
+    &quot;businessAddressCity&quot;: &quot;Philadelphia&quot;,
+    &quot;businessAddressState&quot;: &quot;PA&quot;,
+    &quot;businessEIN&quot;: &quot;12-3456789&quot;,
+    &quot;planContactFirstName&quot;: &quot;John&quot;,
+    &quot;planContactLastName&quot;: &quot;Smith&quot;,
+    &quot;planContactPhoneNumber&quot;: &quot;2155551234&quot;,
+    &quot;planContactEmailAddress&quot;: &quot;john.smith@acmecorp.com&quot;,
+    &quot;planType&quot;: &quot;401(k)&quot;,
+    &quot;planDesignType&quot;: &quot;Group Plan&quot;,
+    &quot;safeHarborContribution&quot;: false,
+    &quot;achAccountBankNameFee&quot;: &quot;Wells Fargo Bank&quot;,
+    &quot;achAccountTypeFee&quot;: &quot;Checking&quot;,
+    &quot;achAccountABAFee&quot;: &quot;cnp8d39kfMfykcFUoGOhdg==&quot;,
+    &quot;achAccountNumberFee&quot;: &quot;cnp8d39kfMfykcFUoGOhdg==&quot;,
+    &quot;partnerAdminFeeDiscAmt&quot;: 500.00,
+    &quot;partnerSetupFeeDiscAmt&quot;: 250.00,
+    &quot;partnerAdminFeeDiscPct&quot;: 10.0,
+    &quot;partnerSetupFeeDiscPct&quot;: 5.0,
+    &quot;automaticEnrollment&quot;: true,
+    &quot;automaticEnrollmentPercentage&quot;: 3,
+    &quot;planDefaultElection&quot;: &quot;Conservative&quot;
+}</pre>
+</div></div><p><br/></p><p><br/></p><p>Please note that this is just sample for illustration, actual payload could be different at the moment when you read it. Note two encrypted fields reflecting bank account and routing numbers: achAccountABAFee and achAccountNumberFee (they have the same value as an example here)</p><h1 id="DataEncryption/DecryptionPurchase(Sharebuilder)-Encryption/DecryptionMechanism">Encryption/Decryption Mechanism</h1><p><span style="color: rgb(23,43,77);">Encryption/Decryption mechanism for Sharebuilder was implemented in the legacy YBR webservice using .NET Framework 4.8. The Onboarding DOE application has been created in .NET 8.0.</span></p><p><span style="color: rgb(23,43,77);">Therefore, we upgraded the YBR webservice Encryption/Decryption logic using Co-pilot and made it compatible with our Onboarding DOE application.<br/><br/>We followed the same naming convention as used by the Encryption/Decryption mechanism of Sensitive Fields and we created a file ShareBuildeEncryptionHelper.cs</span></p><ul><li><span style="color: rgb(23,43,77);"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/Onboarding?path=/Shared/Source/Onboarding.Api.Domain.Shared/Helpers/ShareBuilderEncryptionHelper.cs&amp;_a=contents&amp;version=GBmaster" class="external-link" rel="nofollow">Share Builder Encryption Helper (ShareBuildeEncryptionHelper.cs)  </a> - implements Decryption for the Account Number and Routing Number fields in Purchase API. This encryption helper uses the Sharebuilder configuration parameters defined in the appsettings.json file. Please refer the below <strong>&quot;Encryption/Decryption Configuration&quot;</strong> section for more information,</span></li></ul><p><span style="color: rgb(23,43,77);"><br/></span>As of now Bank Account Number (achAccountABAFee)  and Bank Routing Number (achAccountNumberFee) fields coming in the Purchase API JSON Payload are decrypted. The decryption will happen only if the fields are coming as encrypted, if the fields are not encrypted then there will be no change in the original JSON value of these properties. The logic in future can be extended to additional properties in future.</p><p><span style="color: rgb(23,43,77);"><span style="color: rgb(163,21,21);"><span style="color: rgb(23,43,77);">The decryption logic has been implemented in the file</span> <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/Onboarding?path=/Onboarding.Api/Source/Onboarding.Api/Domain/Engine/PurchasesEngine.cs&amp;_a=contents&amp;version=GBmaster" class="external-link" rel="nofollow">PurchaseEngine.cs</a>.</span></span></p><p><span style="color: rgb(23,43,77);"><span style="color: rgb(163,21,21);"><span style="color: rgb(23,43,77);">Example of the PR with the full implementation:<span>  <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/14da1c24-55fa-42ff-9c88-55239b7555c9/commit/88af9bcd7175c5248f5b94cc7d1e13bc740a02d3" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/14da1c24-55fa-42ff-9c88-55239b7555c9/commit/88af9bcd7175c5248f5b94cc7d1e13bc740a02d3</a></span></span></span></span></p><h1 id="DataEncryption/DecryptionPurchase(Sharebuilder)-SummaryofEncryption/DecryptionAlgorithm"><span style="color: rgb(23,43,77);"><span style="color: rgb(163,21,21);"><span style="color: rgb(23,43,77);"><span>Summary of Encryption/Decryption Algorithm</span></span></span></span></h1><p><span style="color: rgb(23,43,77);"><span style="color: rgb(163,21,21);"><span style="color: rgb(23,43,77);"><span><br/>The code uses AES (Advanced Encryption Standard) in CBC (Cipher Block Chaining) mode with PKCS7 padding. The key and IV are provided as UTF-8 encoded strings. AES is a widely used symmetric encryption algorithm known for its security and performance.</span></span></span></span></p><h1 id="DataEncryption/DecryptionPurchase(Sharebuilder)-Encryption/DecryptionConfiguration">Encryption/Decryption Configuration</h1><p><span style="color: rgb(23,43,77);">The Sharebuilder encryption helper uses the following Sharebuilder configuration parameters defined in the appsettings.json file.</span></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">&quot;EncryptionDecryption&quot;: {
+  &quot;ShareBuilderEncryptKey&quot;: &quot;SHAREBUILDER.COMSHAREBUILDER.COM&quot;,
+  &quot;ShareBuilderEncryptInitializationVector&quot;: &quot;SHAREBUILDER.COM&quot;
+}</pre>
+</div></div>

@@ -1,0 +1,545 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Multiple+MoneyTypeGroup+%28MTG%29+research | id 30741861 | title: Multiple MoneyTypeGroup (MTG) research | version 2 | modified 2017-01-24T16:12:43.177-05:00 by Unknown User (kwidmar) | created 2017-01-24T16:07:39.120-05:00 by Unknown User (kwidmar) -->
+<h1>Multiple MoneyTypeGroup (MTG) research</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="line-height:115%; font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">To support GET problem (Dan C.)</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Research to tells us how to do this and if we want </span>
+<span style="font-family:'Times New Roman'"> </span>
+<span style="font-family:'Times New Roman'"> (need direction from the business -( Laura, Steve)</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Create scenarios to demonstrate to Steve - find a real example/Plan which offers it and see how participants are using the feature.</span>
+<span style="font-family:'Times New Roman'"> </span>
+<span style="font-family:'Times New Roman'">See below.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Money Types = Sources. 401K, Profit Sharing, Match</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Money Type Groups (MTG) = set up depends</span>
+</p>
+<ol type="1" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:32pt; line-height:normal; padding-left:4pt; font-family:'Times New Roman'; font-size:12pt">
+<span>A plan can be set up with one MTG, titled Unrestricted, that has all money types or sources in it.</span>
+</li>
+<li style="margin-left:32pt; line-height:normal; padding-left:4pt; font-family:'Times New Roman'; font-size:12pt">
+<span>A plan can be setup with a MTG and only one Money type or source in it.</span>
+</li>
+</ol>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Both may have the Web..WebPlanTxn.TxnTypeCode = MTGIn turn on which allows for 1. Web updates to investment elections AND 2. To set investment elections BY SOURCE</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Web experience:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Plan 1 = the user would see the MTG for his plan, in this case UNRESTRICTED and if they choose that, populates the PLANS..PARTMTGF with the</span>
+<span style="font-family:'Times New Roman'">  </span>
+<span style="font-family:'Times New Roman'">% for MTG#1. </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Plan 2 = the user would also see the MTG for his plan, but in this case it would be a listing of each source (since each MTG is for an individual source). The user choose which MTG to update and that does an insert into PLANS..PARTMTGF with the MTG# for the source.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Query how many plans have this feature turned on</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">19929 in QA with a status 0,3,5</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">18484 in pro with a status of 0,3,5</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Query how many participants have investment elections differently across money type groups, </span>
+<span style="font-family:'Times New Roman'"> </span>
+<span style="font-family:'Times New Roman'">what is the impact of not supporting this feature going forward.</span>
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">The current requirements state that the Core Services should not support setting investment elections by source.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">Based on Mobile need?</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">As a result, the InvestmentManager throws an exception when it detects inconsistency across investment elections by money type group (source).</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">However, we think that investment elections that vary by source are going to need to be supported by our services in the future.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">When this changes, we can discuss it further. Needs business to weigh in if its okay to override previously set investments by source</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'">edge case for older ppts already in this situation - OR clean up the data to bring them into consistency</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:'Times New Roman'"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">ARK MTG setup screen for plan 1 setup</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">Shows all existing Money types (sources) in one MTG# = 1 Unrestricted</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<img src="/plugins/servlet/benryanconversion?pageId=30741861&amp;attachment=MTG+INVT+research.docx&amp;name=30741864&amp;val=/image-1.png" width="624" height="310" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">ARK MTG setup screen for plan 2 setup</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">Shows one Money type (source) per MTG</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<img src="/plugins/servlet/benryanconversion?pageId=30741861&amp;attachment=MTG+INVT+research.docx&amp;name=30741864&amp;val=/image-2.png" width="624" height="310" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">Sample of plan 1 setup</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">QA</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">216554</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">IID 19488723</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">SSN 470-66-3620</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; font-weight:bold">By Source.</span>
+<span style="font-family:Tahoma"> Displays the MTG Unrestricted</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<img src="/plugins/servlet/benryanconversion?pageId=30741861&amp;attachment=MTG+INVT+research.docx&amp;name=30741864&amp;val=/image-3.png" width="624" height="363" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">Choose Unrestricted</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">100 % in fund 56</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">PLANS..PARTMTGF has one row for fund 56 for MTG#1</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">ALL SOURCES</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">Two rows</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">50% fund 54 and 50% Fund 80 both for MTG#1</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">Sample of plan 2 setup above</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">QA</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">590297 </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>IID 18259457</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>SSN 132-68-4592</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Inv by source with MTGs having a single MT(source). 1 to 1 ratio</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>If by Source</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Inserts into PLANS..PARTMTGF a row for the single MTG# chosen</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>If All Sources</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Inserts into PLANS..PARTMTGF a row for each MTG#</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<img src="/plugins/servlet/benryanconversion?pageId=30741861&amp;attachment=MTG+INVT+research.docx&amp;name=30741864&amp;val=/image-4.png" width="624" height="496" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Did by source MTG3 100% in fund 02</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>PLANS..PARTMTGF has only one row with the new %</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Went back in to do All sources</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<img src="/plugins/servlet/benryanconversion?pageId=30741861&amp;attachment=MTG+INVT+research.docx&amp;name=30741864&amp;val=/image-5.png" width="624" height="391" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Picked new fund 04 and did All sources 100</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>Insert into</span>
+<span>  </span>
+<span>PLANS..PARTMTGF a row for each MTG#</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>RULES..PRMTG.MtGroupInvElectPctMult = Particpant Election multiple</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial">Percentage. Indicate the increment in which the participant may invest in multiple investments. The </span>
+<span style="font-family:Arial; font-style:italic">Participant</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial; font-style:italic">Election Multiple </span>
+<span style="font-family:Arial">must multiply evenly into 100. </span>
+<span style="font-family:Arial; font-style:italic">Examples:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial">10 represents the participant can invest from 10% to 100% in increments of 10.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial">20 represents the participant can invest from 20% to 100% in increments of 20.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial">25 represents the participant can invest from 25% to 100%</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span>RULES..PRMTG.MtGroupInvXfrPctMult = Participant Transfer multiple</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial">Percentage. Indicate the increment in which the participant may transfer multiple investments. The </span>
+<span style="font-family:Arial; font-style:italic">Participant</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:9pt">
+<span style="font-family:Arial; font-style:italic">Transfer Multiple </span>
+<span style="font-family:Arial">must multiply evenly into 100. See </span>
+<span style="font-family:Arial; color:#0000ff">Example </span>
+<span style="font-family:Arial">above.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<img src="/plugins/servlet/benryanconversion?pageId=30741861&amp;attachment=MTG+INVT+research.docx&amp;name=30741864&amp;val=/image-6.png" width="624" height="492" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select </span>
+<span style="font-family:Tahoma">g.GenPlanIDSys,G.GroupID</span>
+<span style="font-family:Tahoma; color:#0000c0"> from </span>
+<span style="font-family:Tahoma">Web..WebPlanTxn w,</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma">            </span>
+<span style="font-family:Tahoma">RULES..PRGEN g</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">w.TxnTypeCode = </span>
+<span style="font-family:Tahoma; color:#ff0000">'MTGIn'</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">and </span>
+<span style="font-family:Tahoma">w.TxnInd = 1</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">and </span>
+<span style="font-family:Tahoma">w.GenPlanIDSys = g.GenPlanIDSys</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">and </span>
+<span style="font-family:Tahoma">g.GenClientPlanStatus = 0</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select</span>
+<span style="font-family:Tahoma"> * </span>
+<span style="font-family:Tahoma; color:#0000c0">from </span>
+<span style="font-family:Tahoma">Web..WebPlanTxn</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">GenPlanIDSys = </span>
+<span style="font-family:Tahoma; color:#ff0000">'590297'</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select</span>
+<span style="font-family:Tahoma"> * </span>
+<span style="font-family:Tahoma; color:#0000c0">from </span>
+<span style="font-family:Tahoma">PLANS..PARTMTGF</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">MTGroupNumber = 1</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">IID = 783660</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select</span>
+<span style="font-family:Tahoma"> * </span>
+<span style="font-family:Tahoma; color:#0000c0">from </span>
+<span style="font-family:Tahoma">PLANS..PARTMTG</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">IID = 783660</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select</span>
+<span style="font-family:Tahoma"> * </span>
+<span style="font-family:Tahoma; color:#0000c0">from </span>
+<span style="font-family:Tahoma">PLANS..PARTMT</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">IID = 783660</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select</span>
+<span style="font-family:Tahoma"> * </span>
+<span style="font-family:Tahoma; color:#0000c0">from </span>
+<span style="font-family:Tahoma">RULES..PRMTG</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">GenPlanIDSys = </span>
+<span style="font-family:Tahoma; color:#ff0000">'006182'</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">select </span>
+<span style="font-family:Tahoma">GenPlanIDSys</span>
+<span style="font-family:Tahoma; color:#0000c0"> from </span>
+<span style="font-family:Tahoma">EE..EE_MASTER</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">IID = 19488720</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma"> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:12pt">
+<span style="font-family:Tahoma; color:#0000c0">where </span>
+<span style="font-family:Tahoma">MTGroupNumber &lt;&gt; 1</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal">
+<span> </span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

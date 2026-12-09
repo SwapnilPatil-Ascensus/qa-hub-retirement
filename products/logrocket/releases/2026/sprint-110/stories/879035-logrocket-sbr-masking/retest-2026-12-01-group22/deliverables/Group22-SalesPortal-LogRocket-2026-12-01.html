@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 2.2 Sales Portal — LogRocket retest 2026-12-01</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 28px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 16px; margin: 5px 0 14px; }
+    .pass { padding: 13px 16px; border-left: 5px solid #11632c; background: #f1faf3; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    a { color: #1b5794; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); }
+    figure img { display: block; max-width: 100%; max-height: 620px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>1 Dec 2026</span></header>
+  <h1>Group 2.2 Sales Portal — LogRocket masking retest</h1>
+  <p class="subtitle">Story 879035 · Task 887608 · Ascensus IK Direct (BF Startup, BF Transfer, Daily Startup) · QA <strong>smallbusinessonboarding-qa</strong></p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Entry</td><td>QA Sales Portal · <code>retsupport-qax</code> · style Ascensus · offering <code>Dynamic:Ascensus</code></td></tr>
+      <tr><td>LogRocket session</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a232cb-ad63-7e77-b1df-81b738074535/0">Ascensus User · 1:08:58 PM · ~57:37</a> (covers A+B+C)</td></tr>
+      <tr><td>Sessions list</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">smallbusinessonboarding-qa sessions</a></td></tr>
+      <tr><td>OTP</td><td>SQL via <code>Get-QaOtp.ps1</code> — not inbox/SMS</td></tr>
+      <tr><td>Acceptance</td><td><span class="green">Masked / Lorem / hatch / XXX = Pass</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pass">
+    <strong>Overall Group 2.2 UI + LogRocket: Pass.</strong> Full matrix completed. EIN/NAICS, SSN, address/Traditional account, and Daily banking routing/account are masked in LogRocket. No cleartext PII on scrubbed screens.
+  </div>
+
+  <h2>Matrix results</h2>
+  <table>
+    <thead><tr><th>Id</th><th>Flow</th><th>Plan</th><th>Onboarding</th><th>Welcome</th><th>LR</th></tr></thead>
+    <tbody>
+      <tr><td>G22-A</td><td>BF Startup + spouse</td><td><strong>549362</strong></td><td><code>8f8f4d57-01a2-43c1-ba94-3f532bc4fa28</code></td><td>Template A · 1:24 PM</td><td class="green">Pass</td></tr>
+      <tr><td>G22-B</td><td>BF Transfer + spouse</td><td><strong>549363</strong></td><td><code>bf61a8ed-8525-4972-a71b-3351dae0039d</code></td><td>Template A · 1:39 PM</td><td class="green">Pass</td></tr>
+      <tr><td>G22-C</td><td>Daily Startup + Banking + spouse</td><td><strong>549364</strong></td><td><code>4ae7a6d8-c4ec-4407-82cb-f6b555f458d7</code></td><td>2:05 PM · beneficiary + Musto video</td><td class="green">Pass</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Field scrub samples</h2>
+  <table>
+    <thead><tr><th>Flow</th><th>Field / screen</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>G22-A</td><td>EIN / NAICS (Your Business)</td><td class="green">Masked (Lorem)</td></tr>
+      <tr><td>G22-A</td><td>Owner SSN</td><td class="green">Masked (XXX-XX-XXXX)</td></tr>
+      <tr><td>G22-B</td><td>Address / Traditional account</td><td class="green">Masked (Lorem / hatch)</td></tr>
+      <tr><td>G22-C</td><td>Banking routing + account</td><td class="green">Masked (Lorem / hatch)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Evidence screenshots</h2>
+  <figure>
+    <img src="images/01-G22-A-EIN-NAICS-MASKED.png" alt="G22-A EIN NAICS masked">
+    <figcaption>G22-A — Your Business EIN/NAICS masked (Lorem) in LogRocket</figcaption>
+  </figure>
+  <figure>
+    <img src="images/02-G22-A-owner-SSN-MASKED.png" alt="G22-A owner SSN masked">
+    <figcaption>G22-A — Owner SSN masked as XXX-XX-XXXX</figcaption>
+  </figure>
+  <figure>
+    <img src="images/03-G22-B-address-account-MASKED.png" alt="G22-B address account masked">
+    <figcaption>G22-B — Address and Traditional account masked</figcaption>
+  </figure>
+  <figure>
+    <img src="images/04-G22-C-banking-MASKED.png" alt="G22-C banking masked">
+    <figcaption>G22-C — Banking routing and account masked</figcaption>
+  </figure>
+  <figure>
+    <img src="images/05-G22-A-welcome-549362.png" alt="G22-A Welcome">
+    <figcaption>G22-A Welcome Template A — plan 549362</figcaption>
+  </figure>
+  <figure>
+    <img src="images/06-G22-B-welcome-549363.png" alt="G22-B Welcome">
+    <figcaption>G22-B Welcome Template A — plan 549363</figcaption>
+  </figure>
+  <figure>
+    <img src="images/07-G22-C-welcome-549364.png" alt="G22-C Welcome">
+    <figcaption>G22-C Welcome — plan 549364</figcaption>
+  </figure>
+
+  <h2>Companion files</h2>
+  <p><code>STEPS-what-we-did.md</code> · <code>test-plan.md</code> · <code>comment-887608-retest-2026-12-01-PASTE.md</code> · <code>ATTACH-887608.md</code> · Word copies when generated.</p>
+
+  <footer>Team Ravens QA · Do not paste cleartext SSN, OTP, or bank account into TFS.</footer>
+</main>
+</body>
+</html>

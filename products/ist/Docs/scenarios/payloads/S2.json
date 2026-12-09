@@ -1,0 +1,16 @@
+{
+  "businessName": "QA 893804 S2 261120100002",
+  "salesProposalId": "261120100002",
+  "productName": "ML",
+  "planType": null,
+  "installationType": "Startup",
+  "estimatedAssets": 2000000,
+  "channel": "Advisor Sold",
+  "advisorCompensationModel": "Fee Based",
+  "fiduciaryServiceType": "3(21)",
+  "fiduciaryServiceProvider": "Merrill Lynch",
+  "managedAccountProvider": null,
+  "advisorFirstName": "Swapnil",
+  "advisorLastName": "Patil",
+  "advisorEmailAddress": "swapnil.patil@ascensus.com"
+}

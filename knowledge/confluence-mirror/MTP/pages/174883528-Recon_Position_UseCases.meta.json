@@ -1,0 +1,18 @@
+{
+    "id":  "174883528",
+    "title":  "Recon_Position_UseCases",
+    "url":  "https://confluence.ascensus.com/display/MTP/Recon_Position_UseCases",
+    "version":  6,
+    "modified":  "2022-09-07T13:35:51.833-04:00",
+    "modifiedBy":  "Matthew Cox",
+    "created":  "2022-08-29T15:07:49.497-04:00",
+    "createdBy":  "Anitha Moturi",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Testing Documentation"
+                  ]
+}

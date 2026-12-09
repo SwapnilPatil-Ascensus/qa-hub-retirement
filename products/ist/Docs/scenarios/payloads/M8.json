@@ -1,0 +1,16 @@
+﻿{
+    "businessName":  "QA 891374 M8 261120123631",
+    "salesProposalId":  "261120123631",
+    "productName":  "Cetera Retire",
+    "planType":  "401(k)",
+    "installationType":  "Startup",
+    "estimatedAssets":  500000,
+    "channel":  "Advisor Sold",
+    "advisorCompensationModel":  "Fee Based",
+    "fiduciaryServiceType":  "3(38)",
+    "fiduciaryServiceProvider":  "Cetera",
+    "managedAccountProvider":  "None",
+    "advisorFirstName":  "Swapnil",
+    "advisorLastName":  "Patil",
+    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+}

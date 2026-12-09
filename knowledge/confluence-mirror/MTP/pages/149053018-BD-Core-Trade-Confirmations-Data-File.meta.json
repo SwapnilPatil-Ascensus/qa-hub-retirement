@@ -1,0 +1,18 @@
+{
+    "id":  "149053018",
+    "title":  "BD Core Trade Confirmations Data File",
+    "url":  "https://confluence.ascensus.com/display/MTP/BD+Core+Trade+Confirmations+Data+File",
+    "version":  5,
+    "modified":  "2022-08-04T14:07:32.873-04:00",
+    "modifiedBy":  "Enes Ulukaya",
+    "created":  "2022-03-04T11:19:38.897-05:00",
+    "createdBy":  "Enes Ulukaya",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Files Out of Scope"
+                  ]
+}

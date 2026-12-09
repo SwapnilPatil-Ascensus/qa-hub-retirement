@@ -1,0 +1,5 @@
+"RecordType","PlanID","EmployeeName","EmployeeSSN","EffectiveDate","EndAllDeferrals","ContributionCode","DeferralPercent","DeferralAmt","PlanEntryDate","LoanNumber","LoanPaymentAmount","LoanGoal"
+"D","211393","Automatic rehir Payroll TS","211393014","10012024","","401K","2.00","","","","",""
+"D","211393","Vol After Elig Payroll TS","211393015","10012024","","401K","3.00",".00","","","",""
+"D","211393","Vol After Elig Payroll TS","211393017","10012024","","401K","3.00",".00","","","",""
+"D","211393","Automatic Payroll TS","211393013","10012024","","401K","2.00","","","","",""

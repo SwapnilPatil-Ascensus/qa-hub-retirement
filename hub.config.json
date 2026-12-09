@@ -1,0 +1,87 @@
+{
+  "name": "QA Hub",
+  "owner": "Swapnil Patil",
+  "domain": "qahub.localhost",
+  "port": 5090,
+  "products": [
+    {
+      "id": "ist",
+      "name": "IST (Investment Selection Tool)",
+      "short": "IST",
+      "root": "products\\ist",
+      "intro": "Fund lineup, favorites, target date, models, command center (314 rows / 65 shapes), Review and Download a copy. QA only.",
+      "apps": [
+        { "id": "ist-studio", "name": "IST Studio (create QA links)", "url": "http://localhost:5088", "port": 5088, "start": "Start-IstStudio.ps1", "autostart": true, "note": "Creates real QA investments via internal-api-qa. Never touches PRO." }
+      ],
+      "tabs": [
+        { "id": "runbook", "label": "Runbook", "type": "md", "paths": [ { "root": "hub", "path": "runbooks/ist.md" } ] },
+        { "id": "workflow", "label": "Workflow", "type": "md", "paths": [ { "root": "ist", "path": "Docs/STORY-WORKFLOW.md" } ] },
+        { "id": "stories", "label": "Stories", "type": "stories" },
+        { "id": "cc", "label": "Command center", "type": "cc", "guide": { "root": "ist", "path": "Docs/COMMAND-CENTER-GUIDE.md" } },
+        { "id": "scenarios", "label": "Scenarios and links", "type": "scenarios", "md": { "root": "ist", "path": "Docs/SCENARIO-LIBRARY.md" } },
+        { "id": "combos", "label": "Review combos", "type": "combos" },
+        { "id": "figma", "label": "Figma", "type": "md", "paths": [ { "root": "ist", "path": "Docs/FIGMA-SOURCE-OF-TRUTH.md" }, { "root": "ist", "path": "Docs/figma/FRAME-INDEX.md" }, { "root": "ist", "path": "Docs/figma/MANIFEST.md" } ], "dir": "Docs/figma" },
+        { "id": "strategy", "label": "Regression plan", "type": "md", "paths": [ { "root": "ist", "path": "Docs/IST-REGRESSION-STRATEGY.md" }, { "root": "ist", "path": "Docs/REGRESSION-NAV-MATRIX.md" }, { "root": "ist", "path": "Docs/scenarios/combos/PAIRWISE-SET.md" } ] },
+        { "id": "glossary", "label": "Words (glossary)", "type": "md", "paths": [ { "root": "ist", "path": "Docs/IST-GLOSSARY.md" } ] },
+        { "id": "guides", "label": "Pictures (guide)", "type": "dir", "path": "Docs/guides" },
+        { "id": "regression", "label": "Regression and evidence", "type": "md", "paths": [ { "root": "ist", "path": "Docs/REGRESSION-SCREENS.md" }, { "root": "ist", "path": "Docs/EVIDENCE-HOW-TO.md" } ] },
+        { "id": "state", "label": "State of work", "type": "md", "paths": [ { "root": "ist", "path": "Docs/STATE-OF-WORK.md" } ] },
+        { "id": "road-to-pro", "label": "Road to PRO test data", "type": "md", "paths": [ { "root": "ist", "path": "Docs/ROAD-TO-PRO-TEST-DATA.md" } ] },
+        { "id": "docs", "label": "Docs", "type": "dir", "path": "Docs" },
+        { "id": "files", "label": "All files", "type": "dir", "path": "" }
+      ]
+    },
+    {
+      "id": "doe",
+      "name": "DOE (Group 1, Group 2, Group 2.2)",
+      "short": "DOE",
+      "root": "products\\doe",
+      "intro": "Digital Onboarding Experience. Group 1 (Individual(k)), Group 2 (ShareBuilder, BAML), Group 2.2 (Sales Portal). QA only. Never open PRO.",
+      "apps": [],
+      "tabs": [
+        { "id": "runbook", "label": "Runbook", "type": "md", "paths": [ { "root": "hub", "path": "runbooks/doe.md" } ] },
+        { "id": "links", "label": "QA apps (Group 1, 2, 2.2)", "type": "qalinks" },
+        { "id": "guides", "label": "Pictures (guide)", "type": "dir", "path": "Docs/guides" },
+        { "id": "links-env", "label": "Links: Dev, QA, Prod", "type": "md", "paths": [ { "root": "doe", "path": "Docs/DOE-LINKS-DEV-QA-PRO.md" } ] },
+        { "id": "stories", "label": "Stories and prod checkout", "type": "stories" },
+        { "id": "state", "label": "State and plans", "type": "md", "paths": [ { "root": "doe", "path": "Docs/STATE-OF-WORK.md" }, { "root": "doe", "path": "Docs/PLAN-LEDGER.md" } ] },
+        { "id": "road-to-pro", "label": "Road to PRO test data", "type": "md", "paths": [ { "root": "doe", "path": "Docs/ROAD-TO-PRO-TEST-DATA.md" }, { "root": "doe", "path": "Docs/PROD-TEST-DATA-STANDARD.md" } ] },
+        { "id": "data", "label": "Prod data standard", "type": "md", "paths": [ { "root": "doe", "path": "Docs/PROD-TEST-DATA-STANDARD.md" } ] },
+        { "id": "design", "label": "Design", "type": "dir", "path": "design" },
+        { "id": "docs", "label": "Docs", "type": "dir", "path": "Docs" },
+        { "id": "files", "label": "All files", "type": "dir", "path": "" }
+      ]
+    },
+    {
+      "id": "logrocket",
+      "name": "LogRocket (masking and replay)",
+      "short": "LogRocket",
+      "root": "products\\logrocket",
+      "intro": "Session replay and PII masking checks (smallbusinessonboarding-qa). A LogRocket task starts in DOE or IST because that creates the session.",
+      "apps": [],
+      "tabs": [
+        { "id": "runbook", "label": "Runbook", "type": "md", "paths": [ { "root": "hub", "path": "runbooks/logrocket.md" } ] },
+        { "id": "stories", "label": "Stories", "type": "stories" },
+        { "id": "state", "label": "State of work", "type": "md", "paths": [ { "root": "logrocket", "path": "STATE-OF-WORK.md" } ] },
+        { "id": "docs", "label": "Docs", "type": "dir", "path": "docs" },
+        { "id": "files", "label": "All files", "type": "dir", "path": "" }
+      ]
+    },
+    {
+      "id": "kb",
+      "name": "Knowledge base",
+      "short": "KB",
+      "root": "knowledge",
+      "intro": "Retirement KB copied into QA Hub (qa-automation-kb stays untouched): Team White, Team Ravens, Unqork, Confluence MTP mirror, recordings, playbook.",
+      "apps": [],
+      "tabs": [
+        { "id": "runbook", "label": "Runbook", "type": "md", "paths": [ { "root": "hub", "path": "runbooks/kb.md" }, { "root": "kb", "path": "WHERE-WORK-GOES.md" } ] },
+        { "id": "playbook", "label": "Agent playbook", "type": "dir", "path": "agent-playbook" },
+        { "id": "team-white", "label": "Team White", "type": "dir", "path": "team-white" },
+        { "id": "team-ravens", "label": "Team Ravens", "type": "dir", "path": "team-ravens" },
+        { "id": "confluence", "label": "Confluence MTP", "type": "dir", "path": "confluence-mirror/MTP" },
+        { "id": "files", "label": "All files", "type": "dir", "path": "" }
+      ]
+    }
+  ]
+}

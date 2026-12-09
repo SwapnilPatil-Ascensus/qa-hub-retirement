@@ -1,0 +1,16 @@
+{
+  "businessName": "QA 893804 C23 261120100007",
+  "salesProposalId": "261120100007",
+  "productName": "Ascensus",
+  "planType": "401(k)",
+  "installationType": "Startup",
+  "estimatedAssets": 500000,
+  "channel": "Advisor Sold",
+  "advisorCompensationModel": "Fee Based",
+  "fiduciaryServiceType": "None",
+  "fiduciaryServiceProvider": null,
+  "managedAccountProvider": "None",
+  "advisorFirstName": "Swapnil",
+  "advisorLastName": "Patil",
+  "advisorEmailAddress": "swapnil.patil@ascensus.com"
+}

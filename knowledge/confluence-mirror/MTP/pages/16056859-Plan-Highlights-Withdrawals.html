@@ -1,0 +1,163 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plan+Highlights+-+Withdrawals | id 16056859 | title: Plan Highlights - Withdrawals | version 1 | modified 2015-08-10T15:16:59.677-04:00 by Franklin Zabala | created 2015-08-10T15:16:59.677-04:00 by Franklin Zabala -->
+<h1>Plan Highlights - Withdrawals</h1>
+<p> </p><p>WIthdrawalReasonQueryHandler.Execute</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public QueryResult Execute(WithdrawalReasonQuery query)
+        {
+            var payoutService = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PayoutOptions.PayoutOptionService.PayoutOptionServiceClient&gt;();
+            var payoutOptions = payoutService.GetPayoutOptions(query.GenPlanIDSys);
+            if (payoutOptions.Status.Code != 0) return null;
+            var mappedPayouts = payoutOptions.Results.Select(option =&gt; new PayoutOption
+            {
+                Name = option.Name,
+                DrawReasDeath = option.DrawReasDeath,
+                DrawReasDisability = option.DrawReasDisability,
+                DrawReasHardship = option.DrawReasHardship,
+                DrawReasInservice = option.DrawReasInservice,
+                DrawReasRetirement = option.DrawReasRetirement,
+                DrawReasTerm = option.DrawReasTerm
+            }).ToList();
+            var uniqueReasons = new Enrollment().GetUniqueWithdrawalReasons(mappedPayouts);
+            return new WithdrawalReasonResult
+            {
+                Reasons = uniqueReasons
+            };
+        }</pre>
+ </div>
+</div><p>GetPayoutOptions</p><p><strong>GLOBAL..SelPlanDwdnRowTable_sp</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        [OperationContract]
+        public ArrayReturn&lt;PayoutOption&gt; GetPayoutOptions(string GenPlanIDSys)
+        {
+            ArrayReturn&lt;PayoutOption&gt; oReturn = new ArrayReturn&lt;PayoutOption&gt;();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("GLOBAL..SelPlanDwdnRowTable_sp");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.Char, 12).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Payout Options found for '{0}'", GenPlanIDSys));
+                }
+                else
+                {
+                    foreach (DataRow row in dtbData.Rows)
+                    {
+                        PayoutOption option = new PayoutOption();
+                        option.Number = DBConvert.ToInt(row, "DrawOptNumber");
+                        option.Name = DBConvert.ToString(row, "DrawOptName");
+                        
+                        int payoutOptType = DBConvert.ToInt(row, "DrawOptType");
+                        if( (0 &lt;= payoutOptType) &amp;&amp; (payoutOptType &lt;= 4) )
+                        {
+                            option.PayoutOptType = (PayoutOptionType) payoutOptType;
+                        }
+                        else
+                        {
+                            option.PayoutOptType = PayoutOptionType.Invalid;
+                        }
+                        
+                        option.DistribFee = DBConvert.ToDecimal(row, "DrawFee");
+                        option.DistribFeeLimit = DBConvert.ToDecimal(row, "DrawFeeDeminAmt");
+                        option.PaymentLimit = DBConvert.ToInt(row, "LimitNum");
+                        option.PaymentLimitDesc = (option.PaymentLimit == 0) ? "N/A" : "Payout Limit 1";
+                        option.DrawReasDeath = DBConvert.ToBool(row, "DrawReasDeath");
+                        option.DrawReasDisability = DBConvert.ToBool(row, "DrawReasDisability");
+                        option.DrawReasHardship = DBConvert.ToBool(row, "DrawReasHardship");
+                        option.DrawReasInservice = DBConvert.ToBool(row, "DrawReasInservice");
+                        option.DrawReasRetirement = DBConvert.ToBool(row, "DrawReasRetirement");
+                        option.DrawReasTerm = DBConvert.ToBool(row, "DrawReasTerm");
+                        option.PaymentAllowableReasons = new List&lt;string&gt;();
+                        if (option.DrawReasDeath)
+                        {
+                            option.PaymentAllowableReasons.Add("Death");
+                        }
+                        if (option.DrawReasDisability)
+                        {
+                            option.PaymentAllowableReasons.Add("Disability");
+                        }
+                        if (option.DrawReasHardship)
+                        {
+                            option.PaymentAllowableReasons.Add("Hardship");
+                        }
+                        if (option.DrawReasInservice)
+                        {
+                            option.PaymentAllowableReasons.Add("In-Service");
+                        }
+                        if (option.DrawReasRetirement)
+                        {
+                            option.PaymentAllowableReasons.Add("Retirement");
+                        }
+                        if (option.DrawReasTerm)
+                        {
+                            option.PaymentAllowableReasons.Add("Termination");
+                        }
+                        oReturn.Results.Add(option);
+                    }
+                }
+            }
+            catch (SybaseException oSybExp)
+            {
+                oReturn.HandleExeption(oSybExp, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                if (oComm != null)
+                {
+                    oComm.Dispose();
+                    oComm = null;
+                }
+                if (oDA != null)
+                {
+                    oDA.Dispose();
+                    oDA = null;
+                }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p>GetUniqueWithdrawalReasons</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public List&lt;string&gt; GetUniqueWithdrawalReasons(List&lt;PayoutOption&gt; payoutOptions)
+        {
+            List&lt;string&gt; uniqueReasons = null;
+            List&lt;string&gt; inter = new List&lt;string&gt;();
+            foreach (var payoutOption in payoutOptions)
+            {
+                if (payoutOption.DrawReasDeath) inter.Add("Death");
+                if (payoutOption.DrawReasDisability) inter.Add("Disability");
+                if (payoutOption.DrawReasHardship) inter.Add("Hardship");
+                if (payoutOption.DrawReasInservice) inter.Add("In-service");
+                if (payoutOption.DrawReasRetirement) inter.Add("Retirement");
+                if (payoutOption.DrawReasTerm) inter.Add("Termination");
+            }
+            uniqueReasons = inter.Distinct().ToList();
+            return uniqueReasons;
+        }</pre>
+ </div>
+</div><p> </p><p>Some data is coming from:</p><div class="WordSection1"><p><a href="http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents</a></p><p> </p><p>And some from:</p><p><a href="http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents</a></p></div>

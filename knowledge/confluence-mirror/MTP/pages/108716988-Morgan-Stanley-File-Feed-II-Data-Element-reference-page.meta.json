@@ -1,0 +1,17 @@
+{
+    "id":  "108716988",
+    "title":  "Morgan Stanley File Feed II - Data Element reference page",
+    "url":  "https://confluence.ascensus.com/display/MTP/Morgan+Stanley+File+Feed+II+-+Data+Element+reference+page",
+    "version":  7,
+    "modified":  "2020-12-02T11:11:09.780-05:00",
+    "modifiedBy":  "Unknown User (jklonis)",
+    "created":  "2020-11-04T18:27:39.330-05:00",
+    "createdBy":  "Unknown User (jklonis)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Morgan Stanley Document Hub (MSSB File Feed I)",
+                      "Morgan Stanley MSSB File Feed II (as of 10.20.20)"
+                  ]
+}

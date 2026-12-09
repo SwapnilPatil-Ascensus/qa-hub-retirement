@@ -1,0 +1,363 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Rate+of+Return | id 28117370 | title: Rate of Return | version 4 | modified 2016-11-11T10:55:27.450-05:00 by Unknown User (dsosedov) | created 2016-11-11T09:47:04.987-05:00 by Unknown User (kwidmar) -->
+<h1>Rate of Return</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="line-height:108%; font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>A </span>
+<span style="font-weight:bold">personal rate of return</span>
+<span> is the gain or loss on an investment for the year-to-date</span>
+<a name="_ftnref1"/>
+<a href="#_ftn1" style="text-decoration:none">
+<span style="font-size:7.33pt; vertical-align:super; color:#000000">[1]</span>
+</a>
+<span> time period, expressed as a percentage of the investment's cost. Gains on investments are defined as income received plus any capital gains realized on the sale of the investment.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If web group options or web plan options do not exist, a personal rate of return is unavailable.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">select</span>
+<span style="font-family:'Courier New'"> SuppressPersonalRORInd </span>
+<span style="font-family:'Courier New'; color:#0000ff">from</span>
+<span style="font-family:'Courier New'"> Web..WebGroupOptions </span>
+<span style="font-family:'Courier New'; color:#0000ff">where</span>
+<span style="font-family:'Courier New'"> GroupID </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@GroupID</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">select</span>
+<span style="font-family:'Courier New'"> SuppressPersonalRORInd </span>
+<span style="font-family:'Courier New'; color:#0000ff">from</span>
+<span style="font-family:'Courier New'"> Web..WebPlanOptions </span>
+<span style="font-family:'Courier New'; color:#0000ff">where</span>
+<span style="font-family:'Courier New'"> GenPlanIDSys </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@GenPlanIDSys</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If </span>
+<span style="font-family:'Courier New'; font-size:10pt">WebGroupOptions.SuppressPersonalRORInd </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">0</span>
+<span> and </span>
+<span style="font-family:'Courier New'; font-size:10pt">WebPlanOptions.SuppressPersonalRORInd </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">0</span>
+<span>, then a personal rate of return is available.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>On the participant website it looks as following:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; text-align:center; page-break-after:avoid">
+<img src="/plugins/servlet/benryanconversion?pageId=28117370&amp;attachment=Personal+ROR.docx&amp;name=28117395&amp;val=/image-1.png" width="624" height="362" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center; line-height:normal; font-size:9pt">
+<span style="font-style:italic; color:#44546a">Figure 1. Personal ROR is available</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; page-break-after:avoid">
+<img src="/plugins/servlet/benryanconversion?pageId=28117370&amp;attachment=Personal+ROR.docx&amp;name=28117395&amp;val=/image-2.png" width="624" height="368" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center; line-height:normal; font-size:9pt">
+<span style="font-style:italic; color:#44546a">Figure 2. Personal ROR is unavailable</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>A personal rate of return is calculated by the following stored procedure:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">exec</span>
+<span style="font-family:'Courier New'"> Web..CalcOnePartROR </span>
+<span style="font-family:'Courier New'; color:#008000">@IID</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@GenPlanIDSys</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@Option</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>where </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@Option</span>
+<span> can be 0, 1 or 2. 0 is the default. Any other value behaves as 0.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>The stored procedure returns three values: RORAmt, BeginDate and AsOfDate. On the participant website, if RORAmt is less than -100 or greater than 100, it is turned into N/A.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>The results of the calculation are saved be IID, GenPlanIDSys and the period of time to:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">select</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">*</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#0000ff">from</span>
+<span style="font-family:'Courier New'"> Web..ParticipantROR </span>
+<span style="font-family:'Courier New'; color:#0000ff">where</span>
+<span style="font-family:'Courier New'"> IID </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@IID</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@Option</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">0</span>
+<span>, then the value is retrieved from </span>
+<span style="font-family:'Courier New'; font-size:10pt">Web..ParticipantROR</span>
+<span>. If there is no record, nothing is return.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@Option</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">1</span>
+<span>, then the value is retrieved from </span>
+<span style="font-family:'Courier New'; font-size:10pt">Web..ParticipantROR</span>
+<span>. If there is no record, it is being calculated and inserted into </span>
+<span style="font-family:'Courier New'; font-size:10pt">Web..ParticipantROR</span>
+<span>. Please note that there is no way to force re-calculating the value besides removing the record from </span>
+<span style="font-family:'Courier New'; font-size:10pt">Web..ParticipantROR</span>
+<span>.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@Option</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">2</span>
+<span>, then only the BeginDate value is returned.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>The participant website calculates a personal rate of return upon logging in but uses </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@Option</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">0</span>
+<span> by default. When we have to calculate balances, we use the following stored procedures:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">exec</span>
+<span style="font-family:'Courier New'"> BISYS..LoadFundPrices </span>
+<span style="font-family:'Courier New'; color:#008000">@BeginDate</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@RorBeginDate</span>
+<span style="font-family:'Courier New'">,</span>
+<span style="font-family:'Courier New'">  </span>
+<span style="font-family:'Courier New'; color:#008000">@EndDate</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@RorEndDate</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@GenPlanIDSys</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@PlanID</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>which loads prices </span>
+<span style="font-family:'Courier New'; font-size:10pt">TRADE..GPRICE</span>
+<span> into a temporary table. And</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">exec</span>
+<span style="font-family:'Courier New'"> Web..CalcParticipantROR </span>
+<span style="font-family:'Courier New'; color:#008000">@GenPlanIDSys</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'">  </span>
+<span style="font-family:'Courier New'; color:#008000">@PlanID</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@IID</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@IID</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@StartDate</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'">  </span>
+<span style="font-family:'Courier New'; color:#008000">@RorBeginDate</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@EndDate</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@RorEndDate</span>
+<span style="font-family:'Courier New'">, </span>
+<span style="font-family:'Courier New'; color:#008000">@OnePPT</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; font-weight:bold; color:#800000">1</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>which does the actual calculation using the data from the temporary table above. A combination of </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@OnePPT</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">1</span>
+<span> and </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#008000">@AppID</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> "W"</span>
+<span> (which is a default, so it is not passed) makes sure it adds or updates data into </span>
+<span style="font-family:'Courier New'; font-size:10pt">Web..ParticipantROR</span>
+<span> which will be used for the next run.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>A </span>
+<span style="font-weight:bold">custom rate of return</span>
+<span> is the gain or loss on an investment for the custom time period which can start as early as participant’s first financial activity</span>
+<a name="_ftnref2"/>
+<a href="#_ftn2" style="text-decoration:none">
+<span style="font-size:7.33pt; vertical-align:super; color:#000000">[2]</span>
+</a>
+<span> and end no later than the current date, expressed as a percentage of the investment's cost. Gains on investments are defined as income received plus any capital gains realized on the sale of the investment.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If a personal rate of return is unavailable, a custom rate of return is unavailable as well. Besides that, the following logic is applied:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">select</span>
+<span style="font-family:'Courier New'"> SuppressCustomRORInd </span>
+<span style="font-family:'Courier New'; color:#0000ff">from</span>
+<span style="font-family:'Courier New'"> Web..WebGroupOptions </span>
+<span style="font-family:'Courier New'; color:#0000ff">where</span>
+<span style="font-family:'Courier New'"> GroupID </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@GroupID</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; line-height:108%; font-size:10pt">
+<span style="font-family:'Courier New'; color:#0000ff">select</span>
+<span style="font-family:'Courier New'"> SuppressCustomRORInd </span>
+<span style="font-family:'Courier New'; color:#0000ff">from</span>
+<span style="font-family:'Courier New'"> Web..WebPlanOptions </span>
+<span style="font-family:'Courier New'; color:#0000ff">where</span>
+<span style="font-family:'Courier New'"> GenPlanIDSys </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#008000">@GenPlanIDSys</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If </span>
+<span style="font-family:'Courier New'; font-size:10pt">WebGroupOptions.SuppressCustomRORInd </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">0</span>
+<span> and </span>
+<span style="font-family:'Courier New'; font-size:10pt">WebPlanOptions.SuppressCustomRORInd </span>
+<span style="font-family:'Courier New'; font-size:10pt; color:#808080">=</span>
+<span style="font-family:'Courier New'; font-size:10pt"> </span>
+<span style="font-family:'Courier New'; font-size:10pt; font-weight:bold; color:#800000">0</span>
+<span>, then a custom rate of return is available.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>On the participant website it looks as following:</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; text-align:center; page-break-after:avoid">
+<img src="/plugins/servlet/benryanconversion?pageId=28117370&amp;attachment=Personal+ROR.docx&amp;name=28117395&amp;val=/image-3.png" width="425" height="283" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center; line-height:normal; font-size:9pt">
+<span style="font-style:italic; color:#44546a">Figure 3. Custom ROR is available</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>When a custom rate of return is available, a participant can go to the page where a custom rate of return can be calculated</span>
+<a name="_ftnref3"/>
+<a href="#_ftn3" style="text-decoration:none">
+<span style="font-size:7.33pt; vertical-align:super; color:#000000">[3]</span>
+</a>
+<span>.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; text-align:center; page-break-after:avoid">
+<img src="/plugins/servlet/benryanconversion?pageId=28117370&amp;attachment=Personal+ROR.docx&amp;name=28117395&amp;val=/image-4.png" width="624" height="348" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center; line-height:normal; font-size:9pt">
+<span style="font-style:italic; color:#44546a">Figure 4. Custom ROR page</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If the first financial activity date does not exist, then the website returns an error “The account has no financial activity. Rate of return is not applicable.”.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If the Begin Date value is less than the first financial activity date, the participant website returns an error “Date(s) are before first financial activity. Please enter dates on or after first financial activity as specified above.”.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If the End Date is in the future, then the website returns an error “Date(s) are after today's date. Please enter dates on or before today's date.”.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>If the End Date is before the Begin Date, then the error is “Begin Date is not earlier than End Date. Please enter a Begin Date prior to the End Date”.</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt; text-align:center; page-break-after:avoid">
+<img src="/plugins/servlet/benryanconversion?pageId=28117370&amp;attachment=Personal+ROR.docx&amp;name=28117395&amp;val=/image-5.png" width="443" height="329" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center; line-height:normal; font-size:9pt">
+<span style="font-style:italic; color:#44546a">Figure 5. Custom ROR is unavailable</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:8pt">
+<span>The rest of the logic works exactly the same way as for a personal rate of return.</span>
+</p>
+</div>
+<hr style="width:33%; height:1px; text-align:left"/>
+<div id="_ftn1">
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:10pt">
+<a href="#_ftnref1" style="text-decoration:none">
+<span style="font-size:6.67pt; vertical-align:super; color:#000000">[1]</span>
+</a>
+<span> Year-to-date in our case is a time period between the first day of the calendar year and the last business day. For example, if 11/06/2016 is Sunday, year-to-date is defined as “From 01/01/2016 to 11/04/2016”. In case if 11/09/2016 is Wednesday, year-to-date is defined as “From 01/01/2016 to 11/08/2016”, since the last trade happened on 11/08/2016.</span>
+</p>
+</div>
+<div id="_ftn2">
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:10pt">
+<a href="#_ftnref2" style="text-decoration:none">
+<span style="font-size:6.67pt; vertical-align:super; color:#000000">[2]</span>
+</a>
+<span> The first financial activity is queried by calling </span>
+<span style="font-family:'Courier New'; color:#0000ff">exec</span>
+<span style="font-family:'Courier New'"> Web..GetMinStartDate </span>
+<span style="font-family:'Courier New'; color:#008000">@IID</span>
+<span>, which returns a minimal </span>
+<span style="font-family:'Courier New'">TradeDate</span>
+<span> from </span>
+<span style="font-family:'Courier New'">PLANS..FINDTL</span>
+<span>.</span>
+</p>
+</div>
+<div id="_ftn3">
+<p style="margin-top:0pt; margin-bottom:0pt; line-height:normal; font-size:10pt">
+<a href="#_ftnref3" style="text-decoration:none">
+<span style="font-size:6.67pt; vertical-align:super; color:#000000">[3]</span>
+</a>
+<span> If a participant knows the URL, he can go to that page and calculate a custom rate or return anyway. However, if a personal rate of return is unavailable and the result had not been calculated previously, the stored procedure will return an empty result which will be handled on the participant website as N/A. Please also note, that if we call the stored procedure with </span>
+<span style="font-family:'Courier New'; color:#008000">@Option</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; color:#808080">=</span>
+<span style="font-family:'Courier New'"> </span>
+<span style="font-family:'Courier New'; font-weight:bold; color:#800000">1</span>
+<span> when a personal rate of return is unavailable, it will calculate RORAmt as -99,999.00 and populate the database. After that it will use this data to return and will be converted to N/A.</span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

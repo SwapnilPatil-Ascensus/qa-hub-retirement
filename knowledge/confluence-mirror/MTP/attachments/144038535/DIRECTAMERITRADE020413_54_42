@@ -1,0 +1,146 @@
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 1
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: Citizens Retirement Choice - NH
+                                                       TRANSACTION TYPE: SUBSCRIPTIONS
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN           PRINCIPAL       TRADE     PROCESS   PROCESS          LOAN
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE              AMOUNT        DATE        DATE   STEP             REPAY
+
+
+140388   173-54-4442  HDNFPJ, TEST       748000523     SDBACASH  30    015          1,049.16    02/04/2009  11/05/2008  0166165407
+         180-68-0798  UBNTU, TEST        123000515     SDBACASH  30    015            930.83    02/04/2009  11/05/2008  0166165407
+
+
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS:
+         INVESTMENTS.......:         1,979.99
+         LOAN REPAYMENTS...:             0.00
+         TOTAL.............:         1,979.99
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 2
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: Citizens Retirement Choice - NH
+                                                       TRANSACTION TYPE: EXCHANGES
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+140388   173-54-4442  HDNFPJ, TEST       748000523     GTVLX     01    025  SDBACAS          143.10                   02/04/2009 01/30/2009    0181267740
+
+
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS:
+         DOLLARS...........:           143.10
+         SHARES............:             0.0000
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 3
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: Citizens Retirement Choice - NH
+                                                       TRANSACTION TYPE: EXCHANGES
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+
+
+     -----GROUP TOTALS-----:
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS
+         DOLLARS...........:         2,123.09
+         SHARES............:             0.0000
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 4
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: GE Retirement Services (Non-Affiliates)
+                                                       TRANSACTION TYPE: EXCHANGES
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+
+840037   060-54-1840  BAPP, TEST         746000088     GEEQX     06    025  SDBACAS          659.56                   02/04/2009 01/29/2009    0181267724
+
+
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS:
+         DOLLARS...........:           659.56
+         SHARES............:             0.0000
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 5
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: GE Retirement Services (Non-Affiliates)
+                                                       TRANSACTION TYPE: EXCHANGES
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+
+
+     -----GROUP TOTALS-----:
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS
+         DOLLARS...........:           659.56
+         SHARES............:             0.0000
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 6
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: Single Source
+                                                       TRANSACTION TYPE: EXCHANGES
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+
+131034   497-40-4053  EPCLX, TEST        747000295     QUUGQ     16    025  SDBACAS            7.82                   02/04/2009 01/30/2009    0181267736
+
+
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS:
+         DOLLARS...........:             7.82
+         SHARES............:             0.0000
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 7
+TIME RUN: 13:54                                       AMERITRADE REQUEST REPORT                                            PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: Single Source
+                                                       TRANSACTION TYPE: EXCHANGES
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+
+
+     -----GROUP TOTALS-----:
+     NUMBER OF TRANSACTIONS:             0
+
+     AMOUNT OF TRANSACTIONS
+         DOLLARS...........:             7.82
+         SHARES............:             0.0000
+DATE RUN: 02/04/09                                       RETIREMENT SERVICES                                               PAGE: 8
+TIME RUN: 13:54                                       AMERITRADE DIRECT REQUEST REPORT                                     PROG: traded_direct_ameritrade.sqr
+                                                             GROUP NAME: All Groups
+                                                       TRANSACTION TYPE: ALL
+
+CLIENT   PART         PART                   ACCOUNT   FUND      FUND TRAN XCHGTO            CASH             SHARE       TRADE     PROCESS   PROC          HIGH
+NUMBER   SSN          NAME                   NUMBER    ID        CODE CODE   CODE          AMOUNT             AMOUNT      DATE        DATE    STEP         RANGE
+
+
+TOTALS (ALL GROUPS)
+
+    Total # of Records on File  :                   7
+
+    Total Amount of Cash        :               2,790.47
+
+    Total Amount of Shares      :                   0.0000
+
+    Trade Date                  :  02/04/2009
+
+**************************************************
+WARNING: No trades found for Ameritrade
+**************************************************
+

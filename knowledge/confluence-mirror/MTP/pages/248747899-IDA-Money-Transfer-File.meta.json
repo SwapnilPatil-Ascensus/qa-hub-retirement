@@ -1,0 +1,18 @@
+{
+    "id":  "248747899",
+    "title":  "IDA Money Transfer File",
+    "url":  "https://confluence.ascensus.com/display/MTP/IDA+Money+Transfer+File",
+    "version":  1,
+    "modified":  "2024-03-07T11:43:02.090-05:00",
+    "modifiedBy":  "George Michle Devadhas",
+    "created":  "2024-03-07T11:42:50.183-05:00",
+    "createdBy":  "George Michle Devadhas",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Matrix Outside Brokerage",
+                      "Matrix Outside Brokerage Documentation",
+                      "Matrix IDA Files in Scope"
+                  ]
+}

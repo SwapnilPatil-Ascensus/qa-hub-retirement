@@ -1,0 +1,4 @@
+"RecordType","PlanID","EmployeeName","EmployeeSSN","EffectiveDate","EndAllDeferrals","ContributionCode","DeferralPercent","DeferralAmt","PlanEntryDate","LoanNumber","LoanPaymentAmount","LoanGoal"
+"D","424215","TEST XYZ","424215014","10012024","","401K","2.00","","","","",""
+"D","424215","TEST XYZ","424215015","10012024","","401K","2.00",".00","","","",""
+"D","424215","TEST XYZ","424215016","10012024","","401K","2.00",".00","","","",""

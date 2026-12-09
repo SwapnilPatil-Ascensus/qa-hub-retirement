@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>logrocket — Stories Homepage</title>
+<style>
+  :root {
+    --bg:#fbf8ef; --surface:#ffffff; --ink:#1e2533; --muted:#4b5563; --line:#ded6c3;
+    --navy:#0f2942; --accent:#1d4ed8; --pill-bg:#eef2ff;
+    --pass-bg:#dcfce7; --pass-fg:#166534; --fail-bg:#fee2e2; --fail-fg:#991b1b;
+    --obs-bg:#fef3c7; --obs-fg:#92400e; --prog-bg:#dbeafe; --prog-fg:#1e3a8a; --nr-bg:#e5e7eb; --nr-fg:#374151;
+  }
+  body.crisp { --bg:#f4f6f9; --line:#d5dde6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Verdana,"Segoe UI",Tahoma,sans-serif; font-size:16px; line-height:1.65; letter-spacing:0.015em; }
+  header.hero { background:linear-gradient(135deg,#0f2942 0%,#1d3b5c 100%); color:#fff; padding:22px 28px; border-bottom:4px solid #38bdf8; }
+  .hero-in { max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
+  .hero h1 { margin:0 0 4px; font-size:24px; letter-spacing:0; }
+  .hero p { margin:0; color:#cbd5e1; font-size:14px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button, a.btn { font:inherit; font-size:13.5px; font-weight:600; padding:7px 13px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:var(--navy); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:transform .12s, box-shadow .12s, background .12s; }
+  button:hover, a.btn:hover { background:#eff6ff; transform:translateY(-1px); box-shadow:0 2px 6px rgba(15,41,66,.12); }
+  a.btn.pri, button.pri { background:var(--accent); border-color:var(--accent); color:#fff; }
+  a.btn.pri:hover, button.pri:hover { background:#1e40af; }
+  main { max-width:1280px; margin:0 auto; padding:20px 24px 64px; }
+  .bar { background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  .tabs { display:flex; gap:8px; }
+  .tabbtn { padding:9px 18px; border-radius:10px; border:2px solid var(--line); background:#f8f5ec; font-weight:700; cursor:pointer; font-size:15px; }
+  .tabbtn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input[type=search], select { font:inherit; font-size:14.5px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; background:#fff; color:var(--ink); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:18px; }
+  .stat { background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:12px 16px; }
+  .stat .n { font-size:26px; font-weight:800; color:var(--navy); line-height:1.2; }
+  .stat .l { font-size:13px; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(370px,1fr)); gap:16px; }
+  .card { background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; box-shadow:0 2px 6px rgba(15,41,66,.05); transition:box-shadow .15s, border-color .15s; }
+  .card:hover { box-shadow:0 6px 16px rgba(15,41,66,.1); border-color:#93c5fd; }
+  .card-top { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .v-PASS { background:var(--pass-bg); color:var(--pass-fg); }
+  .v-FAIL { background:var(--fail-bg); color:var(--fail-fg); }
+  .v-OBS { background:var(--obs-bg); color:var(--obs-fg); }
+  .v-INPROGRESS { background:var(--prog-bg); color:var(--prog-fg); }
+  .v-NOTRUN { background:var(--nr-bg); color:var(--nr-fg); }
+  .prod { background:#e0f2fe; color:#075985; }
+  .sp { background:#f3e8ff; color:#6b21a8; }
+  .card h2 { margin:0; font-size:17px; color:var(--navy); line-height:1.35; }
+  .card p.sum { margin:0; font-size:14px; color:#334155; }
+  .dates { font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:12px; background:#faf8f3; border-radius:8px; padding:6px 10px; }
+  .actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:4px; }
+  details { font-size:13px; }
+  summary { cursor:pointer; font-weight:600; color:var(--accent); }
+  .note-banner { background:#fffbeb; border:1.5px solid #fcd34d; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:16px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>logrocket — Stories Homepage</h1>
+      <p>QA only (Non-PROD). Updated 2026-12-04 10:02. Press <b>Ctrl+Shift+U</b> in Microsoft Edge for Read Aloud.</p>
+    </div>
+    <div class="controls" aria-hidden="true">
+      <button id="themeBtn" onclick="document.body.classList.toggle('crisp')">Calm / Crisp Theme</button>
+      <a class="btn" href="http://localhost:5090/" target="_blank">Open QA Hub App</a>
+    </div>
+  </div>
+</header>
+<main>
+  <article>
+    <section class="stats" id="stats"></section>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button class="tabbtn active" id="tabCurrent" onclick="setTab('current')">Current Stories (<span id="cntCur">0</span>)</button>
+        <button class="tabbtn" id="tabArchived" onclick="setTab('archived')">Archived (<span id="cntArc">0</span>)</button>
+      </div>
+      <div class="filters" aria-hidden="true">
+        <input type="search" id="q" placeholder="Search ID, title, summary..." oninput="render()">
+        <select id="prodSel" onchange="render()"><option value="">All Products</option></select>
+        <select id="verdictSel" onchange="render()">
+          <option value="">All Verdicts</option>
+          <option value="PASS">PASS</option>
+          <option value="FAIL">FAIL</option>
+          <option value="OBS">OBS</option>
+          <option value="IN PROGRESS">IN PROGRESS</option>
+          <option value="NOT RUN">NOT RUN</option>
+        </select>
+      </div>
+    </div>
+    <div id="syncNote" class="note-banner" style="display:none"></div>
+    <section class="cards" id="grid"></section>
+  </article>
+</main>
+<script id="storiesJson" type="application/json">{
+    "key":  "879035",
+    "taskId":  "887606-889913",
+    "folder":  "879035-logrocket-sbr-masking",
+    "product":  "LogRocket",
+    "prodId":  "logrocket",
+    "year":  "2026",
+    "sprint":  "Sprint 110",
+    "title":  "LogRocket PII Masking Audit (Group 1, Group 2, Group 2.2, IST)",
+    "summary":  "Comprehensive LogRocket privacy \u0026 masking verification across DOE Group 1 (887606 PASS), Group 2 BAML Add-Employee (887607 PASS 12-03), Group 2.2 Sales Portal (887608 PASS), and IST 7-shape Review masking (889913 PASS r4 12-03).",
+    "created":  "2026-11-06",
+    "lastTested":  "2026-12-03",
+    "verdict":  "PASS",
+    "verdictNote":  "G1/G2.2/IST r4/BAML AddEmployee PASS · ShareBuilder card deferred",
+    "archived":  false,
+    "archivedAt":  "",
+    "archiveNote":  "",
+    "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking",
+    "prodRelPath":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking",
+    "reportHtml":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-03-ist-r4/deliverables/IST-Coverage-and-Results-r4-2026-12-03.html",
+    "reportDocx":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-03-ist-r4/deliverables/IST-Coverage-and-Results-r4-2026-12-03.docx",
+    "commentHtml":  "",
+    "readme":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/README.md",
+    "evidence":  22,
+    "allHtmls":  [
+                     {
+                         "name":  "ascensus-bf-replay-for-paul-ian.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/ascensus-bf-replay-for-paul-ian.html"
+                     },
+                     {
+                         "name":  "Group-2-LogRocket-privacy-check.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/Group-2-LogRocket-privacy-check.html"
+                     },
+                     {
+                         "name":  "01-STANDUP-findings-to-confirm.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/01-STANDUP-findings-to-confirm.html"
+                     },
+                     {
+                         "name":  "02-QA-REVIEW-coverage-matrix.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/02-QA-REVIEW-coverage-matrix.html"
+                     },
+                     {
+                         "name":  "03-IST-findings-for-meeting.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/03-IST-findings-for-meeting.html"
+                     },
+                     {
+                         "name":  "Retest-2026-11-20-Group1-Group2-LogRocket.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-20/deliverables/Retest-2026-11-20-Group1-Group2-LogRocket.html"
+                     },
+                     {
+                         "name":  "Group22-LogRocket-2026-11-22.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-group22/deliverables/Group22-LogRocket-2026-11-22.html"
+                     },
+                     {
+                         "name":  "IST-LogRocket-2026-11-22.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-LogRocket-2026-11-22.html"
+                     },
+                     {
+                         "name":  "IST-STEPS-what-we-did.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-STEPS-what-we-did.html"
+                     },
+                     {
+                         "name":  "ShareBuilder-LogRocket-2026-11-22.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-sharebuilder/deliverables/ShareBuilder-LogRocket-2026-11-22.html"
+                     },
+                     {
+                         "name":  "Group1-AscensusBF-Transfer-LogRocket-2026-12-01.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/Group1-AscensusBF-Transfer-LogRocket-2026-12-01.html"
+                     },
+                     {
+                         "name":  "STEPS-what-we-did.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/STEPS-what-we-did.html"
+                     },
+                     {
+                         "name":  "Group2-BAML-IK-LogRocket-2026-12-01.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/Group2-BAML-IK-LogRocket-2026-12-01.html"
+                     },
+                     {
+                         "name":  "STEPS-what-we-did.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/STEPS-what-we-did.html"
+                     },
+                     {
+                         "name":  "Group22-SalesPortal-LogRocket-2026-12-01.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/Group22-SalesPortal-LogRocket-2026-12-01.html"
+                     },
+                     {
+                         "name":  "STEPS-what-we-did.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/STEPS-what-we-did.html"
+                     },
+                     {
+                         "name":  "IST-LogRocket-2026-12-01.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/deliverables/IST-LogRocket-2026-12-01.html"
+                     },
+                     {
+                         "name":  "IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-01-ist-r2-review-masking/deliverables/IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.html"
+                     },
+                     {
+                         "name":  "IST-Coverage-with-Links-r3-2026-12-02.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-02-ist-r3-coverage/deliverables/IST-Coverage-with-Links-r3-2026-12-02.html"
+                     },
+                     {
+                         "name":  "IST-Coverage-and-Results-r4-2026-12-03.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-03-ist-r4/deliverables/IST-Coverage-and-Results-r4-2026-12-03.html"
+                     },
+                     {
+                         "name":  "RESULT-887607-BAML-Group-AddEmployee-2026-12-03.html",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-03-addemployee/deliverables/RESULT-887607-BAML-Group-AddEmployee-2026-12-03.html"
+                     }
+                 ],
+    "allDocxs":  [
+                     {
+                         "name":  "Group-1-LogRocket-privacy-check.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/Group-1-LogRocket-privacy-check.docx"
+                     },
+                     {
+                         "name":  "Group-2-LogRocket-privacy-check.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/Group-2-LogRocket-privacy-check.docx"
+                     },
+                     {
+                         "name":  "00-LEGEND-abbreviations.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/00-LEGEND-abbreviations.docx"
+                     },
+                     {
+                         "name":  "01-STANDUP-findings-to-confirm.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/01-STANDUP-findings-to-confirm.docx"
+                     },
+                     {
+                         "name":  "02-QA-REVIEW-coverage-matrix.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/02-QA-REVIEW-coverage-matrix.docx"
+                     },
+                     {
+                         "name":  "03-IST-findings-for-meeting.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/03-IST-findings-for-meeting.docx"
+                     },
+                     {
+                         "name":  "Retest-2026-11-20-Group1-Group2-LogRocket.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-20/deliverables/Retest-2026-11-20-Group1-Group2-LogRocket.docx"
+                     },
+                     {
+                         "name":  "Group22-LogRocket-2026-11-22.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-group22/deliverables/Group22-LogRocket-2026-11-22.docx"
+                     },
+                     {
+                         "name":  "IST-LogRocket-2026-11-22.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-LogRocket-2026-11-22.docx"
+                     },
+                     {
+                         "name":  "IST-STEPS-what-we-did.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-STEPS-what-we-did.docx"
+                     },
+                     {
+                         "name":  "ShareBuilder-LogRocket-2026-11-22.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-sharebuilder/deliverables/ShareBuilder-LogRocket-2026-11-22.docx"
+                     },
+                     {
+                         "name":  "Group1-AscensusBF-Transfer-LogRocket-2026-12-01.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/Group1-AscensusBF-Transfer-LogRocket-2026-12-01.docx"
+                     },
+                     {
+                         "name":  "STEPS-what-we-did.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/STEPS-what-we-did.docx"
+                     },
+                     {
+                         "name":  "Group2-BAML-IK-LogRocket-2026-12-01.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/Group2-BAML-IK-LogRocket-2026-12-01.docx"
+                     },
+                     {
+                         "name":  "STEPS-what-we-did.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/STEPS-what-we-did.docx"
+                     },
+                     {
+                         "name":  "Group22-SalesPortal-LogRocket-2026-12-01.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/Group22-SalesPortal-LogRocket-2026-12-01.docx"
+                     },
+                     {
+                         "name":  "STEPS-what-we-did.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/STEPS-what-we-did.docx"
+                     },
+                     {
+                         "name":  "IST-LogRocket-2026-12-01.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/deliverables/IST-LogRocket-2026-12-01.docx"
+                     },
+                     {
+                         "name":  "IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-01-ist-r2-review-masking/deliverables/IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.docx"
+                     },
+                     {
+                         "name":  "IST-Coverage-with-Links-r3-2026-12-02.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-02-ist-r3-coverage/deliverables/IST-Coverage-with-Links-r3-2026-12-02.docx"
+                     },
+                     {
+                         "name":  "IST-Coverage-and-Results-r4-2026-12-03.docx",
+                         "path":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-03-ist-r4/deliverables/IST-Coverage-and-Results-r4-2026-12-03.docx"
+                     }
+                 ]
+}</script>
+<script>
+const ITEMS = JSON.parse(document.getElementById('storiesJson').textContent);
+const LS_KEY = 'qahub_story_archive_overrides_v1';
+let tab = 'current';
+let overrides = {};
+try { overrides = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e){}
+
+function effArchived(x){ return overrides.hasOwnProperty(x.key) ? overrides[x.key] : !!x.archived; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function vCls(v){ return 'v-' + String(v||'IN PROGRESS').replace(/\s+/g,'').toUpperCase(); }
+
+// Populate products
+const prods = [...new Set(ITEMS.map(x=>x.product))].sort();
+const ps = document.getElementById('prodSel');
+prods.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p; ps.appendChild(o); });
+
+function setTab(t){
+  tab = t;
+  document.getElementById('tabCurrent').classList.toggle('active', t==='current');
+  document.getElementById('tabArchived').classList.toggle('active', t==='archived');
+  render();
+}
+
+function toggleArchive(key){
+  const cur = ITEMS.find(x=>x.key===key);
+  const next = !effArchived(cur);
+  overrides[key] = next;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(overrides)); } catch(e){}
+  if(location.protocol.startsWith('http')){
+    fetch('/api/stories/status', {
+      method:'POST', headers:{'Content-Type':'application/json','X-QaHub':'1'},
+      body: JSON.stringify({ key: key, archived: next })
+    }).then(r=>r.json()).then(res=>{
+      if(res && res.ok){
+        const n=document.getElementById('syncNote');
+        n.style.display='block';
+        n.textContent = (next?'Archived ':'Restored ') + 'story ' + key + ' on disk (story-status.json updated).';
+      }
+    }).catch(()=>{});
+  } else {
+    const n=document.getElementById('syncNote');
+    n.style.display='block';
+    n.innerHTML = 'Saved in this browser. To persist to disk, open via <b>QA Hub</b> or ask your agent to mark story <b>' + esc(key) + '</b> as ' + (next?'archived':'current') + '.';
+  }
+  render();
+}
+
+function render(){
+  const curList = ITEMS.filter(x=>!effArchived(x));
+  const arcList = ITEMS.filter(x=>effArchived(x));
+  document.getElementById('cntCur').textContent = curList.length;
+  document.getElementById('cntArc').textContent = arcList.length;
+
+  document.getElementById('stats').innerHTML = [
+    ['Total Stories', ITEMS.length],
+    ['Current', curList.length],
+    ['Archived', arcList.length],
+    ['With HTML Report', ITEMS.filter(x=>x.reportHtml).length],
+    ['With Word (.docx)', ITEMS.filter(x=>x.reportDocx).length]
+  ].map(s=>'<div class="stat"><div class="n">'+s[1]+'</div><div class="l">'+s[0]+'</div></div>').join('');
+
+  const q = (document.getElementById('q').value||'').toLowerCase().trim();
+  const pf = document.getElementById('prodSel').value;
+  const vf = document.getElementById('verdictSel').value;
+  const base = tab==='current' ? curList : arcList;
+  const list = base.filter(x => (!pf || x.product===pf) && (!vf || x.verdict===vf) && (!q || (x.key+' '+x.taskId+' '+x.title+' '+x.summary+' '+x.sprint+' '+x.product).toLowerCase().indexOf(q)>=0));
+
+  const grid = document.getElementById('grid');
+  if(!list.length){
+    grid.innerHTML = '<div class="card"><h2>No matching stories</h2><p class="sum">Try clearing filters or switching between Current and Archived tabs.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(x => {
+    const isArc = effArchived(x);
+    let links = '';
+    if(x.reportHtml) links += '<a class="btn pri" href="'+esc(x.reportHtml)+'" target="_blank">HTML Report</a>';
+    if(x.reportDocx) links += '<a class="btn" href="'+esc(x.reportDocx)+'" target="_blank">Word (.docx)</a>';
+    if(x.commentHtml) links += '<a class="btn" href="'+esc(x.commentHtml)+'" target="_blank">TFS Draft</a>';
+    if(x.readme) links += '<a class="btn" href="'+esc(x.readme)+'" target="_blank">README</a>';
+    links += '<button onclick="toggleArchive(\''+esc(x.key)+'\')">'+(isArc?'Restore to Current':'Archive')+'</button>';
+
+    let extra = '';
+    if((x.allHtmls && x.allHtmls.length > 1) || (x.allDocxs && x.allDocxs.length > 1)){
+      const subs = (x.allHtmls||[]).map(f=>'<li><a href="'+esc(f.path)+'" target="_blank">'+esc(f.name)+'</a></li>').join('') +
+                   (x.allDocxs||[]).map(f=>'<li><a href="'+esc(f.path)+'" target="_blank">'+esc(f.name)+'</a></li>').join('');
+      extra = '<details><summary>All report files ('+((x.allHtmls||[]).length+(x.allDocxs||[]).length)+')</summary><ul>'+subs+'</ul></details>';
+    }
+    return '<article class="card">' +
+      '<div class="card-top"><div><span class="badge prod">'+esc(x.product)+'</span> <span class="badge sp">'+esc(x.year+' · '+x.sprint)+'</span></div>' +
+      '<span class="badge '+vCls(x.verdict)+'">'+esc(x.verdict)+'</span></div>' +
+      '<h2>#'+esc(x.key)+(x.taskId && x.taskId!==x.key ? ' (Task '+esc(x.taskId)+')' : '')+' — '+esc(x.title)+'</h2>' +
+      '<p class="sum">'+esc(x.summary || x.verdictNote || x.folder)+'</p>' +
+      '<div class="dates"><span><b>Created:</b> '+esc(x.created)+'</span><span><b>Last tested:</b> '+esc(x.lastTested)+'</span><span><b>Evidence:</b> '+x.evidence+' files</span></div>' +
+      (x.verdictNote ? '<div style="font-size:12.5px;color:#334155"><b>Status note:</b> '+esc(x.verdictNote)+'</div>' : '') +
+      extra +
+      '<div class="actions" aria-hidden="true">'+links+'</div>' +
+    '</article>';
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>

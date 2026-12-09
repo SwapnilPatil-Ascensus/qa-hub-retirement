@@ -1,0 +1,652 @@
+{
+    "blocks":  [
+                   {
+                       "type":  "title",
+                       "text":  "893804 - IST: Hide Models Portfolio Edit on Review Screen when ML skips Models"
+                   },
+                   {
+                       "type":  "p",
+                       "text":  "QA summary. Environment: QA only. Task 894170. Tester: Swapnil Patil. First test: 2026-11-19. Retest: 2026-11-20, about 9:15 to 9:55 AM EST, before the 11:00 AM EST release. Nothing was submitted and nothing was posted to TFS."
+                   },
+                   {
+                       "type":  "p",
+                       "text":  "Verdict (2026-11-20 retest): Pass. All five scenarios and the CC 23 baseline behave as the story says, including Scenario 5, which was Not run yesterday. No regression since yesterday. Yesterday\u0027s observations stand (O-1 to O-6) and none blocks the release.",
+                       "bold":  true
+                   },
+                   {
+                       "text":  "Retest 2026-11-20 (new links, fresh proposal ids)",
+                       "type":  "h1"
+                   },
+                   {
+                       "text":  "Rule under test (Command Center 160, ML, flag skipModelsCustomML = yes): models are not offered for a Startup at any asset size, and for a Takeover under 1,000,000. Then the Model Portfolios block on Review must have no Edit button. When models are offered (Takeover over 1,000,000), Edit stays.",
+                       "type":  "p"
+                   },
+                   {
+                       "rows":  [
+                                    [
+                                        "S1",
+                                        "Startup / 500,000",
+                                        "No (step skipped)",
+                                        "Hidden",
+                                        "Pass",
+                                        "16"
+                                    ],
+                                    [
+                                        "S2",
+                                        "Startup / 2,000,000",
+                                        "No (step skipped)",
+                                        "Hidden",
+                                        "Pass",
+                                        "17"
+                                    ],
+                                    [
+                                        "S3",
+                                        "Takeover / 500,000, plan type 401(k)",
+                                        "No (step skipped)",
+                                        "Hidden",
+                                        "Pass",
+                                        "18, 19"
+                                    ],
+                                    [
+                                        "S4",
+                                        "Takeover / 2,000,000, answer No",
+                                        "Yes (question shown)",
+                                        "Shown",
+                                        "Pass",
+                                        "20, 21"
+                                    ],
+                                    [
+                                        "S5",
+                                        "Takeover / 2,000,000, answer Yes, 3 models filled",
+                                        "Yes",
+                                        "Shown",
+                                        "Pass (was Not run on 11-19)",
+                                        "22, 23"
+                                    ],
+                                    [
+                                        "B1",
+                                        "Takeover / exactly 1,000,000, answer No",
+                                        "Yes (question shown)",
+                                        "Shown (same as O-4)",
+                                        "Pass, text check only",
+                                        "none"
+                                    ],
+                                    [
+                                        "C23",
+                                        "CC 23 baseline, Startup / 500,000, answer No",
+                                        "Yes (question shown)",
+                                        "Shown",
+                                        "Pass",
+                                        "24"
+                                    ]
+                                ],
+                       "header":  [
+                                      "Case",
+                                      "Installation / assets",
+                                      "Models offered?",
+                                      "Edit on Model Portfolios (Review)",
+                                      "Result",
+                                      "Evidence"
+                                  ],
+                       "type":  "table"
+                   },
+                   {
+                       "text":  "S1 Startup 500,000: models skipped, no Edit on Model Portfolios",
+                       "type":  "h2"
+                   },
+                   {
+                       "caption":  "S1. Fund Lineup has Edit. Model Portfolios shows Complete and no Edit.",
+                       "path":  "evidence/16-retest-s1-startup-500k-review-models-no-edit.png",
+                       "type":  "image"
+                   },
+                   {
+                       "text":  "S2 Startup 2,000,000: still hidden (size does not matter for Startup)",
+                       "type":  "h2"
+                   },
+                   {
+                       "caption":  "S2. Model Portfolios has no Edit. Plan Default and Designated Investment Account(s) keep Edit.",
+                       "path":  "evidence/17-retest-s2-startup-2m-review-models-no-edit.png",
+                       "type":  "image"
+                   },
+                   {
+                       "text":  "S3 Takeover 500,000: hidden",
+                       "type":  "h2"
+                   },
+                   {
+                       "caption":  "S3. Top of Review. Model Portfolios has no Edit.",
+                       "path":  "evidence/18-retest-s3-takeover-500k-review-top-models-no-edit.png",
+                       "type":  "image"
+                   },
+                   {
+                       "caption":  "S3. Lower sections, including Transfer Plan Details. Every other section keeps Edit.",
+                       "path":  "evidence/19-retest-s3-takeover-500k-review-all-sections.png",
+                       "type":  "image"
+                   },
+                   {
+                       "text":  "S4 Takeover 2,000,000, answer No: models offered, Edit shown",
+                       "type":  "h2"
+                   },
+                   {
+                       "caption":  "S4. The question \"Do you want to include model portfolios in this plan?\" is shown.",
+                       "path":  "evidence/20-retest-s4-takeover-2m-models-question-shown.png",
+                       "type":  "image"
+                   },
+                   {
+                       "caption":  "S4. Models were offered, so Edit stays on Model Portfolios.",
+                       "path":  "evidence/21-retest-s4-takeover-2m-no-review-models-edit-shown.png",
+                       "type":  "image"
+                   },
+                   {
+                       "text":  "S5 Takeover 2,000,000, answer Yes: closes the gap from 11-19",
+                       "type":  "h2"
+                   },
+                   {
+                       "caption":  "S5. Create model portfolios screen (grid before values). It was filled with three models of 100 percent each and a quarterly rebalance.",
+                       "path":  "evidence/22-retest-s5-takeover-2m-yes-create-model-portfolios.png",
+                       "type":  "image"
+                   },
+                   {
+                       "caption":  "S5. Review after saving the models. Edit is shown on Model Portfolios.",
+                       "path":  "evidence/23-retest-s5-takeover-2m-yes-review-models-edit-shown.png",
+                       "type":  "image"
+                   },
+                   {
+                       "text":  "C23 baseline: a plan that does not skip models",
+                       "type":  "h2"
+                   },
+                   {
+                       "caption":  "CC 23 baseline. Models question shown, Edit on Model Portfolios shown. The hide rule is limited to the ML skip rows.",
+                       "path":  "evidence/24-retest-cc23-baseline-review-models-edit-shown.png",
+                       "type":  "image"
+                   },
+                   {
+                       "text":  "How the retest links were made",
+                       "type":  "h1"
+                   },
+                   {
+                       "text":  "The local IST Studio (http://localhost:5088) was NOT used for the retest. It can pick the command center row and Startup or Transfer, but it does not send estimatedAssets, and the asset size is what drives this story. So the links were created with a script that posts the same payload straight to the QA API.",
+                       "type":  "p"
+                   },
+                   {
+                       "items":  [
+                                     "Script: retest-2026-11-20\\New-RetestLinks.ps1 (in the story folder). Run it in Windows PowerShell. It needs no login.",
+                                     "It calls POST https://internal-api-qa.ascensus.com/onboarding/api/investments, then GET investments/{id} and reads data.portalLink. QA host only.",
+                                     "Fields that matter for CC 160: productName ML, channel Advisor Sold, advisorCompensationModel Fee Based, fiduciaryServiceType 3(21), fiduciaryServiceProvider Merrill Lynch. These match Command Center row 160 (ML -FAS).",
+                                     "Fields that drive the story: installationType (Startup or Transfer; Transfer is what the Unqork flow calls Takeover) and estimatedAssets as a number (500000, 2000000, 1000000).",
+                                     "Takeover needs planType 401(k). Without it Non-Liquid Assets returns 500 No Gateway Result Found (O-1).",
+                                     "CC 23 baseline: productName Ascensus, fiduciaryServiceType None, managedAccountProvider None, planType 401(k).",
+                                     "Every link gets a new 12 digit salesProposalId (yyMMddHHmmss) and a new business name. The API accepts duplicates, so never reuse one.",
+                                     "The portal link carries a session token. It is kept in a temp file, never in this folder, and not in any screenshot."
+                                 ],
+                       "type":  "bullets"
+                   },
+                   {
+                       "text":  "How to test one link (about 3 minutes each)",
+                       "type":  "h1"
+                   },
+                   {
+                       "items":  [
+                                     "Open the portal link in a browser. It redirects to retsupport-qax.unqork.io. Click \"Let\u0027s do it\".",
+                                     "Fund Lineup: add three funds (VFIAX, VTSAX, VBTLX). The screen requires at least 3. Type the ticker in the Ticker box and pick the row. Save and continue.",
+                                     "Models: on skip rows (Startup, or Takeover under 1,000,000) the Models question must NOT appear. Over 1,000,000 on a Takeover it must appear: answer No, or answer Yes and fill three models that each total 100 percent plus a rebalance frequency.",
+                                     "Plan Default: choose Select individual fund and pick VBTLX. Plan Election: pick VBTLX for Forfeiture and AFCA. Save Favorite: choose No.",
+                                     "Takeover only: Non-Liquid Assets choose \"None of these\". Investment transfer method choose Liquidate \u0026 re-enroll. That goes straight to Review.",
+                                     "On Review check one thing: does the Model Portfolios card have an Edit button? Hidden for the skip cases, shown otherwise. Fund Lineup, Plan Default and Designated Investment Account(s) should keep Edit.",
+                                     "Take the screenshot at the top of Review and one scrolled down. Do not click Submit."
+                                 ],
+                       "type":  "bullets"
+                   },
+                   {
+                       "text":  "Points to watch",
+                       "type":  "h1"
+                   },
+                   {
+                       "items":  [
+                                     "The exact 1,000,000 boundary shows models (O-4). The story does not say. It is in the questions for Erik.",
+                                     "A re-opened link starts from the landing page again. For a clean first-open check, create a new link.",
+                                     "Nothing was submitted. The test plans are QA only and are not real plans."
+                                 ],
+                       "type":  "bullets"
+                   },
+                   {
+                       "text":  "LogRocket sessions",
+                       "type":  "h1"
+                   },
+                   {
+                       "text":  "Project smallbusinessonboarding-qa. Base link: https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/\u003csession id\u003e/0",
+                       "type":  "p"
+                   },
+                   {
+                       "rows":  [
+                                    [
+                                        "2026-11-20 (retest)",
+                                        "9:19 AM, 32 min",
+                                        "Swapnil Retest 893804 S2 261120091651 (+13 more users). One session covers S1 to S5, B1 and C23.",
+                                        "6-01a1f953-4988-7373-b29f-364b7f6cb4fe"
+                                    ],
+                                    [
+                                        "2026-11-19",
+                                        "12:23 PM",
+                                        "Investments Advisor",
+                                        "6-01a1f4d5-ab74-7fe6-b07e-05a9f078ea66"
+                                    ],
+                                    [
+                                        "2026-11-19",
+                                        "1:18 PM",
+                                        "Investments Advisor",
+                                        "6-01a1f508-57ef-78f3-a562-684f9d075702"
+                                    ],
+                                    [
+                                        "2026-11-19",
+                                        "1:58 PM",
+                                        "Investments Advisor",
+                                        "6-01a1f52c-acab-73e5-8c19-1b1f62a3a34f"
+                                    ],
+                                    [
+                                        "2026-11-19",
+                                        "2:57 PM",
+                                        "Swapnil Review Models 261119135846",
+                                        "6-01a1f562-7e9d-7a3b-8018-bdbf72d6f930"
+                                    ],
+                                    [
+                                        "2026-11-19",
+                                        "5:46 PM",
+                                        "Swapnil Review Models 261119135846",
+                                        "6-01a1f5fd-aee3-74a6-aa75-28f2293d57f8"
+                                    ]
+                                ],
+                       "header":  [
+                                      "Day",
+                                      "Time (EST)",
+                                      "Named in LogRocket as",
+                                      "Session id"
+                                  ],
+                       "type":  "table"
+                   },
+                   {
+                       "text":  "Today\u0027s session is certain (named after our business names and timed with the walks). Yesterday\u0027s five were matched by name and by the time of the evidence screenshots (12:32 to 15:32). They were not opened to confirm.",
+                       "type":  "p"
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "1. What the story is"
+                   },
+                   {
+                       "type":  "bullets",
+                       "items":  [
+                                     "Merrill Lynch (ML) plans on Command Center row 160 have a custom rule: models are allowed only in some cases.",
+                                     "An Unqork workflow variable, skipModelsCustomML, carries the rule. Yes means skip models.",
+                                     "On the Review screen, the Model Portfolios section used to show an Edit button even when models do not apply. The story hides that one button when the flag is yes.",
+                                     "Nothing else on Review changes. The block itself stays on screen."
+                                 ]
+                   },
+                   {
+                       "type":  "table",
+                       "header":  [
+                                      "Installation",
+                                      "Estimated assets",
+                                      "Models offered?",
+                                      "Review: Models Edit"
+                                  ],
+                       "rows":  [
+                                    [
+                                        "Startup",
+                                        "under 1,000,000",
+                                        "No",
+                                        "Hidden"
+                                    ],
+                                    [
+                                        "Startup",
+                                        "over 1,000,000",
+                                        "No",
+                                        "Hidden"
+                                    ],
+                                    [
+                                        "Takeover (API value Transfer)",
+                                        "under 1,000,000",
+                                        "No",
+                                        "Hidden"
+                                    ],
+                                    [
+                                        "Takeover",
+                                        "over 1,000,000, choose No",
+                                        "Yes",
+                                        "Shown"
+                                    ],
+                                    [
+                                        "Takeover",
+                                        "over 1,000,000, choose Yes",
+                                        "Yes",
+                                        "Shown"
+                                    ]
+                                ]
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "2. How it was tested"
+                   },
+                   {
+                       "type":  "bullets",
+                       "items":  [
+                                     "Created one fresh investment per scenario on the QA onboarding API with the installation type and estimated assets from task 894170. Takeover used planType 401(k).",
+                                     "Opened each link, pressed Let\u0027s do it, added three funds (VFIAX, VTSAX, VBTLX), and walked to Review. Submit was never pressed.",
+                                     "Read the flag, the step list, and the Edit buttons on every Review section.",
+                                     "Used the browser Back and Forward buttons, refresh, reopen, and an Edit round trip.",
+                                     "Ran a baseline on CC 23 (flag no) and a Takeover with exactly 1,000,000."
+                                 ]
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "3. Results"
+                   },
+                   {
+                       "type":  "table",
+                       "header":  [
+                                      "Case",
+                                      "What",
+                                      "Result"
+                                  ],
+                       "rows":  [
+                                    [
+                                        "TC-001",
+                                        "S1 Startup 500,000",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-002",
+                                        "S2 Startup 2,000,000",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-003",
+                                        "S3 Takeover 500,000",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-004",
+                                        "S4 Takeover 2,000,000, choose No",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-005",
+                                        "S5 Takeover 2,000,000, choose Yes",
+                                        "Not run (Review step)"
+                                    ],
+                                    [
+                                        "TC-006",
+                                        "CC 23 baseline, flag no",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-007",
+                                        "Other sections keep Edit",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-008",
+                                        "CC 160 first walk, no assets",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-009",
+                                        "Edit round trip",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-010",
+                                        "Refresh and reopen",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-011",
+                                        "Browser Back and Forward",
+                                        "Pass"
+                                    ],
+                                    [
+                                        "TC-012",
+                                        "Takeover exactly 1,000,000",
+                                        "Pass (confirm with Erik)"
+                                    ],
+                                    [
+                                        "TC-013",
+                                        "CC 161 pick-one list",
+                                        "Pass (see observation)"
+                                    ],
+                                    [
+                                        "TC-014",
+                                        "Takeover with no plan type",
+                                        "Observation"
+                                    ]
+                                ]
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "4. Screenshots"
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Scenario 1: Startup 500,000. Models shows Complete with no Edit"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\08-s1-startup-500k-review-models-no-edit.png",
+                       "caption":  "Review, CC 160, Startup 500,000. Fund Lineup, Plan Default and Designated Investment Account(s) keep Edit."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Scenario 2: Startup 2,000,000. Same"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\09-s2-startup-2m-review-models-no-edit.png",
+                       "caption":  "Review, CC 160, Startup 2,000,000."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Scenario 3: Takeover 500,000. No Edit"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\13-s3-takeover-500k-review-models-no-edit.png",
+                       "caption":  "Review, CC 160, Takeover 500,000. Models has no Edit. Fund Lineup has Edit."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Scenario 4: Takeover 2,000,000. The Models question appears"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\11-s4-takeover-2m-models-question-shown.png",
+                       "caption":  "Do you want to include model portfolios in this plan? Yes or No."
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\14-s4-takeover-2m-models-no-review-models-edit-visible.png",
+                       "caption":  "After No, Review shows Edit on Model Portfolios."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Scenario 5: Yes opens Create model portfolios"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\12-s5-takeover-2m-create-model-portfolios.png",
+                       "caption":  "Yes leads to the model grid. At least three models are required. Review was not reached."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Baseline CC 23, flag no"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\05-cc23-baseline-review-models-edit-visible.png",
+                       "caption":  "All four sections have Edit, as today."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Boundary 1,000,000 and browser Forward"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\15-b1-takeover-1m-review-after-forward-models-edit-visible.png",
+                       "caption":  "Takeover with exactly 1,000,000 shows models. Review after Back and Forward still has Models Edit."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "CC 160 first walk"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\03-cc160-review-top-models-no-edit.png",
+                       "caption":  "Top of Review, CC 160, flag yes. No Edit on Models."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "CC 161: no Models section at all"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\07-cc161-review-no-models-section.png",
+                       "caption":  "QA stamps model NotAllowed on CC 161, so the section is absent."
+                   },
+                   {
+                       "type":  "h2",
+                       "text":  "Observation: Takeover with no plan type"
+                   },
+                   {
+                       "type":  "image",
+                       "path":  "evidence\\10-takeover-cc160-no-plantype-no-gateway-result-error.png",
+                       "caption":  "No Gateway Result Found at Non-Liquid Assets. The gateway checks planType. Sending 401(k) fixes it."
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "5. Defects and observations"
+                   },
+                   {
+                       "type":  "p",
+                       "text":  "No defect against story 893804."
+                   },
+                   {
+                       "type":  "table",
+                       "header":  [
+                                      "Id",
+                                      "Observation"
+                                  ],
+                       "rows":  [
+                                    [
+                                        "O-1",
+                                        "A Takeover on CC 160 created with no plan type fails at Non-Liquid Assets with 500 No Gateway Result Found (Check planType=Cash Balance, exclusive-gateway-15). A plan type of 401(k) passes, and a CC 23 Takeover passes. Test data gap."
+                                    ],
+                                    [
+                                        "O-2",
+                                        "With models skipped, the Model Portfolios block still shows as Complete with no Edit. Matches the story."
+                                    ],
+                                    [
+                                        "O-3",
+                                        "CC 161 (ML 3(38)) returns model NotAllowed. The workbook says Custom. The Models section is absent."
+                                    ],
+                                    [
+                                        "O-4",
+                                        "Exactly 1,000,000 on a Takeover shows models."
+                                    ],
+                                    [
+                                        "O-5",
+                                        "The create API accepts a duplicate proposal id. Six unused strays exist (proposal id 31100) from a test slip."
+                                    ],
+                                    [
+                                        "O-6",
+                                        "The pre-fix screen was not reproduced. QA already carries the fix (task 894168 is Done)."
+                                    ]
+                                ]
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "6. Questions for Erik"
+                   },
+                   {
+                       "type":  "bullets",
+                       "items":  [
+                                     "Which Command Center rows can have skipModelsCustomML = yes? We saw 160 and 161.",
+                                     "How can QA set the flag to unset or another value (AC 2)?",
+                                     "Should the Model Portfolios block stay visible as Complete when models are skipped?",
+                                     "Is exactly 1,000,000 under or over? A Takeover with exactly 1,000,000 shows models.",
+                                     "CC 161: QA says model NotAllowed and default Fixed. The workbook says Custom and Custom. Which is right?",
+                                     "Should a direct URL to a Models step be blocked when models are skipped? (Optional)",
+                                     "Should a Takeover with no plan type on CC 160 fail with a 500, or be rejected earlier?"
+                                 ]
+                   },
+                   {
+                       "type":  "h1",
+                       "text":  "7. Test data (ids only)"
+                   },
+                   {
+                       "type":  "table",
+                       "header":  [
+                                      "Purpose",
+                                      "CC",
+                                      "Proposal id",
+                                      "Investment id"
+                                  ],
+                       "rows":  [
+                                    [
+                                        "S1 Startup 500,000",
+                                        "160",
+                                        "261119132853",
+                                        "fbd1cffc-6389-4276-b101-9e16db4d67d7"
+                                    ],
+                                    [
+                                        "S2 Startup 2,000,000",
+                                        "160",
+                                        "261119132856",
+                                        "dd60507c-311f-49a5-baac-48e664f737b5"
+                                    ],
+                                    [
+                                        "S3 Takeover 500,000 (plan type 401(k))",
+                                        "160",
+                                        "261119135841",
+                                        "2a787071-7d23-4554-9962-93599e0bd641"
+                                    ],
+                                    [
+                                        "S4 Takeover 2,000,000, No (401(k))",
+                                        "160",
+                                        "261119135844",
+                                        "40402a50-f125-4f3a-98fc-5457ee7a8609"
+                                    ],
+                                    [
+                                        "S5 Takeover 2,000,000, Yes (no plan type)",
+                                        "160",
+                                        "261119132904",
+                                        "08309bf5-8a31-4d1d-be0a-0aa4d0076b1c"
+                                    ],
+                                    [
+                                        "B1 Takeover 1,000,000 (401(k))",
+                                        "160",
+                                        "261119135849",
+                                        "cbffd2ec-89c6-4857-8c9f-73903e39fa8e"
+                                    ],
+                                    [
+                                        "Baseline flag no",
+                                        "23",
+                                        "261119122629",
+                                        "5a620f94-f9af-4b5e-9672-fbb3afcc17ec"
+                                    ],
+                                    [
+                                        "CC 160 first walk",
+                                        "160",
+                                        "261119122627",
+                                        "0eca231c-ea17-408f-b1ec-dba95bb127bf"
+                                    ],
+                                    [
+                                        "Pick-one list",
+                                        "161",
+                                        "261119122628",
+                                        "bebc9b0f-e924-4a59-9b77-11cd9dcadc7d"
+                                    ]
+                                ]
+                   },
+                   {
+                       "type":  "p",
+                       "text":  "The full list, including the unused strays, is in README.md section 6."
+                   }
+               ]
+}

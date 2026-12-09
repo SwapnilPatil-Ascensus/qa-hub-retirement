@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logpocket-automation"
+version = "0.1.0"
+description = "Automation framework for LogRocket (session replay) QA — navigation, session checks, masking audits."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "QA Automation", email = "qa@local" }]
+dependencies = [
+  "playwright>=1.49.0",
+  "pytest>=8.0.0",
+  "pytest-playwright>=0.5.0",
+  "pytest-html>=4.1.0",
+  "python-dotenv>=1.0.0",
+  "PyYAML>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q --browser chromium"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

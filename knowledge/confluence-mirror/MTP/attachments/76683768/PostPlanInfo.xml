@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<planInfo clientId="Ascensus">
+  <plan planId="250246" programId="3(38)" productId="RJ_Ascensus" enrolledMenuType="Standard" planName="NASS401(K) PROFIT SHARING PLAN &amp; TRUST">
+    <fund clientFundCode="RAFGX" fundAssets="0" />
+    <fund clientFundCode="RERGX" fundAssets="0" />
+    <fund clientFundCode="RNWGX" fundAssets="0" />
+    <fund clientFundCode="97182P324" fundAssets="0" />
+    <fund clientFundCode="97183J632" fundAssets="0" />
+    <fund clientFundCode="97182P340" fundAssets="0" />
+    <fund clientFundCode="97183J624" fundAssets="0" />
+    <fund clientFundCode="DCMSX" fundAssets="0" />
+    <fund clientFundCode="DIPSX" fundAssets="0" />
+    <fund clientFundCode="00210W733" fundAssets="0" />
+    <fund clientFundCode="HFMVX" fundAssets="0" />
+    <fund clientFundCode="JGSMX" fundAssets="0" />
+    <fund clientFundCode="97183J533" fundAssets="0" />
+    <fund clientFundCode="759522204" fundAssets="0" />
+    <fund clientFundCode="MSFKX" fundAssets="0" />
+    <fund clientFundCode="97183K209" fundAssets="0" />
+    <fund clientFundCode="97183K308" fundAssets="0" />
+    <fund clientFundCode="97183K407" fundAssets="0" />
+    <fund clientFundCode="97183K506" fundAssets="0" />
+    <fund clientFundCode="97183K100" fundAssets="0" />
+    <fund clientFundCode="97183K852" fundAssets="0" />
+    <fund clientFundCode="97183K845" fundAssets="0" />
+    <fund clientFundCode="97183K837" fundAssets="0" />
+    <fund clientFundCode="97183K829" fundAssets="0" />
+    <fund clientFundCode="97183K860" fundAssets="0" />
+    <fund clientFundCode="97183K704" fundAssets="0" />
+    <fund clientFundCode="97183K803" fundAssets="0" />
+    <fund clientFundCode="97183K886" fundAssets="0" />
+    <fund clientFundCode="97183K878" fundAssets="0" />
+    <fund clientFundCode="97183K605" fundAssets="0" />
+    <fund clientFundCode="PIMIX" fundAssets="0" />
+    <fund clientFundCode="PGRSX" fundAssets="0" />
+    <fund clientFundCode="FBNRX" fundAssets="0" />
+    <fund clientFundCode="MVSSX" fundAssets="0" />
+    <fund clientFundCode="97182U406" fundAssets="0" />
+    <fund clientFundCode="FSMDX" fundAssets="0" />
+    <fund clientFundCode="WFPRX" fundAssets="0" />
+  </plan>
+  <plan planId="490115" programId="3(38)" productId="RJ_Ascensus" enrolledMenuType="Standard" planName="ABC SAMPLE RETIREMENT PLAN">
+    <fund clientFundCode="RAFGX" fundAssets="0" />
+    <fund clientFundCode="RERGX" fundAssets="0" />
+    <fund clientFundCode="RNWGX" fundAssets="0" />
+    <fund clientFundCode="97182P324" fundAssets="0" />
+    <fund clientFundCode="97183J632" fundAssets="0" />
+    <fund clientFundCode="97182P340" fundAssets="0" />
+    <fund clientFundCode="97183J624" fundAssets="0" />
+    <fund clientFundCode="DCMSX" fundAssets="0" />
+    <fund clientFundCode="DIPSX" fundAssets="0" />
+    <fund clientFundCode="00210W733" fundAssets="0" />
+    <fund clientFundCode="HFMVX" fundAssets="0" />
+    <fund clientFundCode="JGSMX" fundAssets="0" />
+    <fund clientFundCode="97183J533" fundAssets="0" />
+    <fund clientFundCode="759522204" fundAssets="0" />
+    <fund clientFundCode="MSFKX" fundAssets="0" />
+    <fund clientFundCode="97183K209" fundAssets="0" />
+    <fund clientFundCode="97183K308" fundAssets="0" />
+    <fund clientFundCode="97183K407" fundAssets="0" />
+    <fund clientFundCode="97183K506" fundAssets="0" />
+    <fund clientFundCode="97183K100" fundAssets="0" />
+    <fund clientFundCode="97183K852" fundAssets="0" />
+    <fund clientFundCode="97183K845" fundAssets="0" />
+    <fund clientFundCode="97183K837" fundAssets="0" />
+    <fund clientFundCode="97183K829" fundAssets="0" />
+    <fund clientFundCode="97183K860" fundAssets="0" />
+    <fund clientFundCode="97183K704" fundAssets="0" />
+    <fund clientFundCode="97183K803" fundAssets="0" />
+    <fund clientFundCode="97183K886" fundAssets="0" />
+    <fund clientFundCode="97183K878" fundAssets="0" />
+    <fund clientFundCode="97183K605" fundAssets="0" />
+    <fund clientFundCode="PIMIX" fundAssets="0" />
+    <fund clientFundCode="PGRSX" fundAssets="0" />
+    <fund clientFundCode="FBNRX" fundAssets="0" />
+    <fund clientFundCode="MVSSX" fundAssets="0" />
+    <fund clientFundCode="97182U406" fundAssets="0" />
+    <fund clientFundCode="WFPRX" fundAssets="0" />
+    <fund clientFundCode="FSMDX" fundAssets="0" />
+  </plan>
+</planInfo>

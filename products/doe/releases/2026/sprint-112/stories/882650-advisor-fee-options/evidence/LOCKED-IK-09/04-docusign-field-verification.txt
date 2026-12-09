@@ -1,0 +1,28 @@
+﻿LOCKED-IK-09 / Swapnil manual DocuSign PDF — field verification
+Source: Downloads\Your_documents_are_ready_for_signature (1)\Advisor_Fee_Option_Form.pdf
+Filed: evidence/LOCKED-IK-09/docusign-advisor-presign.pdf
+Size: 219050 B
+SHA256: 3AB3004D1013FF47D8EF6DE8E78E3E3622D7E45B2A01C6D9CD3EC2F0F3AA7E42
+Envelope: C4EE2EA6-E444-85E3-8185-CD2A2FCD096D
+Template: Individual(k) Advisor Fee Options and Elections CP iTags (Rev. 9/2026) — 2 pages
+
+RESULTS
+- Template Rev. 9/2026 — PASS
+- Option 1 (flat dollar) checkbox ZapfDingbats `n` at X=54.8 Y=533.9 — PASS (CHECKED)
+- Option 1 amount — `555` at X=350.6 Y=523.0 — PASS (merged)
+- Option 2 checkbox — NO ZapfDingbats glyph at Opt2 Y≈447 — UNCHECKED (not elected on this packet)
+- Option 2 rate — still underscores `_________%` — blank (expected when Opt1 elected)
+- Firm Name — `RJ QA re-Test Corporation LLC` — PASS (merged)
+- Firm EIN — numeric `991234515` (Helvetica overlay) — PASS (numeric merge; not firm-name mapping)
+- Advisor Name — `A. Reiley Crosby` — PASS (CRD)
+- CRD — `6249274` — PASS
+- Account — `12345000` — PASS
+- Address — `1 test Drive Suite 400`, Harrisburg PA `17111` — PASS
+- Firm Phone — `4435644600` — OBS (advisor CRD phone; known)
+- Plan Name / Plan ID header — blank on this download (underscores only)
+
+NOTE
+Agent LOCKED-IK-08/09 Opt2 runs hung at Preparing docs ~98% (session). Swapnil manual DocuSign succeeded quickly.
+This PDF proves IK DocuSign + Section A Firm EIN numeric merge work after lock.
+It is an Option 1 ($555) packet — not the locked Opt2 0.50% election used for GRP-08/RJ-08.
+Opt2 checkbox PASS for Individual(k) remains covered by CURRENT IK-04 (and prior Opt2 retests).

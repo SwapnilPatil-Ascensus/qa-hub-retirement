@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IST LogRocket masking — 2026-11-22</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; --fail: #9c2823; --fail-bg: #fdeceb; --pass: #11632c; --pass-bg: #f1faf3; --obs: #855500; --obs-bg: #fff7e6; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 30px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 21px; border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { margin: 18px 0 6px; color: var(--brand); font-size: 17px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 17px; margin: 5px 0 14px; }
+    .fail { padding: 13px 16px; border-left: 5px solid var(--fail); background: var(--fail-bg); }
+    .pass { padding: 13px 16px; border-left: 5px solid var(--pass); background: var(--pass-bg); }
+    .obs { padding: 13px 16px; border-left: 5px solid var(--obs); background: var(--obs-bg); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: var(--pass); font-weight: 700; }
+    .red { color: var(--fail); font-weight: 700; }
+    .amber { color: var(--obs); font-weight: 700; }
+    code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    a { color: #1b5794; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); break-inside: avoid; page-break-inside: avoid; }
+    figure img { display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .small { color: var(--muted); font-size: 13px; }
+    ul { margin: 6px 0 12px 18px; }
+    @media print { body { background: #fff; } main { margin: 0; padding: 16px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>22 Nov 2026</span></header>
+  <h1>IST LogRocket masking — detailed findings</h1>
+  <p class="subtitle">Story 879035 · Task 889913 · Investment Selection Tool (IST) · QA only</p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Story</td><td>879035 — LogRocket set up for SBR client flow tracking</td></tr>
+      <tr><td>Task</td><td>889913 — IST LogRocket masking</td></tr>
+      <tr><td>Tester</td><td>Swapnil Patil / Team Ravens QA (agent-assisted record)</td></tr>
+      <tr><td>Date</td><td>22 November 2026</td></tr>
+      <tr><td>Environment</td><td>QA only — project <strong>smallbusinessonboarding-qa</strong></td></tr>
+      <tr><td>Product</td><td>IST (Unqork) via portal investment links from <code>ISTAppAutomation</code></td></tr>
+      <tr><td>How links made</td><td><code>New-ScenarioLinks.ps1</code> from saved payloads — tokens only in <code>%TEMP%\ist-scenario-links.json</code></td></tr>
+      <tr><td>Stop rule</td><td><strong>No Submit</strong> on any investment</td></tr>
+      <tr><td>Sessions</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">LogRocket sessions</a></td></tr>
+      <tr><td>TFS paste</td><td><code>comment-889913-ist-PASTE.md</code> (this folder). Do not auto-post.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fail">
+    <strong>Primary finding — Network Fail:</strong> Workflow <code>POST …/landingpage/…/next</code> Request Body carries
+    <code>nonPersistedData</code> / <code>investmentData</code> with advisor first name, last name, email, and business name in
+    <strong>cleartext</strong>. Same Unqork Network pattern as DOE Group 1 / 2 / 2.2 (<code>blobData</code>). Do not paste email values into TFS.
+  </div>
+
+  <div class="pass" style="margin-top:10px">
+    <strong>Walk coverage:</strong> 12 library shapes reached <em>Review the plan</em> (Back / Edit monkey).
+    <strong>Download a copy</strong> Investment summary PDF captured for M1, M2, M3, S4, B1.
+    <strong>Review UI re-verify:</strong> Accordion sections expanded on B1, M2, M1 — read-only shows funds/tickers/Yes-No/transfer labels only (no advisor email/name in UI).
+  </div>
+
+  <div class="obs" style="margin-top:10px">
+    <strong>Blocked:</strong> M5 (Mesirow) — Data mismatch modal on open; not forced. Identify / session list shows business name (same Q6/Q10 note as DOE).
+  </div>
+
+  <h2 id="verdict">Verdict summary</h2>
+  <table>
+    <thead><tr><th>Area</th><th>Result</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Network request bodies</td><td class="red">Fail</td><td>advisor name, email, businessName cleartext</td></tr>
+      <tr><td>Review UI (expanded accordions)</td><td class="green">Pass</td><td>B1/M2/M1 expanded — funds, No models, Liquidate labels only; no advisor PII in UI</td></tr>
+      <tr><td>UI replay (operational labels)</td><td class="amber">Note</td><td>Tickers / fund names visible (operational). CSS assets warning on sessions.</td></tr>
+      <tr><td>Identify / session list</td><td class="amber">Note</td><td>Business name cleartext — matching convenience; confirm Q6/Q10</td></tr>
+      <tr><td>Download a copy (Review PDF)</td><td class="green">Exercised</td><td>PDF saved for 5 keys; no cleartext secrets pasted into docs</td></tr>
+      <tr><td>Submit</td><td>—</td><td>Not clicked (by design)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="sessions">LogRocket sessions</h2>
+  <table>
+    <thead><tr><th>Session</th><th>Id</th><th>List title</th><th>Started</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>A</strong> restart</td>
+        <td class="mono"><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a2055c-0454-7801-9af1-716b77058a5a/0">6-01a2055c-0454-7801-9af1-716b77058a5a</a></td>
+        <td>QA 890148 Hybrid QDIA … (+13)</td>
+        <td>~5:24 PM EST</td>
+        <td>C23, M7, M8, H189</td>
+      </tr>
+      <tr>
+        <td><strong>B</strong> expand</td>
+        <td class="mono"><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20584-fd84-7391-9a1b-10ebe22fa90e/0">6-01a20584-fd84-7391-9a1b-10ebe22fa90e</a></td>
+        <td>QA 893804 B1 … (+17)</td>
+        <td>~6:08 PM EST · ~56 min</td>
+        <td>M1–M6, S1, M2, M3, S4, B1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="network">Network Fail — keys</h2>
+  <table>
+    <thead><tr><th>Field (key)</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><code>advisorFirstName</code></td><td class="red">Cleartext Fail</td></tr>
+      <tr><td><code>advisorLastName</code></td><td class="red">Cleartext Fail</td></tr>
+      <tr><td><code>advisorEmailAddress</code></td><td class="red">Cleartext Fail (do not paste)</td></tr>
+      <tr><td><code>businessName</code></td><td class="red">Cleartext Fail</td></tr>
+      <tr><td>investment / submission ids</td><td class="green">OK to keep</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Example request (Session B / M2): <code>POST …/workflow/ist/step/landingpage/submission/6b037efafad1b764c05f9d62/next</code> → Request Body → <code>nonPersistedData</code>.</p>
+
+  <h2 id="shapes">Shapes walked (tabular)</h2>
+  <table>
+    <thead><tr><th>Key</th><th>Shape</th><th>Proposal</th><th>Monkey</th><th>Download PDF</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>C23</td><td>Custom fund · Custom models</td><td>261122174357</td><td>Back</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>M7</td><td>Fixed fund · PickOne models</td><td>261122174401</td><td>Edit Global Market → Global Tilt</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>M8</td><td>PickOne fund · Fixed models</td><td>261122174407</td><td>Back</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>H189</td><td>Hybrid QDIA</td><td>261122174410</td><td>Back</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>M6</td><td>Fixed · Fixed</td><td>261122180802</td><td>Back</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>S1</td><td>ML Startup hide-models</td><td>261122180806</td><td>Back</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>M4</td><td>ML PickOne · PickOne</td><td>261122180755</td><td>Back</td><td>—</td><td class="green">Review</td></tr>
+      <tr><td>M1</td><td>Custom models path</td><td>261122180743</td><td>Back</td><td class="green">Yes</td><td class="green">Review</td></tr>
+      <tr><td>M2</td><td>Custom Transfer</td><td>261122180748</td><td>None + Liquidate + Back</td><td class="green">Yes</td><td class="green">Review</td></tr>
+      <tr><td>M3</td><td>ML Transfer models shown</td><td>261122180752</td><td>Back</td><td class="green">Yes</td><td class="green">Review</td></tr>
+      <tr><td>S4</td><td>ML Transfer models Edit shown</td><td>261122180809</td><td>Back</td><td class="green">Yes</td><td class="green">Review</td></tr>
+      <tr><td>B1</td><td>1M assets boundary</td><td>261122180813</td><td>Back</td><td class="green">Yes</td><td class="green">Review</td></tr>
+      <tr><td>M5</td><td>Mesirow Fixed/Custom</td><td>261122180759</td><td>—</td><td>—</td><td class="amber">Blocked — Data mismatch</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="shots-network">Screenshots — Network</h2>
+
+  <h3>Session A — nonPersistedData cleartext</h3>
+  <figure>
+    <img src="images/LR-IST-Network-nonPersistedData-CLEARTEXT.png" alt="LogRocket Network nonPersistedData cleartext">
+    <figcaption>LR Network — landingpage POST Request Body shows advisor / business fields (CLEARTEXT). Crop before sharing outside QA.</figcaption>
+  </figure>
+
+  <h3>Session A — landingpage POST list</h3>
+  <figure>
+    <img src="images/LR-IST-Network-landingpage-POST.png" alt="LogRocket Network landingpage POST">
+    <figcaption>LR Network — workflow landingpage next POSTs</figcaption>
+  </figure>
+
+  <h3>Session B — evening expand (M2 landingpage open)</h3>
+  <figure>
+    <img src="images/LR-IST-evening-Network-landingpage-M2.png" alt="Evening session Network M2 landingpage">
+    <figcaption>Session B (~6:08 PM) — M2 landingpage POST detail; Network Fail reconfirmed</figcaption>
+  </figure>
+
+  <h2 id="shots-expanded">Screenshots — Review expanded (re-verify)</h2>
+  <p class="obs">Earlier Review shots were collapsed. Night pass expanded every accordion on <strong>B1</strong>, <strong>M2</strong>, and <strong>M1</strong>. Visible values: tickers/fund names, models = No, Forfeiture/AFCA funds, Transfer = None of these / Liquidate &amp; re-enroll. No advisor email or name in these read-only fields.</p>
+
+  <h3>B1 — all sections expanded</h3>
+  <figure>
+    <img src="images/B1-Review-Fund-Lineup-EXPANDED.png" alt="B1 Fund Lineup expanded">
+    <figcaption>B1 — Fund Lineup expanded (tickers + fund names)</figcaption>
+  </figure>
+  <figure>
+    <img src="images/B1-Review-Plan-Default-EXPANDED.png" alt="B1 Models and Plan Default expanded">
+    <figcaption>B1 — Model Portfolios = No; Plan Default investment = fund ticker/name</figcaption>
+  </figure>
+  <figure>
+    <img src="images/B1-Review-Transfer-EXPANDED.png" alt="B1 Designated and Transfer expanded">
+    <figcaption>B1 — Designated (Forfeiture/AFCA funds) + Transfer (None / Liquidate)</figcaption>
+  </figure>
+
+  <h3>M2 — Transfer sample expanded</h3>
+  <figure>
+    <img src="images/M2-Review-Transfer-Designated-EXPANDED.png" alt="M2 Transfer Designated expanded">
+    <figcaption>M2 — Designated + Transfer Plan Details expanded</figcaption>
+  </figure>
+
+  <h3>M1 — Custom models sample expanded</h3>
+  <figure>
+    <img src="images/M1-Review-Models-PlanDefault-EXPANDED.png" alt="M1 Models Plan Default expanded">
+    <figcaption>M1 — Fund Lineup + Models = No (+ Plan Default region)</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M1-Review-Designated-Transfer-EXPANDED.png" alt="M1 Designated Transfer expanded">
+    <figcaption>M1 — Designated + Transfer expanded</figcaption>
+  </figure>
+
+  <h2 id="shots-review">Screenshots — Review the plan (sample shapes)</h2>
+
+  <h3>C23 — Custom Review</h3>
+  <figure>
+    <img src="images/C23-restart-Review-stop-before-Submit.png" alt="C23 Review">
+    <figcaption>C23 — Review the plan (stop before Submit)</figcaption>
+  </figure>
+
+  <h3>M7 — PickOne Edit monkey</h3>
+  <figure>
+    <img src="images/M7-fixed-fund-lineup.png" alt="M7 fixed fund lineup">
+    <figcaption>M7 — Fixed fund lineup before PickOne models</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M7-Review-after-Global-Tilt-change.png" alt="M7 Review after Global Tilt">
+    <figcaption>M7 — Review after Edit model set Global Market → Global Tilt</figcaption>
+  </figure>
+
+  <h3>M8 / H189 / M6 / S1 / M4</h3>
+  <figure>
+    <img src="images/M8-Review-stop-before-Submit.png" alt="M8 Review">
+    <figcaption>M8 — PickOne fund · Fixed models — Review</figcaption>
+  </figure>
+  <figure>
+    <img src="images/H189-hybrid-QDIA-plan-default.png" alt="H189 Hybrid QDIA">
+    <figcaption>H189 — Hybrid QDIA plan default</figcaption>
+  </figure>
+  <figure>
+    <img src="images/H189-Review-stop-before-Submit.png" alt="H189 Review">
+    <figcaption>H189 — Review</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M6-Review-stop-before-Submit.png" alt="M6 Review">
+    <figcaption>M6 — Fixed · Fixed — Review</figcaption>
+  </figure>
+  <figure>
+    <img src="images/S1-Review-stop-before-Submit.png" alt="S1 Review">
+    <figcaption>S1 — ML Startup hide-models — Review</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M4-Review-stop-before-Submit.png" alt="M4 Review">
+    <figcaption>M4 — ML PickOne — Review</figcaption>
+  </figure>
+
+  <h2 id="shots-download">Screenshots — Download a copy</h2>
+  <p>Review button <strong>Download a copy</strong> produces an Investment summary PDF. Evidence for M1–M3, S4, B1 under <code>../downloads/</code>.</p>
+
+  <figure>
+    <img src="images/M1-Review-stop-before-Submit.png" alt="M1 Review Download">
+    <figcaption>M1 — Review with Download a copy</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M1-Download-a-copy-clicked.png" alt="M1 Download clicked">
+    <figcaption>M1 — after Download a copy (PDF saved)</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M2-Review-stop-before-Submit.png" alt="M2 Review Transfer">
+    <figcaption>M2 — Transfer path Review (includes Transfer Plan Details)</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M2-Download-a-copy-clicked.png" alt="M2 Download">
+    <figcaption>M2 — Download a copy</figcaption>
+  </figure>
+  <figure>
+    <img src="images/M3-Review-stop-before-Submit.png" alt="M3 Review">
+    <figcaption>M3 — ML Transfer — Review + Download PDF</figcaption>
+  </figure>
+  <figure>
+    <img src="images/S4-Review-stop-before-Submit.png" alt="S4 Review">
+    <figcaption>S4 — ML Transfer models shown — Review + Download PDF</figcaption>
+  </figure>
+  <figure>
+    <img src="images/B1-Review-stop-before-Submit.png" alt="B1 Review">
+    <figcaption>B1 — 1M boundary Transfer — Review + Download PDF</figcaption>
+  </figure>
+
+  <h2 id="ask">Ask for review / stand-up</h2>
+  <ul>
+    <li><strong>Confirm Network sanitize scope for IST:</strong> Must strip advisor name, email, businessName from workflow bodies (same bar as DOE <code>blobData</code>).</li>
+    <li><strong>Identify / session list business name:</strong> Accept for matching (Q6/Q10) or mask?</li>
+    <li><strong>M5 Data mismatch:</strong> Environment / payload issue — not a masking defect; track separately if needed.</li>
+  </ul>
+
+  <footer>
+    Package: <code>retest-2026-11-22-ist/</code> · Companion: <code>IST-STEPS-what-we-did.html</code> · Meeting: <code>../../meeting-2026-11-23/03-IST-findings-for-meeting.html</code><br>
+    Never paste cleartext SSN, account, OTP, password, or portal token into story docs. Agent does not update TFS.
+  </footer>
+</main>
+</body>
+</html>

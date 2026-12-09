@@ -1,0 +1,18 @@
+{
+    "id":  "39159983",
+    "title":  "User Login with Trusted Device",
+    "url":  "https://confluence.ascensus.com/display/MTP/User+Login+with+Trusted+Device",
+    "version":  2,
+    "modified":  "2017-06-01T17:32:47.257-04:00",
+    "modifiedBy":  "Unknown User (dcassar)",
+    "created":  "2017-06-01T15:37:34.007-04:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Knowledge / How To / Research",
+                      "Product Backlog Research",
+                      "MFA",
+                      "Workflow Diagrams"
+                  ]
+}

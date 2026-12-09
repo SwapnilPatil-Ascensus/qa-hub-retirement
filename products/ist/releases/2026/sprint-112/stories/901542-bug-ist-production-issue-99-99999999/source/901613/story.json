@@ -1,0 +1,55 @@
+﻿{
+    "id":  901613,
+    "rev":  4,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "Done",
+                   "System.Reason":  "Work finished",
+                   "System.AssignedTo":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CreatedDate":  "2026-12-04T11:37:44.577Z",
+                   "System.CreatedBy":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.ChangedDate":  "2026-12-04T13:49:03.27Z",
+                   "System.ChangedBy":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Analysis on the code changes",
+                   "Microsoft.VSTS.Common.ClosedDate":  "2026-12-04T13:49:03.27Z",
+                   "System.Parent":  901542
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901542",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901613"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901613/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901613/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901613/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/901613"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901613"
+}

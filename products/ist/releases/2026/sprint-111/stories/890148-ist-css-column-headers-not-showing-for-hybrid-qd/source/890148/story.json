@@ -1,0 +1,105 @@
+﻿{
+    "id":  890148,
+    "rev":  8,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 111",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Matheus Pimentel \u003cRSD\\mapiment\u003e",
+                   "System.CreatedDate":  "2026-11-11T17:43:42.487Z",
+                   "System.CreatedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.ChangedDate":  "2026-11-18T13:38:51.34Z",
+                   "System.ChangedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.CommentCount":  2,
+                   "System.Title":  "IST (CSS) - Column Headers not showing for Hybrid QDIA Target Series on Review Screen",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1355959932.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  3.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eWhen the Hybrid QDIA Target Series is displayed in the Review Screen, the column headers are not present. Figma shows how they should appear.\u0026nbsp; \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eCurrent:\u0026nbsp; \u003c/div\u003e\u003cdiv\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/07995861-b358-4ca9-9951-dc0f4b740f65?fileName=image.png\" alt=Image\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eFigma: \u003c/div\u003e\u003cdiv\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/dddee29f-46fe-4088-a136-0146824fa7db?fileName=image.png\" alt=Image\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eThe issue appears to be that the component references a custom CSS file that does not exist in that module.\u0026nbsp; \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eModule - IST Review (\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e69c242a8728da9dea938f80c)\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003eComponent - vgTargetDateAgeBasedYear\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/7903275b-99c1-4525-9010-e585c6d8b75a?fileName=image.png\" alt=Image\u003e\u003cbr\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cbr\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003eThe following module and component are examples of the same data that are displaying properly (on a previous page)\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cbr\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003eModule:\u0026nbsp;\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003eIST Plan Default : Fixed : Hybrid QDIA (\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e6915cc7bdfc6b560d00d8d5f)\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003eComponent: vgDisplayFixedTargetData\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(64, 77, 91);font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003e\u003cspan style=\"font-family:Inter, system-ui, -apple-system, \u0026quot;Segoe UI\u0026quot;, Roboto, Ubuntu, Cantarell, \u0026quot;Noto Sans\u0026quot;, sans-serif;display:inline !important;\"\u003eCommand Center 189 is an example of a Hybrid QDIA experience.\u0026nbsp;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e",
+                   "System.Tags":  "IST; Onboarding; Team Ravens",
+                   "System.Parent":  873254
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893199",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/892392",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/892391",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Related",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/891374",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Related"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/890472",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/873254",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/890148"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/890148/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/890148/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/890148/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/890148"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/890148"
+}

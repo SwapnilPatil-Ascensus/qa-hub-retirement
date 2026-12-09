@@ -1,0 +1,12 @@
+﻿LOCKED-GRP-08 DocuSign field verification (locked template)
+Plan 554834 / onboarding 465d27c6-caec-456e-ab73-7f92a0d06512
+Envelope seen on screenshot (demo) 85E32853-D419-80C6-819F-126565C209C3
+- Template Advisor Fee Options and Elections (Group) — displayed in DocuSign
+- Option 2 checked — PASS
+- Annual fee 0.5% — PASS
+- Firm Name QA River Dealer — PASS
+- Firm EIN 728891372 — PASS
+- Account 88001371 — found via DocuSign Find (Previous/Next results) — PASS
+- Advisor CRD 6249274 — expected; confirm on scroll/p2 if needed from screenshot set
+- Signed advisor Required Sign Here — PASS
+- Return event=signing_complete — PASS

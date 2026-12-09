@@ -1,0 +1,296 @@
+﻿{
+    "id":  879035,
+    "rev":  18,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 110",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-10-20T15:59:41.517Z",
+                   "System.CreatedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.ChangedDate":  "2026-11-12T11:22:43.08Z",
+                   "System.ChangedBy":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CommentCount":  1,
+                   "System.Title":  "LogRocket Set up for SBR Client flow tracking",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1379617445.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  13.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eAs Team Ravens\u0026nbsp; \u003c/div\u003e\u003cdiv\u003eI want to set up an Instance of LogRocet both in Unqork and our project in LogRocket \u003c/div\u003e\u003cdiv\u003eSo that we can begin measuring our users experiences (time on task, dropoffs, issues) in the SBR instance of the DOE \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cp style=\"box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;\"\u003eServiceDesk Request to get Access to LogRocket:\u003cspan\u003e\u0026nbsp;\u003c/span\u003e\u003ca href=\"https://servicedesk.ascensus.com/support/catalog/items/505\" rel=\"noreferrer noopener\" title=\"https://servicedesk.ascensus.com/support/catalog/items/505\" target=_blank style=\"box-sizing:border-box;color:rgb(152, 198, 255);text-decoration:underline;cursor:pointer;\"\u003ehttps://servicedesk.ascensus.com/support/catalog/items/505\u003c/a\u003e \u003c/p\u003e\u003cdiv style=\"box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;margin-top:14px;margin-bottom:14px;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eLogRocket Integration Guide:\u003cspan\u003e\u0026nbsp;\u003c/span\u003e\u003ca href=\"https://ascensus0.sharepoint.com/sites/DCAFoundationalCF/SitePages/DCAF-LogRocket-Integration-Guide-346543346.aspx\" rel=\"noreferrer noopener\" target=_blank title=\"https://ascensus0.sharepoint.com/sites/dcafoundationalcf/sitepages/dcaf-logrocket-integration-guide-346543346.aspx\" style=\"box-sizing:border-box;color:rgb(152, 198, 255);text-decoration:underline;cursor:pointer;\"\u003eDCAF-LogRocket-Integration-Guide-346543346.aspx\u003c/a\u003e\u003c/span\u003e\u003cbr style=\"box-sizing:border-box;\"\u003e \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;margin-top:14px;margin-bottom:14px;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eLogRocket URL:\u003cspan\u003e\u0026nbsp;\u003c/span\u003e\u003ca href=\"https://app.logrocket.com/\" rel=\"noreferrer noopener\" target=_blank title=\"https://app.logrocket.com/\" style=\"box-sizing:border-box;color:rgb(152, 198, 255);text-decoration:underline;cursor:pointer;\"\u003ehttps://app.logrocket.com/\u003c/a\u003e\u003c/span\u003e\u003cbr style=\"box-sizing:border-box;\"\u003e \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;margin-top:14px;margin-bottom:14px;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003e\u003cp style=\"box-sizing:border-box;\"\u003eSanitize the DOM:\u003cspan\u003e\u0026nbsp;\u003c/span\u003e\u003ca href=\"https://docs.logrocket.com/reference/dom\" rel=\"noreferrer noopener\" title=\"https://docs.logrocket.com/reference/dom\" target=_blank style=\"box-sizing:border-box;color:rgb(152, 198, 255);text-decoration:underline;cursor:pointer;\"\u003ehttps://docs.logrocket.com/reference/dom\u003c/a\u003e \u003c/p\u003e\u003cdiv style=\"box-sizing:border-box;margin:0px;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eSanitize Network Data:\u003cspan\u003e\u0026nbsp;\u003c/span\u003e\u003ca href=\"https://docs.logrocket.com/reference/network\" rel=\"noreferrer noopener\" target=_blank title=\"https://docs.logrocket.com/reference/network\" style=\"box-sizing:border-box;color:rgb(152, 198, 255);text-decoration:underline;cursor:pointer;\"\u003ehttps://docs.logrocket.com/reference/network\u003c/a\u003e\u003c/span\u003e\u003cbr style=\"box-sizing:border-box;\"\u003e \u003c/div\u003e\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003e\u003cp style=\"box-sizing:border-box;\"\u003eCustom Events:\u003cspan\u003e\u0026nbsp;\u003c/span\u003e\u003ca href=\"https://docs.logrocket.com/reference/track\" rel=\"noreferrer noopener\" title=\"https://docs.logrocket.com/reference/track\" target=_blank style=\"box-sizing:border-box;color:rgb(152, 198, 255);text-decoration:underline;cursor:pointer;\"\u003ehttps://docs.logrocket.com/reference/track\u003c/a\u003e \u003c/p\u003e\u0026nbsp;\u003cspan style=\"font-size:12.0pt;font-family:\u0026quot;Aptos\u0026quot;,sans-serif;color:black;\"\u003eUnqork Platform LogRocket Project Name: SmallBusinessOnboarding\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.History":  "\u003cdiv\u003eAdmin -\u0026gt; Client Tracker:\u003cbr\u003e\u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/c256b3df-e582-4eac-b577-4f7c4de5f432?fileName=image.png\" alt=Image\u003e\u003cbr\u003eAdd Global Variable:\u0026nbsp;\u0026nbsp;\u003cb\u003elogRocketProjectId\u003cbr\u003e\u003c/b\u003e\u003cbr\u003eChange the value for Prod only and For Dev, Dev2 and QA it will same as\u0026nbsp;zid8eq/smallbusinessonboarding-qa\u003cbr\u003e\u003cbr\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/6ea34106-c22e-46a1-b521-2df6d7ba5e16?fileName=image.png\" alt=Image\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003eModule Changes:\u003c/div\u003e\u003cdiv\u003e\u003cb\u003eGroup 1:\u003c/b\u003e\u003cbr\u003eWorkspace:\u0026nbsp;\u003ca href=\"https://retsupport-dev.unqork.io/app/designer#/display/workspace?workspaceId=679251a5fce327c95eec9892\" style=\"width:fit-content;color:rgb(27, 79, 100);border-width:0px;border-style:solid;border-color:rgba(0, 0, 0, 0);text-align:left;vertical-align:middle;\"\u003eOnboarding - Group 1\u003c/a\u003e\u003cbr\u003eApp: eApp\u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"font-size:12px;\"\u003eModule: Global Header: New\u003c/span\u003e\u003cbr\u003e\u003ca href=\"https://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=679d0200bd7077a220a432d7\"\u003ehttps://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=679d0200bd7077a220a432d7\u003c/a\u003e\u003cbr\u003e\u003cbr\u003eModule: eApp: LogRocket Scripts (Not Used and Not need to Promote as Using another module)\u003cbr\u003e\u003ca href=\"https://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=6ae8967340be3b1ca72826e4\"\u003ehttps://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=6ae8967340be3b1ca72826e4\u003c/a\u003e\u003cbr\u003e\u003cbr\u003e\u003cb\u003eGroup 2 and G2.2:\u003c/b\u003e\u003cbr\u003e\u003cspan\u003eApp: \u003cspan\u003eSponsor Plan Onboarding\u003c/span\u003e\u0026nbsp;\u003c/span\u003e\u003cbr\u003eModule: Dynamic Header\u003cbr\u003e\u003ca href=\"https://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=68515fbdb42463bfc522427c\"\u003ehttps://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=68515fbdb42463bfc522427c\u003c/a\u003e\u003cbr\u003e\u003cbr\u003e\u003cspan\u003eApp: Sign in\u003c/span\u003e\u003cbr\u003eModule: Onboarding: LogRocket Scripts\u003cbr\u003e\u003ca href=\"https://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=6ae8967340be3b1ca72826e4\"\u003ehttps://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=6ae8967340be3b1ca72826e4\u003c/a\u003e\u003cbr\u003e\u003cbr\u003e\u003cb\u003eSales Portal:\u003c/b\u003e\u003cbr\u003eApp:\u0026nbsp;Group 2.2 : Dashboards\u003cbr\u003eModule: Sales Portal\u003cbr\u003e\u003ca href=\"https://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=691ed077ede9587f69036d74\"\u003ehttps://retsupport-dev.unqork.io/app/designer#/display/module-builder?moduleId=691ed077ede9587f69036d74\u003c/a\u003e\u003cbr\u003e\u003cbr\u003e\u003cb\u003eIST:\u003cbr\u003e\u003c/b\u003eWorkspace: Investment Selection Tool\u003cbr\u003eApp: IST\u003cbr\u003eModule:\u0026nbsp;IST Dynamic Header With Progress Bar\u003cbr\u003e\u003ca href=\"https://retsupport-dev.unqork.io/app/designer?r=064147#/display/module-builder?moduleId=68f0ef806ac38da1c69b3259\"\u003ehttps://retsupport-dev.unqork.io/app/designer?r=064147#/display/module-builder?moduleId=68f0ef806ac38da1c69b3259\u003c/a\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003e\u003cbr\u003e\u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cspan\u003e\u003cspan\u003e\u003cspan style=\"font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;\"\u003e\u003cdiv style=\"margin-top:14px;margin-bottom:14px;\"\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003e\u003col style=\"box-sizing:border-box;padding-left:40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eLogRocket is initialized on every page/view in the Digital Onboarding participant journey (entry through confirmation/completion, including error and timeout states where applicable). \u003c/li\u003e \u003c/ol\u003e\u003cdiv\u003e\u003ca href=\"https://miro.com/app/board/uXjVHl6EDLk=/\"\u003eSponsor Teams Top Task Working Sessions - Miro\u003c/a\u003e\u003cbr\u003e \u003c/div\u003e\u003col style=\"box-sizing:border-box;padding-left:40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eSessions are attributed to the correct environment (Dev / QA / UAT / Prod per agreed policy). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eParticipant identification uses only approved non-PII identifiers; sensitive fields and data are masked or excluded per Portfolio privacy standards. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eProduct and support can locate sessions for a reported issue using documented steps. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eDocumentation lists in-scope onboarding routes/modules and how to access LogRocket for Team Ravens. \u003c/li\u003e \u003c/ol\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003e\u003ch3 style=\"box-sizing:border-box;font-weight:600;\"\u003eTracking implementation \u003c/h3\u003e\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eLogRocket tracking is implemented on\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eevery in-scope page/view\u003c/span\u003e\u0026nbsp;within the\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eDigital Onboarding\u003c/span\u003e\u0026nbsp;workflow in Unqork for\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eadvisor\u003c/span\u003e\u0026nbsp;and\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eplan sponsor\u003c/span\u003e\u0026nbsp;journeys (per agreed scope and per-page opt-in). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003ePage view\u003c/span\u003e\u0026nbsp;events are captured whenever an\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eadvisor or plan sponsor\u003c/span\u003e\u0026nbsp;navigates to a tracked page/view. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eTracking\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003epersists\u003c/span\u003e\u0026nbsp;throughout the user’s onboarding session (same session across navigation within the flow). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eTracking is implemented\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ewithout materially impacting\u003c/span\u003e\u0026nbsp;page performance or the advisor/plan sponsor experience (non-blocking init; graceful degradation if LogRocket is unavailable). \u003c/li\u003e \u003c/ul\u003e\u003chr style=\"box-sizing:border-box;\"\u003e\u003ch3 style=\"box-sizing:border-box;font-weight:600;\"\u003eAdvisor and plan sponsor journey tracking \u003c/h3\u003e\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eNavigation between pages/views is captured and available for\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003esession replay\u003c/span\u003e\u0026nbsp;(by role where journeys differ). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eKey onboarding milestones\u003c/span\u003e\u0026nbsp;are recorded, including (adjust names to match your Unqork steps):\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eOnboarding initiation / entry into Digital Onboarding \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eRole-specific setup steps (advisor path vs plan sponsor path, as applicable) \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eReview / attestation or summary step \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eConfirmation or acknowledgment page access \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eOnboarding completion \u003c/li\u003e \u003c/ul\u003e \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eSession data allows authorized users to\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ereconstruct the journey from start to finish\u003c/span\u003e\u0026nbsp;for advisor and plan sponsor flows in scope. \u003c/li\u003e \u003c/ul\u003e\u003chr style=\"box-sizing:border-box;\"\u003e\u003ch3 style=\"box-sizing:border-box;font-weight:600;\"\u003eUser interaction tracking \u003c/h3\u003e\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eInteractions with\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ekey controls\u003c/span\u003e\u0026nbsp;are captured (buttons, links, form submissions, navigation actions, and other critical Unqork components defined in scope). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eValidation errors\u003c/span\u003e\u0026nbsp;and\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003esystem-generated error messages\u003c/span\u003e\u0026nbsp;encountered during onboarding are visible in session replay (and/or associated logs, per implementation). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eJavaScript errors\u003c/span\u003e\u0026nbsp;and\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eunhandled exceptions\u003c/span\u003e\u0026nbsp;are logged and\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eassociated with the same LogRocket session\u003c/span\u003e\u0026nbsp;where technically feasible in Unqork. \u003c/li\u003e \u003c/ul\u003e\u003chr style=\"box-sizing:border-box;\"\u003e\u003ch3 style=\"box-sizing:border-box;font-weight:600;\"\u003eDiagnostic and support capabilities \u003c/h3\u003e\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eAuthorized\u003c/span\u003e\u0026nbsp;support, product, and engineering users can access LogRocket session recordings for troubleshooting Digital Onboarding issues. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eSession recordings include enough context to identify\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ewhere\u003c/span\u003e\u0026nbsp;an advisor or plan sponsor experienced an issue within the onboarding flow (page/view/step). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eCaptured data supports\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ecorrelation\u003c/span\u003e\u0026nbsp;between reported advisor/sponsor issues and recorded session activity (including links to sessions in runbooks or tooling, if used). \u003c/li\u003e \u003c/ul\u003e\u003chr style=\"box-sizing:border-box;\"\u003e\u003ch3 style=\"box-sizing:border-box;font-weight:600;\"\u003ePrivacy and compliance \u003c/h3\u003e\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003ePII\u003c/span\u003e,\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ecredentials\u003c/span\u003e, and\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003esensitive plan/sponsor/firm data\u003c/span\u003e\u0026nbsp;are\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003emasked or excluded\u003c/span\u003e\u0026nbsp;from LogRocket recordings in accordance with\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eAscensus\u003c/span\u003e\u0026nbsp;security standards. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eMasking covers\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003einputs\u003c/span\u003e,\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eHTML/DOM attributes\u003c/span\u003e,\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003edesignated modules/components\u003c/span\u003e, and\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003enetwork payloads\u003c/span\u003e\u0026nbsp;per Portfolio LogRocket guidance, validated for Unqork-rendered content. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eSession\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eidentify\u003c/span\u003e\u0026nbsp;metadata uses only\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eapproved non-PII\u003c/span\u003e\u0026nbsp;identifiers; prohibited data (e.g. SSN, tax ID, passwords, full account numbers) is not sent to LogRocket. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eRecording in\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eUAT/Prod\u003c/span\u003e\u0026nbsp;follows approved environment policy (enabled only where explicitly allowed). \u003c/li\u003e \u003c/ul\u003e\u003chr style=\"box-sizing:border-box;\"\u003e\u003ch3 style=\"box-sizing:border-box;font-weight:600;\"\u003eValidation \u003c/h3\u003e\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003eTesting confirms that\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eall in-scope Digital Onboarding pages/views\u003c/span\u003e\u0026nbsp;(advisor and plan sponsor) generate expected tracking behavior in LogRocket. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eTesting confirms that\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eadvisor and plan sponsor sessions\u003c/span\u003e\u0026nbsp;can be\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ereplayed end-to-end\u003c/span\u003e\u0026nbsp;for defined golden paths in non-prod (and prod if in scope). \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eTesting confirms that\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003eerror events\u003c/span\u003e\u0026nbsp;(validation, system messages, and JS exceptions, as applicable) are captured and associated with the\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003ecorrect session\u003c/span\u003e. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eTesting confirms\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003emasking\u003c/span\u003e: sensitive fields and data do\u0026nbsp;\u003cspan style=\"box-sizing:border-box;\"\u003enot\u003c/span\u003e\u0026nbsp;appear in replay or network capture for sampled scenarios. \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;\"\u003eProduct Owner approval\u003c/span\u003e\u0026nbsp;is obtained after successful validation of tracking coverage, session replay, and privacy checks. \u003c/li\u003e \u003c/ul\u003e \u003c/div\u003e \u003c/div\u003e\u003cbr\u003e \u003c/div\u003e\u003cp\u003e \u003c/p\u003e\u003cdiv style=\"margin-top:14px;margin-bottom:14px;\"\u003e\u003cbr\u003e \u003c/div\u003e\u0026nbsp;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003cbr\u003e",
+                   "System.Tags":  "LogRocket; Onboarding; Team Ravens",
+                   "System.Parent":  875496
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/880510",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/880507",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/889850",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882629",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/880508",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882628",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882632",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882631",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882630",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/889910",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/880526",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887611",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Related",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/875496",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Related"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887614",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887774",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887607",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/875496",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887608",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/884162",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887612",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/880489",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/889849",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887606",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879821",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/889913",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887772",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/889908",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/880509",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/889907",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "commentVersionRef":  {
+                              "commentId":  446140,
+                              "version":  6,
+                              "url":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItems/879035/comments/446140/versions/6"
+                          },
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879035"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879035/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879035/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879035/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/879035"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879035"
+}

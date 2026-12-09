@@ -1,0 +1,75 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Exclusive+to+One+Model | id 8290594 | title: Exclusive to One Model | version 25 | modified 2015-07-01T18:24:48.367-04:00 by Unknown User (rgregori) | created 2015-05-12T15:11:04.513-04:00 by Franklin Zabala -->
+<h1>Exclusive to One Model</h1>
+<h2 id="ExclusivetoOneModel-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=34302" class="external-link" rel="nofollow">34302</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="ExclusivetoOneModel-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td colspan="1" class="confluenceTd"><span class="inline-comment-marker" data-ref="267eef9c-b8ef-49b1-bf97-03a37f5506df">Valid Participant / Plan</span></td><td colspan="1" class="confluenceTd"><p>263-43-8754  (208196)</p><p>IID: 15405960</p><p>263-21-0295 (208196)</p><p>IID: 15405961</p><p>298-76-5687 (131408)</p><p>IID: 14679917</p><p>578-17-5473 (131408)</p><p>IID: 14679918</p></td></tr><tr><td colspan="1" class="confluenceTd"><p>What is ModelFundOption? (0, 1, 2)</p></td><td colspan="1" class="confluenceTd"><p><br/><span> 0 = no model</span></p><p><span>1 = Exclusive to one model (the ppts elections are restricted to one single model)</span></p><p><span>2 = single model plus funds (the ppts elections can be split, a porttion in a model a portion in funds)</span></p><p><span>3 = Multiple modles (no longer used)</span></p></td></tr><tr><td colspan="1" class="confluenceTd">What is ModelOption?</td><td colspan="1" class="confluenceTd">The type of model product your plan has. You can only have one model option.</td></tr><tr><td colspan="1" class="confluenceTd">How do you enable the &quot;Asset Allocation Program&quot; option under &quot;Account Modification&quot; link?</td><td colspan="1" class="confluenceTd"> I believe this link appears when the plan is in a Merrill Lynch Goal Manager GroupID. I've looked at the debugging code on the Account Modification page and nothing jumps out at me.I'm reaching out to the BA group. KEW</td></tr></tbody></table></div><h2 id="ExclusivetoOneModel-Summary">Summary</h2><p>A participant can choose to invest in either a model or core funds in the plan, but not both. A participant can do one of the following:</p><ul><li>Choose to invest all their money in a single model</li><li>Choose to invest all their money in core mutual funds</li></ul><h2 id="ExclusivetoOneModel-SupportingDocumentations">Supporting Documentations</h2><p><a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=8290576">Asset Allocation Models</a></p><h2 id="ExclusivetoOneModel-StoredProcedures">Stored Procedures</h2><ul><li><p><strong><strong>Web..GetPPTModels</strong></strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&nbsp;Create Proc dbo.GetPPTModels (
+     @IID int ,
+     @CFID int ,
+     @CFTOKEN int ,
+     @MTG tinyint =0
+                   )
+As
+  Begin
+/**********************************************************
+*Procedure  Name: GetPPTModels
+*Database: Web
+*Server: bps_dev
+*CAST SQL-Builder  R3.7
+*
+*Business Function : gets ppt models
+*Author BF: MWA        Date BF: 09/11/2003
+*
+*Author: MWA          Date: 09/11/2003
+*  Comment: creation
+*File Path:
+* C:\WINNT\Profiles\mwalsh.003\Desktop\GetPPTModels.sql
+*********************************************************/
+/*
+** $Modtime:   Sep 11 2003 15:29:12  $
+**
+** $Log:   V:\pvcs_arc\data\Projects_SQL_New\archives\Web\SP\GetPPTModels.sql-arc  $
+    Rev 1.0   Sep 11 2003 15:31:20   mwalsh
+ moved sql from cf to procs
+*/
+if @MTG &gt; 0
+    begin
+        select FundID as ModelFundID, FundLongName as ModelFundName
+        from BISYS..FundListByPlanWeb
+        where IID = @IID
+        and CFID = @CFID
+        and CFTOKEN = @CFTOKEN
+        and FundType = 'P'
+        and ParticCurrModel = 1
+        and MTGroupNumber = @MTG
+    end
+else
+    begin
+        select FundID as ModelFundID, FundLongName as ModelFundName
+        from BISYS..FundListByPlanWeb
+        where IID = @IID
+        and CFID = @CFID
+        and CFTOKEN = @CFTOKEN
+        and FundType = 'P'
+        and ParticCurrModel = 1
+        and MTGroupNumber = 0
+    end
+end</pre>
+ </div>
+</div><p> </p><p>Sample Result</p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" draggable="false" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Exclusive%20to%20One%20Model/image2015-5-14%2010:3:12.png?api=v2"></span></li></ul><h2 id="ExclusivetoOneModel-CFApplicationFlow">CF Application Flow</h2><p> </p><ol><li><strong>Participant clicks the Contribution Election link</strong><br/><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Participant clicks on Contribution Election</li>
+                            </ul>
+</div>
+<ol><li>Disclaimer Message: Any changes you make to your current or future asset allocation will end your participation in the  Asset Allocation Strategy Models  CAPITAL PRESERVATION MODEL. For<span class="Apple-tab-span"> </span>advice on whether to continue with this change, please contact your plan's financial advisor.</li></ol></li><li><strong>Participant clicks the &quot;Continue&quot; button</strong><br/><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Participant clicks the Continue Button</li>
+                            </ul>
+</div>
+</li></ol><p> </p><p>\\ntdevweb\wwwroot\PartSharedCode\Code\custGoalManagerSelect.cfm<br/>Code to exclude and Group Name that includes SELIGMAN</p><p>qryGetModelList.cfm -&gt; BISYS..ModelDesc &lt;- Returns a description of the MODEL, listing the subfunds and percentages for each.<br/>If GenPlan provided, it returns all the models in the plans,<br/>and all their sub-funds.<br/>If ModelID provided, returns just that model and it's sub-funds.<br/>If no date is provided, returns current funds &amp; %'s.<br/>If date is provided, returns fund&amp;%'s in place @ that time<br/>Inside the Proc it calls... BISYS..ModelDescSubProc</p><p>Creates a pile of temp tables, builds from GLOBAL..GMODELDEF, BISYS..FundMirrorXref M, GLOBAL..GFUND</p><p><br/>qryGetPPTModel.cfm -&gt; Web..GetPPTModels</p><p>See Notes at the top of the Page.</p><p> </p><p>FundInformation.cfm</p><p>calls /SharedCode/custFundPerformanceIndvidual.cfm</p><p>calls /SharedQueries/qryGetModelOption.cfm, SharedServices.RKPlatform.Common.FundPerformance, SharedServices.RKPlatform.Common.FundPerformanceIndividual</p><p>/SharedQueries/qryGetModelOption.cfm</p><p>Calls Web..GetPRGROUPModelOption,</p><p>uses Cached Resultset if present<br/> Cached resultset is stored by PlanID to handle scenarios where PlanID has changed.<br/> GetModelOption Resultset is then populated with the cached resulset, this minimizes the <br/> need to modify any code that calls this template.</p><p>Returns records from RULES..PRGROUP,<strong> GLOBAL..BOBDEF</strong> for a specified GenPlanIDSys.</p><p> </p><p>After you select a new model...</p><p><strong>GoalManagerRebalance.cfm</strong></p><p>calls /SharedCode/custGoalManagerRebalance.cfm</p><p>calls /SharedQueries/qryWebGetBalAllocGM.cfm, /SharedQueries/qryGetSatelliteFunds.cfm</p><p> </p><p><strong>qryWebGetBalAllocGM.cfm</strong></p><p>calls - Web..GetPRMTCheckforRestrictedMTG to get restricted mtg</p><p>If ModelOption = 1 and Unenroll = 0:</p><p>   AND IF its a new model or undefined model:</p><p>        Exclude Funds C,T,L</p><p>    if it's a new model</p><p>        Exclude Funds C, Q, T, L</p><p>Any other Model Options or Unenroll isn't 0</p><p>    Exclude Funds Q, T, L</p><p> </p><p><strong>DataSource: ElectionsVarybySource</strong></p><p>Count BiSYS..FundListByPlanWeb for an IID and FundType not in ExcludedFunds and ParticCurrInvPctAmt is NULL</p><p><strong>DataSource: PPTBalance</strong></p><p>Select FundID, MktValue from BISYS..FundListByPlanWeb for and IID where FundStatus not 0 or 1 FundType NOT IN (Q, T, L) <strong>Why hardcoded? </strong>and (Fundtype not P or ParticCurrModel = 1) and it's not a restricted mtg.</p><p><strong>DataSource: </strong><strong>PartBalAlloc</strong></p><p>IF Session.ModelwFunds &gt; 0:</p><p>Then it gets Fund information and the Sum of MktValueAmt (from BISYS..FundListByPlanWeb excluding the Restricted MTG and making sure the funds are in GLOBAL..GMODELDEF and that the GlobFundID in GLOBAL..GMODELDEF is also in BISYS..FundListByPlanWeb where FundType = P and ParticCurrModel = 1)</p><p> </p><p>if XfrDirection is null then the different MTGroups have differing transfer directions<br/> so set XfrDirection to No Transfers <strong>WHAT?</strong></p><p><strong><br/></strong></p><p><strong><br/></strong></p><p><strong><br/></strong></p><p><strong><br/></strong></p><p><strong><br/></strong></p><p><strong>Save your changes: GoalManagerConfirm.cfm</strong></p><p>\\ntdevweb\wwwroot\PartSharedCode\Code\custGoalManagerConfirm.cfm</p><p> </p><p>SELECT FundType, FundCode, FundID, FundStatus, XfrDirection, OnLineTxnsInd<br/> FROM Session.qryPPTBalances<br/> WHERE<br/> &lt;cfif isDefined(&quot;form.RestrictedMTs&quot;) and (len(trim(form.RestrictedMTs)) gt 0)&gt;<br/> MTGroupNumber not in (#form.RestrictedMTs#)<br/> &lt;cfelse&gt;<br/> MTGroupNumber = 0<br/> &lt;/cfif&gt;<br/> GROUP BY FundType, FundCode, FundID, FundStatus, XfrDirection, OnLineTxnsInd<br/> &lt;/CFQUERY&gt;</p><p><strong>BISYS..PPTModelChangeWrap</strong></p><p>!--- <strong>Reload PlanFundListWeb &amp; GetPPTModels to reflect Model Modification</strong> ---&gt;<br/> &lt;cfmodule template=&quot;/SharedQueries/qryPlanFundListWeb.cfm&quot; ReloadInd=&quot;True&quot;&gt;<br/> &lt;!--- Reload Session.qryPPTBalances ---&gt;<br/> &lt;CFINVOKE COMPONENT=&quot;/sharedservices/brs/ppt/PPTData&quot; METHOD=&quot;GetPPTBalances&quot;</p><p>&lt;cfmodule template=&quot;/SharedQueries/qryGetPPTModel.cfm&quot; ReloadInd=&quot;True&quot;&gt;<br/> &lt;cfmodule template=&quot;/sharedcode/GetNeedElections.cfm&quot; ReloadInd=&quot;true&quot;&gt;</p><p> </p><p><strong>ON CONFIRM</strong></p><p>modify_allocationall.cfm</p><p>calls /SharedElections/custModify_AllocationAll.cfm</p><p>&lt;!--- Check if ppt enrolled in MMPS. ---&gt;<br/> &lt;cfmodule template=&quot;/SharedQueries/qryMMPSEnrolled.cfm&quot;&gt;<br/> &lt;/cfif&gt;<br/> &lt;!--- PPT is enrolled in MMPS. Cannot make election changes. ---&gt;</p><p>Lots of JavaScript mixed in with the CF code.</p><h2 id="ExclusivetoOneModel-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><h2 id="ExclusivetoOneModel-TutorialDocumentation"><strong>Tutorial Documentation</strong> <a href="https://confluence.ascensus.com/download/attachments/8290594/exclusive%20to%20a%20model%20screen%20shots%20in%20dev.docx?version=1&amp;modificationDate=1435338198570&amp;api=v2" data-linked-resource-id="13107357" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="exclusive to a model screen shots in dev.docx" data-nice-type="Word Document" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-linked-resource-container-id="8290594" data-linked-resource-container-version="25">exclusive to a model screen shots in dev.docx</a> </h2><h2 id="ExclusivetoOneModel-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="8290594"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p>

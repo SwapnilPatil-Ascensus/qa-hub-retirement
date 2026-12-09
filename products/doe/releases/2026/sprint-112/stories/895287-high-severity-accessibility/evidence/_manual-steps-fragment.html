@@ -1,0 +1,20 @@
+<p style="margin:4px 0 8px 0;font-size:10pt"><b>Exact manual steps — create the plan, then test AI85 / AI87</b></p>
+<ol style="margin:2px 0 8px 0;font-size:10pt">
+<li style="margin-bottom:3px"><b>Open QA entry.</b> PowerShell: <code>{{OPEN_CMD}}</code><br>or browser: {{APP_LINK}}</li>
+<li style="margin-bottom:3px"><b>Landing — Get started.</b> First name / Last name (letters only) / <code>swapnil.patil@ascensus.com</code> / phone <code>(714) 307-4266</code> → click <b>Get started</b>.</li>
+<li style="margin-bottom:3px"><b>Email OTP.</b> On Verify it is you, enter the 6-digit code. Fetch with <code>.\products\doe\Get-QaOtp.ps1 -OnboardingId GUID-from-URL</code> (show in chat only — never save OTP to a file) → <b>Continue</b>.</li>
+<li style="margin-bottom:3px"><b>Phone OTP.</b> Choose Text me → <b>Send new code</b> → enter phone OTP the same way → <b>Continue</b>. Skip Sales Referral if it appears.</li>
+<li style="margin-bottom:3px"><b>Pre-onboarding clicks (Startup smoke).</b><br>
+Welcome → <b>Continue</b><br>
+Transferring a plan? → <b>No</b> → Save and continue<br>
+Ever had non-IRA plan? → <b>No</b>; SIMPLE IRA → <b>No, the business has never sponsored a SIMPLE IRA</b> → Save and continue<br>
+Controlled/affiliated group? → <b>No</b>; other retirement plan? → <b>No</b>; union status → <b>Non-union employees</b> → Save and continue</li>
+<li style="margin-bottom:3px"><b>Welcome to your 401(k)</b> → click <b>Let&#39;s get started</b>.</li>
+<li style="margin-bottom:3px"><b>You are on the test page:</b> left nav <b>Business → Your Business</b>. At the top of the black form you should see labels <b>Plan onboarding</b> and <b>Review &amp; Sign</b> with thin progress bars under them. URL contains <code>sponsor-plan-onboarding-baml/yourbusiness</code>.</li>
+<li style="margin-bottom:3px"><b>Inspect AI85 (Plan onboarding bar).</b> Right-click the thin bar under Plan onboarding → <b>Inspect</b>. Select the element with class <code>progress-bar-po</code>. Confirm attributes:<br>
+<code>role=&quot;progressbar&quot;</code><br>
+<code>aria-labelledby=&quot;plan-onboarding-title&quot;</code> (and that id exists on the Plan onboarding title)<br>
+<code>aria-valuemin=&quot;0&quot;</code> <code>aria-valuemax=&quot;100&quot;</code> <code>aria-valuenow=&quot;…&quot;</code> on <b>this same element</b> (not only inside a style tag)</li>
+<li style="margin-bottom:3px"><b>Inspect AI87 (Review &amp; Sign bar).</b> Same for class <code>progress-bar-rs</code> with <code>aria-labelledby=&quot;review-sign-title&quot;</code> and the same value attributes.</li>
+<li style="margin-bottom:3px"><b>PASS</b> if both bars match above. <b>FAIL</b> if either bar has no accessible name or value attrs are missing from the element. You can stop here — no need to finish the plan. Log plan id in PLAN-LEDGER (Not final — do not reuse).</li>
+</ol>

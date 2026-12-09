@@ -1,0 +1,531 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Allowed+Funds+-+Blocking+Rules | id 16056966 | title: Allowed Funds - Blocking Rules | version 24 | modified 2015-08-14T15:56:59.793-04:00 by Unknown User (rsandova) | created 2015-08-11T17:15:46.657-04:00 by Unknown User (rsandova) -->
+<h1>Allowed Funds - Blocking Rules</h1>
+<p><strong>Stored Procedure:</strong></p><p><strong>BISYS..GetPPTBlockData( @IID, @GenPlanIDSys)</strong></p><p>EXEC BISYS..GetPPTBlockData 18777143, '214877'</p><p>Get blocked funds when:</p><ol><li>Blocked by participant transaction.</li><li>Blocked by fund rule.</li></ol><p>Sample data returned from execution</p><p>EXEC BISYS..GetPPTBlockData 18777143, '214877'</p><p>   Participant Transaction Blocking ( query 1 in Stored Procedure)</p><p>  <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" draggable="false" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Allowed%20Funds%20-%20Blocking%20Rules/image2015-8-12%2015:5:17.png?api=v2"></span></p><p>    Fund Blocking Rules (query 2 in Stored Proc)</p><p>    <span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="250" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Allowed%20Funds%20-%20Blocking%20Rules/image2015-8-12%2015:10:11.png?api=v2"></span></p><p> </p><p>     Sample popup message for VBTSX: (using data returned from table above)</p><p>     <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" draggable="false" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Allowed%20Funds%20-%20Blocking%20Rules/image2015-8-12%2015:1:43.png?api=v2"></span></p><p> </p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">Popup Message Composition Rules</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: text; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">ModelInd = 1     "Transactions involving the &lt;FundName&gt; may be subject to frequent trading restrictions."
+ModelInd != 1    "&lt;FundName&gt; has a holding period of &lt;BlockDaysNo&gt; day(s) enforced on transfer in transactions after "
+
+
+LimitCountNo &gt; 1    "&lt;LimitCountNo&gt; "
+LimitCountNo &lt;= 1   "1 "
+
+
+CriteriaTypeCode = 4   "roundtrip transaction(s) "
+CriteriaTypeCode != 4  and  LimitCountNo &gt; 1   "transfers "
+CriteriaTypeCode != 4  and  LimitCountNo &gt;= 1  "transfers "
+
+
+CriteriaTypeCode = 1   "in "
+CriteriaTypeCode = 2   "out "
+
+
+LimitAmt &gt; 0         "of &lt;LimitAmt&gt; or more "
+                    &nbsp;
+(no conditions)      "within a period of CriteriaDaysNo day(s)."
+
+
+CriteriaTypeCode = 4   " A roundtrip is defined as a transfer in and then out occurring in a specified timeframe."</pre>
+ </div>
+</div><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">DisplayFundBlockingMsg.cfm (Popup Message Source Code) </b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: xml; gutter: true; first-line: 1; theme: Confluence; collapse: true" data-theme="Confluence">&lt;CFSILENT&gt;
+&lt;!--- 
+	DisplayType's
+	0 = Display Nothing, populate Session vars only.
+	1 = Fund Blocking Rules/Redemption Fee Rules
+	2 = Display Blocked Xfr Funds
+	3 = Display Blocked INVE Funds
+	4 = Display Blocked and Redemption Fee definitions
+	5 = Display Potential Blocking Warning
+	6 = Display Distinct Xfr Blocked Funds 
+	7 = Display Model Warning Message
+ ---&gt;
+&lt;!--- 
+	Default of Zero for Displaytype will not display anything, the component will 
+	simply be invoked (below) to ensure that session variables exist
+---&gt;
+&lt;CFPARAM NAME="Attributes.DisplayType" DEFAULT="0"&gt;
+&lt;CFIF IsDefined("Session.IID")&gt;
+	&lt;CFSET variables.IID = Session.IID&gt;
+&lt;CFELSE&gt;
+	&lt;CFSET variables.IID = 0&gt;
+&lt;/CFIF&gt;
+&lt;CFIF IsDefined("Session.PlanID")&gt;
+	&lt;CFSET variables.PlanID = Session.PlanID&gt;
+&lt;CFELSE&gt;
+	&lt;CFSET variables.PlanID = ""&gt;
+&lt;/CFIF&gt;
+&lt;CFIF IsDefined("Session.GroupID")&gt;
+	&lt;CFSET variables.GroupID = Session.GroupID&gt;
+&lt;CFELSE&gt;
+	&lt;CFSET variables.GroupID = ""&gt;
+&lt;/CFIF&gt;
+&lt;!---  Will use component in a later release, using custom tag for now.  ---&gt;
+&lt;!--- Component uses cached data unless this is the first time calling or ppts have changed  ---&gt;
+&lt;CFINVOKE 
+	COMPONENT="/sharedservices/brs/ppt/PPTData" 
+	METHOD="GetPPTBlockData" 
+	IID="#variables.iid#" 
+	GenPlanIDSys="#variables.PlanID#"
+	GroupID="#variables.GroupID#"
+	DATASOURCE="#session.data#"
+	returnvariable="variables.statuscode"&gt;&lt;!---  reload="true" ---&gt;
+&lt;!--- 
+Model Blocking Text 
+"B" = "Transactions involving the &lt;model name&gt; may be subject to frequent trading restrictions."
+Model Redemption Fee Text
+"R" = "Transactions involving the &lt;model name&gt; may be subject to a redemption fee."
+---&gt;
+ 
+&lt;!--- &lt;CFMODULE TEMPLATE="/SharedCode/GetBlockRFeeData.cfm" 
+	IID="#variables.IID#" 
+	GenPlanIDSys="#variables.PlanID#"
+	GroupID="#variables.GroupID#"
+	DATASOURCE="#session.data#"  reload="true"&gt; ---&gt;
+ 
+&lt;/CFSILENT&gt;
+&lt;CFIF Attributes.DisplayType EQ 1 AND IsDefined("Attributes.FundCode") AND Len(Trim(Attributes.FundCode))&gt;
+	&lt;CFPARAM NAME="Attributes.FundName" DEFAULT=""&gt;	
+	&lt;CFSET Variables.Height = 0&gt;
+	&lt;!--- B = Blocking, R = Redemption Fee ---&gt;
+	&lt;STYLE TYPE="text/css"&gt;
+		SPAN.BRIndicator{
+			background-color:FF0000;color:FFFFFF;font-size:12px;padding-left:2px;padding-right:2px;
+		}
+	&lt;/STYLE&gt;
+	&lt;CFIF ListFind(Session.FundBlockRuleList, Attributes.FundCode)&gt;
+		&lt;!---  Wait to do Query of Queries when MX goes to Ext Pro ---&gt;
+ 		&lt;CFQUERY DBTYPE="query" NAME="CheckFundBlockRules"&gt;
+			SELECT 
+				FundCode, CriteriaTypeCode, CriteriaDaysNo, ActiveDate, 
+				LimitCountNo, LimitAmt, BlockDaysNo, BlockTypeCode, ModelInd  
+			FROM Session.qryFundBlockRules 
+			WHERE FundCode = '#Attributes.FundCode#'
+		&lt;/CFQUERY&gt; 
+		&lt;!--- Output Blocking Rules (If they exist)  ---&gt;
+		&lt;!--- &lt;CFIF Session.qryFundBlockRules.RecordCount GT 0&gt; ---&gt;
+		&lt;CFIF CheckFundBlockRules.RecordCount GT 0&gt;
+			&lt;!--- Indicates that a blocking icon has been displayed on the page ---&gt;
+			&lt;CFSET Caller.Variables.BlockIconInd = 1&gt;
+&lt;!--- 		&lt;CFLOOP QUERY="Session.qryFundBlockRules"&gt;
+			&lt;CFIF Session.qryFundBlockRules.FundCode EQ Attributes.FundCode&gt; ---&gt;
+			&lt;CFSET Variables.BlockMessage=""&gt;
+			&lt;CFIF CheckFundBlockRules.ModelInd EQ 1&gt;
+				&lt;CFSET Variables.BlockMessage = "Transactions involving the #Trim(Attributes.FundName)# may be subject to frequent trading restrictions."&gt;
+			&lt;CFELSE&gt;
+				&lt;CFSET Variables.BlockMessage = "#Trim(Attributes.FundName)# has a holding period of #CheckFundBlockRules.BlockDaysNo# day(s) enforced on transfer in transactions after "&gt;
+				&lt;!--- If LimitCoutnNo is not greater than 1, default output to "1" ---&gt;
+				&lt;CFIF CheckFundBlockRules.LimitCountNo GT 1&gt;
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "#CheckFundBlockRules.LimitCountNo# "&gt;
+				&lt;CFELSE&gt;
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "1 "&gt;
+				&lt;/CFIF&gt;
+				
+				&lt;CFIF CheckFundBlockRules.CriteriaTypeCode EQ 4&gt;
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "roundtrip transaction(s) "&gt;
+				&lt;CFELSE&gt;
+					&lt;!--- If LimitCoutnNo is greater than 1, make transfer plural ---&gt;
+					&lt;CFIF CheckFundBlockRules.LimitCountNo GT 1&gt;
+						&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "transfers "&gt;
+					&lt;CFELSE&gt;
+						&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "transfer "&gt;
+					&lt;/CFIF&gt;
+				&lt;/CFIF&gt;
+				&lt;!--- Specify if the direction if required (CriteriaTypeCode 3 is in/out, so we omit wording) ---&gt;
+				&lt;CFIF CheckFundBlockRules.CriteriaTypeCode EQ 1&gt;
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "in "&gt;
+				&lt;CFELSEIF CheckFundBlockRules.CriteriaTypeCode EQ 2&gt;
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "out "&gt;
+				&lt;/CFIF&gt;
+				&lt;!--- Display Dollar Amount Limit, if it exists ---&gt;
+				&lt;CFIF CheckFundBlockRules.LimitAmt GT 0&gt;
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "of #DollarFormat(CheckFundBlockRules.LimitAmt)# or more "&gt;
+				&lt;/CFIF&gt;
+				&lt;!--- Close out message ---&gt;
+				&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "within a period of #CheckFundBlockRules.CriteriaDaysNo# day(s)."&gt;
+				&lt;!--- Round Trips have a definition appended to the end of the message ---&gt;
+				&lt;CFIF CheckFundBlockRules.CriteriaTypeCode EQ 4&gt; 
+					&lt;CFSET Variables.BlockMessage = Variables.BlockMessage &amp; "  A roundtrip is defined as a transfer in and then out occurring in a specified timeframe."&gt;
+				&lt;/CFIF&gt;
+			&lt;/CFIF&gt;
+			&lt;CFSET Variables.Height = Round((Len(Variables.BlockMessage) / 30) * 13)&gt;
+			&lt;!--- Variables.Height==&lt;CFOUTPUT&gt;#Variables.Height#&lt;/CFOUTPUT&gt;&lt;BR&gt; ---&gt;
+			&lt;LINK REL="stylesheet" TYPE="text/css" HREF="/Javascript/WebControls/PopUp/DefaultPopUp.css"&gt;
+			&lt;CF_PopUp 
+				DisplayType="Span" 
+				AnimationEffect="StretchRight" 
+				AnimationSpeed="Fast" 
+				ShortMsg="#Variables.BlockMessage#"
+				ControlName="txtBlockMsg#Attributes.FundCode#"
+				Width="195"
+				Height="#Variables.Height#"
+				Label="&amp;nbsp;&lt;SUP STYLE='background-color:FF0000;color:FFFFFF;font-size:12px;font-weight:bold;padding-left:2px;padding-right:2px;'&gt;B&lt;/SUP&gt;"
+				WindowClass="PopUpTable"
+				TextClass="PopUpBody"&gt;
+					
+			&lt;!--- &lt;/CFIF&gt;
+		&lt;/CFLOOP&gt;	 ---&gt;
+		&lt;/CFIF&gt;
+	&lt;/CFIF&gt;
+	&lt;CFIF ListFind(Session.RFeeFundList, Attributes.FundCode)&gt;
+		&lt;!--- Remption Fee Check ---&gt;	
+		&lt;!---  Wait to do Query of Queries when MX goes to Ext Pro ---&gt;
+		&lt;CFQUERY DBTYPE="query" NAME="CheckFundRFees"&gt;
+			SELECT  FundCode, FundLongName, TierTermDays, TierRate, ModelInd
+			FROM Session.qryFundRFees
+			WHERE FundCode = '#Attributes.FundCode#'
+		&lt;/CFQUERY&gt;
+		
+		&lt;!--- Output Redmption Fee Rules (If they exist)  ---&gt;
+		&lt;CFIF CheckFundRFees.RecordCount GT 0&gt;
+			&lt;!--- Indicates that a redemption fee icon has been displayed on the page ---&gt;
+			&lt;CFSET Caller.Variables.RFeeIconInd = 1&gt;
+			
+			&lt;CFIF NOT IsDefined("Attributes.FundLongName") OR Len(Trim(Attributes.FundLongName)) EQ 0&gt;
+				&lt;CFSET Attributes.FundLongName = CheckFundRFees.FundLongName&gt;
+			&lt;/CFIF&gt;
+&lt;!--- 		&lt;CFLOOP QUERY="Session.qryFundRFees"&gt;
+			&lt;CFIF Session.qryFundRFees.FundCode EQ Attributes.FundCode&gt; ---&gt;
+			&lt;CFIF CheckFundRFees.ModelInd EQ 1&gt;
+				&lt;CFSET Variables.RFeeMessage= "Transactions involving the #Trim(Attributes.FundName)# may be subject to a redemption fee."&gt;
+			&lt;CFELSE&gt;
+				&lt;CFSET Variables.RFeeMessage= "#Trim(Attributes.FundName)# has a #DecimalFormat(CheckFundRFees.TierRate)#% redemption fee if sold within #CheckFundRFees.TierTermDays# day(s)."&gt;
+			&lt;/CFIF&gt;
+			&lt;CFSET Variables.Height = Round((Len(Variables.RFeeMessage) / 30) * 15)&gt;
+			&lt;LINK REL="stylesheet" TYPE="text/css" HREF="/Javascript/WebControls/PopUp/DefaultPopUp.css"&gt;
+			&lt;CF_PopUp 
+				DisplayType="Span" 
+				AnimationEffect="StretchRight" 
+				AnimationSpeed="Fast" 
+				ShortMsg="#Variables.RFeeMessage#"
+				ControlName="txtRFeeMsg#Attributes.FundCode#"
+				Width="195"
+				Height="#Variables.Height#"
+				Label="&amp;nbsp;&lt;SUP STYLE='background-color:FF0000;color:FFFFFF;font-size:12px;font-weight:bold;padding-left:2px;padding-right:2px;'&gt;R&lt;/SUP&gt;"
+				WindowClass="PopUpTable"
+				TextClass="PopUpBody"&gt;
+&lt;!--- 			&lt;/CFIF&gt;
+		&lt;/CFLOOP&gt; ---&gt;
+		&lt;/CFIF&gt;
+	&lt;/CFIF&gt;
+	
+&lt;CFELSEIF Attributes.DisplayType EQ 2 OR  Attributes.DisplayType EQ 3&gt;
+	&lt;!--- Output Existing Fund Blocks Fund for transfers (2) or investment elections (3) ---&gt;
+	
+	&lt;CFSET Variables.DisplayFundBlocks = 0&gt;
+	&lt;CFIF (Attributes.DisplayType EQ 2 AND Session.BlockedXfrCount GT 0) 
+		OR (Attributes.DisplayType EQ 3 AND Session.BlockedINVECount GT 0)&gt;
+		&lt;CFSET Variables.DisplayFundBlocks = 1&gt;
+	&lt;/CFIF&gt;
+	
+	&lt;CFIF Variables.DisplayFundBlocks&gt;
+		&lt;CFIF Attributes.DisplayType EQ 2 AND IsDefined("Session.ModelOption") AND Session.ModelOption GT 0 AND IsDefined("Session.BlockedXfrCount") AND Session.BlockedXfrCount GT 0&gt;
+		&lt;!--- &lt;CFIF CheckModels.RCount GT 0&gt; ---&gt;
+			Transfers into Model Funds are not available as a result of frequent trading restrictions that have been placed on your account.&lt;BR&gt;&lt;BR&gt;
+		&lt;/CFIF&gt;
+		The Following Blocks are currently in effect:
+		&lt;UL&gt;
+		&lt;CFIF Attributes.DisplayType EQ 2&gt;
+			&lt;CFSET Variables.MsgTxn = "transfers"&gt;
+			&lt;CFSET Variables.TxnType = 1&gt;
+		&lt;CFELSE&gt;
+			&lt;CFSET Variables.MsgTxn = "contribution elections"&gt;
+			&lt;CFSET Variables.TxnType = 2&gt;
+		&lt;/CFIF&gt;
+		&lt;!---  Wait to use Query of Queries when MX goes to Ext Pro ---&gt;
+		&lt;CFQUERY DBTYPE="query" NAME="CheckPPTBlocks"&gt;
+			SELECT FundCode, FundLongName, TxnType, BlockEndDate 
+			FROM Session.qryPPTBlocks
+			&lt;!--- TxnType 1 = Transfer, 2 = INVE ---&gt;
+			WHERE TxnType = &lt;CFIF Attributes.DisplayType EQ 2&gt;1&lt;CFELSE&gt;2&lt;/CFIF&gt;
+				AND ModelInd = 0
+			&lt;CFIF IsDefined("Attributes.FundCode")&gt;
+				AND FundCode = '#Attributes.FundCode#'
+			&lt;/CFIF&gt;
+			ORDER BY FundCode
+		&lt;/CFQUERY&gt;
+	
+		&lt;CFOUTPUT QUERY="CheckPPTBlocks"&gt;
+			&lt;CFIF CheckPPTBlocks.TxnType EQ Variables.TxnType&gt;
+				&lt;CFIF IsDate(CheckPPTBlocks.BlockEndDate)&gt;
+					&lt;LI&gt;A holding period is currently in effect for #Trim(CheckPPTBlocks.FundLongName)#.  As a result, #Variables.MsgTxn# to this fund are not available until #DateFormat(DateAdd("d",1,CheckPPTBlocks.BlockEndDate), "mmmm DD, YYYY")#.&lt;/LI&gt;
+				&lt;CFELSE&gt;
+					&lt;LI&gt;Due to fund family instructions an indefinite holding period is currently in effect for #Trim(CheckPPTBlocks.FundLongName)#.&lt;/LI&gt;
+				&lt;/CFIF&gt;
+			&lt;/CFIF&gt;
+		&lt;/CFOUTPUT&gt;
+		&lt;/UL&gt;
+	&lt;/CFIF&gt;
+&lt;CFELSEIF Attributes.DisplayType EQ 4&gt;
+	&lt;!--- Output Fund Blocking/Redemption Fee Definitions ---&gt;
+	&lt;CFPARAM NAME="Caller.Variables.BlockIconInd" DEFAULT="0"&gt;
+	&lt;CFPARAM NAME="Caller.Variables.RFeeIconInd" DEFAULT="0"&gt;
+	&lt;CFIF Session.FundBlockRuleCount GT 0 AND Caller.Variables.BlockIconInd EQ 1&gt;
+		&lt;P STYLE="font-family:verdana;font-size:10px;"&gt;
+		&lt;SUP STYLE="background-color:FF0000;color:FFFFFF;font-size:12px;font-weight:bold;padding-left:2px;padding-right:2px;"&gt;B&lt;/SUP&gt;&amp;nbsp;Denotes fund has established 
+		blocking criteria.  Blocking prevents you from making specific transactions 
+		and is designed to discourage frequent	trading.  Blocking is determined by 
+		each fund family.  Click on the "B" indicator for details.
+		&lt;!---  and can be  enforced in several ways including restricting transfers after a 
+		specified number of trades occur within a given timeframe or restricting transactions 
+		that exceed a specific dollar amount or roundtrip threshold within a given
+		timeframe.  A roundtrip is defined as a transfer in and then out occurring
+		in a specified timeframe. ---&gt;
+		&lt;/P&gt;
+	&lt;/CFIF&gt;
+	&lt;CFIF Session.RFeeCount GT 0 AND Caller.Variables.RFeeIconInd EQ 1&gt;
+		&lt;P STYLE="font-family:verdana;font-size:10px;"&gt;
+		&lt;SUP STYLE="background-color:FF0000;color:FFFFFF;font-size:12px;font-weight:bold;padding-left:2px;padding-right:2px;"&gt;R&lt;/SUP&gt;&amp;nbsp;Denotes fund has established 
+		redemption fee criteria.  Redemption fees are charged by a fund when 
+		shareholders redeem shares or transfer assets between funds within a specific 
+		timeframe (or holding period).  These fees are imposed by Fund Families to 
+		discourage frequent trading and are generally used to defray costs associated 
+		with redemptions.  Click on the "R" indicator for details.
+		&lt;/P&gt;
+	&lt;/CFIF&gt;
+&lt;CFELSEIF Attributes.DisplayType EQ 5&gt;
+	&lt;!--- Output Potential Blocking Warning ---&gt;
+	Please be aware there are currently funds in your plan that have established restrictions for frequent trading.  The transaction you are processing may be subject to these restrictions.
+	&lt;CFIF IsDefined("Session.ModelOption") AND ListFind("1,2",Session.ModelOption)&gt;  Should restrictions be placed on your account, you will have limited access to the Asset Allocation Program within the Account Modifications menu.&lt;/CFIF&gt;
+&lt;CFELSEIF Attributes.DisplayType EQ 6&gt;
+	&lt;!--- Message for Disabled Functionality (Due TO Xfr Blocking) ---&gt;
+	
+	&lt;!--- JNUS 05/31/2006 - Modified Messaging to apply to any xfr block, not just indefinite's ---&gt;
+	&lt;CFIF Session.BlockedXfrCount GT 0&gt;
+		&lt;!--- Output Unique list of funds w/ Xfr blocks  ---&gt;
+		&lt;CFQUERY DBTYPE="query" NAME="CheckPPTBlocks"&gt;
+			SELECT FundCode, FundLongName
+			FROM Session.qryPPTBlocks
+			WHERE ModelInd = 0 AND TxnType = 1
+			GROUP BY FundCode, FundLongName
+			ORDER BY FundCode
+		&lt;/CFQUERY&gt; 
+		This functionality is currently not available as a result of frequent trading restrictions that have been placed on your account in the following fund(s): 
+		&lt;UL&gt;
+		&lt;CFSET Variables.PermBlockDisplayed = ""&gt;
+		&lt;CFOUTPUT QUERY="CheckPPTBlocks"&gt;
+			&lt;CFSET Variables.PermBlockDisplayed = ListAppend(Variables.PermBlockDisplayed,CheckPPTBlocks.FundCode)&gt;
+			&lt;LI &lt;CFIF IsDefined("Attributes.MsgClass")&gt;CLASS="#Attributes.MsgClass#"&lt;/CFIF&gt;&gt;#CheckPPTBlocks.FundLongName#&lt;/LI&gt;
+		&lt;/CFOUTPUT&gt;
+		&lt;/UL&gt;&lt;BR&gt;
+	&lt;/CFIF&gt;
+&lt;CFELSEIF Attributes.DisplayType EQ 7&gt;
+	&lt;!--- Model Warning Message ---&gt;
+	Please be aware that assets moving into a model may result in frequent trading 
+	restrictions being applied.  Should restrictions be placed on your account, you 
+	will have limited access to the Asset Allocation Program within the Account 
+	Modifications menu.
+&lt;CFELSEIF Attributes.DisplayType EQ 8&gt;
+	&lt;CFSET Variables.ShowMsg = 0&gt;
+	&lt;!--- Get a count of all models w/ blocking eligible sub funds. ---&gt;
+	&lt;CFQUERY DBTYPE="query" NAME="ModelBlockCount"&gt;
+		SELECT count(*) as RCount
+		FROM Session.qryFundBlockRules
+		WHERE ModelInd = 1
+	&lt;/CFQUERY&gt; 
+	&lt;CFIF ModelBlockCount.RCount GT 0&gt;
+		&lt;CFSET Variables.ShowMsg = 1&gt;
+	&lt;CFELSE&gt;
+		&lt;!--- Get a count of all models w/ redemtion fee eligible sub funds ---&gt;
+		&lt;CFQUERY DBTYPE="query" NAME="ModelRFeeCount"&gt;
+			SELECT count(*) as RCount
+			FROM Session.qryFundRFees
+			WHERE ModelInd = 1
+		&lt;/CFQUERY&gt;
+		
+		&lt;CFIF ModelRFeeCount.RCount GT 0&gt;
+			&lt;CFSET Variables.ShowMsg = 1&gt;
+		&lt;/CFIF&gt;
+	&lt;/CFIF&gt;
+	
+	&lt;CFIF Variables.ShowMsg&gt;
+	Please note that transactions involving certain model funds may be subject to 
+	frequent trading regulations.  Click on the model name for information related 
+	to that specific model.  For more information on frequent trading regulations 
+	applicable to your investments, please refer to your fund prospectuses.
+	&lt;/CFIF&gt;
+&lt;/CFIF&gt;
+
+
+</pre>
+ </div>
+</div><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">BISYS..GetPPTBlockData</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 1; theme: Confluence; collapse: true" data-theme="Confluence">&nbsp;Create Proc GetPPTBlockData ( 
+     @IID int ,
+     @GenPlanIDSys char(12) 
+                   ) 
+As
+  Begin
+/**********************************************************
+*Procedure  Name: GetPPTBlockData
+*Database: BISYS
+*Server: bps_dev
+*CAST SQL-Builder  R3.7
+*
+*Business Function : Returns funds which have active blocking rules and an indicates whether or not each fund has an active block.
+*Author BF: JNU		Date BF: 09/22/2005
+*
+*Author: JNU          Date: 09/22/2005
+*  Comment: creation
+*File Path:
+* C:\BISYS\Projects\PPT Blocking\DB Objects\BISYS\Procs\GetPPTBlockData.sql
+*********************************************************/
+/*
+**$Modtime:   Aug 15 2006 12:55:04  $ 
+**$Log:   //BISYS/Archives/Database/archives/Sybase/BISYS/SP/GetPPTBlockData.sql-arc  $
+-- 
+--    Rev 1.3   Aug 15 2006 12:56:50   jnus
+-- Modified Active Blocking Rules result set to exclude closed funds.
+-- 
+--    Rev 1.2   Jun 13 2006 18:27:16   jnus
+-- Added USE BISYS
+-- 
+--    Rev 1.1   Jun 13 2006 17:52:38   jnus
+-- Modified proc to include models in result set.  Model is included if it has a sub fund that is blocked or subject to blocking rules.
+-- 
+--    Rev 1.4   Nov 11 2005 15:57:28   jnus
+-- Aggregate column for BlockEndDate was missing its alias.
+*/
+	
+/********************************************************************************** 
+**	JNus 10/10/2005
+**
+**	Proc returns 2 records sets:
+**		1. Active Blocking Rules for IID Passed in.
+**		2. Active PPT Blocks for IID Passed in.
+**
+**  JNus 08/15/2006
+**  Modified Blocking Rules Resultset to only include funds w/ a status &lt;&gt; closed (2)
+**  For active blocks, we don't care if the fund is closed or not, if they have a block
+**  we will still consider the ppt blocked.
+**********************************************************************************/ 
+ 
+	DECLARE @Today smalldatetime
+	
+	SELECT @Today = getdate()
+ 
+ 	/*CREATE TABLE #tmpBlocks
+	(
+		FundCode			char(2),
+		FundID				char(10),
+		FundLongName		char(40),
+		TxnType				tinyint, 
+		BlockEndDate		smalldatetime, 
+		ModelInd 			bit		
+	)*/
+	
+ 	CREATE TABLE #tmpBlockingRules
+	(
+		FundCode			char(2), 
+		FundID				char(10), 
+		RkType				int null, 
+		CriteriaTypeCode	tinyint null, 
+		CriteriaDaysNo		int null, 
+		ActiveDate			smalldatetime null, 
+		LimitCountNo		tinyint null, 
+		LimitAmt			money null, 
+		BlockDaysNo			int null, 
+		BlockTypeCode		tinyint null, 
+		ModelInd 			bit		
+	)
+ 
+	--=======================================								
+	-- Active PPT Blocks (Resultset 1)
+	--=======================================
+    --INSERT INTO #tmpBlocks (FundCode, FundID, FundLongName, TxnType, BlockEndDate, ModelInd)
+	SELECT 
+		P.FundCode, 
+		P.FundID, 
+		P.FundLongName, 
+		B.TxnType, 
+		Max(B.BlockEndDate) as BlockEndDate, 
+		0 as ModelInd
+	INTO #tmpBlocks
+	FROM RULES..PRFUND P, BISYS..PPTBlock B
+	WHERE 
+		P.GenPlanIDSys = @GenPlanIDSys AND 
+		B.IID = @IID AND 
+		P.FundID = B.GlobFundID AND
+		(
+			-- NULL BlockEndDates indicate indefinite blocking periods
+			(B.BlockEndDate IS NULL AND B.BlockStartDate &lt;= @Today)
+			OR
+			(
+   			B.BlockEndDate IS NOT NULL 
+   			AND
+   			-- Make sure we are in the blocking period
+   			@Today BETWEEN B.BlockStartDate AND B.BlockEndDate
+   			AND
+   			-- Do not retrieve rows if the PPT has an active Indefinite block for this fund
+   			NOT EXISTS (SELECT 1 
+  						FROM BISYS..PPTBlock 
+  						WHERE
+  							IID = B.IID AND 
+  							GlobFundID = B.GlobFundID AND 
+  							TxnType = B.TxnType AND
+  							BlockEndDate IS NULL AND BlockStartDate &lt;= @Today
+  						)
+			)
+		)
+	GROUP BY P.FundCode,  P.FundID, P.FundLongName, B.TxnType 
+	-- Check if any funds are model sub funds, if so grab their model and insert into the fund blocking table w/ a ModelInd of 1
+    INSERT INTO #tmpBlocks --(FundCode, FundID, FundLongName, TxnType, BlockEndDate, ModelInd)
+    SELECT R.FundCode, R.ModelFundID as FundID, R.ModelFundName as FundLongName, B.TxnType, Max(B.BlockEndDate) as BlockEndDate, 1 as ModelInd                        
+    FROM RULES..PRMODELFUND R, GLOBAL..GMODELDEF G, #tmpBlocks B
+    WHERE R.GenPlanIDSys = @GenPlanIDSys
+    	AND G.ModelFundID = R.ModelFundID
+    	AND G.ModelFundPct &gt; 0
+    	AND G.GlobFundID = B.FundID
+    	AND G.EffectiveDate = ( SELECT Max(EffectiveDate)
+    							FROM GLOBAL..GMODELDEF
+    							WHERE ModelFundID = G.ModelFundID)
+    GROUP BY R.FundCode, R.ModelFundID, R.ModelFundName, B.TxnType 
+	
+	-- Display Active Blocking Rules
+    SELECT FundCode, FundID, FundLongName, TxnType, BlockEndDate, ModelInd                        
+    FROM #tmpBlocks
+    ORDER BY FundCode
+	
+	--=======================================								
+	-- Active Blocking Rules (Resultset 2)
+	--=======================================
+    INSERT INTO #tmpBlockingRules --(FundCode, GlobFundID, RkType, CriteriaTypeCode, CriteriaDaysNo, ActiveDate, LimitCountNo, LimitAmt, ModelInd)
+	SELECT 
+		P.FundCode, FB.GlobFundID, FB.RkType, FB.CriteriaTypeCode, FB.CriteriaDaysNo, 
+		FB.ActiveDate, FB.LimitCountNo, FB.LimitAmt, FB.BlockDaysNo, FB.BlockTypeCode, 0 as ModelInd                                                                    
+	FROM  RULES..PRFUND P, BISYS..FundBlockingRule FB 
+	WHERE 
+		P.GenPlanIDSys = @GenPlanIDSys AND 
+		P.FundID = FB.GlobFundID AND 
+        P.FundStatus &lt;&gt; 2 AND   -- JNus Added 08/15/2006 to exclude closed funds
+		FB.ActiveDate &lt; @Today
+	-- Check if any funds are model sub funds, if so grab their model and insert into the fund blocking table w/ a ModelInd of 1
+    INSERT INTO #tmpBlockingRules (FundCode, FundID, ModelInd)
+    SELECT R.FundCode, G.ModelFundID as FundID, 1 as ModelInd                        
+    FROM RULES..PRMODELFUND R, GLOBAL..GMODELDEF G, #tmpBlockingRules B
+    WHERE R.GenPlanIDSys = @GenPlanIDSys
+    	AND G.ModelFundID = R.ModelFundID
+    	AND G.ModelFundPct &gt; 0
+    	AND G.GlobFundID = B.FundID
+    	AND G.EffectiveDate = ( SELECT Max(EffectiveDate)
+    							FROM GLOBAL..GMODELDEF
+    							WHERE ModelFundID = G.ModelFundID)
+    GROUP BY R.FundCode, G.ModelFundID  
+	-- Display Active Blocking Rules 
+	SELECT FundCode, FundID, RkType, CriteriaTypeCode, CriteriaDaysNo, ActiveDate, 
+		LimitCountNo, LimitAmt, BlockDaysNo, BlockTypeCode, ModelInd 
+	FROM #tmpBlockingRules
+	ORDER BY FundCode
+end</pre>
+ </div>
+</div><p> </p><p> </p><p> </p>

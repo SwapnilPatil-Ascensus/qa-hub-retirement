@@ -1,0 +1,228 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plan+Highlights+-+Eligibility | id 16056799 | title: Plan Highlights - Eligibility | version 8 | modified 2015-10-22T14:01:46.280-04:00 by Unknown User (kwidmar) | created 2015-08-10T11:10:29.270-04:00 by Franklin Zabala -->
+<h1>Plan Highlights - Eligibility</h1>
+<p>Two high level reference documents: <a href="https://confluence.ascensus.com/download/attachments/16056799/Enhanced%20Eligibility%20High%20level%20process.docx?version=1&amp;modificationDate=1445536869400&amp;api=v2" data-linked-resource-id="18055260" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Enhanced Eligibility High level process.docx" data-nice-type="Word Document" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-linked-resource-container-id="16056799" data-linked-resource-container-version="8">Enhanced Eligibility High level process.docx</a>  <a href="https://confluence.ascensus.com/download/attachments/16056799/Tips-Tricks%20and%20Troubleshooting%20pointers.docx?version=1&amp;modificationDate=1445536897420&amp;api=v2" data-linked-resource-id="18055261" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Tips-Tricks and Troubleshooting pointers.docx" data-nice-type="Word Document" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-linked-resource-container-id="16056799" data-linked-resource-container-version="8">Tips-Tricks and Troubleshooting pointers.docx</a></p><p> </p><p>PlanEligibilityQueryHandler.Execute</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public QueryResult Execute(PlanEligibiltyQuery query)
+        {
+            var enrollTxnScript = new EnrollmentTransactionScript();
+            var rules = enrollTxnScript.GetEligibilityRulesForPlan(query.GenPlanIDSys);
+            return new PlanEligibiltyResult
+            {
+                Plan = query.GenPlanIDSys,
+                Rules = rules
+            };
+        }</pre>
+ </div>
+</div><p>GetEligibilityRulesForPlan</p><p><strong>BISYS..HasMultiEligByLocation</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public List&lt;PlanEligibilityRule&gt; GetEligibilityRulesForPlan(string plan)
+        {
+            var planElig = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;Enrollments.Services.BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanEligibility.PlanEligibilityClient&gt;();
+            bool hasMultipleEligibilityByLocation = HasMultipleEligibilityByLocation(plan);
+            //we are not accounting for multiple locations right now. 
+            //in the future we would only show the eligibiltiy rules for the ppt's location
+            if (hasMultipleEligibilityByLocation) return null;
+            
+            var eligType = planElig.GetEligibilityInfo(plan);
+            if (eligType.Status.Code != 0) return null;
+            var eligibilty = planElig.GetMTEligibilityInfo(plan);
+            if (eligibilty.Status.Code != 0) return null;
+            //if the plan has enhanced eligibility then we want to exclude the "No Rule Rule, which is Rule 0" (Tim Piehl)
+            //if the plan is simple eligibility there shouldn't be any No rule rule and 0 is a valid id
+            var baseRules = eligType.HasEnhancedElig ? eligibilty.Results.Where(rule =&gt; rule.EligibilityRuleNo != 0) : eligibilty.Results;
+            var rules = DeduplicateEligibilityRules(baseRules);
+            return rules;
+        }
+&nbsp;
+		private bool HasMultipleEligibilityByLocation(string plan)
+        {
+            var db = new SybaseDb();
+            var data = db.GetDataTable("BISYS..HasMultiEligByLocation", new Dictionary&lt;string, object&gt; { { "GenPlanIDSys", plan } });
+            // "I don’t know that we have any code to specifically identify LE (elig by location).  
+            // But if the following sql returns multiple rows, then most likely it is Eligibility by location." 
+            // - Tim Piehl
+            return (data.Rows.Count &gt; 1);
+        }</pre>
+ </div>
+</div><p>GetEligibilityInfo</p><p><strong>Client..GetEligibility</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        [OperationContract]
+        [BRSMethod(Name = "GetEligibilityInfo", Desc = "Gets Plan level Eligibility rule data")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        [BRSReturnValue(Name = "PlanEligibilityInfo", Desc = "Returns Plan level Eligibility rule data for Eligibility Maint screen")]
+        public PlanEligibilityInfo GetEligibilityInfo(string GenPlanIDSys)
+        {
+            PlanEligibilityInfo oReturn = new PlanEligibilityInfo();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("Client..GetEligibility");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.VarChar, 12).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Eligibility Information was found for plan '{0}'.", GenPlanIDSys));
+                }
+                if (dtbData.Rows.Count &gt; 1)
+                {
+                    throw new ApplicationException(string.Format("Multiple rows of Eligibility Information were found for plan '{0}'.", GenPlanIDSys));
+                }
+                
+                DataRow oRow = dtbData.Rows[0];
+                PlanEligibilityInfo oEligInfo = new PlanEligibilityInfo();
+                oEligInfo.HasEnhancedElig = DBConvert.ToBool(oRow, "HasEnhancedElig");
+                oEligInfo.ElgSvcModel = DBConvert.ToString(oRow, "ElgSvcModel");
+                oEligInfo.SubsequentEligCode = DBConvert.ToString(oRow, "SubsequentEligCode");
+                oEligInfo.RollOverContribNo = DBConvert.ToString(oRow, "RollOverContribNo");
+                oEligInfo.HrsDeterminMethodNo = DBConvert.ToString(oRow, "HrsDeterminMethodNo");
+                oEligInfo.ExcludePredecessSvcInd = DBConvert.ToInt(oRow, "ExcludePredecessSvcInd");
+                oEligInfo.PlanYearEnd = DBConvert.ToString(oRow, "PlanYearEnd");
+                oEligInfo.EnrollmentProdCycle = DBConvert.ToString(oRow, "EnrollmentProdCycle");
+                oEligInfo.PlanEffectiveDate = DBConvert.ToString(oRow, "InitEffctvDate"); 
+
+                if (oEligInfo.ExcludePredecessSvcInd == 0)
+                {
+                    oEligInfo.ExcludePredecessSvcDesc = "Include";
+                }
+                else if (oEligInfo.ExcludePredecessSvcInd == 1)
+                {
+                    oEligInfo.ExcludePredecessSvcDesc = "Exclude";
+                }
+                else
+                {
+                    oEligInfo.ExcludePredecessSvcDesc = " ";
+                }
+                oReturn = oEligInfo;
+            }
+            catch (SybaseException oSybEx)
+            {
+                oReturn.HandleExeption(oSybEx, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                try { if (oDA != null) oDA.Dispose(); }
+                catch { }
+                try { if (oComm != null) oComm.Dispose(); }
+                catch { }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p>GetMTEligbilityInfo</p><p><strong>Client..GetEligibilityRules</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        [OperationContract]
+        [BRSMethod(Name = "GetMTEligibilityInfo", Desc = "Gets Eligibility info for W &amp; SE plan and by Money Type for ME and LE plans.")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        [BRSReturnValue(Name = "MTEligibilityRulesInfo", Desc = "Returns eligibility rule data for Eligibility Maint screen.")]
+        public ArrayReturn&lt;MTEligibilityRulesInfo&gt; GetMTEligibilityInfo(string GenPlanIDSys)
+        {
+            return GetMTEligibilityInfoByMTUnitCode(GenPlanIDSys, string.Empty);
+        }
+        [OperationContract]
+        [BRSMethod(Name = "GetMTEligibilityInfoByMTUnitCode", Desc = "Gets Eligibility info for W &amp; SE plan/location and by Money Type for ME and LE plans.")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        [BRSParameter(Name = "MTUnitCode", Desc = "StdUnitID + mtr.ExtraUnitID")]
+        [BRSReturnValue(Name = "MTEligibilityRulesInfo", Desc = "Returns eligibility rule data for Eligibility Maint screen.")]
+        public ArrayReturn&lt;MTEligibilityRulesInfo&gt; GetMTEligibilityInfoByMTUnitCode(string GenPlanIDSys, string MTUnitCode)
+        {
+            ArrayReturn&lt;MTEligibilityRulesInfo&gt; oReturn = new ArrayReturn&lt;MTEligibilityRulesInfo&gt;();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("Client..GetEligibilityRules");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.VarChar, 12).Value = GenPlanIDSys;
+                if (!string.IsNullOrEmpty(MTUnitCode))
+                    oComm.Parameters.Add("@MTUnitCode", SybaseDbType.Char, 10).Value = MTUnitCode;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Eligibility Rule Information was found for plan '{0}'.", GenPlanIDSys));
+                }
+                foreach (DataRow oRow in dtbData.Rows)
+                {
+                    MTEligibilityRulesInfo oEligibilityRules = new MTEligibilityRulesInfo();
+                    oEligibilityRules.EligibilityRuleNo = DBConvert.ToInt(oRow, "EligibilityRuleNo");
+                    oEligibilityRules.MTNumber = DBConvert.ToInt(oRow, "MTNumber");
+                    oEligibilityRules.MTLongName = DBConvert.ToString(oRow, "MTLongName");
+                    oEligibilityRules.StdUnitID = DBConvert.ToString(oRow, "StdUnitID");
+                    oEligibilityRules.ExtraUnitID = DBConvert.ToString(oRow, "ExtraUnitID");
+                    oEligibilityRules.ExcludeLocInd = DBConvert.ToBool(oRow, "ExcludeLocInd");
+                    oEligibilityRules.CalculateEligibilityInd = DBConvert.ToBool(oRow, "CalculateEligibilityInd");
+                    oEligibilityRules.AgeReqmt = DBConvert.ToString(oRow, "AgeReqmt");
+                    oEligibilityRules.MosOfSvcReqmt = DBConvert.ToString(oRow, "MosOfSvcReqmt");
+                    oEligibilityRules.HrsReqmt = DBConvert.ToString(oRow, "HrsReqmt");
+                    oEligibilityRules.HrsDeterminMethodNo = DBConvert.ToString(oRow, "HrsDeterminMethodNo");
+                    oEligibilityRules.OtherSvcReqmtInd = DBConvert.ToBool(oRow, "OtherSvcReqmtInd");
+                    oEligibilityRules.ReqmtWvDate = DBConvert.ToString(oRow, "ReqmtWvDate");
+                    if (oEligibilityRules.ReqmtWvDate == "1/1/1900 12:00:00 AM")
+                    {
+                        oEligibilityRules.ReqmtWvDate = string.Empty;
+                    }
+                    oEligibilityRules.WvAgeReqmt = DBConvert.ToInt(oRow, "WvAgeReqmt");
+                    oEligibilityRules.WvMosOfSvcReqmt = DBConvert.ToInt(oRow, "WvMosOfSvcReqmt");
+                    oEligibilityRules.ExcludeUnionInd = DBConvert.ToInt(oRow, "ExcludeUnionInd");
+                    oEligibilityRules.ExcludeNonResidentEmpInd = DBConvert.ToBool(oRow, "ExcludeNonResidentEmpInd");
+                    oEligibilityRules.ExcludeLeasedEmpInd = DBConvert.ToBool(oRow, "ExcludeLeasedEmpInd");
+                    oEligibilityRules.ExcludeOtherClassInd = DBConvert.ToBool(oRow, "ExcludeOtherClassInd");
+                    oEligibilityRules.EnrollCycle = DBConvert.ToString(oRow, "EnrollCycle");
+                    oEligibilityRules.OtherSvcTxt = DBConvert.ToString(oRow, "OtherSvcDesc");
+                    oEligibilityRules.SupportedRule = DBConvert.ToInt(oRow, "SupportedRule");
+                    oReturn.Results.Add(oEligibilityRules);
+                }
+            }
+            catch (SybaseException oSybEx)
+            {
+                oReturn.HandleExeption(oSybEx, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                try { if (oDA != null) oDA.Dispose(); }
+                catch { }
+                try { if (oComm != null) oComm.Dispose(); }
+                catch { }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p> </p><p>Some data is coming from:</p><div class="WordSection1"><p><a href="http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents</a></p><p> </p><p>And some from:</p><p><a href="http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents</a></p></div>

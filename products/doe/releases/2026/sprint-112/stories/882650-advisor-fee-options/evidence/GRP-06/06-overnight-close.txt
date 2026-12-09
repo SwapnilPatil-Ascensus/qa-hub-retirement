@@ -1,0 +1,8 @@
+﻿GRP-06 plan 553437 overnight close (2026-12-08 ~9:30 PM)
+- Advisor Opt2 0.50%: PASS (checkbox + rate); Firm EIN blank: FAIL
+- Sponsor Complete: PASS (signing_complete → all-set); ledger Complete / 13 docs; Welcome 9:26 PM
+- Ascensus multi-PDF completed-docs email: not yet at capture; DocuSign completed links show envelope correction
+
+IK-06 plan 553436
+- Advisor Opt1 $2500: PASS (checkbox + amount + Section A)
+- Sponsor: still blocked on synthetic phone ***-***-1356 SMS OTP

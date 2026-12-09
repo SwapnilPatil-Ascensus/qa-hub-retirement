@@ -1,0 +1,374 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Set+Email+Address | id 8290374 | title: Set Email Address | version 7 | modified 2015-05-11T11:52:27.027-04:00 by Franklin Zabala | created 2015-05-07T09:26:28.713-04:00 by Franklin Zabala -->
+<h1>Set Email Address</h1>
+<h2 id="SetEmailAddress-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=32537" class="external-link" rel="nofollow">32537</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd">Franklin Zabala</td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd">Profile Page</td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="SetEmailAddress-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td class="confluenceTd">Valid Plan</td><td class="confluenceTd">380224</td></tr><tr><td colspan="1" class="confluenceTd">Valid Participant</td><td colspan="1" class="confluenceTd">531-13-0241</td></tr></tbody></table></div><h2 id="SetEmailAddress-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p><strong>Tables and Stored Procedures:</strong></p><ul><li><strong>Web..UpdatePasswordWLogin</strong></li><li><strong>Web..UpdatePwdActivationDate</strong></li><li><strong>Web..InsEncryptWLogin</strong></li><li><strong>Web..GetwloginSecuQueAns</strong></li><li><strong>Web..UpdatePendingEmail</strong></li><li><strong>BISYS..MailBarrelIns</strong></li><li><strong>BISYS..AppNotify</strong></li></ul><p><strong style="line-height: 1.4285715;">Cold Fusion Source Files:</strong></p><ul><li><strong>\\ntdevweb\wwwroot\VirtPart\ChangeEmail.cfm</strong></li><li><strong>\\ntdevweb\wwwroot\VirtPart\Custom\custChangeEmail.cfm</strong></li><li><strong>\\ntdevweb\wwwroot\VirtPart\Queries\qryEmailProc.cfm</strong><ul><li>IF there is no Email Address on file:<ul><li>Generate Password</li><li><p>Email Password</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;cfoutput&gt;
+	&lt;cfif not IsDefined("Session.Password")&gt;
+		&lt;cflocation url="Logon.cfm" addtoken="no"&gt;
+	&lt;/cfif&gt;
+	&lt;cfif len(trim(Session.Password)) is 0&gt;
+		&lt;cfinclude template="PasswordGeneration.cfm"&gt;	
+	&lt;/cfif&gt;
+	&lt;!--- Add record to login table ---&gt;
+		&lt;cf_PINSecurity Password="#Session.Password#"&gt;
+				
+			&lt;CFSTOREDPROC DATASOURCE="#Session.Data#" PROCEDURE="Web..GetGenPlanID"&gt;
+				&lt;CFPROCPARAM TYPE="IN" DBVARNAME="@ssn" CFSQLTYPE="CF_SQL_CHAR" VALUE="#session.UserSSN#"&gt;
+				&lt;CFPROCRESULT NAME="GetGenPlanID"&gt;
+			&lt;/CFSTOREDPROC&gt;		
+			
+			&lt;CFSTOREDPROC DATASOURCE="#Session.Data#" PROCEDURE="Web..UpdatePasswordWLogin"&gt;
+				&lt;CFPROCPARAM TYPE="IN" DBVARNAME="@ssn" CFSQLTYPE="CF_SQL_CHAR" VALUE="#session.UserSSN#"&gt;
+			&lt;/CFSTOREDPROC&gt;		
+			&lt;CFSTOREDPROC DATASOURCE="#Session.Data#" PROCEDURE="Web..UpdatePwdActivationDate"&gt;
+				&lt;CFPROCPARAM TYPE="IN" DBVARNAME="@ssn" CFSQLTYPE="CF_SQL_CHAR" VALUE="#Session.UserSSN#"&gt;
+			&lt;/CFSTOREDPROC&gt;
+			&lt;CFSTOREDPROC DATASOURCE="#Session.Data#" PROCEDURE="Web..InsEncryptWLogin"&gt;
+				&lt;CFPROCPARAM TYPE="IN" DBVARNAME="@ssn" CFSQLTYPE="CF_SQL_CHAR" VALUE="#session.UserSSN#"&gt;
+				&lt;CFPROCPARAM TYPE="IN" DBVARNAME="@epwd" CFSQLTYPE="CF_SQL_VARCHAR" VALUE="#variables.EncryptedPassword#"&gt;
+				&lt;CFPROCPARAM TYPE="IN" DBVARNAME="@GenPlanIDSys" CFSQLTYPE="CF_SQL_CHAR" VALUE="#GetGenPlanID.GenPlanIDSys#"&gt;
+				&lt;CFPROCRESULT NAME="AddEncryptLogon"&gt;
+			&lt;/CFSTOREDPROC&gt;		
+		
+		&lt;cfset variables.user_ssn = Session.UserSSN&gt;
+		&lt;CFINCLUDE TEMPLATE="#Variables.gcStringQueriesDir#/qryGetPartPhone.cfm"&gt;
+		
+	
+		&lt;CFIF GetPartPhone.RecordCount GT 0&gt;
+              &lt;CFSET Variables.PartPhone = GetPartPhone.PartPhone&gt;
+              &lt;CFSET Variables.OpenTime = GetPartPhone.OpenTime&gt;
+			  &lt;CFSET Variables.CloseTime = GetPartPhone.CloseTime&gt;
+        &lt;CFELSE&gt;
+              &lt;CFSET Variables.PartPhone = "1-866-878-72480"&gt;
+              &lt;CFSET Variables.OpenTime = "8:30AM"&gt;
+			  &lt;CFSET Variables.CloseTime = "7:00PM"&gt;
+       	&lt;/CFIF&gt;
+	
+		
+&lt;cftry&gt;
+		&lt;CFMAIL TO="#Session.Email#" FROM="webinquiry@ascensus.com" SUBJECT="New Password"&gt;
+Your temporary password for the #Variables.gcStringClientName# website is: 
+#Session.Password#
+The temporary password is 12 characters long including all special characters above.  
+If you do not want to type these characters, you may copy and paste the password into the website.  
+Please do not copy any spaces before or after the characters.
+After you log on using the temporary password, please go to "Your Profile" and then "Change Password".  
+Follow the instructions on the screen to update your password.
+Please do not respond to this email. For questions about your account, you may call Participant Services 
+at #Variables.PartPhone#  from #TimeFormat(Variables.OpenTime, "hh:mm tt")# to #TimeFormat(Variables.CloseTime, "hh:mm tt")# Eastern Time, 
+Monday through Friday, excluding holidays.
+		&lt;/CFMAIL&gt;
+&lt;cfcatch type="any"&gt;
+	&lt;cfset Session.MsgHdr = "Error"&gt;
+	&lt;cfset Session.MsgText = "Sorry, there was an error trying to send an email to #Session.Email#."&gt;
+	&lt;cflocation url="../message.cfm" addtoken="No"&gt;
+&lt;/cfcatch&gt;
+&lt;/cftry&gt;
+&lt;/cfoutput&gt;		</pre>
+ </div>
+</div></li><li><p>Redirect to Message.cfm</p></li></ul></li><li>ELSE if email exist in file and participant wishes to update<ul><li><p>Get existing info by calling <strong><strong>Web..GetwloginSecuQueAns</strong></strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence" data-theme="Confluence">&lt;CFSTOREDPROC DATASOURCE=&quot;#Session.Data#&quot; PROCEDURE=&quot;Web..GetwloginSecuQueAns&quot;&gt;
+	&lt;CFPROCPARAM TYPE=&quot;IN&quot; DBVARNAME=&quot;@ssn&quot; CFSQLTYPE=&quot;CF_SQL_CHAR&quot; VALUE=&quot;#User_ssn#&quot;&gt;
+	&lt;CFPROCRESULT NAME=&quot;GetPassword&quot;&gt;
+&lt;/CFSTOREDPROC&gt;</pre>
+</div></div></li><li><p>Construct email notification</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;CFSET user_ssn = session.UserSSN&gt;
+			&lt;CFINCLUDE TEMPLATE="../#gcStringQueriesDir#/qryGetPassword.cfm"&gt;
+			&lt;cfif structKeyExists(GetPassword,"email") AND Len(Trim(GetPassword.email)) GT 0&gt;
+				&lt;!--- Display plan name in the Subject line of email. ---&gt;
+				&lt;cfstoredproc datasource="#session.data#" procedure="Web..GetGenPlanName"&gt;
+					&lt;cfprocparam cfsqltype="cf_sql_char" type="in" variable="GenPlanIDSys" value="#session.PlanID#"&gt;
+					&lt;cfprocresult name="GetGenPlanName"&gt;
+				&lt;/cfstoredproc&gt;
+				&lt;cfscript&gt;
+					variables.NotificationEmail = structNew();
+					variables.NotificationEmail.OriginApp = "StmtsEmail";
+					//variables.NotificationEmail.EmailFile = localVars.SendEmail.EmailFile = 'enotify_' &amp; arguments.DataPoint.IID &amp; '_' &amp; DateFormat(now(), "yyyymmdd") &amp; '_' &amp; TimeFormat(now(), "HHmmss") &amp; ".htm";
+					variables.NotificationEmail.SendTo = GetPassword.email;
+					variables.NotificationEmail.Subject = Trim(GetGenPlanName.GenPlanName) &amp; " Email Change Notification";
+					variables.NotificationEmail.Body = "You received this email because you updated your email address from #GetPassword.email# to #variables.EmailStruct.EmailAddress# on your retirement account website.
+A confirmation email with a verification link will be sent to your new email address.
+If this change is accurate, please follow the verification link you receive.  
+If you did not request this change please call our service center immediately";
+					if(StructKeyExists(session,"partphone") AND Len(Trim(session.partphone)) GT 0)
+						variables.NotificationEmail.Body = variables.NotificationEmail.Body &amp; " at #session.partphone#.";
+				&lt;/cfscript&gt;
+				&lt;cfmodule template="/SharedQueries/qryMailBarrel.cfm" 
+					referid="#variables.EmailStruct.IID#" 
+					outtype="E" 
+					sendto="#variables.NotificationEmail.SendTo#" 
+					subject="#variables.NotificationEmail.Subject#" 
+					message="#variables.NotificationEmail.Body#" 
+					originapp="#variables.NotificationEmail.OriginApp#" 
+					genplanidsys="#trim(session.PlanID)#"&gt;
+			&lt;/cfif&gt;</pre>
+ </div>
+</div><p> </p><ul><li><p>Display plan name in the subject line of email</p></li><li>Construct Message Body <ul><li><strong><em>&quot;You recieved this email because you updated your email address from #GetPassword.email# to #variables.EmailStruct.EmailAddress# on your retirement account website. A confirmation email with a verification link will be sent to your new email address. If t his change is accurate, please follow the verification link you receive. If you did not request this change please call our service center immediately&quot;</em></strong></li></ul></li></ul></li><li><p>Call <strong>Web..UpdatePendingEmail  </strong>Stored Proc </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; theme: Confluence" data-theme="Confluence">Create Proc dbo.UpdatePendingEmail
+(
+     @IID int,
+    @NewEMailAddr   varchar(50)
+
+)
+As
+Begin
+
+update Web..EmailAddressChange
+set  NewEMailAddr= @NewEMailAddr 
+where IID = @IID
+if @@rowcount = 0 
+    insert Web..EmailAddressChange (IID,NewEMailAddr)
+    select IID = @IID,
+            NewEMailAddr = @NewEMailAddr
+
+-- set EmailStatus to pending
+update Web..EStmtEmailStatus 
+    set EmailStatus    = 1
+WHERE IID = @IID
+if @@rowcount = 0
+    insert Web..EStmtEmailStatus  (IID,EmailStatus,EStmtDeliveryStatus,VerifyOnly)
+    select IID = @IID,
+           EmailStatus             =  1,
+           EStmtDeliveryStatus  = 2,
+           VerifyOnly = 0
+
+end</pre>
+</div></div></li><li>Send email notification by calling <strong>GUIDEmailer.cfc</strong> component</li></ul></li></ul></li><li><strong>\\ntdevweb\wwwroot\VirtPart\Queries\GUIDEmailer.cfc</strong><br/><ul><li><p>Called by <strong>qryEmailProc.cfm </strong>after constructing email notification</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;cfcomponent name="GUIDEMailer"&gt;
+	&lt;cffunction name="init" access="public" returntype="any" output="no" hint=""&gt;		
+		&lt;cfargument name="DataPoint" type="struct" required="yes" /&gt;	
+		&lt;cfscript&gt;
+	       	var localVars = StructNew();
+			
+			localVars.ComposeEmail = createEmailInfo(arguments.DataPoint); 
+			localVars.GetGUID = generateGUID(arguments.DataPoint, localVars.ComposeEmail);
+			localVars.CompleteEmailProcess = sendEmail(arguments.DataPoint, localVars.ComposeEmail, localVars.GetGUID);			    
+        &lt;/cfscript&gt;
+	&lt;/cffunction&gt;	
+	
+	&lt;cffunction name="createEmailInfo" access="public" returntype="struct" output="no" hint=""&gt;
+		&lt;cfargument name="DataPoint" type="struct" required="true" /&gt;
+		
+		&lt;cfset var localVars = StructNew()&gt;
+				
+		&lt;!--- Display plan name in the Subject line of email. ---&gt;
+		&lt;cfstoredproc datasource="#arguments.DataPoint.data#" procedure="Web..GetGenPlanName"&gt;
+			&lt;cfprocparam cfsqltype="cf_sql_char" type="in" variable="GenPlanIDSys" value="#arguments.DataPoint.PlanID#"&gt;
+			&lt;cfprocresult name="GetGenPlanName"&gt;
+		&lt;/cfstoredproc&gt;
+		
+		&lt;cfscript&gt;				
+			localVars.EmailInfo.EmailFile = "";	
+			localVars.EmailInfo.EmailKey = "EStmtVerify";
+			localVars.EmailInfo.EmailType = 3;
+			localVars.EmailInfo.EmailValidationGUID = CreateUUID();
+			localVars.EmailInfo.Msg = "";
+			localVars.EmailInfo.OriginApp = "StmtsEmail";
+			localVars.EmailInfo.subject = trim(GetGenPlanName.GenPlanName) &amp; " Email Address Verification";
+			localVars.EmailInfo.SendTo = trim(arguments.DataPoint.txtEmailAddr);			
+			if(arguments.DataPoint.HTTPS eq "on")
+				localVars.EmailInfo.SSL = "https://#arguments.DataPoint.HTTP_HOST#";
+			else
+				localVars.EmailInfo.SSL = "http://#arguments.DataPoint.HTTP_HOST#";
+			localVars.EmailInfo.ValidationLink = "#localVars.EmailInfo.SSL#/#arguments.DataPoint.basehref#/EmailValidator.cfm?VGUID=#localVars.EmailInfo.EmailValidationGUID#";
+	
+			return localVars.EmailInfo;			
+		&lt;/cfscript&gt;
+	&lt;/cffunction&gt;
+	
+	&lt;cffunction name="generateGUID" access="public" returntype="struct" output="no" hint=""&gt;
+			&lt;cfargument name="DataPoint" type="struct" required="true" /&gt;
+			&lt;cfargument name="EmailInfo" type="struct" required="true" /&gt;
+			
+			&lt;cfscript&gt;	
+				var localVars = StructNew();			 
+				localVars.PPTEmail = createObject("component", "SharedServices.BRS.PPT.Email");
+				
+				//write GUID to table
+				localVars.PPTEmail.CreateEmailGUID(datasource = arguments.DataPoint.Data, 
+										 IID = arguments.DataPoint.IID, 
+		                                 EmailValidationGUID = arguments.EmailInfo.EmailValidationGUID,
+		                                 EmailType = arguments.EmailInfo.EmailType);
+		        return localVars.PPTEmail;            
+			&lt;/cfscript&gt;							
+	&lt;/cffunction&gt;
+	
+	&lt;cffunction name="sendEmail" access="public" returntype="void" output="no" hint=""&gt;
+		&lt;cfargument name="DataPoint" type="struct" required="true" /&gt;
+		&lt;cfargument name="EmailInfo" type="struct" required="true" /&gt;
+		&lt;cfargument name="PPTEmail" type="struct" required="true" /&gt;
+				 
+			&lt;cfscript&gt;
+				var localVars = StructNew();                            
+				localVars.SendEmail.ConfigData = createObject("component", "SharedServices.BRS.DatabaseConfig").Init();
+				//initalize CFC
+				localVars.SendEmail.MsgBody = localVars.SendEmail.ConfigData.GetConfig(arguments.EmailInfo.EmailKey);
+				localVars.SendEmail.BodyText = replace(localVars.SendEmail.MsgBody, "*", "#arguments.EmailInfo.ValidationLink#");
+				localVars.SendEmail.EmailFile = 'e_' &amp; arguments.DataPoint.IID &amp; '_' &amp; DateFormat(now(), "yyyymmdd") &amp; '_' &amp; TimeFormat(now(), "HHmmss") &amp; ".htm";
+				//variables to get folder for mail barrel
+				localVars.SendEmail.ProcessName = "BRS.Engine.Ecom.Email";
+				localVars.SendEmail.ProcessSection = "thread";
+				localVars.SendEmail.ProcessKey = "EmailAttachmentFolder";
+				//read path from ProcessKey table for mailbarrel folder where file is to go
+				localVars.SendEmail.MailbarrelFolder = arguments.PPTEmail.GetProcessKey(datasource = arguments.DataPoint.Data, 
+				                                                              			ProcessName = localVars.SendEmail.ProcessName,
+				                                                              			ProcessSection = localVars.SendEmail.ProcessSection,
+				                                                              			ProcessKey = localVars.SendEmail.ProcessKey);
+				localVars.SendEmail.FileName = localVars.SendEmail.MailbarrelFolder.ProcessValue &amp; "\" &amp; localVars.SendEmail.EmailFile;
+			&lt;/cfscript&gt;
+		
+			&lt;cffile action="WRITE" file="#localVars.SendEmail.FileName#" output="#localVars.SendEmail.BodyText#"&gt;
+			
+			&lt;!--- 
+			Shared proc that will create MailBarrel record. 
+			Message must be blank in order for file created to be used for body of email. 
+			SendFrom will be plugged by MailBarrel processing from BISYS..AppNotify table, looked up by OriginApp. 
+			HoldUntilDate will be plugged by qryMailBarrel, CopyTo not used. 
+			 ---&gt;			
+			&lt;cfmodule template="/SharedQueries/qryMailBarrel.cfm" referid="#arguments.DataPoint.IID#" outtype="E" 
+			          sendto="#arguments.EmailInfo.SendTo#" subject="#arguments.EmailInfo.subject#" filename="#localVars.SendEmail.EmailFile#" 
+			          message="" originapp="#arguments.EmailInfo.OriginApp#" genplanidsys="#arguments.DataPoint.PlanID#"&gt;
+	&lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre>
+ </div>
+</div></li><li><p>Shared proc that will create MailBarrel record</p></li><li><p>Message must be blank in order for file created to be used for body of email</p></li><li><p>SendFrom will be plugged by MailBarrel processing from BISYS..AppNotify table, looked up by OriginApp</p></li><li><p>HoldUntilDate will be plugged by qryMailBarrel, CopyTo not used</p></li><li><p>Calls <strong>BISYS..MailBarellIns </strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">Create Proc dbo.MailBarrelIns ( 
+     @ReferID numeric(12,0) =Null ,
+     @OutType char(1) ,
+     @SentFrom varchar(255) ,
+     @SendToName varchar(50) =Null,
+     @SendTo varchar(255) ,
+     @Subject varchar(255) ,
+     @CopyTo varchar(255) =Null ,
+     @FileName varchar(50) =Null ,
+     @FaxCoverPage varchar(50) =Null ,
+     @Message varchar(2000) =null ,
+     @OriginApp varchar(25) ,
+     @GenPlanIDSys char(12) =Null ,
+     @BarrelID numeric(12,0) =null output,
+     @HoldUntilDate smalldatetime = null
+                   ) 
+As
+  Begin
+/**********************************************************
+*Procedure  Name: MailBarrelIns
+*Database: BISYS
+*Server: bps_dev
+*CAST SQL-Builder  R3.7
+*File Path:
+* C:\DotNetProjects\cSharpProjects\AOLWebRequest\DB Scripts\MailBarrelIns.sql
+*********************************************************/
+   /***************************************************************************************
+   WHAT:    -  BISYS..MailBarrelIns
+   WHY:     -  insert a row into BISYS..MailBarrel
+   PVCS:    -
+   USE:     -  
+   PARAMS:  -  
+   				
+   WHO:     -  Brian Dolan
+   WHEN:    -  06/02/2004
+   TABLES:  -  BISYS..MailBarrel
+   TO DO:   -  
+   TO FIX:  -
+   LOG:     -  09/15/2004  KRH    - prepare to move to test
+   ****************************************************************************************/
+   /*
+   ** $Modtime:   May 19 2011 12:48:02  $
+   **
+   ** $Log:   //BISYS/Archives/Database/archives/Sybase/BISYS/SP/MailBarrelIns.sql-arc  $
+-- 
+--    Rev 1.7   May 19 2011 12:49:00   crobbins
+-- Made the systemID existance check a bit more conservative to not do any automatic insert if the SystemID already exists in the table.
+-- 
+--    Rev 1.6   Feb 22 2011 14:07:14   crobbins
+-- Changed the param @SendToName to null so that if we only want to use it for email it is not required.
+-- 
+--    Rev 1.5   Feb 16 2011 15:58:42   crobbins
+-- When doing the insert into AppNotify I am including the SendTo parameter that is used for Fax.
+-- 
+--    Rev 1.4   Feb 16 2011 09:58:52   crobbins
+-- Added one additional null param and also added code to do an insert into the config table if they do not exist.
+-- 
+--    Rev 1.3   Oct 06 2010 13:45:46   apersson
+-- Code review change
+-- 
+--    Rev 1.1   Sep 15 2004 12:00:18   khill
+-- Move to test
+   */ 
+   Declare 
+     @baserror   int,
+     @myerror    int
+     
+   -- check HoldUntilDate for value
+   if @HoldUntilDate is null
+   begin
+   select @HoldUntilDate = getdate()
+   end
+   
+   --removing the requirement that you must set up the config before using the system.
+   --this will now do an automatic config if it does not exist
+   if not exists (Select (1) from BISYS..AppNotify Where SystemID = substring(@OriginApp, 1, 12))
+    begin
+        insert into BISYS..AppNotify (SystemID, SentFrom,SendToName,SendTo, PriorityCode)
+        Values (@OriginApp, @SentFrom,@SendToName,@SendTo, 3) --priority 1-3 1 = highest priority
+    end
+   
+   -- edit for required input
+   if UPPER(@OutType) &lt;&gt; 'E' AND  UPPER(@OutType) &lt;&gt; 'F'
+   begin
+      RaisError 99999 'Invalid OutType' 
+      Return @myerror
+   end
+   
+   begin   -- insert                
+      INSERT into BISYS..MailBarrel 
+         (ReferID     ,
+          OutType     ,
+          SentFrom    ,
+          SendToName  ,
+          SendTo      ,
+          Subject     ,
+          CopyTo      ,
+          FileName    ,
+          FaxCoverPage,
+          Message     ,
+          OriginApp   ,
+          GenPlanIDSys,
+          HoldUntilDate
+         )     
+      VALUES 
+         (@ReferID     ,
+          @OutType     ,
+          @SentFrom    ,
+          @SendToName  ,
+          @SendTo      ,
+          @Subject     ,
+          @CopyTo      ,
+          @FileName    ,
+          @FaxCoverPage,
+          @Message     ,
+          @OriginApp   ,
+          @GenPlanIDSys,
+          @HoldUntilDate
+         )
+   select @BarrelID = @@identity         
+   end
+   
+END</pre>
+ </div>
+</div></li></ul></li><li><strong>\\ntdevweb\wwwroot\VirtPart\Message.cfm</strong></li></ul><h2 id="SetEmailAddress-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="8290374"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p>

@@ -1,0 +1,791 @@
+Received: from DS0PR16MB6878.namprd16.prod.outlook.com (2603:10b6:8:314::13)
+ by LV0PR16MB581351.namprd16.prod.outlook.com with HTTPS; Wed, 11 Nov 2026
+ 23:50:16 +0000
+Received: from CH5P222CA0021.NAMP222.PROD.OUTLOOK.COM (2603:10b6:610:1ee::10)
+ by DS0PR16MB6878.namprd16.prod.outlook.com (2603:10b6:8:314::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.615.8; Wed, 11 Nov
+ 2026 23:50:14 +0000
+Received: from CH2PEPF0000014A.namprd02.prod.outlook.com
+ (2603:10b6:610:1ee:cafe::78) by CH5P222CA0021.outlook.office365.com
+ (2603:10b6:610:1ee::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.9 via Frontend Transport; Wed, 11
+ Nov 2026 23:50:14 +0000
+Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP is
+ 54.240.9.38) smtp.mailfrom=amazonses.com; dkim=fail (signature did not
+ verify) header.d=ascensus.com;dkim=fail (signature did not verify)
+ header.d=amazonses.com;dmarc=fail action=oreject header.from=ascensus.com;
+Received-SPF: Pass (protection.outlook.com: domain of amazonses.com designates
+ 54.240.9.38 as permitted sender) receiver=protection.outlook.com;
+ client-ip=54.240.9.38; helo=a9-38.smtp-out.amazonses.com; pr=C
+Received: from mail.ascensus.com (205.166.36.109) by
+ CH2PEPF0000014A.mail.protection.outlook.com (10.167.244.107) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.615.4 via Frontend Transport; Wed, 11 Nov 2026 23:50:13 +0000
+Received: from SWTPEXCH01.rsd.crumprsd.com (172.18.4.236) by
+ SWTPEXCH02.rsd.crumprsd.com (172.18.4.237) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.46; Wed, 11 Nov 2026 18:50:08 -0500
+Received: from mail.ascensus.com (172.18.7.248) by SWTPEXCH01.rsd.crumprsd.com
+ (172.18.4.236) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.46 via Frontend
+ Transport; Wed, 11 Nov 2026 18:50:08 -0500
+Received-SPF: Fail (domain amazonses.com does not designate 170.10.128.131 as a permitted sender),
+	client-ip=<170.10.128.131>; identity=<010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@amazonses.com>; helo=<us-smtp-inbound-delivery-1.mimecast.com>;
+Received: from us-smtp-inbound-delivery-1.mimecast.com ([170.10.128.131]) by mail.ascensus.com with Trustwave MailMarshal (v10,0,5,3470) (using TLS: TLSv1.3, TLS_AES_256_GCM_SHA384)
+	id <B6af4ff300003>; Wed, 11 Nov 2026 18:50:08 -0500
+ARC-Authentication-Results: i=1;
+	relay.mimecast.com;
+	dkim=pass header.d=ascensus.com header.s=tcdrgru7wcfz7s7iruaec556m62xdjru header.b=tCQmey8J;
+	dkim=pass header.d=amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=Ut5bK0G8;
+	spf=pass (relay.mimecast.com: domain of 010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@amazonses.com designates 54.240.9.38 as permitted sender) smtp.mailfrom=010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@amazonses.com;
+	dmarc=pass (policy=reject) header.from=ascensus.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=dkim.mimecast.com; s=201903; t=1794441008;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:dkim-signature;
+	bh=2taGodKtKnjLwqJGlDqP9+I704ev66GFkQDQOBTMcNU=;
+	b=faa9qmN+cnJFWmbm5shtRbKLx5ujFao7qIdrNYMHIdkNZTKQTeX8EaZUJvRy7I6yZMAKOC
+	WG/JqAdiOkoaf7TiwmX3e0iK81t2TUYVelSzg2ulkrFkOGpKXgS/raamVOxKjFSklXXbmr
+	DWuv339KNMDrVVe1w/sPy16GaqTS0LGV9EVRsLh0tqmLkNuLeGyLsW2RKCnyUQKMUO9VD6
+	wgWaPW+zEfltTe+7oiuflOWfb/9YtjdwTMVyXbOJQMgdm1WR2zeQzASaKkMyXlhNPpyFNe
+	13f5kvi8DE5MyOleuAP0DcwomZaYGun3TOJsOWc/ZOPu5t3Dv9urQ3LiJa1Q/A==
+ARC-Seal: i=1; a=rsa-sha256; d=dkim.mimecast.com; s=201903; cv=none;
+	t=1794441008;
+	b=kKSS4ebhZfOfdhYh5gRpEdnCAaiA125SsTxKE7S2KHOPrczQ8HAjykYlV3U9lT0WJERNe0
+	OT+0JWUVdXpU278/oIi53yXUp2OthjfueIEFRYnTOd/pSkatjMVGvP+EBaE7AYpWmmkjRj
+	+TkKA0DV1vjWuTVpl6TKIv6DRxm93LZJBgq5/fcuAelFpBAQ668YrnP1y2qVPQs+H3yDCT
+	mTILFmUL/aEYv4sLxIu/ibIWhlA8XJAgMLRyhpVQcAO1+dlbOvVJM6k1BpHzkFqY2oafIt
+	eOsua9OPtZYKA0dCH3WIioHyr5XJ9TlutS+wgvVjtWTzqL8ttndiBcGcohORqQ==
+Authentication-Results-Original: relay.mimecast.com;	dkim=pass
+ header.d=ascensus.com header.s=tcdrgru7wcfz7s7iruaec556m62xdjru
+ header.b=tCQmey8J;	dkim=pass header.d=amazonses.com
+ header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=Ut5bK0G8;	spf=pass
+ (relay.mimecast.com: domain of
+ 010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@amazonses.com
+ designates 54.240.9.38 as permitted sender)
+ smtp.mailfrom=010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@amazonses.com;
+	dmarc=pass (policy=reject) header.from=ascensus.com
+Received: from a9-38.smtp-out.amazonses.com (a9-38.smtp-out.amazonses.com
+ [54.240.9.38]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-31-YmB-B-y4NTy9xprYeuHmng-1; Wed, 11 Nov 2026 18:50:03 -0500
+X-MC-Unique: YmB-B-y4NTy9xprYeuHmng-1
+X-Mimecast-MFC-AGG-ID: YmB-B-y4NTy9xprYeuHmng_1794441003
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tcdrgru7wcfz7s7iruaec556m62xdjru; d=ascensus.com; t=1794441003;
+	h=From:To:Cc:Reply-To:Subject:Message-ID:Date:MIME-Version:Content-Type;
+	bh=7jPPze15UaQ+hBJAEJhq9FtVf4N0kEsFerf+LSmK65Q=;
+	b=tCQmey8J6XcC4qxfHp+roeJWv9ERW6ZDxgoAame9Gsmb862VpEWYobapwzdiY0Hv
+	5cCDQIXrVqUjNKfXmhRMhNbeOct+pf316xGrL1M3G4zZujp3AlF6NrvsLzQ89GQU8fB
+	lFPwmtNuZ1PMZNfV+DNcJWvMHQ5OlEOltLZs9N9QiQ+F7SGyqX1NimRiS22Ae1y5Kn0
+	cqH9EgGxX+uszC2vTME6a741MzbZ6eIQMuu2Tn1e5Suk3wsHXNBDfbO5ejpxCK7P5tg
+	LaXMzdSUfx4ji+y3Obzk5drF2yyl8FXciXfspkZraIqKKbvssmvLv4F7n4xVLWAd/PJ
+	Fkifl16uDg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1794441003;
+	h=From:To:Cc:Reply-To:Subject:Message-ID:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=7jPPze15UaQ+hBJAEJhq9FtVf4N0kEsFerf+LSmK65Q=;
+	b=Ut5bK0G8Uhge+Pbhph59cwqQEYF7rERU5tSsn809ZK0NwClSU8dL2T6ty2GA130s
+	5Wq9738vRYfC6N/jN6qZxznp2Kb3EuVr6iEEDAotXpjsnoETzu3PcojFwbOWSfdlw8H
+	wexudjoxNCxKDhTwhm2X6jpbnNcdexRhkPAquVic=
+X-Message-Wf: stateless-email-workflow
+X-Message-Wf-Node: message-1
+X-Message-Environment: retsupport-uat
+From: Ascensus <no-reply@ascensus.com>
+To: swapnil.patil@ascensus.com
+Cc: swapnil.patil@ascensus.com
+Reply-To: no-reply@ascensus.com
+Subject: [EXTERNAL] Welcome to your Individual(k) plan
+Message-ID: <010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@email.amazonses.com>
+Date: Wed, 11 Nov 2026 23:50:03 +0000
+Feedback-ID: ::1.us-east-1.EAkXF7FtDDm6Px+H6ijkISJVt0XZmZKZjy/MzPxZ30Y=:AmazonSES
+X-SES-Outgoing: 2026.11.11-54.240.9.38
+X-Mimecast-Spam-Score: 2
+X-Mimecast-MFC-PROC-ID: Z3mfLXtybRhxPpGhtPGfc2Bbcspm0nAgBK4GA-pY7fE_1794441003
+Content-Type: multipart/alternative;
+ boundary="--_NmP-a4ae810542d8323b-Part_1"
+X-SEG-SpamProfiler-Analysis: v=2.4 cv=b5YR4cGx c=1 sm=1 tr=0 ts=6af4ff31 a=AZ8g5u5My/Kx7IBpRdrVog==:117 a=Z1EMQc9UbXE8Gf1EWiudWw==:17 a=zJRp6_cAMcgA:10 a=Hgn-wnRn1-cA:10 a=JHS3qbywsYMA:10 a=YFHz6ByJM4cA:10 a=g8TUdU_LZmEA:10 a=IUO5K-95AAAA:8 a=pF35tmltAAAA:8 a=84ZWOwnsAAAA:8 a=H3YJs_kgmiBJZHI17xkA:9 a=QEXdDO2ut3YA:10 a=RVmHIydaz68A:10 a=nvbwugB-AAAA:8 a=SSmOFEACAAAA:8 a=MEvHlrQGfg2CbzuqpTMA:9 a=q54NUv5SAobaZmVf:21 a=gKO2Hq4RSVkA:10 a=frz4AuCg-hUA:10 a=_W_S_7VecoQA:10 a=lqcHg5cX4UMA:10 a=ANQf8G3hHZ1uNtSpEA8A:9 a=3ZKOabzyN94A:10 a=iFZVykjdPUsFj7S4tNZg:22 a=uDXMMbqNXFhfq9i5nQI5:22 a=8cms5FQm4lizv_uCkkBx:22 a=Gh2vhgDPGgk3CeB5P468:22 a=L7rXWbii4GJ2AxZrYkvm:22
+X-SEG-SpamProfiler-Score: 0
+Return-Path: 010001a1cd04c0e0-0cb641e3-d5ec-43ca-9550-9c03d5391f74-000000@amazonses.com
+X-OrganizationHeadersPreserved: SWTPEXCH02.rsd.crumprsd.com
+X-MS-Exchange-Organization-ExpirationStartTime: 11 Nov 2026 23:50:14.0084
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 1ff0c754-d7ea-474d-0774-08df404e87d0
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Organization-MessageDirectionality: Originating
+X-MS-Exchange-SkipListedInternetSender: ip=[54.240.9.38];domain=a9-38.smtp-out.amazonses.com
+X-MS-Exchange-ExternalOriginalInternetSender: ip=[54.240.9.38];domain=a9-38.smtp-out.amazonses.com
+X-MS-Exchange-Organization-AuthSource: SWTPEXCH01.rsd.crumprsd.com
+X-MS-Exchange-Organization-AuthAs: Internal
+X-MS-Exchange-Organization-AuthMechanism: 10
+X-CrossPremisesHeadersPromoted: CH2PEPF0000014A.namprd02.prod.outlook.com
+X-CrossPremisesHeadersFiltered: CH2PEPF0000014A.namprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF0000014A:EE_|DS0PR16MB6878:EE_|LV0PR16MB581351:EE_
+X-OriginatorOrg: ascensus.com
+X-MS-Office365-Filtering-Correlation-Id: 1ff0c754-d7ea-474d-0774-08df404e87d0
+X-MS-Exchange-Organization-SCL: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|31092699021|69100299015|366016|32142699015|82310400026|7049299003|3109299003|18002099003|16102099003|4113699003|10067099003|8096899003|4133799003|3023799007|13003099007|261021135927099003|56012099006|261026140227099003|261022105027099003|11063799006|261028144727099003|261021121427099003|261022113327099003|261009223027099003|261102123227099003|261026130827099003|5063699009|261022075727099003|261021130227099003|261021123027099003|261026121527099003|261021133027099003|261026135527099003|261022115727099003|260925021911599003|260925022911599003|260925021311599003|41050700001;
+X-Forefront-Antispam-Report: CIP:205.166.36.109;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:a9-38.smtp-out.amazonses.com;PTR:a9-38.smtp-out.amazonses.com;CAT:NONE;SFS:(13230040)(31092699021)(69100299015)(366016)(32142699015)(82310400026)(7049299003)(3109299003)(18002099003)(16102099003)(4113699003)(10067099003)(8096899003)(4133799003)(3023799007)(13003099007)(261021135927099003)(56012099006)(261026140227099003)(261022105027099003)(11063799006)(261028144727099003)(261021121427099003)(261022113327099003)(261009223027099003)(261102123227099003)(261026130827099003)(5063699009)(261022075727099003)(261021130227099003)(261021123027099003)(261026121527099003)(261021133027099003)(261026135527099003)(261022115727099003)(260925021911599003)(260925022911599003)(260925021311599003)(41050700001);DIR:INT;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Nov 2026 23:50:13.9063
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ff0c754-d7ea-474d-0774-08df404e87d0
+X-MS-Exchange-CrossTenant-Id: 1d3bed01-6d09-498e-ab05-f1e2fdb1b138
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1d3bed01-6d09-498e-ab05-f1e2fdb1b138;Ip=[205.166.36.109];Helo=[mail.ascensus.com]
+X-MS-Exchange-CrossTenant-AuthSource: SWTPEXCH01.rsd.crumprsd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR16MB6878
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:02.1032413
+X-MS-Exchange-Processed-By-BccFoldering: 15.21.0615.005
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(425001)(930201)(20251009284)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?UnBIKytvWFhYWHJod0dQOGVZSXllMnBqS0NxY0lTZzRrbEx0N2QxcDFFYVgy?=
+ =?utf-8?B?YXhUSE9CMVUybW9tK0EvSkFNMlRSQ0M5V0dUWUljQkxYQlpPbFdmMTEzMWdH?=
+ =?utf-8?B?eHZiTm01N3dSNEV6dFdFVFpWVUhhbjVRRlRsbWc5ZXpRMlBFOEZzZi9vMDBp?=
+ =?utf-8?B?VGhWSDFyQkZmMU5ZQUNMSm95QVFiYXlxbTVnV0traVdNMnZKcnVWMmRqWjNI?=
+ =?utf-8?B?Z3dBMTc0ZG9XSlB6djdrZ1NkTEJ2WjFzU1h2VlBJWStsVDBBUDgvYlAvMlRq?=
+ =?utf-8?B?Rjc3WUgyLyswL0c2ZERjNm8yWGsrcGl5YUNDOXVlYitmR205RUtPSUt1MEk1?=
+ =?utf-8?B?cTlkb3MrRXNUc01tOWt1TjdWL0pyREZmOC95ZDJ5VHVQb2NEU1N1dkthVVR6?=
+ =?utf-8?B?aWd2eHVIazdHMURGSmVGKzBQT1VSTENWSFhobXUvM3REc21YUTluclRUSERM?=
+ =?utf-8?B?M0xNODZpcEhPL1N6Yk1EZG9OV0JwdXFKQ01XcS80SElDNDJUSGZINnI0MW9q?=
+ =?utf-8?B?cGI1eWM0Z21LaU0yMVFQMzlnQTRnd0s5SXBOREhSdGo5NnBFTytDMXdIN0tm?=
+ =?utf-8?B?Z2g4dm1jeFBjd1orN3FmY0hQRy9NVCtjb0NBdVQxamdVK3BUM0MweG1jM2tN?=
+ =?utf-8?B?UmNJbjBudmE4L0F4SmU3V3VkdkJ5OXZhOVdxUEVadDc0S0ZVYnVhek1DU1lv?=
+ =?utf-8?B?c2thWlhYTVB2cFlLZ01ld1dDejVmc3RsVk96cUZJdGtNZVRadzJMd2JITWM2?=
+ =?utf-8?B?dzN3L0dRNVYyczBDNkxzMTgyM01uY1BMTUREUUxBMWpGMG45b3dsQXhqZjlB?=
+ =?utf-8?B?NkhhVkppUnpLY0pCaDBOZUIxejhzd1R5czhhemNiZzNQd0Q0NXliMFlXSm45?=
+ =?utf-8?B?V1dzNWQ3cmp5VjBzVEpVdEsyOStEOGI3TE9SMS9Zc3lXRWlvdk1WR2NMc3d5?=
+ =?utf-8?B?L0M1UXY4S0twamFjeGpRUjZnSVZrcDROWXVDSXpBUE1VeWZxVlcwR3ZBUnkw?=
+ =?utf-8?B?WEtzdUxTM2dmRFFZUCtobENleGRrL2hWSU9Cbitnc3V5aEppZW8vcEdrR3Bm?=
+ =?utf-8?B?UTM0Zm4ycHozV0YzUlI5V1lsMTdSbnZDMStIdC9XNDdFQU5QUUI3VnF2cDlY?=
+ =?utf-8?B?VUJxWGNWVmlUcWx4UUNvY2tkemwyeG05clprR1hhdFQreXd3Tjd2K0xSWEo5?=
+ =?utf-8?B?WGNqL0crcHJ6SE51Z0hMTTl0MkQrM1ZKdDkvRG0rdDVBK1prdkZydmUzR0h5?=
+ =?utf-8?B?aGwxazdTdXR5U05YeDc3OW11UEZYNFdLS2s4S2w1NzZFZTVyaG8vUGtkcmJT?=
+ =?utf-8?B?TGJXclFHdGNTV2g1bXdXcGtkL0ExY0lZQ05WTFpzNzU2UVdJWi9ubW9yd0Zs?=
+ =?utf-8?B?ajdHeElpeU1zZTl4NEtSSmRvOVgvN3U3TVp0aEFJck9lemFSbW5BM1dYdllh?=
+ =?utf-8?B?SmxlQ0xuK0cvUTVRUVZKUXE4OHlSNkpWckdzMTZYQVNlSE9iWnNaVGd3aEpv?=
+ =?utf-8?Q?VmweHg=3D?=
+MIME-Version: 1.0
+
+----_NmP-a4ae810542d8323b-Part_1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+WARNING: External Sender! Exercise caution with links, attachments and requ=
+ests for login information. When in doubt, report it by clicking the Report=
+ button at the top of this email.
+
+Ascensus logo
+[https://url.us.m.mimecastprotect.com/s/nUqOCVO97NcxkN701TGfrgtEhBhv?domain=
+=3Dexd.unqork.io]
+
+Ascensus peak green divider image
+[https://url.us.m.mimecastprotect.com/s/ivWcCW6RQ8F5XR2zvSxhk0toXmTj?domain=
+=3Dexd.unqork.io]
+
+Welcome to your Individual(k) plan
+QA Lake Bakery IK Plan: 536670
+Dear Swapnil Patil,
+Congratulations on your decision to save for retirement and welcome to Asce=
+nsus.
+
+
+
+Resources to Help You Successfully Manage Your Plan
+We have a dedicated Balance Forward Plan web page
+[https://url.us.m.mimecastprotect.com/s/HQFkCXDRrMTXDV1B3sDiLltWsWOF?domain=
+=3Dascensus.com] for your
+Individual(k) plan. It pulls information and resources within easy reach.
+
+
+ * Guidance on transactions and notifications to Ascensus.
+ * Answers to frequently asked questions
+ * Detailed filing information for Form 5500-EZ
+ * Access to commonly used forms:
+  =20
+  =20
+   * Designation of Beneficiary Form
+     [https://url.us.m.mimecastprotect.com/s/U0U2CYERyMCLpEQkPCVsJktxQXlt?d=
+omain=3Dexd.unqork.io]
+     =E2=80=94 This form designates the beneficiaries who will receive your
+     Individual(k) plan assets in the event of your death. Keep this form i=
+n a
+     safe place with your other important financial and legal documents. Yo=
+u do
+     not need to send a copy to Ascensus.
+   * Salary Deferral Election Form
+     [https://url.us.m.mimecastprotect.com/s/UuOkCZ6RzWF58rEPySxtV2tBlBiD?d=
+omain=3Dexd.unqork.io]
+     =E2=80=94 Use this form to record the amount of your elective deferral=
+s to your
+     Individual(k) plan before you are deemed to receive your compensation =
+from
+     your business. This form is for your records only. You do not need to =
+send
+     a copy to Ascensus.
+   * Contribution Form
+     [https://url.us.m.mimecastprotect.com/s/uVPTC1wDG9CMB21nKS1upGtVs2Kk?d=
+omain=3Dexd.unqork.io] =E2=80=94 Each
+     time you make a contribution to your plan, submit a copy of this form =
+to
+     Ascensus as well as your contribution dollars with deposit instruction=
+s to
+     Pershing. Please send only the Contribution Form to Ascensus, not the
+     contribution dollars. This form tells Ascensus the amount, date, and t=
+ype
+     of contributions made to your plan.
+
+Invoicing: You will receive an email with an invoice attached for the
+installation and first year's annual fee. The email will be sent from
+ascensus@billtrust.com [ascensus@billtrust.com] (be sure to add this email =
+to
+your allowlist). The link in the email will take you to the eInvoice Connec=
+t
+website (billing and payments portal) to register. NOTE: The account (custo=
+mer)
+number and enrollment token needed to register is found on the invoice.
+
+Individual(k) Annual Guide
+[https://url.us.m.mimecastprotect.com/s/EELYC2kE79IpZPvKAtXC38t58oar?domain=
+=3Dexd.unqork.io]
+=E2=80=94 This guide highlights important deadlines and events for your Ind=
+ividual(k)
+plan.
+
+Plan Sponsor Guide
+[https://url.us.m.mimecastprotect.com/s/YdUXC31Gy9Cp96w7VtEFZKtQq3Mm?domain=
+=3Dexd.unqork.io] =E2=80=94 This
+guide will help you with the day-to-day administration of your plan. It out=
+lines
+Ascensus' procedures and policies on contributions, distributions, and othe=
+r
+recordkeeping activities.
+
+IRS Opinion Letter
+[https://url.us.m.mimecastprotect.com/s/tSxdC4xJz9cB9MyYGC3HGpt4NTws?domain=
+=3Dexd.unqork.io]
+=E2=80=94 This letter gives assurance that the IRS approved the plan langua=
+ge, and that
+subsequent tax disqualification of the plan will not be applied if the plan
+operates lawfully. Place a copy with your plan documents.
+
+Basic Plan Document
+[https://url.us.m.mimecastprotect.com/s/8u2mC5ygRWhZp5ogOc9Iq7tkV5vx?domain=
+=3Dexd.unqork.io]
+=E2=80=94 This is a comprehensive document that sets forth the rights of th=
+e plan's
+participants and beneficiaries and guides the plan sponsor and plan
+administrator in making decisions and executing their responsibilities.
+
+
+
+
+
+When contacting Ascensus about your Individual(k) plan, please have your 6-=
+digit
+client number available: 536670.
+
+Scan the QR code to access the Balance Forward web page.
+Scan for balance forward information
+[https://url.us.m.mimecastprotect.com/s/kGWhC68jB0cr0jEVxsvS7Qt5w8n6?domain=
+=3Dexd.unqork.io]
+
+
+
+As your retirement plan partner, we=E2=80=99re here to support you. Please =
+contact us
+with any questions or for assistance.
+Phone 877-221-0238
+Fax 218-855-6010
+Email individual_k@ascensus.com [individual_k@ascensus.com]
+
+Ascensus pinnacle logomark in gray
+[https://url.us.m.mimecastprotect.com/s/WPH9C73kpATAV4vE9UPT3mtoc7RE?domain=
+=3Dexd.unqork.io]
+
+Everyone deserves to feel financially secure.
+
+We help more savers save more through partnerships with leading financial
+institutions and state governments
+
+https://url.us.m.mimecastprotect.com/s/88q8C82lM9T6PDlOxhyUg6ty5s01?domain=
+=3Dascensus.com [https://url.us.m.mimecastprotect.com/s/IHwKC9rmD2ckNLvRPSx=
+cNYtq21b3?domain=3Dascensus.com]
+
+Ascensus=C2=AE and the Ascensus logo are registered trademarks of Ascensus,=
+ LLC.
+Copyright =C2=A92025 Ascensus, LLC. All Rights Reserved.
+
+
+----_NmP-a4ae810542d8323b-Part_1
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:offi=
+ce"><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><t=
+itle></title><!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" conten=
+t=3D"IE=3Dedge"><!--<![endif]--><meta name=3D"viewport" content=3D"width=3D=
+device-width,initial-scale=3D1"><style type=3D"text/css">#outlook a { paddi=
+ng:0; }
+          body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-=
+size-adjust:100%; }
+          table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-tab=
+le-rspace:0pt; }
+          img { border:0;height:auto;line-height:100%; outline:none;text-de=
+coration:none;-ms-interpolation-mode:bicubic; }
+          p { display:block;margin:13px 0; }
+          body, p, div {
+          word-break: keep-all;
+          -moz-hyphens: none;
+          -ms-hyphens: none;
+          -webkit-hyphens: none;
+          hyphens: none;
+          text-align: left;
+          mso-hyphenate: none;
+          }                =20
+          </style><!--[if mso]>
+        <noscript>
+        <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+        </xml>
+        </noscript>
+        <![endif]--><!--[if lte mso 11]>
+        <style type=3D"text/css">
+          .mj-outlook-group-fix { width:100% !important; }
+        </style>
+        <![endif]--><!--[if !mso]><!--><link href=3D"https://cdn2.ascensus.=
+com/ascensus/media/1iyfdljn/fonts.css" rel=3D"stylesheet" type=3D"text/css"=
+><style type=3D"text/css">@import url(https://cdn2.ascensus.com/ascensus/me=
+dia/1iyfdljn/fonts.css);</style><!--<![endif]--><style type=3D"text/css">@m=
+edia only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-80 { width:80% !important; max-width: 80%; }
+.mj-column-per-45 { width:45% !important; max-width: 45%; }
+      }</style><style media=3D"screen and (min-width:480px)">.moz-text-html=
+ .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-80 { width:80% !important; max-width: 80%; }
+.moz-text-html .mj-column-per-45 { width:45% !important; max-width: 45%; }<=
+/style><style type=3D"text/css">@media only screen and (max-width:480px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style><style type=3D"text/css">ul { padding-inline-start: 20px; } a:=
+link, a:visited { color: #2D65B4;
+      text-decoration: underline; } a:hover, a:active { color: #224D89; }</=
+style></head><body style=3D"word-spacing:normal;background-color:#ffffff;">=
+<div class=3D"mc-ip-hide" style=3D"display:block !important; height:auto !i=
+mportant; background:#FFFFFF !important; opacity: 1 !important; visibility:=
+visible !important; color: #000000 !important; font-size: 12px !important; =
+font-family:Helvetica, Arial, sans-serif !important; text-align: left !impo=
+rtant"><strong style=3D"display:block !important; height:auto !important; b=
+ackground:#FFFFFF !important; opacity: 1 !important; visibility:visible !im=
+portant; color: #000000 !important; font-size: 12px !important; font-family=
+:Helvetica, Arial, sans-serif !important; text-align: left !important"><p c=
+lass=3D"MsoNormal" style=3D"line-height:12.0pt;background:#FFEB9C"><b><span=
+ style=3D"font-size:10.5pt;color:#9C6500"><strong>WARNING:</strong></span><=
+/b><span style=3D"font-size:10.5pt;color:black"> External Sender! Exercise =
+caution with links, attachments and requests for login information.  When i=
+n doubt, report it by clicking the Report button at the top of this email.<=
+/span></p></strong><br><hr></div><div style=3D"background-color:#ffffff;"><=
+!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" ><tr><td sty=
+le=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif=
+]--><div style=3D"margin:0px auto;max-width:600px;"><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" sty=
+le=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padd=
+ing:20px 0;text-align:center;"><!--[if mso | IE]><table role=3D"presentatio=
+n" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" styl=
+e=3D"vertical-align:top;width:600px;" ><![endif]--><div class=3D"mj-column-=
+per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;direct=
+ion:ltr;display:inline-block;vertical-align:top;width:100%;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"v=
+ertical-align:top;" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"f=
+ont-size:0px;padding:0;word-break:break-word;"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:=
+collapse;border-spacing:0px;"><tbody><tr><td style=3D"width:200px;"><img al=
+t=3D"Ascensus logo" height=3D"auto" src=3D"https://exd.unqork.io/retsupport=
+/styles/ascensus/assets/images/logo-ascensus.png" style=3D"border:0;display=
+:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:1=
+3px;" width=3D"200"></td></tr></tbody></table></td></tr><tr><td align=3D"le=
+ft" style=3D"font-size:0px;padding:20px 0 0 0;word-break:break-word;"><tabl=
+e border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" st=
+yle=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td style=
+=3D"width:600px;"><img alt=3D"Ascensus peak green divider image" height=3D"=
+auto" src=3D"https://exd.unqork.io/retsupport/styles/ascensus/assets/images=
+/peak-green-angle.jpg" style=3D"border:0;display:block;outline:none;text-de=
+coration:none;height:auto;width:100%;font-size:13px;" width=3D"600"></td></=
+tr></tbody></table></td></tr></tbody></table></div><!--[if mso | IE]></td><=
+/tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso | IE]><=
+/td></tr></table><table align=3D"center" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" ><tr><td sty=
+le=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif=
+]--><div style=3D"margin:0px auto;max-width:600px;"><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" sty=
+le=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padd=
+ing:0;text-align:center;"><!--[if mso | IE]><table role=3D"presentation" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"=
+vertical-align:top;width:600px;" ><![endif]--><div class=3D"mj-column-per-1=
+00 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;direction:l=
+tr;display:inline-block;vertical-align:top;width:100%;"><table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"vertica=
+l-align:top;" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"font-si=
+ze:0px;padding:0px 0 30px 0;word-break:break-word;"><div style=3D"font-fami=
+ly:'aktiv-grotesk', Helvetica, Arial, sans-serif;font-size:24px;font-weight=
+:700;line-height:28px;text-align:left;color:#1a1a1a;">Welcome to your Indiv=
+idual(k) plan</div></td></tr><tr><td align=3D"left" style=3D"font-size:0px;=
+padding:0px 25px 30px 0;word-break:break-word;"><div style=3D"font-family:'=
+aktiv-grotesk', Helvetica, Arial, sans-serif;font-size:15px;line-height:20p=
+x;text-align:left;color:#1a1a1a;">QA Lake Bakery IK Plan: 536670</div></td>=
+</tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0px 25px 20px 0;=
+word-break:break-word;"><div style=3D"font-family:'aktiv-grotesk', Helvetic=
+a, Arial, sans-serif;font-size:15px;line-height:20px;text-align:left;color:=
+#1a1a1a;">Dear Swapnil Patil,</div></td></tr><tr><td align=3D"left" style=
+=3D"font-size:0px;padding:0px 25px 0 0;word-break:break-word;"><div style=
+=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif;font-size:15p=
+x;line-height:20px;text-align:left;color:#1a1a1a;">Congratulations on your =
+decision to save for retirement and welcome to Ascensus.</div></td></tr></t=
+body></table></div><!--[if mso | IE]></td></tr></table><![endif]--></td></t=
+r></tbody></table></div><!--[if mso | IE]></td></tr></table><table align=3D=
+"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" style=
+=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size=
+:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px au=
+to;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><=
+td style=3D"direction:ltr;font-size:0px;padding:20px 0;text-align:center;">=
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:6=
+00px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"100=
+%"><tbody><tr><td align=3D"center" style=3D"font-size:0px;padding:10px 0 0;=
+word-break:break-word;"><p style=3D"border-top:solid 3px #1a1a1a;font-size:=
+1px;margin:0px auto;width:100%;"></p><!--[if mso | IE]><table align=3D"cent=
+er" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:so=
+lid 3px #1a1a1a;font-size:1px;margin:0px auto;width:600px;" role=3D"present=
+ation" width=3D"600px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso |=
+ IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if =
+mso | IE]></td></tr></table><table align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly=
+;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-si=
+ze:0px;padding:0;text-align:center;"><!--[if mso | IE]><table role=3D"prese=
+ntation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"=
+" style=3D"vertical-align:top;width:600px;" ><![endif]--><div class=3D"mj-c=
+olumn-per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;=
+direction:ltr;display:inline-block;vertical-align:top;width:100%;"><table b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"vertical-align:top;" width=3D"100%"><tbody><tr><td align=3D"left" style=
+=3D"font-size:0px;padding:0 0 20px 0;word-break:break-word;">
+
+<div style=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif;fon=
+t-size:20px;font-weight:400;line-height:28px;text-align:left;color:#1a1a1a;=
+">Resources to Help You Successfully Manage Your Plan</div></td></tr><tr><t=
+d align=3D"left" style=3D"font-size:0px;padding:0px 25px 0 0;word-break:bre=
+ak-word;">
+
+
+<div style=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif;fon=
+t-size:15px;line-height:20px;text-align:left;color:#1a1a1a;">We have a dedi=
+cated <a href=3D"https://url.us.m.mimecastprotect.com/s/HQFkCXDRrMTXDV1B3sD=
+iLltWsWOF?domain=3Dascensus.com/" style=3D"color: #2D65B4; text-decoration:=
+ underline" target=3D"_blank">Balance Forward Plan web page</a> for your In=
+dividual(k) plan. It pulls information and resources within easy reach. <br=
+><br></div></td></tr>
+<tr>
+  <td align=3D"left" style=3D"font-size:0px;padding:0 25px 0 0;word-break:b=
+reak-word;">
+    <div style=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif=
+;font-size:15px;line-height:20px;text-align:left;color:#1a1a1a;">
+      <ul>
+	<li style=3D"padding-bottom: 10px">Guidance on transactions and notificati=
+ons to Ascensus.</li>
+        <li style=3D"padding-bottom: 10px">Answers to frequently asked ques=
+tions</li>
+        <li style=3D"padding-bottom: 10px">Detailed filing information for =
+Form 5500-EZ</li>
+        <li style=3D"padding-bottom: 10px">
+          Access to commonly used forms:<br><br>
+          <ul>
+            <li style=3D"padding-bottom: 10px">
+              <a href=3D"https://url.us.m.mimecastprotect.com/s/U0U2CYERyMC=
+LpEQkPCVsJktxQXlt?domain=3Dexd.unqork.io" style=3D"color: #2D65B4; text-dec=
+oration: underline" target=3D"_blank"><strong>Designation of Beneficiary Fo=
+rm</strong></a>
+              =E2=80=94 This form designates the beneficiaries who will rec=
+eive your Individual(k) plan assets in the event of your death. Keep this f=
+orm in a safe place with your other important financial and legal documents=
+. You do not need to send a copy to Ascensus.
+            </li>
+            <li style=3D"padding-bottom: 10px">
+              <a href=3D"https://url.us.m.mimecastprotect.com/s/UuOkCZ6RzWF=
+58rEPySxtV2tBlBiD?domain=3Dexd.unqork.io" style=3D"color: #2D65B4; text-dec=
+oration: underline" target=3D"_blank"><strong>Salary Deferral Election Form=
+</strong></a>
+              =E2=80=94 Use this form to record the amount of your elective=
+ deferrals to your Individual(k) plan before you are deemed to receive your=
+ compensation from your business. This form is for your records only. You d=
+o not need to send a copy to Ascensus.
+            </li>
+            <li>
+              <a href=3D"https://url.us.m.mimecastprotect.com/s/uVPTC1wDG9C=
+MB21nKS1upGtVs2Kk?domain=3Dexd.unqork.io" style=3D"color: #2D65B4; text-dec=
+oration: underline" target=3D"_blank"><strong>Contribution Form</strong></a=
+>
+              =E2=80=94 Each time you make a contribution to your plan, sub=
+mit a copy of this form to Ascensus as well as your contribution dollars wi=
+th deposit instructions to Pershing. Please send only the Contribution Form=
+ to Ascensus, not the contribution dollars. This form tells Ascensus the am=
+ount, date, and type of contributions made to your plan.
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </td>
+</tr>
+
+
+
+
+<tr><td align=3D"left" style=3D"font-size:0px;padding:0px 25px 0 0;word-bre=
+ak:break-word;"><div style=3D"font-family:'aktiv-grotesk', Helvetica, Arial=
+, sans-serif;font-size:15px;line-height:20px;text-align:left;color:#1a1a1a;=
+"><p><strong>Invoicing:</strong> You will receive an email with an invoice =
+attached for the installation and first year's annual fee. The email will b=
+e sent from <a href=3D"mailto:ascensus@billtrust.com" style=3D"color: #2D65=
+B4; text-decoration: underline">ascensus@billtrust.com</a> (be sure to add =
+this email to your allowlist). The link in the email will take you to the e=
+Invoice Connect website (billing and payments portal) to register. NOTE: Th=
+e account (customer) number and enrollment token needed to register is foun=
+d on the invoice.</p><p><a href=3D"https://url.us.m.mimecastprotect.com/s/E=
+ELYC2kE79IpZPvKAtXC38t58oar?domain=3Dexd.unqork.io" style=3D"color: #2D65B4=
+; text-decoration: underline" target=3D"_blank"><strong>Individual(k) Annua=
+l Guide</strong></a> =E2=80=94 This guide highlights important deadlines an=
+d events for your Individual(k) plan.</p><p><a href=3D"https://url.us.m.mim=
+ecastprotect.com/s/YdUXC31Gy9Cp96w7VtEFZKtQq3Mm?domain=3Dexd.unqork.io" sty=
+le=3D"color: #2D65B4; text-decoration: underline" target=3D"_blank"><strong=
+>Plan Sponsor Guide</strong></a> =E2=80=94 This guide will help you with th=
+e day-to-day administration of your plan. It outlines Ascensus' procedures =
+and policies on contributions, distributions, and other recordkeeping activ=
+ities.</p><p><a href=3D"https://url.us.m.mimecastprotect.com/s/tSxdC4xJz9cB=
+9MyYGC3HGpt4NTws?domain=3Dexd.unqork.io" style=3D"color: #2D65B4; text-deco=
+ration: underline" target=3D"_blank"><strong>IRS Opinion Letter</strong></a=
+> =E2=80=94 This letter gives assurance that the IRS approved the plan lang=
+uage, and that subsequent tax disqualification of the plan will not be appl=
+ied if the plan operates lawfully. Place a copy with your plan documents.</=
+p><p>
+
+<a href=3D"https://url.us.m.mimecastprotect.com/s/8u2mC5ygRWhZp5ogOc9Iq7tkV=
+5vx?domain=3Dexd.unqork.io" style=3D"color: #2D65B4; text-decoration: under=
+line" target=3D"_blank"><strong>Basic Plan Document</strong></a> =E2=80=94 =
+This is a comprehensive document that sets forth the rights of the plan's p=
+articipants and beneficiaries and guides the plan sponsor and plan administ=
+rator in making decisions and executing their responsibilities.</p><p>
+
+
+
+
+
+
+</div></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><=
+![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></ta=
+ble><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" class=3D"" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:20px 0;te=
+xt-align:center;"><!--[if mso | IE]><table role=3D"presentation" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical=
+-align:top;width:600px;" ><![endif]--><div class=3D"mj-column-per-100 mj-ou=
+tlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;displ=
+ay:inline-block;vertical-align:top;width:100%;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"vertical-align:=
+top;" width=3D"100%"><tbody><tr><td align=3D"center" style=3D"font-size:0px=
+;padding:0;word-break:break-word;"><p style=3D"border-top:solid 3px #1a1a1a=
+;font-size:1px;margin:0px auto;width:100%;"></p><!--[if mso | IE]><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"bo=
+rder-top:solid 3px #1a1a1a;font-size:1px;margin:0px auto;width:600px;" role=
+=3D"presentation" width=3D"600px" ><tr><td style=3D"height:0;line-height:0;=
+"> &nbsp;
+</td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso |=
+ IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if =
+mso | IE]></td></tr></table><table align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" >=
+<tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly=
+;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-si=
+ze:0px;padding:0;text-align:center;"><!--[if mso | IE]><table role=3D"prese=
+ntation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"=
+" style=3D"vertical-align:top;width:600px;" ><![endif]--><div class=3D"mj-c=
+olumn-per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;=
+direction:ltr;display:inline-block;vertical-align:top;width:100%;"><table b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"vertical-align:top;" width=3D"100%"><tbody><tr><td align=3D"left" style=
+=3D"font-size:0px;padding:10px 25px 30px 0;word-break:break-word;"><div sty=
+le=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif;font-size:1=
+5px;line-height:20px;text-align:left;color:#1a1a1a;">When contacting Ascens=
+us about your Individual(k) plan, please have your 6-digit client number av=
+ailable: <strong>536670.</strong><br><br>
+
+Scan the QR code to access the Balance Forward web page.
+
+
+</div></td></tr>
+<tr>
+  <td align=3D"left" style=3D"font-size:0px;padding:24px 25px 0;word-break:=
+break-word;">
+    <img src=3D"https://exd.unqork.io/retsupport/styles/ascensus/assets/ima=
+ges/BalFwdQR.png" alt=3D"Scan for balance forward information" width=3D"140=
+" height=3D"140" style=3D"display:block;width:140px;height:140px;max-width:=
+100%;border:0;outline:none;text-decoration:none;margin:0 auto;">
+  </td>
+<br><br>
+</tr>
+
+
+</tbody></table></div>
+
+
+
+
+
+
+
+
+<!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table><=
+/div><!--[if mso | IE]></td></tr></table><![endif]--><!-- Light Block --><!=
+--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" bgcolor=3D"#f=
+2f2f2" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule=
+:exactly;"><![endif]--><div style=3D"background:#f2f2f2;background-color:#f=
+2f2f2;margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"backgr=
+ound:#f2f2f2;background-color:#f2f2f2;width:100%;"><tbody><tr><td style=3D"=
+direction:ltr;font-size:0px;padding:20px 25px 10px 30px;text-align:left;"><=
+!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:43=
+6px;" ><![endif]--><div class=3D"mj-column-per-80 mj-outlook-group-fix" sty=
+le=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vert=
+ical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"100%"=
+><tbody><tr><td align=3D"left" style=3D"font-size:0px;padding:0 0 20px 0;wo=
+rd-break:break-word;"><div style=3D"font-family:'aktiv-grotesk', Helvetica,=
+ Arial, sans-serif;font-size:14px;font-weight:700;line-height:18px;text-ali=
+gn:left;color:#1a1a1a;">As your retirement plan partner, we=E2=80=99re here=
+ to support you. Please contact us with any questions or for assistance.</d=
+iv></td></tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0;word-b=
+reak:break-word;"><div style=3D"font-family:'aktiv-grotesk', Helvetica, Ari=
+al, sans-serif;font-size:14px;line-height:18px;text-align:left;color:#1a1a1=
+a;">Phone 877-221-0238</div></td></tr><tr><td align=3D"left" style=3D"font-=
+size:0px;padding:0;word-break:break-word;"><div style=3D"font-family:'aktiv=
+-grotesk', Helvetica, Arial, sans-serif;font-size:14px;line-height:18px;tex=
+t-align:left;color:#1a1a1a;">Fax 218-855-6010</div></td></tr><tr><td align=
+=3D"left" style=3D"font-size:0px;padding:0 0 20px 0;word-break:break-word;"=
+><div style=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif;fo=
+nt-size:14px;line-height:18px;text-align:left;color:#1a1a1a;">Email <a styl=
+e=3D"color: #1a1a1a; text-decoration: underline" href=3D"mailto:individual_=
+k@ascensus.com">individual_k@ascensus.com</a></div></td></tr></tbody></tabl=
+e></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody><=
+/table></div><!--[if mso | IE]></td></tr></table><![endif]--><!-- Dark Foot=
+er --><!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" class=3D"" style=3D"width:600px;" width=3D"600" bgcol=
+or=3D"#1a1a1a" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-hei=
+ght-rule:exactly;"><![endif]--><div style=3D"background:#1a1a1a;background-=
+color:#1a1a1a;margin:0px auto;max-width:600px;"><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#1a1a1a;background-color:#1a1a1a;width:100%;"><tbody><tr><td=
+ style=3D"direction:ltr;font-size:0px;padding:20px 25px 0 30px;text-align:l=
+eft;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;w=
+idth:245.25px;" ><![endif]--><div class=3D"mj-column-per-45 mj-outlook-grou=
+p-fix" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-=
+block;vertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" widt=
+h=3D"100%"><tbody><tr><td align=3D"left" style=3D"font-size:0px;padding:0 0=
+ 15px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;border=
+-spacing:0px;"><tbody><tr><td style=3D"width:25px;"><img alt=3D"Ascensus pi=
+nnacle logomark in gray" height=3D"auto" src=3D"https://exd.unqork.io/retsu=
+pport/styles/ascensus/assets/images/pinnacle-gray.png" style=3D"border:0;di=
+splay:block;outline:none;text-decoration:none;height:auto;width:100%;font-s=
+ize:13px;" width=3D"25"></td></tr></tbody></table></td></tr><tr><td align=
+=3D"left" style=3D"font-size:0px;padding:0;word-break:break-word;"><div sty=
+le=3D"font-family:'aktiv-grotesk', Helvetica, Arial, sans-serif;font-size:2=
+0px;line-height:24px;text-align:left;color:#ffffff;">Everyone deserves to f=
+eel financially secure.</div></td></tr><tr><td align=3D"left" style=3D"font=
+-size:0px;padding:10px 0 0 0;word-break:break-word;"><div style=3D"font-fam=
+ily:'aktiv-grotesk', Helvetica, Arial, sans-serif;font-size:14px;line-heigh=
+t:20px;text-align:left;color:#ffffff;"><p>We help more savers save more thr=
+ough partnerships with leading financial institutions and state governments=
+</p></div></td></tr><tr><td align=3D"left" style=3D"font-size:0px;padding:0=
+;word-break:break-word;"><div style=3D"font-family:'aktiv-grotesk', Helveti=
+ca, Arial, sans-serif;font-size:14px;line-height:14px;text-align:left;color=
+:#ffffff;"><a style=3D"color: #ffffff; text-decoration: underline" href=3D"=
+https://url.us.m.mimecastprotect.com/s/IHwKC9rmD2ckNLvRPSxcNYtq21b3?domain=
+=3Dascensus.com/" target=3D"_blank">www.ascensus.com</a></div></td></tr></t=
+body></table></div><!--[if mso | IE]></td></tr></table><![endif]--></td></t=
+r></tbody></table></div><!--[if mso | IE]></td></tr></table><table align=3D=
+"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" style=
+=3D"width:600px;" width=3D"600" bgcolor=3D"#1a1a1a" ><tr><td style=3D"line-=
+height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div st=
+yle=3D"background:#1a1a1a;background-color:#1a1a1a;margin:0px auto;max-widt=
+h:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"background:#1a1a1a;background-color:=
+#1a1a1a;width:100%;"><tbody><tr><td style=3D"border-bottom:1px solid #fffff=
+f;direction:ltr;font-size:0px;padding:0 25px 20px 0;text-align:left;"><!--[=
+if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:575px;=
+" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"100%"><=
+tbody><tr><td align=3D"left" style=3D"font-size:0px;padding:20px 0 0 30px;w=
+ord-break:break-word;"><div style=3D"font-family:'aktiv-grotesk', Helvetica=
+, Arial, sans-serif;font-size:12px;line-height:18px;text-align:left;color:#=
+ffffff;">Ascensus=C2=AE and the Ascensus logo are registered trademarks of =
+Ascensus, LLC.</div></td></tr><tr><td align=3D"left" style=3D"font-size:0px=
+;padding:0 0 0 30px;word-break:break-word;"><div style=3D"font-family:'akti=
+v-grotesk', Helvetica, Arial, sans-serif;font-size:12px;line-height:18px;te=
+xt-align:left;color:#ffffff;">Copyright =C2=A92025 Ascensus, LLC. All Right=
+s Reserved.
+
+
+
+
+</div></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><=
+![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></ta=
+ble><![endif]--><!-- Spacer --><!--[if mso | IE]><table align=3D"center" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" style=3D"width:60=
+0px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-lin=
+e-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width=
+:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"=
+direction:ltr;font-size:0px;padding:20px 0 0 0;text-align:center;"><!--[if =
+mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:600px;" >=
+<![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"=
+font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-a=
+lign:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"100%"><tbod=
+y></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--></t=
+d></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]-=
+-></div></body></html>
+
+----_NmP-a4ae810542d8323b-Part_1--

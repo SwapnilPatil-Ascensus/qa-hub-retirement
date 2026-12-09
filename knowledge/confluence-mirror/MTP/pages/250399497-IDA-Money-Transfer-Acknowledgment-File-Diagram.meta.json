@@ -1,0 +1,19 @@
+{
+    "id":  "250399497",
+    "title":  "IDA Money Transfer Acknowledgment File Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/IDA+Money+Transfer+Acknowledgment+File+Diagram",
+    "version":  6,
+    "modified":  "2024-04-02T08:59:39.757-04:00",
+    "modifiedBy":  "George Michle Devadhas",
+    "created":  "2024-03-28T05:13:00.883-04:00",
+    "createdBy":  "Anurag Tidke",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Matrix Outside Brokerage",
+                      "Matrix Outside Brokerage Documentation",
+                      "Matrix IDA Files in Scope",
+                      "IDA Money Transfer Acknowledgement File"
+                  ]
+}

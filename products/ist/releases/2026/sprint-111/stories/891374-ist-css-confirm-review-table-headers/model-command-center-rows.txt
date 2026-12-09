@@ -1,0 +1,76 @@
+﻿Total rows: 314
+modelExperience 'NotAllowed': 174 rows
+modelExperience 'Fixed': 37 rows
+modelExperience 'Custom': 99 rows
+modelExperience 'PickOne': 4 rows
+
+=== modelExperience = Custom
+ids 291 | product=Anitha CommandCenter Import TestThree Product | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Anitha Updated FSP | MAP=NGC | planType=401(k) | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 290 | product=Anitha CommandCenter Import TestTwo Product | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Anitha Second FSP | MAP=NGC | planType=401(k) | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 38 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Cetera | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 81 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Wilshire | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 82,83,84 | product=Ascensus | channel=Advisor Sold | comp=Level Compensation | fidType=3(38) | fidProv=Wilshire | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 161,162,163,164,165,166,167,168,169,170,171,172 | product=ML | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Merrill Lynch | MAP= | planType= | fundList=PickOne | planDefault=Fixed | modelDefaultType= | est=
+ids 245 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=CAPTRUST Direct Fiduciary | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 246 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=Cetera | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 23 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=None | fidProv= | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 287 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Advisor | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 24,25,26 | product=Ascensus | channel=Advisor Sold | comp=Level Compensation | fidType=None | fidProv= | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 31 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(21) | fidProv=UBS | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 36 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(21) | fidProv=Wilshire | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 32,33,34,35 | product=Ascensus | channel=Advisor Sold | comp=Level Compensation | fidType=3(21) | fidProv=Wilshire | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 121 | product=Flagship Private Investment Solution | channel=Advisor Sold | comp=Fee Based | fidType= | fidProv= | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 140,141,295 | product=Goldman | channel=Advisor Sold | comp=Fee Based | fidType=None | fidProv= | MAP=Goldman Sachs Managed Advice | planType=401(k) | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 142,143,296 | product=Goldman | channel=Advisor Sold | comp=Fee Based | fidType=None | fidProv= | MAP=Goldman Sachs Managed Advice | planType=403(b) ERISA | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 160 | product=ML | channel=Advisor Sold | comp=Fee Based | fidType=3(21) | fidProv=Merrill Lynch | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 240 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=None | fidProv= | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 298 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=Advisor | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 244 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(21) | fidProv=UBS | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 275 | product=Vanguard 403(b) Services | channel=Institutional | comp=Fee Based | fidType= | fidProv= | MAP=None | planType=403(b) Non-ERISA | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 238 | product=USI Consulting Group, Inc | channel=Advisor Sold | comp=Fee Based | fidType=None | fidProv= | MAP=None | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 27,28,29 | product=Ascensus | channel=Advisor Sold | comp=Level Compensation | fidType=3(21) | fidProv=Mesirow | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 30 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(21) | fidProv=Mesirow | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 242 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(21) | fidProv=Mesirow | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 291 | product=Vanguard | channel=Direct Sold | comp=Fee Based | fidType=3(21) | fidProv=Mesirow | MAP= | planType= | fundList=Custom | planDefault=Custom | modelDefaultType= | est=
+ids 257,258,259,260,261,262,263,264,265,266,267,268 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=Mesirow | MAP= | planType= | fundList=PickOne | planDefault=Custom | modelDefaultType= | est=
+ids 301,302,303,304,305,306,307,308,309,310,311,312 | product=Vanguard | channel=Direct Sold | comp=Fee Based | fidType=3(38) | fidProv=Mesirow | MAP= | planType= | fundList=PickOne | planDefault=Custom | modelDefaultType= | est=
+ids 45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62 | product=Ascensus | channel=Advisor Sold | comp=Level Compensation | fidType=3(38) | fidProv=Mesirow | MAP= | planType= | fundList=PickOne | planDefault=Custom | modelDefaultType= | est=
+ids 63,64,65,66,67,68 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Mesirow | MAP= | planType= | fundList=Fixed | planDefault=Custom | modelDefaultType= | est=
+
+=== modelExperience = Fixed
+ids 14,297 | product=American Investment & Trust PEP | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=American Investment & Trust | MAP=Newport Managed Accounts | planType= | fundList=PickOne | planDefault=Fixed | modelDefaultType= | est=
+ids 16 | product=Ancora - MEP | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Ancora | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 41 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Creative Planning, LLC | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 288 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Mercer Advisors | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 93 | product=Better Business Bureau Serving Southern Arizona - Multiple Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Matson Money, Inc. | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 97,98 | product=Cetera Retire | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Cetera | MAP=None | planType= | fundList=PickOne | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 99,100 | product=Cetera Retire Flex | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Cetera | MAP=None | planType= | fundList=PickOne | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 299,300 | product=Cetera Retire Flex Outside TPA | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Cetera | MAP=None | planType= | fundList=PickOne | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 319,320 | product=DBCB Fund Account (Cetera) | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Cetera | MAP=None | planType=Cash Balance | fundList=PickOne | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 110 | product=DBCB Fund Account (Fisher) | channel=Institutional | comp=Fee Based | fidType=None | fidProv= | MAP=None | planType=Cash Balance | fundList=Fixed | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 115 | product=Ellis Island Employee Pension Plan | channel=Pooled Plan | comp=Fee Based | fidType= | fidProv= | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 123 | product=Focus Partners Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Focus Partners | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 124 | product=Focus Partners Pooled Employer Plan - Cooke Dental | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Focus Partners | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 119 | product=Fisher | channel=Institutional | comp=Fee Based | fidType=None | fidProv= | MAP=None | planType=401(k) | fundList=Fixed | planDefault=Fixed | modelDefaultType=Vary default model based on age | est=
+ids 147 | product=Integrity Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Integrity Financial Corporation | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 148 | product=Integrity Pooled Employer Plan - MyFuture | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Integrity Financial Corporation | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 293 | product=KFG Financial Freedom Fund | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=KFG Wealth Management, LLC | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 156 | product=Marshall & Sterling Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Marshall & Sterling | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 157 | product=MEP One | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=DB Root & Company | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 158 | product=Michigan Chamber of Commerce 401(k) Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Tri-Star Trust Bank | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 196,197 | product=Retirement Solutions 401(k) PEP | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Everhart Advisors | MAP= | planType=401(k) | fundList=Fixed | planDefault=Custom | modelDefaultType= | est=
+ids 210 | product=Sharebuilder | channel=Institutional | comp=Fee Based | fidType=None | fidProv= | MAP= | planType=401(k) | fundList=Fixed | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 208 | product=Security First Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Financial Management Inc. | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 209 | product=Security First Pooled Employer Plan - Crews | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Financial Management Inc. | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType=Single model as default | est=
+ids 214 | product=Spectrum Pathway Group 401(k) Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Spectrum Investment Advisors, Inc | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 217 | product=Summit Global Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Summit Global Investments, LLC | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType=Vary default model based on age | est=
+ids 218,219 | product=TFO Advantage Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=TFO Wealth Partners, LLC | MAP=None | planType= | fundList=PickOne | planDefault=Fixed | modelDefaultType= | est=
+ids 289 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=Mercer Advisors | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 237 | product=Unity 401(k) Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=NS Capital LLC | MAP=None | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 278 | product=Wealth Enhancement Group Pooled Employer Plan | channel=Pooled Plan | comp=Fee Based | fidType=3(38) | fidProv=Wealth Enhancement Advisory Services, LLC | MAP=Newport Managed Accounts | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+
+=== modelExperience = PickOne
+ids 42 | product=Ascensus | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Focus Partners | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 107 | product=DBCB Fund Account (Ascensus) | channel=Advisor Sold | comp=Fee Based | fidType=3(38) | fidProv=Focus Partners | MAP=None | planType=Cash Balance | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 249 | product=Vanguard | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=Focus Partners | MAP= | planType= | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=
+ids 112 | product=DBCB Fund Account (Vanguard Advisor) | channel=Institutional | comp=Fee Based | fidType=3(38) | fidProv=Focus Partners | MAP=None | planType=Cash Balance | fundList=Fixed | planDefault=Fixed | modelDefaultType= | est=

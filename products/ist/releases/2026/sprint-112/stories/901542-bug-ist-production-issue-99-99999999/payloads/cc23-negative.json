@@ -1,0 +1,34 @@
+﻿{
+    "createdAt":  "2026-12-07T09:01:49.0428957-05:00",
+    "investmentId":  "1c5cde05-d69d-4bae-984e-7195f3deda5e",
+    "businessName":  "QA 901542 C23 261207090148",
+    "salesProposalId":  "261207090148",
+    "commandCenterCode":  23,
+    "expectedCommandCenterId":  23,
+    "fundListExperience":  "Custom",
+    "modelExperience":  "Custom",
+    "planDefaultExperience":  "Custom",
+    "fundListName":  "Ascensus Fee Based",
+    "warnings":  [
+
+                 ],
+    "request":  {
+                    "businessName":  "QA 901542 C23 261207090148",
+                    "salesProposalId":  "261207090148",
+                    "productName":  "Ascensus",
+                    "planType":  "401(k)",
+                    "installationType":  "Startup",
+                    "channel":  "Advisor Sold",
+                    "advisorCompensationModel":  "Fee Based",
+                    "fiduciaryServiceType":  "None",
+                    "fiduciaryServiceProvider":  null,
+                    "managedAccountProvider":  "None",
+                    "managedAccountType":  null,
+                    "fundListCrm":  null,
+                    "levelCompensationBPS":  null,
+                    "custodialStructure":  null,
+                    "advisorFirstName":  "Swapnil",
+                    "advisorLastName":  "Patil",
+                    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+                }
+}

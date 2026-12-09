@@ -1,0 +1,55 @@
+﻿{
+    "id":  894170,
+    "rev":  4,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 111",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "In Progress",
+                   "System.Reason":  "Work started",
+                   "System.AssignedTo":  "Swapnil Patil \u003cRSD\\swpatil\u003e",
+                   "System.CreatedDate":  "2026-11-18T16:35:38.73Z",
+                   "System.CreatedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.ChangedDate":  "2026-11-19T14:02:27.713Z",
+                   "System.ChangedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "QA Review - IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue",
+                   "System.Description":  "\u003cdiv\u003eThere is a custom rule for ML investments where models are only allowed under certain criteria. Review to make sure that if model selection is not an option, then the model edit button is not displayed on the review screen.\u0026nbsp; \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eTest 5 scenarios for\u0026nbsp;\u003cspan style=\"display:inline !important;\"\u003eCommand Center Code 160\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eScenario 1 - Startup with estimated assets under 1,000,000 - models should not be presented as a choice - Edit button should not appear on the review screen\u0026nbsp; \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eScenario 2 - Startup with estimated assets over 1,000,000 -\u0026nbsp;\u003cspan style=\"display:inline !important;\"\u003emodels should not be presented as a choice - Edit button should not appear on the review screen\u0026nbsp;\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cbr\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"display:inline !important;\"\u003eScenario 3 - Takeover with e\u003cspan style=\"display:inline !important;\"\u003estimated assets under 1,000,000 - models should not be presented as a choice - Edit button should not appear on the review screen\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"display:inline !important;\"\u003eScenario 4 -\u0026nbsp;\u0026nbsp;\u003cspan style=\"display:inline !important;\"\u003eTakeover with e\u003c/span\u003e\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003estimated assets over 1,000,000 - models should be presented as a choice -\u0026nbsp; Choose \u0026quot;No\u0026quot; -\u0026nbsp;\u003cspan style=\"display:inline !important;\"\u003eEdit button should appear on the review screen\u0026nbsp;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003e\u003cspan style=\"display:inline !important;\"\u003eScenario 5 -\u0026nbsp;\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003eTakeover with e\u003c/span\u003e\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003estimated assets over 1,000,000 - models should be presented as a choice -\u0026nbsp; Choose \u0026quot;Yes\u0026quot; -\u0026nbsp;\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003eEdit button should appear on the review screen\u0026nbsp;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e",
+                   "System.Parent":  893804
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893804",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894170"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894170/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894170/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894170/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/894170"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894170"
+}

@@ -1,0 +1,19 @@
+{
+    "id":  "106010458",
+    "title":  "Get Fiduciary Codes",
+    "url":  "https://confluence.ascensus.com/display/MTP/Get+Fiduciary+Codes",
+    "version":  5,
+    "modified":  "2020-09-22T07:34:56.120-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2020-09-15T11:31:05.217-04:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub",
+                      "Design for Third Party Fiduciary Services Management",
+                      "Fiduciary Product Management",
+                      "Associating a Fiduciary Product to a Group"
+                  ]
+}

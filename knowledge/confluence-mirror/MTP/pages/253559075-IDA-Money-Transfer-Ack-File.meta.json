@@ -1,0 +1,19 @@
+{
+    "id":  "253559075",
+    "title":  "IDA Money Transfer Ack File",
+    "url":  "https://confluence.ascensus.com/display/MTP/IDA+Money+Transfer+Ack+File",
+    "version":  1,
+    "modified":  "2024-04-01T01:50:31.957-04:00",
+    "modifiedBy":  "Anurag Tidke",
+    "created":  "2024-04-01T01:38:50.757-04:00",
+    "createdBy":  "Anurag Tidke",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Matrix Outside Brokerage",
+                      "Matrix Outside Brokerage Documentation",
+                      "Matrix IDA Files in Scope",
+                      "IDA Money Transfer Acknowledgement File"
+                  ]
+}

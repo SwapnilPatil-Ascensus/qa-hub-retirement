@@ -1,0 +1,141 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/SchwabsAccountInfoTestCases | id 174883532 | title: SchwabsAccountInfoTestCases | version 2 | modified 2022-08-29T15:33:47.920-04:00 by Matthew Cox | created 2022-08-29T15:08:31.427-04:00 by Anitha Moturi -->
+<h1>SchwabsAccountInfoTestCases</h1>
+<p><strong><span style="text-decoration: underline;">Process Account Info File</span></strong> 
+<br class="atl-forced-newline"/>
+<strong>Header Record detail file spec:</strong> <br/>
+<strong>H1</strong>|&lt;BrokerDealerId/CustodianId|&lt;MasterAccountNum&gt;|&lt;MasterAccountName&gt;|&lt;FileRunDate YYYYMMDD&gt;|BDACCINF|01.07<br/>
+<strong>H2</strong>|Custdian|MstrAcct  |Master Account                |Business|Account ID|Account Title Line 1                          |Account Title Line 2                         |Account Title Line 3                         |Account |Acct |Acct |Txpyr|Taxpayer First Name           |Taxpayer Middle Name          |Taxpayer Last Name            |Txpyr|WH|Primary Contact                                                                                         |Alias Name                                                    |Mailing Address Line 1                       |Mailing Address Line 2                       |Mailing Address Line 3                       |Account Mailing City          |Ac|Acct Mail |Acct Mailing Ctry Code|Email Address                                                                                                                   |Phone NBR   |Business Ph |Date    |Schwab  |S|Ac|Ac|M|A|A|Nr|A|B|Nr|P|P|P|U|F|IntBr|IntBr|IntBearing                    |IntBearing|Int  |P|P|Statemnt|A|Dflt |C|CBM  |CBM  |CB Mthd |VersMrkr|CustType|Organization Primary Name                                   |VersMrkr|Rstr|Rstr|Rstr|Rstr|Rstr|VersMrkr|Schwab Bank |VersMrkr|SSN/TIN    |VersMrkr|P|MngdAcct|Managed Account Money Manager                                                                       |Managed Account Investment Strategy               |VersMrkr|Bank Sweep Display Name                           |VersMrkr|O|<br/>
+<strong>H3</strong>|ID      |Number    |Name                          |Date    |          |                                             |                                             |                                             |Status  |Regis|Type |Title|                              |                              |                              |Suff |CD|                                                                                                        |                                                              |                                             |                                             |                                             |                              |ST|Zip       |                      |                                                                                                                                |            |            |Opened  |BR CD   |S|Cs|Ma|A|R|M|AM|O|F|Bn|C|D|B|M|A|CD   |MM CD|Ticker Symbol                 |Feat Is ID|SF   |V|M|Pref    |T|LtSel|M|MF   |NMF  |Date    |#1      |Code    |                                                            |#2      |Rsn1|Rsn2|Rsn3|Rsn4|Rsn5|#3      |IC Account #|#4      |Number     |#5      |E|PltfrmCd|                                                                                                    |                                                  |#6      |                                                  |#7      |L|
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Trailer Record detail file spec:</strong> <br/>
+<strong>T1</strong>|&lt;BrokerDealerID&gt;|&lt;MasterAccountNum&gt;|&lt;MasterAccountName&gt;|&lt;FileRunDate&gt;|BDACCINF|&lt;NumOfDetailD1Records&gt;|&lt;TotalNumofRecordsIntheFileIncludingHeadersAndTrailer&gt;|
+<br class="atl-forced-newline"/>
+<strong>Test Case 1</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> <br/>
+<strong>B/D Account Info File Contents below:</strong><br/>
+H1|SCHWAB  |000802xxxx|THIRD PARTY ADMINISTRATOR     |20220610|BDACCINF|01.07|<br/>
+ H2|Custdian|MstrAcct  |Master Account                |Business|Account ID|Account Title Line 1                          |Account Title Line 2                         |Account Title Line 3                         |Account |Acct |Acct |Txpyr|Taxpayer First Name           |Taxpayer Middle Name          |Taxpayer Last Name            |Txpyr|WH|Primary Contact                                                                                         |Alias Name                                                    |Mailing Address Line 1                       |Mailing Address Line 2                       |Mailing Address Line 3                       |Account Mailing City          |Ac|Acct Mail |Acct Mailing Ctry Code|Email Address                                                                                                                   |Phone NBR   |Business Ph |Date    |Schwab  |S|Ac|Ac|M|A|A|Nr|A|B|Nr|P|P|P|U|F|IntBr|IntBr|IntBearing                    |IntBearing|Int  |P|P|Statemnt|A|Dflt |C|CBM  |CBM  |CB Mthd |VersMrkr|CustType|Organization Primary Name                                   |VersMrkr|Rstr|Rstr|Rstr|Rstr|Rstr|VersMrkr|Schwab Bank |VersMrkr|SSN/TIN    |VersMrkr|P|MngdAcct|Managed Account Money Manager                                                                       |Managed Account Investment Strategy               |VersMrkr|Bank Sweep Display Name                           |VersMrkr|O|<br/>
+H3|ID      |Number    |Name                          |Date    |          |                                             |                                             |                                             |Status  |Regis|Type |Title|                              |                              |                              |Suff |CD|                                                                                                        |                                                              |                                             |                                             |                                             |                              |ST|Zip       |                      |                                                                                                                                |            |            |Opened  |BR CD   |S|Cs|Ma|A|R|M|AM|O|F|Bn|C|D|B|M|A|CD   |MM CD|Ticker Symbol                 |Feat Is ID|SF   |V|M|Pref    |T|LtSel|M|MF   |NMF  |Date    |#1      |Code    |                                                            |#2      |Rsn1|Rsn2|Rsn3|Rsn4|Rsn5|#3      |IC Account #|#4      |Number     |#5      |E|PltfrmCd|                                                                                                    |                                                  |#6      |                                                  |#7      |L|
+<br class="atl-forced-newline"/>
+D1|SCHWAB  |000802xxxx|THIRD PARTY ADMINISTRATOR     |20200612|00xxxxx176|TRUST CO LLC TTEE                            |ZENALXYZE AIRLINES 401K ROTH                 |FBO SAM XYAEW                                |O       |PCRAT|S1   |     |SAM                           |                              |XYAEW                         |     |20|SAM XYAEW                                                                                               |                                                              |5688 GFHGRTEE AVE                            |                                             |                                             |DALLAS                        |TX|75206     |US                    |                                                                                                                                |000-000-0000|000-000-0000|20151117|Q3      |A|4L|  | |D|N|00|0|N|00| | | |N|N|SWEEP|GSP  |SWGXX                         |0000001634|00001|A|N|CMPT    |N|FIFO |M|AVG  |FIFO |20151117|VER01.01|IND     |                                                            |VER01.02|4   |28  |    |    |    |VER01.03|            |VER01.04|           |VER01.05|N|        |                                                                                                    |                                                  |VER01.06|                                                  |VER01.07| |<br/>
+D1|SCHWAB  |000802xxxx|THIRD PARTY ADMINISTRATOR     |20200612|00xxxxx116|TRUST CO LLC TTEE                            |ZOELFJEIZDLEJR ET AL 401K                    |FBO VINCENT OUERJULLE                        |C       |PCRAT|S1   |MR.  |VINCENT                       |                              |OUERJULLE                     |     |20|MR. VINCENT OUERJULLE                                                                                   |                                                              |1565 S SDFS ST                               |                                             |                                             |ALLENTOWN                     |PA|18103     |US                    |SYESYMEA@YAHOO.COM                                                                                                              |610-111-9855|215-111-9855|20140421|LL      | |4L|  | |C|N|00|0|N|00| | | |N|N|BKOMS|     |                              |0000000000|00000|A|N|CMPT    |N|FIFO |M|AVG  |FIFO |20140421|VER01.01|IND     |                                                            |VER01.02|28  |    |    |    |    |VER01.03|            |VER01.04|           |VER01.05|N|        |                                                                                                    |                                                  |VER01.06|Bank Sweep for Benefit Plans                      |VER01.07| |
+<br class="atl-forced-newline"/>
+T1|SCHWAB  |000802xxxx|THIRD PARTY ADMINISTRATOR     |20220610|BDACCINF|00000017|00000021|
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+Given that there are two participants under one plan with SCHWABSDB as BrokerDealerId and <br/>
+Given that one of the participants has closed status and<br/>
+Given that second participant has open status and<br/>
+Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And the file contents are parsed<br/>
+And the AccountId (position 64 to 73 on D1 Record) for the closed participant is verified as correct<br/>
+And the AccountStatus (position 213 to 220 on D1 Record) for the closed participant is &quot;C&quot;<br/>
+And the closed participant has zero balance in SDB funds<br/>
+And the AccountStatus for the second participant is still &quot;O&quot;<br/>
+And the e-mail is sent to the correct configured recipients from <a href="mailto:No-reply@ascensus.com" class="external-link" rel="nofollow">No-reply@ascensus.com</a> with e-mail body like:<br/>
+Account Information File has been received from Schwab and processed with following results: Successfully closed 1 accounts.
+<br class="atl-forced-newline"/>
+<strong>Test Case 2</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that there are four participants under one plan with SCHWABSDB as BrokerDealerId and <br/>
+Given that three participants has closed status in the file and<br/>
+Given that fourth participant has open status in the file and<br/>
+Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And the file contents are parsed<br/>
+And the AccountId (position 64 to 73 on D1 Record) for the participants is verified<br/>
+And the AccountStatus (position 213 to 220 on D1 Record) for the closed participant is &quot;C&quot;<br/>
+And only one closed participant has zero balance in SDB funds<br/>
+And the other two participants with closed status has balance greater than zero in SDB funds<br/>
+And the AccountStatus for the fourth participant is still &quot;O&quot;<br/>
+And the e-mail is sent to the correct configured recipients from <a href="mailto:No-reply@ascensus.com" class="external-link" rel="nofollow">No-reply@ascensus.com</a> with e-mail body like:<br/>
+Account Information File has been received from Schwab and processed with following results: Successfully closed 1 accounts. Failed to close 2 accounts. Please see attached file for details. Path to file: <a href="file://nt1.rsd.crumprsd.com/bisys/Trading Group/AlternativeTrading/DEV/SCHWABSDB/AccountInfoFile/Archive/20220613_1308_CRS20220610.ACC" class="external-link" rel="nofollow">Account Information File</a>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Test Case 3</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+<span style="color: rgb(36,36,36);">with incorrect header (version number is not 1.07 or BrokerDelaer is not SCHWABSDB)</span><br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is failed with error message &quot;Incorrect Header&quot;
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Test Case 4</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+<span style="color: rgb(36,36,36);">with incorrect trailer totals</span> <br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is failed with error message &quot;Incorrect Trailer Totals&quot;<br/>
+<strong>Test Case 5</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+<span style="color: rgb(36,36,36);">with incorrect</span> number of Detail Records in trailer record<br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is failed with error message &quot;Incorrect Number of Detail Records in Trailer&quot;
+<br class="atl-forced-newline"/>
+<strong>Test Case 6</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+<span style="color: rgb(36,36,36);">with incorrect trailer totals</span> <br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is failed with error message &quot;Incorrect Trailer Totals&quot;
+<br class="atl-forced-newline"/>
+<strong>Test Case 7</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And the file contents are parsed<br/>
+And the AccountId (position 64 to 73 on D1 Record) for the participants is found to be wrong<br/>
+Then the job is failed with error message &quot;Incorrect Account Id&quot;
+<br class="atl-forced-newline"/>
+<strong>Test Case 8</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And the file contents are parsed<br/>
+And the AccountStatus (position 213 to 220 on D1 Record) is neither &quot;C&quot; nor &quot;O&quot; nor &quot;I&quot;<br/>
+Then the job is failed with error message &quot;Incorrect Account Status&quot;
+<br class="atl-forced-newline"/>
+<strong>Test Case 9</strong><br/>
+<strong>File Run Date/Time = 20220614 12:30PM EST</strong> 
+<br class="atl-forced-newline"/>
+Given that there are no participants under SCHWABSDB BrokerId<br/>
+And Schwab B/D Account Info File is placed at the Ascensus network location<br/>
+<span style="color: rgb(36,36,36);">\\nt1.rsd.crumprsd.com\bisys\Trading Group\AlternativeTrading\DEV\SCHWABSDB\AccountInfoFile</span><br/>
+When batch job is called with arguments: ProcessAccountInfoFile 06/14/2022 SCHWABSDB<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And the file contents are parsed<br/>
+Then Verify that only Header H1 and Trailer Record T1 exists but Header Records H2, H3 and DetailRecords D1 are missing in the file<br/>
+And the e-mail is sent to the correct configured recipients from <a href="mailto:No-reply@ascensus.com" class="external-link" rel="nofollow">No-reply@ascensus.com</a> with e-mail body like:<br/>
+Account Information File has been received from Schwab and processed with following results:<br/>
+????
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/></p>

@@ -1,0 +1,346 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=25825299 | id 25825299 | title: 10/06/2016 it2 Implementation | version 5 | modified 2016-10-07T16:29:29.533-04:00 by Unknown User (kwidmar) | created 2016-09-30T15:25:18.540-04:00 by Unknown User (kwidmar) -->
+<h1>10/06/2016 it2 Implementation</h1>
+<p>10/06/16</p><p>Octopus deployment resulted in a failure (red) the following information are from various emails that worked toward a resolution of the issue. An RCA is pending so I'm putting what information we have on this page. Karen Widmark</p><p>10/07/16</p><p>We were rolling MT to PRO in IT2 and everything rolled okay except for the last Octopus PostDeploy.ps1 script which was calling Rk.Deploy.Sybase.exe. We are not sure if it is the Relius driver data that didn’t get processed properly or the sproc migration scripts that accidentally kicked off, so we will need your help to figure it out.</p><p>Okay, we managed to browse the logs and I believe we have an answer.</p><p> </p><p>The Rk.Deploy.Sybase.exe .NET Framework version is 4.6.1. And the error in the logs at 8:13PM says:</p><p> </p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><p>10/6/2016 20:13</p></td><td class="confluenceTd"><p>Exception</p></td><td class="confluenceTd"><p><a href="http://RDRE1-PMT01.brsd.net" class="external-link" rel="nofollow">RDRE1-PMT01.brsd.net</a></p></td><td class="confluenceTd"><p>.NET Runtime</p></td><td class="confluenceTd"> </td><td class="confluenceTd"><p>.NET Runtime version : 4.0.30319.17929 - This application   could not be started.This application requires one of the following versions   of the .NET Framework: .NETFramework,Version=v4.6.1Do you want to install   this .NET Framework version now?</p></td></tr></tbody></table></div><p> </p><p>It turned out that the IT2 server doesn’t have the framework installed. Is there anything in the code that requires 4.6.1? If not we should probably downgrade for now.</p><p>Next Steps:</p><p>1.Chang the project’s target .NET version to the lowest one that is installed across the servers. I believe it is 4.5 (as opposed to 4.6.1).</p><p>2. We will be deploying at least version 8600. That is not even in QA yet, so we cannot go before 10/13 (when we already deploying to two instances).</p><p>3. We need another implementation story.</p><p> </p><p> </p><p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:2pt; margin-bottom:2pt; text-align:center">
+<span>TrakIT #9932 – Middle Tier it2 implementation 10/06</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is available (are team members on vacation / who is next in the rotation for implementations)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Prasanth</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Jason</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to bps_rep for data setup queries</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii – renew access</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Zina</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to ARK PRO (view only)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Jason Klonis</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What other apps require production access</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">none</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is needed for Data Setup / Is a DBA Change form required for data setup on bps_pro – none anticipated</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">no specific data setup. Needs plans with different model types 0,1,2</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is validating the workbook TrakIT# (does it include everything we want)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dan</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What tasks still need to be done for the workbook?</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Research – the 4 change sprocs,</span>
+<span style="font-family:Calibri">  </span>
+<span style="font-family:Calibri">backwards compatibility – Zina DONE</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span>Below is a description of changes for each stored procedure. None of these changes will cause issues for existing services. </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<table cellspacing="0" cellpadding="0" style="width:382.6pt; border-collapse:collapse">
+<tr style="height:12.75pt">
+<td style="width:125.2pt; border-style:solid; border-width:1pt; padding-right:4.9pt; padding-left:4.9pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma; font-weight:bold">Stored Procedure</span>
+</p>
+</td>
+<td style="width:463.2pt; border-top-style:solid; border-top-width:1pt; border-right-style:solid; border-right-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:5.4pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma; font-weight:bold">Change made</span>
+</p>
+</td>
+</tr>
+<tr style="height:12.75pt">
+<td style="width:125.2pt; border-right-style:solid; border-right-width:1pt; border-left-style:solid; border-left-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:4.9pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">GetFundInfo</span>
+</p>
+</td>
+<td style="width:463.2pt; border-right-style:solid; border-right-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:5.4pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">Added code to set model fund percent for model portfolio funds to a total percent in model subfunds.</span>
+</p>
+</td>
+</tr>
+<tr style="height:12.75pt">
+<td style="width:125.2pt; padding-right:5.4pt; padding-left:5.4pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Arial; color:#333333">LoadFundMTGBalance</span>
+</p>
+</td>
+<td style="width:463.2pt; border-right-style:solid; border-right-width:1pt; border-left-style:solid; border-left-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:4.9pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">Modified to update balances only for current model. Previous version was updating for all models</span>
+</p>
+</td>
+</tr>
+<tr style="height:38.25pt">
+<td style="width:125.2pt; border-style:solid; border-width:1pt; padding-right:4.9pt; padding-left:4.9pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">DeleteInvestmentElections</span>
+</p>
+</td>
+<td style="width:463.2pt; border-right-style:solid; border-right-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:5.4pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">Added input parameter MTGroupNumber with default value 0. If set to valid MTGroupNumber stored procedure will delete records for a given MTG for current date, if MTGroupNumber is set to 0 - records for all MTGs are deleted in one call.</span>
+</p>
+</td>
+</tr>
+<tr style="height:38.25pt">
+<td style="width:125.2pt; border-right-style:solid; border-right-width:1pt; border-left-style:solid; border-left-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:4.9pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">UpdateInvElectionsActivity</span>
+</p>
+</td>
+<td style="width:463.2pt; border-right-style:solid; border-right-width:1pt; border-bottom-style:solid; border-bottom-width:1pt; padding-right:4.9pt; padding-left:5.4pt; vertical-align:bottom">
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:Tahoma">Modified code to bypass update InvElectChangeCount and LastInvPctChangeDate in PLANS..EE_PLAN when activity frequency for transfers is set in PACTFREQ. Added check for existence of a record for a given activity for current date in PLANS..PACTFREQ. If record exists do not try to insert it again.</span>
+</p>
+</td>
+</tr>
+</table>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Karen to check to see if a workbook change is okay – We can change the workbook per Peggy H.</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Karen to check with team orange about code conflict within it2 - resolved</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is in the workbook </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt; text-indent:18pt">
+<span>It2 deployment instructions for V#1.0.8517 </span>
+<span> </span>
+<span>DONE</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"># DB objects</span>
+<ul type="circle" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:29.6pt; margin-bottom:2pt; padding-left:6.4pt">
+<span style="font-family:Calibri">10 stored procedures (these are for core but we’re going to deploy them)</span>
+</li>
+</ul>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Which MT instance(s) is included in the implementation</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">It2</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>When are we testing (can be same day if no MT service is consumed)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Karen and Jason will be online for the implementation and Dmitrii – thank you.</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii will check for Green in Octopus</span>
+<span style="font-family:Calibri">  </span>
+<span style="font-family:Calibri">for our version</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">10/07/2016 – we will testing during the day</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who (dev&amp;qe) is creating the production test plan (needs to be reviewed by team)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">done</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What services are new </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">none</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What services are changing </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">InvestmentElectionManager - Add ModelFundOption to GetPlanInvestments</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetFundDetails by plan – team black is already consuming this service in pro from unitedweb</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What services are currently consumed / and by which team</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Unknown</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Black for GetPlanInvestment service for addition of Modelfundoption but from unitedweb</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who needs to be informed (teams impacted by a change in service or teams expecting a new service) Karen task DONE</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Black </span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Orange – utilizing it2 for EE redesign</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">N/A - Green – crm check with Julie. Internal proposal app it2. 10/03 Rimma checked with Julie. Team green is not yet in it2 for the CRM upgrade. This work is lower on their priority so we have no dependency with them.</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>PRO deployment:</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>QA Approval (100% tests pass, TrakIT form) Day 10/04/2016 </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Who – Kyle DONE</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>PRO Approval – (TrakIT form) 10/07/2016</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Who – Christy</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Implementation begins Day 10/06/2016 TIME: 8:00 eastern PM</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Who will be online Karen, Jason and Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>RCA – Tech manager - if needed</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

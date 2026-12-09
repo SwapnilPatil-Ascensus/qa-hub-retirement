@@ -1,0 +1,13 @@
+﻿{
+    "id":  902978,
+    "type":  "Product Backlog Item",
+    "state":  "New",
+    "title":  "IST Create Model Portfolios — Limit percentage entry to two decimal places",
+    "sprint":  "Sprint 112",
+    "assigned":  "Himanshu Mishra",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902978",
+    "parent":  null,
+    "children":  [
+
+                 ]
+}

@@ -1,0 +1,18 @@
+﻿IK-06 DocuSign pre-sign verification — Combined PDF text+glyph inspect
+SHA256: 52174D6B6C0C8BBF4D045BE984FEC0AA5512E043C9488BC1B55C999CCA10B674
+Size: 407345 B
+Template: Individual(k) Advisor Fee Options and Elections CP iTags (Rev. 9/2026) — PASS
+
+Section B Option 1 (flat dollar):
+- Amount 2500 at Y≈523 next to Option 1 blank — PASS
+- Checkbox glyph 'n' at X=54.8 Y=533.9 immediately left of Option Y=534.7 — PASS (checked; Wingdings-class)
+- Option 2 at Y≈447 — no checked glyph in left gutter (unchecked) — PASS
+
+Section A:
+- Firm Name QA River Dealer — PASS
+- Firm EIN 728891357 — PASS (numeric)
+- CRD No. 6249274 — PASS
+- Account Number 88001356 — PASS
+- Address / phone present (1 Test Drive path from RIA same-as-dealer)
+
+OBS: Review UI showed Flat Amount $2500 but did not surface 'How should the fees be deducted / Pro rata' value on expand; form wording still includes pro rata text for Opt1.

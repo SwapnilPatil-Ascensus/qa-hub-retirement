@@ -1,0 +1,19 @@
+{
+    "id":  "106010555",
+    "title":  "Get Mapped Group Products",
+    "url":  "https://confluence.ascensus.com/display/MTP/Get+Mapped+Group+Products",
+    "version":  3,
+    "modified":  "2020-09-21T14:15:47.877-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2020-09-15T12:01:55.537-04:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub",
+                      "Design for Third Party Fiduciary Services Management",
+                      "Fiduciary Product Management",
+                      "Associating a Fiduciary Product to a Group"
+                  ]
+}

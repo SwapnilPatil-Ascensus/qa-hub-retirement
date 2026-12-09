@@ -1,0 +1,15 @@
+﻿LOCKED-RJ-08 DocuSign field verification PASS
+Envelope: 4AB9283C-844B-8F10-818B-7CBBCEC4094F
+Plan Name: QA SWP 1209 G22 Locked RJ8 401k
+Plan ID: 554835
+Option 2: CHECKED
+Rate: 0.5%
+Firm Name: QA River Dealer
+Firm EIN: 728891374
+Advisor: Swapnil Patil
+CRD: 6249274
+Account: 88001373
+Address: 1 Test Drive, Harrisburg PA 17110
+Firm Phone: 4435644600 (advisor CRD phone OBS)
+Onboarding: 7d30f516-15e6-4d03-8734-f6cdd2d0b547
+Template: RJ Advisor Fee Options (locked) displayed

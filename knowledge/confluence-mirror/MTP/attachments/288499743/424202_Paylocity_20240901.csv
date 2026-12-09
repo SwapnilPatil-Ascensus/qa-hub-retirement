@@ -1,0 +1,4 @@
+"RecordType","PlanID","EmployeeName","EmployeeSSN","EffectiveDate","EndAllDeferrals","ContributionCode","DeferralPercent","DeferralAmt","PlanEntryDate","LoanNumber","LoanPaymentAmount","LoanGoal"
+"D","424202","Automatic Rehir Payroll TS","424202007","10012024","","401K","3.00","","","","",""
+"D","424202","Voluntary After Payroll TS","424202008","10012024","","401K","3.00","","","","",""
+"D","424202","Automatic Payroll TS","424202006","10012024","","401K","3.00","","","","",""

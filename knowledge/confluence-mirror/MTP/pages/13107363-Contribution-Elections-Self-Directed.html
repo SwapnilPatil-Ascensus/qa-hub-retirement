@@ -1,0 +1,49 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Contribution+Elections+-+Self+Directed | id 13107363 | title: Contribution Elections - Self Directed | version 10 | modified 2015-07-01T15:22:38.377-04:00 by Franklin Zabala | created 2015-06-26T13:14:49.697-04:00 by Unknown User (kwidmar) -->
+<h1>Contribution Elections - Self Directed</h1>
+<h2 id="ContributionElectionsSelfDirected-FeatureProperties">Feature Properties</h2><div class="plugin-tabmeta-details"><p> </p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Feature Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Feature</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd">Rimma Guberman</td></tr><tr><td colspan="1" class="confluenceTd"><p>PLAN</p><p>IID</p><p>SSN</p></td><td colspan="1" class="confluenceTd"><p>216629</p><p>19382832</p><p>562-67-5746</p></td></tr></tbody></table></div><p> </p><p><strong>CF Code </strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><p><span class="template_overage">E:\Inetpub\wwwroot\PartSharedCode\elections\custModify_AllocationAllRedesign.cfm</span></p><p><span class="template_overage"><span style="color: rgb(0,0,0);">SharedCode/PartSharedCode/Code/CheckForClosedSMA.cfm</span></span></p></td></tr></tbody></table></div><p><strong><br/></strong></p><p><strong>ParticipantBalance query example for the tutorial iid / plan</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">SELECT B.FundType, B.FundCode, B.FundID, B.FundShortName, B.FundLongName, B.FundClass, 
+B.Dscrptn, B.Units, B.GlobFundPrice, B.MktValueAmt, B.FundStatus, B.XfrDirection,
+B.ParticCurrModel, B.ParticCurrInvPctAmt, B.FundPerfInd, B.OnLineTxnsInd, 
+B.EnrollFormsInd, B.AvailFundsInd, B.GlobFundDecimalPosition, B.DisplayOrder,
+B.NoNewMoneyInd, B.MTGroupNumber, B.MTGroupName, B.UpdtUserID, B.UpdtDateTime,
+P.FundLimitPct
+FROM BISYS..FundListByPlanWeb B, RULES..PRFUND P, EE..EE_MASTER E 
+WHERE B.IID = 19382832
+AND B.CFID =1337522
+AND B.CFTOKEN =86093546
+AND B.IID = E.IID 
+AND E.GenPlanIDSys = P.GenPlanIDSys
+AND B.FundCode = P.FundCode
+AND FundType not in ('Q','T','L','F')
+
+and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1) 
+
+
+
+AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys ='216629' AND SC.FundID = B.FundID AND SC.ShareClassCode = 3)
+
+UNION 
+SELECT B.FundType, B.FundCode, B.FundID, B.FundShortName, B.FundLongName, B.FundClass, 
+B.Dscrptn, B.Units, B.GlobFundPrice, B.MktValueAmt, B.FundStatus, B.XfrDirection,
+B.ParticCurrModel, B.ParticCurrInvPctAmt, B.FundPerfInd, B.OnLineTxnsInd, 
+B.EnrollFormsInd, B.AvailFundsInd, B.GlobFundDecimalPosition, B.DisplayOrder,
+B.NoNewMoneyInd, B.MTGroupNumber, B.MTGroupName, B.UpdtUserID, B.UpdtDateTime,
+1.0
+FROM BISYS..FundListByPlanWeb B
+WHERE B.IID =19382832
+AND B.CFID =1337522
+AND B.CFTOKEN =86093546
+AND FundType not in ('Q','T','L','F')
+
+and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1) 
+
+AND (FundType = 'P' AND ParticCurrModel = 1)
+
+
+and not exists (select 1 from RULES..PRFUND where FundID = B.FundID)</pre>
+ </div>
+</div><p> </p><p>Stored Procedures</p><div class="WordSection1"><p><strong style="line-height: 1.4285715;">Web.dbo.GetClosedSMA</strong></p></div><p><strong><br/></strong></p><div class="WordSection1"><p>&lt;cfstoredproc procedure=&quot;Web..GetClosedSMA&quot; datasource=&quot;#session.data#&quot; returncode=&quot;No&quot;&gt;</p><p>            &lt;cfprocparam type=&quot;IN&quot; dbvarname=&quot;@IID&quot; value=&quot;#session.IID#&quot; cfsqltype=&quot;CF_SQL_INTEGER&quot;&gt;</p><p>            &lt;cfprocresult name=&quot;GetClosedSMA&quot;&gt;</p><p>&lt;/cfstoredproc&gt;</p><p> </p><p>&lt;CFIF GetClosedSMA.RCount GT 0&gt;</p><p>            &lt;CFSET session.SMAReadOnly = 1&gt;</p><p>&lt;CFELSE&gt;</p><p>            &lt;CFSET session.SMAReadOnly = 0&gt;</p><p>&lt;/CFIF&gt;</p></div><p><strong><br/></strong></p><p><strong>Logic to display current contribution election including self direct funds based on the &quot;ParticipantBalance&quot; query:</strong></p><p><span style="color: rgb(255,102,0);">if participantBalance.FundStatus = 0</span></p><p><span style="color: rgb(255,102,0);">AND participantBalance.NoNewMoneyInd = 0</span></p><p><span style="color: rgb(255,102,0);">AND participantBalance.OnLineTxnsInd = 1</span></p><p><span style="color: rgb(255,102,0);">AND participantBalance.MTGroupNumber = ListGetAt(variables.GroupList,variables.ListPos + 1) --??</span></p><p><span style="color: rgb(255,102,0);">AND (session.SMAReadOnly = 0 OR participantBalance.FundType != &quot;S&quot;) --?</span></p><p><span style="color: rgb(255,102,0);">AND participantBalance.FundID != &quot;HSADDA&quot;</span></p><p><span style="color: rgb(255,102,0);">AND participantBalance.ParticCurrInvPctAmt &gt; 0 --if it has value, show it in UI, if not, hide it</span></p><p><strong><br/></strong></p><p><strong>Need to check RULES..PRFUND for FundLimitPct and FundStatus</strong></p><p>FundLimiitPct is the max contribution percent</p><p>FundStatus = 0 to be able to select / elect contribution</p></div><h2 id="ContributionElectionsSelfDirected-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><h2 id="ContributionElectionsSelfDirected-Turtorialdocumentation"> Turtorial documentation <a href="https://confluence.ascensus.com/download/attachments/13107363/Self%20Directed%20screen%20shots.docx?version=1&amp;modificationDate=1435338947417&amp;api=v2" data-linked-resource-id="13107364" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Self Directed screen shots.docx" data-nice-type="Word Document" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-linked-resource-container-id="13107363" data-linked-resource-container-version="10">Self Directed screen shots.docx</a></h2><h2 id="ContributionElectionsSelfDirected-RelatedItems">Related Items</h2><p><a class="external-link" href="http://confluence.ascensus.com/?templateId=5013507&amp;spaceKey=SOP&amp;newSpaceKey=SOP" rel="nofollow">Create New Item</a></p><hr/><p></p><div class="error"><span class="error">The specified label prefix-feature_title does not exist.</span></div><p> </p><p> </p>

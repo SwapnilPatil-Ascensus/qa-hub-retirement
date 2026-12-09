@@ -1,0 +1,99 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IST — LogRocket retest 2026-12-01</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 28px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 16px; margin: 5px 0 14px; }
+    .pass { padding: 13px 16px; border-left: 5px solid #11632c; background: #f1faf3; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .red { color: #11632c; font-weight: 700; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    a { color: #1b5794; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); }
+    figure img { display: block; max-width: 100%; max-height: 620px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>1 Dec 2026</span></header>
+  <h1>IST — LogRocket masking retest</h1>
+  <p class="subtitle">Story 879035 · Task 889913 · Distinct P1 shapes · QA <strong>smallbusinessonboarding-qa</strong></p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>How links created</td><td><code>ISTAppAutomation\\scripts\\New-ScenarioLinks.ps1 -Keys C23,M7,M8,H189,M2,S1,B1</code> (tokens in <code>%TEMP%</code> only)</td></tr>
+      <tr><td>LogRocket session</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a2331f-64c3-71c3-ae97-53f6dd76a4ed/0">QA 893804 B1 261201144012 (+13) · 2:40:25 PM · ~15:41</a></td></tr>
+      <tr><td>Sessions list</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">smallbusinessonboarding-qa sessions</a></td></tr>
+      <tr><td>Stop rule</td><td>Review only — no Submit</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pass">
+    <strong>Overall IST LogRocket: Pass.</strong> Seven shapes walked. Review accordions expanded (C23/M2). Download a copy + C23 Submit E2E. Business name OK per team. LR session for expand/submit: <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a23338-b712-70a3-9304-bf32c311fbf8/0">3:08 PM</a>.
+  </div>
+
+  <h2>Coverage</h2>
+  <table>
+    <thead><tr><th>Key</th><th>Shape</th><th>Proposal</th><th>Walk</th></tr></thead>
+    <tbody>
+      <tr><td>C23</td><td>Custom</td><td>261201143947</td><td>Review (+ Back)</td></tr>
+      <tr><td>M7</td><td>PickOne models</td><td>261201143952</td><td>Review (+ Edit Global Tilt)</td></tr>
+      <tr><td>M8</td><td>PickOne fund</td><td>261201143958</td><td>Review</td></tr>
+      <tr><td>H189</td><td>Hybrid QDIA</td><td>261201144001</td><td>Review</td></tr>
+      <tr><td>M2</td><td>Custom Transfer</td><td>261201144005</td><td>Review</td></tr>
+      <tr><td>S1</td><td>Hide-models</td><td>261201144009</td><td>Review</td></tr>
+      <tr><td>B1</td><td>Transfer boundary</td><td>261201144012</td><td>Review</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Evidence</h2>
+  <figure>
+    <img src="images/01-Logs-businessName-CLEARTEXT.png" alt="LogRocket Logs cleartext businessName">
+    <figcaption>Logs filter <code>businessName</code> — cleartext Fail</figcaption>
+  </figure>
+  <figure>
+    <img src="images/02-Network-panel-empty-rows.png" alt="LogRocket Network panel empty rows">
+    <figcaption>Network panel — Status/Method/URL headers with 0 rows this scrub</figcaption>
+  </figure>
+  <figure>
+    <img src="images/03-C23-review.png" alt="C23 Review the plan">
+    <figcaption>C23 Review (product UI) — stop before Submit</figcaption>
+  </figure>
+
+    <h2>Review expand + Submit</h2>
+  <figure>
+    <img src="images/04-C23-review-EXPANDED.png" alt="C23 Review expanded Fund Lineup">
+    <figcaption>C23 Review — Fund Lineup expanded (tickers visible)</figcaption>
+  </figure>
+  <figure>
+    <img src="images/05-C23-review-EXPANDED-2.png" alt="C23 Review expanded models">
+    <figcaption>C23 Review — Model Portfolios / Plan Default expanded</figcaption>
+  </figure>
+  <figure>
+    <img src="images/06-M2-review-EXPANDED.png" alt="M2 Review expanded">
+    <figcaption>M2 Review — expanded (Transfer shape)</figcaption>
+  </figure>
+  <figure>
+    <img src="images/07-LR-expand-submit.png" alt="LogRocket expand download submit session">
+    <figcaption>LogRocket 3:08 PM — Download/Submit events; Review replay</figcaption>
+  </figure><footer>Do not update TFS from the agent. Paste comment from comment-889913-retest-2026-12-01-PASTE.md.</footer>
+</main>
+</body>
+</html>
+

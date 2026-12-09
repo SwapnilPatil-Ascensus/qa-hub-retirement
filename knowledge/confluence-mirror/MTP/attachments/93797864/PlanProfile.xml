@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<planProfiles clientId="ClientIdentifier">
+    <planProfile planId="123456789" planType="401k" programId="3(38)" planName="ABC Company 401k Plan" numEmployees="25"
+                  isCurrentlyEnrolled="true" enrolledMenuType="Core" productId="ProductIdentifier"
+                  estimatedContributions="500000" advisoryFee="50">
+        <transactions>
+            <transaction type="Enrollment" status="Completed" param="Core" modifiedDate="2016-06-10 15:49:00Z" transactionId="7298b42a-ce4c-4966-af51-2016a72fe276" />
+        </transactions>
+        <contacts>
+            <contact contactType="Plan" contactName="Joe Smith" email="joe.smith@abc.com" phone="3121111234">
+                <address>
+                    <address1>225 W. Wacker Drive</address1>
+                    <address2>9th floor</address2>
+                    <city>Chicago</city>
+                    <state>IL</state>
+                    <zip>60606-0000</zip>
+                </address>
+            </contact>
+        </contacts>
+        <existingProvider providerName="provider1" planAssets="1500000" numAccounts="25">
+            <planAssetDistribution targetDate="80" fixedAccount="20" />
+        </existingProvider>
+    </planProfile>
+    <planProfile planId="987654321" planType="401k" programId="3(38)" planName="XYZ Company 403b Plan" numEmployees="100">
+        <transactions>
+            <transaction type="Enrollment" status="Pending" param="Expanded" modifiedDate="2016-06-14 11:00:00Z" transactionId="1d2005ee-aaa2-4c83-bbca- a87a4cf4d75f" />
+        </transactions>
+        <contacts>
+            <contact contactType="Plan" contactName="Jane Doe" email="jane.doe@xyz.com" phone="3121114321">
+                <address>
+                    <address1>225 W. Washington St.</address1>
+                    <address2>9th floor</address2>
+                    <city>Chicago</city>
+                    <state>IL</state>
+                    <zip>60602-0000</zip>
+                </address>
+            </contact>
+            <contact contactType="TPA" contactName="John Doe" email="john.doe@xyz.com" phone="3121114321">
+            </contact>
+        </contacts>
+        <existingProvider providerName="provider2" planAssets="5500000" />
+    </planProfile>
+</planProfiles>
+
+

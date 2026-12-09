@@ -1,0 +1,35 @@
+<p><strong>QA Testing Update — Story 882650 / Task 900867 (Individual(k) Advisor Fee Options Form Only)</strong></p>
+
+<p><strong>Environment and Scope:</strong></p>
+<ul>
+  <li>Environment: QA only (<code>retsupport-qax.unqork.io</code>, DocuSign Demo <code>apps-d.docusign.com</code>, Cliff QA <code>EDMS_QA</code>)</li>
+  <li>Scope tested: Group 2.2 Individual(k) — Ascensus, Daily, Advisor Sold, Fee Based, Startup (Plan ID: <strong>550158</strong>, Onboarding ID: <code>da1ba645-709e-4704-95a3-a5366cfd852a</code>, Advisor Submission: <code>6b119b5804a2a1493d307908</code>, Sponsor Submission: <code>6b119e64edf0c0f7e50cbf78</code>, DocuSign Envelope: <code>9A412B2D-846E-8AC3-8160-ADD0C4C2036B</code>, Cliff Doc ID: <code>36570232</code>)</li>
+  <li>Out of scope for this pass: Ascensus Essentials Group and Raymond James Group (remain Not run for later passes)</li>
+</ul>
+
+<p><strong>Overall Verdict:</strong> Fail on Option 2 Checkbox Mapping Defect (New Rev. 9/2026 Template &amp; End-to-End Delivery Pass across DocuSign, Email, and Cliff)</p>
+
+<p><strong>Steps Executed:</strong></p>
+<ol>
+  <li>Compared Aashay's reference PDFs: Before (<code>CP IPDU Rev. 8/2023</code>, Balance Forward wording) vs After (<code>CP iTags Rev. 9/2026</code>, Daily wording).</li>
+  <li>Completed the QA Sales Portal Advisor workflow for <code>QA SWP 1203 G22 FeeForm IK</code> (Advisor CRD <code>6249274</code>, email retyped to <code>swapnil.patil@ascensus.com</code> after lookup; distinct Dealer CRD <code>7310482</code> / <code>QA River Dealer</code>; Hybrid lineup; Asset-based fee Option 2 = <code>0.50%</code>; RIA payment contact same as dealer <code>88001203</code>).</li>
+  <li>Opened DocuSign Demo, downloaded the pre-sign <code>Advisor Fee Option Form.pdf</code>, signed <code>ADVISOR SIGN HERE</code>, and completed Advisor signing (<code>You're all set!</code>).</li>
+  <li>Completed Sponsor onboarding (Business Info, Owner/Plan Details, Banking, Review, Employer Acknowledgement) and Sponsor countersignature in DocuSign Demo (<code>event=signing_complete</code>).</li>
+  <li>Verified database completion in <code>Msvc_Onboarding</code> (<code>PlanId 550158</code>, 6 <code>Document</code> rows, <code>InitiatePlanInstallationCmdState = Final</code>), checked Outlook Web Welcome (<code>1:16 PM</code>) and Completed-Documents (<code>1:18 PM</code>) emails, downloaded <code>Advisor Fee Option Form.pdf</code> from the Completed email, and verified &amp; exported <code>ADVISOR FEE OPTIONS</code> (Doc ID <code>36570232</code>) from Cliff QA (<code>EDMS_QA</code>).</li>
+</ol>
+
+<p><strong>Results and Findings:</strong></p>
+<ul>
+  <li><strong>Template Text and Revision Across All 3 Channels (Pass — Already in QA):</strong> Even though deployment task 900866 is still To Do, QA generates the updated <code>Individual(k) Advisor Fee Options and Elections CP iTags (Rev. 9/2026)</code> (<code>Copyright ©2026 Ascensus, LLC</code>) form consistently across DocuSign, the Completed-Documents email attachment, and Cliff QA (<code>EDMS_QA</code>). All template changes match the After reference PDF verbatim: Daily wording (<em>average daily balance of the Plan</em>), <em>(pro rata based on/upon account balance)</em>, <em>payment is issued</em>, cleaned Section A (asterisks, <em>Check this box...</em>, and duplicate EIN/Account lines removed), and removed Page 2 trademark line.</li>
+  <li><strong>Pre-Sign DocuSign vs Completed Email vs Cliff Parity (Pass):</strong> Pre-sign DocuSign showed the <code>In Process</code> watermark with 0 signatures. Both the <code>1:18 PM</code> Completed Email PDF (<code>316,185 bytes</code>) and Cliff Doc <code>36570232</code> (<code>316,186 bytes</code>) remove the watermark, stamp both Advisor and Employer signatures (<code>Swapnil Patil</code>, <code>12/3/2026</code>), and are 100% content-identical (differing only by a 28-second DocuSign export timestamp in PDF metadata/signature).</li>
+  <li><strong>Defect 1 — Section B Option 2 Checkbox Unchecked (Fail):</strong> Selecting Asset-based fee (<code>0.50%</code>) populated <code>0.5 %</code> on the Option 2 annual fee line, <strong>but the Option 2 checkbox remained UNCHECKED across Pre-sign DocuSign, the Completed Email PDF, and Cliff Doc 36570232</strong>. Because Section A states Ascensus will not initiate automated fee processing if no option is checked in Section B, please fix the Option 2 checkbox mapping (and confirm Option 1 and Direct Invoice checkboxes as well).</li>
+  <li><strong>Observation 1 — Section A Phone Mapping:</strong> Firm Name (<code>QA River Dealer</code>), EIN (<code>728891203</code>), Account (<code>88001203</code>), Address (<code>1 Test Drive, Harrisburg PA 17110</code>), Advisor Name, and CRD (<code>6249274</code>) populated cleanly, while <em>Advisor's Firm Phone Number</em> pulled Advisor CRD phone (<code>4435644600</code>, unformatted) instead of Dealer phone (<code>7143074266</code>), as the RIA payment contact screen has no phone field.</li>
+  <li><strong>Observation 2 — Page 2 Static Yellow Arrows and Blank Date/Title Lines:</strong> On the completed Email and Cliff PDFs, the yellow <code>ADVISOR SIGN HERE</code> and <code>EMPLOYER SIGN HERE</code> arrow images remain printed on the form (matching the base template), and DocuSign places <code>12/3/2026</code> under each signature box while leaving the right-hand <code>Date</code> and <code>Title</code> lines blank.</li>
+  <li><strong>Observation 3 — Initial 64-Minute Sponsor Delay:</strong> After Employer Acknowledgement Continue at <code>12:02 PM</code>, Sponsor initially paused at <code>98% Preparing the documents</code> (<code>EstablishPlanSubmitted</code>) until <code>1:06 PM</code>, when <code>InitializePlanEstablishmentCmdState</code> and <code>InitializePlanDocumentsCmdState</code> transitioned to <code>Final</code> and allowed Sponsor signing, Emails (<code>1:16 PM</code> Welcome, <code>1:18 PM</code> Completed), and Cliff indexing (<code>6/6 COMPLETE</code>) to finish.</li>
+</ul>
+
+<p><strong>Next Steps:</strong></p>
+<ul>
+  <li>Dev to fix the Section B Option 2 checkbox PDF field mapping and confirm expected behavior for Section A Firm Phone mapping, Page 2 Date/Title/yellow arrow placement, and QA deployment status of the Group and Raymond James PDFs under task 900866.</li>
+  <li>Once Option 2 checkbox is fixed in QA, retest Individual(k) end-to-end (including Option 1 and Direct Invoice paths), then run Ascensus Essentials Group and Raymond James Group passes.</li>
+</ul>

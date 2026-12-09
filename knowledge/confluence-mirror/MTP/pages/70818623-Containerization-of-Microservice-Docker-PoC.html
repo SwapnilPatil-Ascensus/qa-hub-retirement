@@ -1,0 +1,236 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Containerization+of+Microservice+-+Docker+PoC | id 70818623 | title: Containerization of Microservice - Docker PoC | version 12 | modified 2019-05-10T12:43:25.063-04:00 by conf-auto | created 2019-01-02T16:16:18.143-05:00 by conf-auto -->
+<h1>Containerization of Microservice - Docker PoC</h1>
+<p>This document will list how Team White intend to implement the containerization PoC of a microservice.</p>
+<p>The intention here is to stray as little as possible from current CI/CD pipeline when containerizing, so as to enable quick adoption. Hence, some of the steps followed here might not necessarily be best practice in a purely &quot;containerized&quot; sense.</p>
+<p>To help understand our proposed solution, we will first look at existing CI/CD pipeline and then look at how we extend/deviate from the current pipeline to enable contanerization of a microservice.</p>
+<h2 id="ContainerizationofMicroserviceDockerPoC-CI/CDpipelineformicroserviceandmodifications">CI/CD pipeline for microservice and modifications</h2>
+<p>The following diagrams help to show the current CI/CD pipeline for a typical microservice implementation and how we intend to change it to support containerization - </p>
+<h3 id="ContainerizationofMicroserviceDockerPoC-CIPipeline">CI Pipeline</h3>
+<p><img alt="CI Pipeline" src="https://confluence.ascensus.com/rest/gliffy/1.0/embeddedDiagrams/7e3b8cf6-cd9d-4384-82ba-1f6de35d8d67.png?utm_medium=live&utm_source=confluence"/></p>
+<p>The current CI pipeline triggers (in Teamcity) on a code change, and builds out a Nuget Package that is published to the PROGET feed.</p>
+<p>For containerization, we intend to keep this pipeline the same, we will continue to work off of the nuget packages that are published. Sticking to nuget packages gives us a fallback for when containerization might now work. We could also mix and match containerized vs non containerized implementations.</p>
+<h3 id="ContainerizationofMicroserviceDockerPoC-ExistingDeploymentpipeline">Existing Deployment pipeline</h3>
+<p><img alt="CD Pipeline" src="https://confluence.ascensus.com/rest/gliffy/1.0/embeddedDiagrams/fcb60945-1f9f-4adc-b1dc-7f540c9e3654.png?utm_medium=live&utm_source=confluence"/></p>
+<p>The existing deployment pipeline pulls the nuget package from the PROGET feed, expands the package and replaces the config values form the Octopus Project.</p>
+<p>Subsequently, Octopus runs deploy.ps1 that further sets up the microservice project (including picking a random port) and installs the topshelf service. There is a post deploy step that &quot;activates&quot; the service, setting up nginx routes to the new instance of the service.</p>
+<h3 id="ContainerizationofMicroserviceDockerPoC-ContainerizationDeploymentpipeline">Containerization Deployment pipeline</h3>
+<p><img alt="Containerized CD pipeline" src="https://confluence.ascensus.com/rest/gliffy/1.0/embeddedDiagrams/361f253f-1a80-41d4-a58b-34ecb2d3c792.png?utm_medium=live&utm_source=confluence"/></p>
+<p>The containerization deployment pipeline makes modifications to the existing pipeline to support our current container infrastructure (Docker EE).</p>
+<p>Octopus will continue to use the nuget package, to create a new Docker image from the Dev deployment, and publish to the Docker Trusted Reigistry (DTR). </p>
+<p>The current workflow will replace all variables in the app.config file. After the variables are replaced, the docker stack deployment defines a docker secret that maps the app.config file into the microservice image. As part of theapp startup, the app.config file in the image is replaced with the new app.config file and the application is started.</p>
+<h3 id="ContainerizationofMicroserviceDockerPoC-Containerization-Differencesinrouting">Containerization - Differences in routing</h3>
+<p>Currently, a specific versioned instance of the microservice is installed on its dedicated server and the deployment process registers a route in nginx to route calls to the service instance.</p>
+<p><img alt="Microservice - Routing" src="https://confluence.ascensus.com/rest/gliffy/1.0/embeddedDiagrams/9866798e-f256-4989-a9fa-675642a6c1a3.png?utm_medium=live&utm_source=confluence"/></p>
+<p>When containerized, the container infrastructure provides an internal load balancer that makes round robin calls to the exposed microservices. Ideally, we should just have to register a route from nginx to the Docker UCP (Universal Control Pane) load balanced port.</p>
+<p><img alt="Containerized Microservice - Routing" src="https://confluence.ascensus.com/rest/gliffy/1.0/embeddedDiagrams/a0a42a04-b733-4531-bc45-311ddb96ab63.png?utm_medium=live&utm_source=confluence"/></p>
+<h3 id="ContainerizationofMicroserviceDockerPoC-Containerization-Importantfiles">Containerization - Important files</h3>
+<h4 id="ContainerizationofMicroserviceDockerPoC-Dockerfile">Dockerfile</h4>
+<p>Containerizing a sample microservice should involve creating a dockerfile that defines how application is packaged inside a container and also the entry point of said container.</p>
+<p>Sample dockerfile below:</p>
+<div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Midnight" data-theme="Midnight"># Copy the successful build to the runtime environment
+FROM dtrtest.ascensus.com/ascensus/dotnet-framework:4.7.2-runtime as runtime
+ARG INSTALL_DIRECTORY
+EXPOSE 9221
+WORKDIR /app
+
+COPY $INSTALL_DIRECTORY .
+
+COPY Run-Container.ps1 .
+
+ENTRYPOINT [&quot;powershell.exe&quot;,&quot;-executionpolicy&quot;,&quot;bypass&quot;,&quot;.\\Run-Container.ps1&quot;]
+</pre>
+</div></div>
+
+<h4 id="ContainerizationofMicroserviceDockerPoC-DockerCompose.yml">DockerCompose.yml</h4>
+<p>A docker compose file defines how to deploy the docker image to the container infrastructure.</p>
+<p>Docker compose File reference can be found <img alt="here" src="https://docs.docker.com/compose/compose-file/#not-supported-for-docker-stack-deploy"/></p>
+<p>Sample docker compose file:</p>
+<div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Midnight" data-theme="Midnight">version: &quot;3.7&quot;
+services:
+  microservice:
+    image: &quot;${DOCKER_IMAGE_NAME}&quot;
+    command: [&quot;${MICROSERVICE_APP_EXECUTABLE_NAME}&quot;, &quot;${MICROSERVICE_APP_CONFIG_FILE_TARGET}&quot;]
+    deploy:
+      placement:
+        constraints:
+          - engine.labels.os==windows
+          - engine.labels.osver==1803
+      replicas: 2
+      resources:
+        limits:
+          memory: 800M
+      restart_policy:
+        condition: on-failure
+    ports:
+      - target: &quot;${MICROSERVICE_TARGET_PORT}&quot;
+        protocol: tcp
+        mode: ingress
+    secrets:
+      - source: app_config
+        target: &quot;${MICROSERVICE_APP_CONFIG_FILE_TARGET}&quot;
+    networks:
+      - microservicenet
+networks:
+  microservicenet:
+secrets:
+  app_config:
+    file: &quot;${MICROSERVICE_APP_CONFIG_FILE_SOURCE}&quot;
+</pre>
+</div></div>
+
+<h4 id="ContainerizationofMicroserviceDockerPoC-Deploy-Docker.ps1">Deploy-Docker.ps1</h4>
+<p>The Deploy-Docker.ps1 file, is routed to from Deploy.ps1 in a docker deployment. It is modified to allow for docker container creation and stack deployment.</p>
+<p>Sample Deploy-Docker.ps1 file</p>
+<div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: powershell; gutter: true; theme: Midnight" data-theme="Midnight">import-module $(join-Path $PSScriptRoot  &quot;DeployLib.ps1&quot;) -force | Out-Null
+
+# Let&#39;s list the steps that we need to run when deploying using Octopus
+# Get DTR Repo
+$dtr_repo = $OctopusParameters[&#39;dtr.repo&#39;]
+
+$project_name = $OctopusParameters[&#39;Octopus.Project.Name&#39;]
+$version = $OctopusParameters[&#39;Octopus.Release.Number&#39;]
+$environmentName = $OctopusParameters[&#39;Octopus.Environment.Name&#39;].ToLower()
+$octopus_install_directory = $OctopusParameters[&#39;Octopus.Action.Output.Package.InstallationDirectoryPath&#39;]
+$microservice_config_relative_path = &quot;tools\$($project_name).exe.config&quot;
+$microservice_config_path_source = &quot;$microservice_config_relative_path&quot;
+$microservice_config_path_target = &quot;C:\app\app.$environmentName.config&quot;
+$microservice_config_path = &quot;C:\app\$microservice_config_relative_path&quot;
+$microservice_app_executable_name = &quot;$project_name&quot;
+
+$microservice_port = 9200
+
+$project_name = $project_name.ToLower()
+$docker_image_name = &quot;$($project_name):$($version)&quot;
+$dtr_docker_image_name = &quot;$dtr_repo/ascensus/$docker_image_name&quot;
+
+Write-Host &quot;Trying to pull $dtr_docker_image_name to see if the image already exists...&quot;
+
+if ($environmentName -eq &quot;dev&quot;)
+{
+    Write-Host &quot;$dtr_docker_image_name does not exist... Creating...&quot;
+
+    # Run docker build with the docker package
+    docker build -t $docker_image_name --build-arg INSTALL_DIRECTORY=$octopus_install_directory -f &quot;$PSScriptRoot\dockerfile&quot; .
+
+    # Tag the docker image for push
+    docker tag $docker_image_name $dtr_docker_image_name
+
+    # Push image to dtr
+    docker push $dtr_docker_image_name
+}
+
+# Assume that the ucp bundle is at this location on the build server
+$ucp_bundle_path = &quot;C:\Temp\ucp-bundle-buildservice&quot;
+#Let&#39;s run the ucp_bundle to be able to do all the docker commands as master
+Push-Location $ucp_bundle_path
+Unblock-File env.ps1
+.\env.ps1
+Pop-Location
+
+#Set the Environment Variable that will be used in the docker compose file
+$env:DOCKER_IMAGE_NAME = $dtr_docker_image_name
+$env:MICROSERVICE_TARGET_PORT = $microservice_port
+$env:MICROSERVICE_PUBLISHED_PORT = $microservice_port
+$env:MICROSERVICE_APP_CONFIG_FILE_SOURCE = $microservice_config_path_source
+$env:MICROSERVICE_APP_CONFIG_FILE_TARGET = $microservice_config_path_target
+$env:MICROSERVICE_APP_CONFIG_FILE = $microservice_config_path
+$env:MICROSERVICE_APP_EXECUTABLE_NAME = $microservice_app_executable_name
+
+# Deploy the stack
+$stackName = Get-DockerStackName -service_name $project_name -version $version -environment $environmentName
+docker stack deploy --compose-file docker-compose.yml &quot;$($stackName)&quot;
+</pre>
+</div></div>
+
+<h4 id="ContainerizationofMicroserviceDockerPoC-Run-Container.ps1">Run-Container.ps1</h4>
+<p>The Run-Container.ps1 file is the file that is set as the entry point into the container. This is the file that runs when the conatiner is started. We put special startup logic into this script.</p>
+<p>Most notably, we will overwrite the app.config file when the container starts. It picks up the file from the location that the docker stack deploy defines as the sink for the secret.</p>
+<p><div role="region" aria-label="Note" class="confluence-information-macro  confluence-information-macro-note" ><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon" ></span><div class="confluence-information-macro-body"><p>Windows containers cannot override the target app.config file directly, if ti already exists in the container. Hence, we have to put this login in a script that runs when the container starts.</p></div></div></p>
+<div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: powershell; gutter: true; theme: Midnight" data-theme="Midnight">param(
+    [string] $app_executable_name,
+    [AllowEmptyString()][string] $app_config_path = &quot;&quot;
+)
+
+if (-not [string]::IsNullOrEmpty($app_config_path))
+{
+    Copy-Item &quot;$app_config_path&quot; &quot;.\tools\$($app_executable_name).exe.config&quot; -Force
+}
+
+ $filePath = &quot;.\tools\$($app_executable_name).exe&quot;
+
+ Start-Process -FilePath $filePath -NoNewWindow -Wait
+</pre>
+</div></div>
+
+<h4 id="ContainerizationofMicroserviceDockerPoC-PostDeploy.ps1">PostDeploy.ps1</h4>
+<p>PostDeploy.ps1 is overridden to support container deployment. We will focus on the docker specific section of the file</p>
+<div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: powershell; gutter: true; theme: Midnight" data-theme="Midnight">if ($is_docker_deploy)
+{
+    $docker_service_url = $OctopusParameters[&#39;docker.service_url&#39;]
+    $stackName = Get-DockerStackName -service_name $serviceName -version $version -environment $environmentName
+
+    # Assume that the ucp bundle is at this location on the build server
+    $ucp_bundle_path = &quot;C:\Temp\ucp-bundle-buildservice&quot;
+    #Let&#39;s run the ucp_bundle to be able to do all the docker commands as master
+    Push-Location $ucp_bundle_path
+    Unblock-File env.ps1
+    .\env.ps1
+    Pop-Location
+
+    # Let&#39;s wait for at least one service to be up and running before checking health
+    $docker_running_services_count = 0;
+    while ($docker_running_services_count -eq 0) {
+        $docker_running_services = docker stack ps -f &quot;desired-state=running&quot; $stackName --format &quot;{{.CurrentState}}&quot;
+        $docker_running_services_count = ($docker_running_services | Where-Object {$_ -like &quot;Running*&quot;}).Count
+        Start-Sleep -Seconds 5
+    }
+
+    Start-Sleep -Seconds 15
+
+    Write-Host &quot;running - docker stack services $stackName --format {{.Ports}}&quot;
+    $service_ports = docker stack services $stackName --format &quot;{{.Ports}}&quot;
+    $service_ports -match &quot;^\*:(\d+)-&gt;(\d+)\/tcp$&quot;
+    $hostPort = $Matches[1]
+    $serviceBaseUrl = &quot;http://$($docker_service_url):$hostPort&quot;
+    $serviceHost = $docker_service_url
+    $serviceAddress = &quot;http://$serviceHost`:$hostPort&quot;
+}
+</pre>
+</div></div>
+
+<h4 id="ContainerizationofMicroserviceDockerPoC-UninstallOldVersion.ps1">UninstallOldVersion.ps1</h4>
+<p>UninstallOldVersion.ps1 redefines how we uninstall old docker deployments. It is fairly simple to tear down a stack as can bee seen from the code below</p>
+<div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: powershell; gutter: true; theme: Midnight" data-theme="Midnight">if ($is_docker_deploy)
+{
+    # Assume that the ucp bundle is at this location on the build server
+    $ucp_bundle_path = &quot;C:\Temp\ucp-bundle-buildservice&quot;
+    #Let&#39;s run the ucp_bundle to be able to do all the docker commands as master
+    Push-Location $ucp_bundle_path
+    Unblock-File env.ps1
+    .\env.ps1
+    Pop-Location
+
+    $stacks = docker stack ls --format &quot;{{.Name}}&quot;
+    $stacks
+    $stacks = $stacks | Where-Object {$_ -like &quot;$($serviceName)_*&quot;.replace(&quot;.&quot;,&quot;_&quot;).ToLower()} | Select-Object
+
+    Write-Host &quot;Stacks: \n$stacks&quot;
+    $registeredStacks = $registeredVersions | ForEach-Object { Get-DockerStackName -service_name $serviceName -version $_ -environment $environmentName}
+
+    Write-Host &quot;Registered Stacks: \n$registeredStacks&quot;
+
+    foreach ($stack in $stacks) {
+        if ($registeredStacks -notcontains $stack) {
+            docker stack rm $stack
+            Start-Sleep -Seconds 15
+        }
+    }
+}
+</pre>
+</div></div>

@@ -1,0 +1,154 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plan+Highlights+-+Loans | id 16056863 | title: Plan Highlights - Loans | version 1 | modified 2015-08-10T15:27:11.443-04:00 by Franklin Zabala | created 2015-08-10T15:27:11.443-04:00 by Franklin Zabala -->
+<h1>Plan Highlights - Loans</h1>
+<p> </p><p>LoanRulesQueryHandler.Execute</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public QueryResult Execute(LoanRulesQuery query)
+        {
+            var planService = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanInfo.PlanInfoClient&gt;();
+            var loanRules = planService.GetLoanRules(query.GenPlanIDSys);
+            if (loanRules.Status.Code != 0) return null;
+            return new LoanRulesResult
+            {
+                AreLoanAllowed = loanRules.LoansAllowed,
+                MinimumAmount = loanRules.MinimumAmount,
+                MaximumAmount = loanRules.MaximumAmount,
+                NumberOfOutstandingLoans = loanRules.NumberOfLoans
+            };
+        }</pre>
+ </div>
+</div><p>GetLoanRules</p><p><strong>BISYS..GetLoanRules</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        [OperationContract]
+        [BRSMethod(Name = "GetLoanRules", Desc = "Get Loan info Rules")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        public LoanRules GetLoanRules(string GenPlanIDSys)
+        {
+            LoanRules oReturn = new LoanRules();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataSet dsData = null;
+            DataRow oRow = null;
+            int iTables = 2;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("BISYS..GetLoanRules");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.Char, 45).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dsData = new DataSet();
+                oDA.Fill(dsData);
+                if (dsData.Tables.Count != iTables)
+                {
+                    throw new Exception(string.Format("The expected number of tables ('{0}') was not found for plan '{1}'.", iTables, GenPlanIDSys));
+                }
+                if (dsData.Tables[0].Rows.Count == 0 &amp;&amp; dsData.Tables[1].Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Loan Rules information was found for plan '{0}'", GenPlanIDSys));
+                }
+                
+                // Only populate the class instance if there is data
+                if (dsData.Tables[0].Rows.Count &gt; 0)
+                {
+                    oRow = dsData.Tables[0].Rows[0];
+                    oReturn.NumberOfLoans = DBConvert.ToInt(oRow, "LoanNumMax");
+                    oReturn.LoansAllowed = DBConvert.ToBool(oRow, "LoanAllowed");
+                    oReturn.MinimumAmount = DBConvert.ToDecimal(oRow, "LoanAmtMin");
+                    oReturn.MaximumAmount = DBConvert.ToDecimal(oRow, "LoanAmtMax");
+                    oReturn.InterestRate = DBConvert.ToDecimal(oRow, "LoanIntRate");
+                    oReturn.Residential = DBConvert.ToBool(oRow, "Residential");
+                    oReturn.General = DBConvert.ToBool(oRow, "General");
+                    //oReturn.WaitingPeriod                       = false; //DBConvert.ToBool(oRow, ""); TDB
+                    oReturn.SpousalConsentNeeded = DBConvert.ToBool(oRow, "LoanSpouseConsentInd");
+                    oReturn.DateUtilizePayrollCalendar = DBConvert.ToBool(oRow, "UseCalendarInd");
+                    oReturn.AllowNewLoansIfDelinquentLoansExist = DBConvert.ToBool(oRow, "AllowDelinquentLoansInd");
+                    oReturn.AllowNewLoansIfDefaultLoansExist = DBConvert.ToBool(oRow, "AllowDefaultedLoansInd");
+                    oReturn.LoanFeeAmt = DBConvert.ToDecimal(oRow, "LoanNewFeeAmt");
+                    if (dsData.Tables[0].Columns.Contains("LoanNewFeeCheckInd"))
+                    {
+                        oReturn.ShouldGenerateSeperateFeeTxn = DBConvert.ToBool(oRow, "LoanNewFeeCheckInd");
+                    }
+                    
+                    oReturn.NumNewLoanInPeriod = DBConvert.ToInt(oRow, "LoanNewPrdNumLoan");
+                    oReturn.NumMonthsInPeriod = DBConvert.ToInt(oRow, "LoanNewPrdMos");
+                    oReturn.LoanPmtAllocMethod = DBConvert.ToString(oRow, "LoanPmtAllocMethod");
+                    // Add Allowed Repayment Frequencies
+                    List&lt;string&gt; strFreq = new List&lt;string&gt;();
+                    // For these fields Wystar apparently consider's null values to be allowed frequencies,
+                    // b/c of this, we add the frequency as long as the value is not zero.
+                    if (DBConvert.ToInt(oRow, "LoanRepayAllowedWeekly") != 0)
+                        strFreq.Add("Weekly");
+                    if (DBConvert.ToInt(oRow, "LoanRepayAllowedBiweekly") != 0)
+                        strFreq.Add("Biweekly");
+                    if (DBConvert.ToInt(oRow, "LoanRepayAllowedSmonthly") != 0)
+                        strFreq.Add("Semi-Monthly");
+                    if (DBConvert.ToInt(oRow, "LoanRepayAllowedMonthly") != 0)
+                        strFreq.Add("Monthly");
+                    if (DBConvert.ToInt(oRow, "LoanRepayAllowedQtrly") != 0)
+                        strFreq.Add("Quarterly");
+                    oReturn.RepaymentFrequencies = strFreq;
+                }
+                string strLoanType;
+                foreach (DataRow oLRRow in dsData.Tables[1].Rows)
+                {
+                    // TODO: Check LoanTypeNum def to see if numerical value can be checked
+                    strLoanType = DBConvert.ToString(oLRRow, "LoanType").Trim().ToUpper();
+                    if (strLoanType == "GENERAL")
+                    {
+                        oReturn.GenMinTerm = DBConvert.ToInt(oLRRow, "MinDuration");
+                        oReturn.GenMaxTerm = DBConvert.ToInt(oLRRow, "MaxDuration");
+                    }
+                    else if (strLoanType == "RESIDENTIAL")
+                    {
+                        oReturn.ResMinTerm = DBConvert.ToInt(oLRRow, "MinDuration");
+                        oReturn.ResMaxTerm = DBConvert.ToInt(oLRRow, "MaxDuration");
+                    }
+                }
+                List&lt;int&gt; iMin = new List&lt;int&gt;();
+                List&lt;int&gt; iMax = new List&lt;int&gt;();
+                foreach (DataRow oMRow in dsData.Tables[1].Rows)
+                {
+                    iMin.Add(DBConvert.ToInt(oMRow, "MinDuration"));
+                    iMax.Add(DBConvert.ToInt(oMRow, "MaxDuration"));
+                }
+                oReturn.MinimumDaysForRepayment = iMin;
+                oReturn.MaximumDaysForRepayment = iMax;
+            }
+            catch (SybaseException oSybExp)
+            {
+                oReturn.HandleExeption(oSybExp, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                try { if (oDA != null) oDA.Dispose(); }
+                catch { }
+                try
+                {
+                    if (oComm != null)
+                    {
+                        oComm.Dispose();
+                    }
+                }
+                catch { }
+                try { if (dsData != null) dsData.Dispose(); }
+                catch { }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p> </p><p>Some data is coming from:</p><div class="WordSection1"><p><a href="http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents</a></p><p> </p><p>And some from:</p><p><a href="http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents</a></p></div>

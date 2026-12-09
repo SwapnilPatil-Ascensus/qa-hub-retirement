@@ -1,0 +1,16 @@
+﻿{
+  "createdAt": "2026-12-08T14:50:58-05:00",
+  "status": "Created",
+  "storyId": "902595",
+  "note": "902595 favorites no-changes + exception fund. No portalLink stored.",
+  "investmentId": "e6e1576e-65fd-4106-a9bf-13b7dbbc71f3",
+  "istStatus": "In Progress",
+  "completeInvestmentStatus": "NotStarted",
+  "businessName": "QA 902595 C23 261208145056",
+  "salesProposalId": "261208145056",
+  "commandCenterCode": 23,
+  "fundListName": "Ascensus Fee Based",
+  "fundListExperience": "Custom",
+  "modelExperience": "Custom",
+  "planElectionExperienceFFR": "Custom"
+}

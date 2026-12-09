@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IST LogRocket — what we did (steps &amp; coverage)</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; --pass: #11632c; --obs: #855500; --fail: #9c2823; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 28px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { margin: 16px 0 6px; color: var(--brand); font-size: 16px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 16px; margin: 5px 0 14px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: var(--pass); font-weight: 700; }
+    .amber { color: var(--obs); font-weight: 700; }
+    .red { color: var(--fail); font-weight: 700; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+    ol { margin: 6px 0 12px 22px; }
+    li { margin: 4px 0; }
+    .callout { padding: 12px 14px; border-left: 5px solid var(--brand); background: var(--pale); }
+    @media print { body { background: #fff; } main { margin: 0; padding: 16px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>22 Nov 2026</span></header>
+  <h1>IST LogRocket — what we did</h1>
+  <p class="subtitle">Steps · categories · coverage tables · Task 889913</p>
+
+  <div class="callout">
+    This is the <strong>work record</strong> (how we tested). For findings + screenshots see
+    <code>IST-LogRocket-2026-11-22.html</code>. For stand-up asks see meeting pack
+    <code>03-IST-findings-for-meeting</code>.
+  </div>
+
+  <h2 id="how">1. How we created sessions</h2>
+  <ol>
+    <li>Open <code>C:\Development\workspace\ISTAppAutomation</code>.</li>
+    <li>Run <code>.\scripts\New-ScenarioLinks.ps1 -Keys … -ShowLinks</code> against QA host only.</li>
+    <li>Script loads <code>Docs\scenarios\payloads\&lt;key&gt;.json</code>, assigns new 12-digit proposal id, POSTs investment, returns portal link.</li>
+    <li>Links stored only in <code>%TEMP%\ist-scenario-links.json</code> — never commit tokens.</li>
+    <li>Open portal link → Unqork IST at <code>retsupport-qax.unqork.io</code>.</li>
+    <li>Walk to <strong>Review the plan</strong>. <strong>Do not Submit</strong>.</li>
+    <li>Monkey: Back from Review; on M7 also Edit model set and change answer.</li>
+    <li>On selected Reviews: click <strong>Download a copy</strong> and save Investment summary PDF.</li>
+    <li>Open matching LogRocket session in <code>smallbusinessonboarding-qa</code>; scrub UI + expand Network bodies.</li>
+  </ol>
+
+  <h2 id="criteria">2. Selection criteria (why these keys)</h2>
+  <table>
+    <thead><tr><th>Priority</th><th>Criteria</th><th>Why for LogRocket</th></tr></thead>
+    <tbody>
+      <tr><td>P1</td><td>Distinct experience shape (Custom / Fixed / PickOne / Hybrid / Transfer / hide-models)</td><td>Different Unqork steps → different Network POSTs and UI surfaces</td></tr>
+      <tr><td>P1</td><td>At least one Back or Edit+change</td><td>Monkey / regression path</td></tr>
+      <tr><td>P2</td><td>Startup vs Transfer; 1M assets boundary (B1)</td><td>Transfer Plan Details + 893804 models Edit rules</td></tr>
+      <tr><td>P2</td><td>Download a copy on Review</td><td>PDF / document generation path</td></tr>
+      <tr><td>Out</td><td>DocuSign; Submit; all 65 REVIEW-COMBOS rows</td><td>Sample shapes prove the Network ask</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="categories">3. Categories tested</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Keys</th><th>What we exercised</th></tr></thead>
+    <tbody>
+      <tr><td>Custom fund build</td><td>C23, M1, S1, M3, S4, B1</td><td>Browse available funds → VFIAX / VTSAX / VBTLX</td></tr>
+      <tr><td>Models Yes/No question</td><td>C23, M1, M3, S4, B1</td><td>Answered No (still hits models step + Network)</td></tr>
+      <tr><td>PickOne models + Edit</td><td>M7</td><td>Global Market → Edit → Global Tilt → Review</td></tr>
+      <tr><td>PickOne fund set</td><td>M8, M4</td><td>Cetera Passive; ML lineup</td></tr>
+      <tr><td>Fixed lineup / Fixed models</td><td>M6, M7 lineup, M8 models</td><td>Locked sets / continue</td></tr>
+      <tr><td>Hybrid QDIA</td><td>H189</td><td>Trigger age + auto-change default</td></tr>
+      <tr><td>Hide-models (893804)</td><td>S1</td><td>Startup skips models Edit in nav</td></tr>
+      <tr><td>Transfer path</td><td>M2, M3, S4, B1</td><td>Non-liquid None of these → Liquidate &amp; re-enroll → Review</td></tr>
+      <tr><td>Download a copy</td><td>M1, M2, M3, S4, B1</td><td>Review button → Investment summary PDF</td></tr>
+      <tr><td>LogRocket Network</td><td>All walks in sessions A/B</td><td>Expand landingpage POST bodies</td></tr>
+      <tr><td>Blocked open</td><td>M5</td><td>Data mismatch modal</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="happy">4. Happy-path steps (typical Custom / Transfer)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Step</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Landing</td><td>Let’s do it</td></tr>
+      <tr><td>2</td><td>Fund lineup</td><td>Blank list → Browse → add ≥3 funds → Save and continue</td></tr>
+      <tr><td>3</td><td>Models (if shown)</td><td>No (or PickOne set) → Save and continue</td></tr>
+      <tr><td>4</td><td>Plan default</td><td>Select individual fund → VFIAX → Save and continue</td></tr>
+      <tr><td>5</td><td>FFR / AFCA</td><td>Both VFIAX → Save and continue</td></tr>
+      <tr><td>6</td><td>Save favorite</td><td>No → Save and continue</td></tr>
+      <tr><td>7</td><td>Transfer (if Transfer install)</td><td>None of these → Liquidate &amp; re-enroll</td></tr>
+      <tr><td>8</td><td>Review</td><td>Stop before Submit; optional Download a copy; Back</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="matrix">5. Full key matrix</h2>
+  <table>
+    <thead><tr><th>Key</th><th>CC / notes</th><th>Proposal</th><th>Walk</th><th>Monkey</th><th>Download</th><th>LR session</th></tr></thead>
+    <tbody>
+      <tr><td>C23</td><td>23 Custom</td><td>261122174357</td><td class="green">Done</td><td>Back</td><td>—</td><td>A</td></tr>
+      <tr><td>M7</td><td>42 PickOne models</td><td>261122174401</td><td class="green">Done</td><td>Edit set</td><td>—</td><td>A</td></tr>
+      <tr><td>M8</td><td>PickOne fund</td><td>261122174407</td><td class="green">Done</td><td>Back</td><td>—</td><td>A</td></tr>
+      <tr><td>H189</td><td>Hybrid QDIA</td><td>261122174410</td><td class="green">Done</td><td>Back</td><td>—</td><td>A</td></tr>
+      <tr><td>M6</td><td>41 Fixed/Fixed</td><td>261122180802</td><td class="green">Done</td><td>Back</td><td>—</td><td>B</td></tr>
+      <tr><td>S1</td><td>160 Startup hide</td><td>261122180806</td><td class="green">Done</td><td>Back</td><td>—</td><td>B</td></tr>
+      <tr><td>M4</td><td>ML PickOne</td><td>261122180755</td><td class="green">Done</td><td>Back</td><td>—</td><td>B</td></tr>
+      <tr><td>M1</td><td>Custom models</td><td>261122180743</td><td class="green">Done</td><td>Back</td><td class="green">PDF</td><td>B</td></tr>
+      <tr><td>M2</td><td>23 Transfer</td><td>261122180748</td><td class="green">Done</td><td>Back</td><td class="green">PDF</td><td>B</td></tr>
+      <tr><td>M3</td><td>160 Transfer models</td><td>261122180752</td><td class="green">Done</td><td>Back</td><td class="green">PDF</td><td>B</td></tr>
+      <tr><td>S4</td><td>160 Transfer models Edit</td><td>261122180809</td><td class="green">Done</td><td>Back</td><td class="green">PDF</td><td>B</td></tr>
+      <tr><td>B1</td><td>160 @ 1,000,000</td><td>261122180813</td><td class="green">Done</td><td>Back</td><td class="green">PDF</td><td>B</td></tr>
+      <tr><td>M5</td><td>Mesirow</td><td>261122180759</td><td class="amber">Blocked</td><td>—</td><td>—</td><td>B open</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="download">6. Download a copy evidence</h2>
+  <table>
+    <thead><tr><th>Key</th><th>Screenshot</th><th>PDF file</th></tr></thead>
+    <tbody>
+      <tr><td>M1</td><td><code>images/M1-Download-a-copy-clicked.png</code></td><td><code>../downloads/M1-Investment-summary.pdf</code></td></tr>
+      <tr><td>M2</td><td><code>images/M2-Download-a-copy-clicked.png</code></td><td><code>../downloads/M2-Investment-summary.pdf</code></td></tr>
+      <tr><td>M3</td><td><code>images/M3-Review-stop-before-Submit.png</code></td><td><code>../downloads/M3-Investment-summary.pdf</code></td></tr>
+      <tr><td>S4</td><td><code>images/S4-Review-stop-before-Submit.png</code></td><td><code>../downloads/S4-Investment-summary.pdf</code></td></tr>
+      <tr><td>B1</td><td><code>images/B1-Review-stop-before-Submit.png</code></td><td><code>../downloads/B1-Investment-summary.pdf</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="lr">7. LogRocket check steps</h2>
+  <ol>
+    <li>Open QA project sessions; match by business name / time / identify events.</li>
+    <li>Session A: <code>6-01a2055c-…</code> · Session B: <code>6-01a20584-…</code>.</li>
+    <li>Network tab → filter <code>landingpage</code> → open POST → Request Body → expand <code>nonPersistedData</code> / <code>investmentData</code>.</li>
+    <li>Record masked / cleartext / empty — never paste email / secrets into story files.</li>
+  </ol>
+  <p><strong>Result:</strong> <span class="red">Network Fail</span> — advisor name, email, businessName cleartext (same bar as DOE).</p>
+
+  <footer>
+    Companion detailed report: <code>IST-LogRocket-2026-11-22.html</code> · Source notes: <code>../README.md</code>, <code>../COVERAGE.md</code>, <code>../STATUS.md</code>
+  </footer>
+</main>
+</body>
+</html>

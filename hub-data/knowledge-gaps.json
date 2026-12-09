@@ -1,0 +1,66 @@
+[
+  {
+    "id": "gap-testboss",
+    "topic": "Test BOSS & Newport Partner Dashboard End-to-End",
+    "system": "Test BOSS / DCA",
+    "status": "Open",
+    "askWho": "Russ Holm / Team White / Team Ravens",
+    "question": "Walk through creating a sponsor/partner record in Test BOSS (testboss.newportgroup.com), how Test Sponsor Access maps to qa.newportgroup.com/partner/dashboard, and how Digital IST Plans link back to CRM Proposal IDs and Advisor vs Partner roles."
+  },
+  {
+    "id": "gap-trakit",
+    "topic": "TrakIT Release & Task Workflow",
+    "system": "TrakIT",
+    "status": "Open",
+    "askWho": "Pamela Barone / Jodi Morrison / Release Team",
+    "question": "Explain the full TrakIT ticket lifecycle on release days (timezones, Ready for Test vs Implement vs Checkout, rollback owner, and how TrakIT ties to TFS stories & Octopus deploys)."
+  },
+  {
+    "id": "gap-advisor-partner",
+    "topic": "Partner vs Advisor vs Dealer Rules across Group 1, 2, 2.2",
+    "system": "DOE / CRM",
+    "status": "Open",
+    "askWho": "Aashay Bhargava / Erik Youdal",
+    "question": "Clarify exact CRD lookup rules (why Advisor CRD overwrote typed email/phone in Story 882650 and whether Dealer CRD overrides Advisor Firm Phone), and when a Group 2.2 plan routes to Raymond James vs Newport Group Consulting vs OneDigital 3(38)."
+  },
+  {
+    "id": "gap-pro-access",
+    "topic": "SQL Server PRO (Read-Only) & Production Swagger Host",
+    "system": "SQL / APIs",
+    "status": "Pending Access",
+    "askWho": "Aashay Bhargava / Himanshu Mishra / Scott Kirkpatrick",
+    "question": "Confirm request path for read-only Msvc_Onboarding access in PRO and confirm the production API host for verifying IST investments on release day."
+  },
+  {
+    "id": "gap-unqork-designer",
+    "topic": "Unqork Designer Access & Module Logic",
+    "system": "Unqork",
+    "status": "Pending Access",
+    "askWho": "Franklin Zabala / Irina Stensky / Max Shakirov",
+    "question": "Request personal Unqork Designer account on retsupport-qax so QA can inspect module transforms, skipModelsCustomML flags, and PDF iTag mappings directly."
+  },
+  {
+    "id": "gap-logrocket-sso",
+    "topic": "LogRocket SSO Conditional Access (53003) & Python Checker",
+    "system": "LogRocket",
+    "status": "Open",
+    "askWho": "IT / Aashay Bhargava",
+    "question": "Resolve Conditional Access error 53003 in integrated Chromium or verify Edge storage_state setup for automated LogRocket masking audits."
+  },
+  {
+    "id": "gap-pro-cleanup",
+    "topic": "PROD Test Plan Cleanup Scope",
+    "system": "PRO / ARK / Salesforce / DocuSign",
+    "status": "Open",
+    "askWho": "Rebecca Wichner / Anitha Moturi",
+    "question": "Confirm whether inactivating a PROD checkout test plan also cleans up the Salesforce Opportunity, ARK plan, DocuSign envelope, and billing invoice."
+  },
+  {
+    "id": "gap-axo-scrum",
+    "topic": "Delivery Partner (Axo) & 2026 Timekeeping / Scrum Cadence",
+    "system": "Process / Scrum",
+    "status": "Open",
+    "askWho": "Pamela Barone / Manager",
+    "question": "Confirm whether Axo is still engaged for Unqork UX, which tool is official for 2026 sprint capacity/hours (TFS vs ADO vs Summit), and SharePoint vs Confluence MTP cutoff."
+  }
+]

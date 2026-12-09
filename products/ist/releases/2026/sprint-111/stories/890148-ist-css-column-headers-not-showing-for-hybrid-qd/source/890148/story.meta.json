@@ -1,0 +1,43 @@
+﻿{
+    "id":  890148,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "IST (CSS) - Column Headers not showing for Hybrid QDIA Target Series on Review Screen",
+    "sprint":  "Sprint 111",
+    "assigned":  "Matheus Pimentel",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/890148",
+    "parent":  {
+                   "id":  873254,
+                   "title":  "Maintenance/ Enhancements"
+               },
+    "children":  [
+                     {
+                         "id":  890472,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Matheus Pimentel",
+                         "title":  "Development CSS work"
+                     },
+                     {
+                         "id":  892391,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote to Dev2 and QA"
+                     },
+                     {
+                         "id":  892392,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "Test in QA"
+                     },
+                     {
+                         "id":  893199,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Add Task to Promotion List"
+                     }
+                 ]
+}

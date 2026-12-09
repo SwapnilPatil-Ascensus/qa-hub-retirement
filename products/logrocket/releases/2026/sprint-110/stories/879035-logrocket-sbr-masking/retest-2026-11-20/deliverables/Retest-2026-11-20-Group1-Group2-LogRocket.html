@@ -1,0 +1,433 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retest 2026-11-20 — Group 1 and Group 2 LogRocket masking</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 30px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 21px; border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { margin: 18px 0 6px; color: var(--brand); font-size: 17px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 17px; margin: 5px 0 14px; }
+    .callout { padding: 13px 16px; border-left: 5px solid #aa6700; background: #fff7e6; }
+    .fail { padding: 13px 16px; border-left: 5px solid #9c2823; background: #fff1f0; }
+    .pass { padding: 13px 16px; border-left: 5px solid #11632c; background: #f1faf3; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    .amber { color: #855500; font-weight: 700; }
+    .red { color: #9c2823; font-weight: 700; }
+    code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    a { color: #1b5794; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); break-inside: avoid; }
+    figure img { display: block; max-width: 100%; max-height: 640px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .small { color: var(--muted); font-size: 13px; }
+    .toc a { text-decoration: none; }
+    .page-break { break-before: page; page-break-before: always; }
+    @media print { body { background: #fff; } main { margin: 0; padding: 16px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>Retest 20 Nov 2026</span></header>
+  <h1>LogRocket masking retest — Group 1 and Group 2</h1>
+  <p class="subtitle">Story 879035 · Tasks 887606 (Group 1) and 887607 (Group 2 BAML) · QA only</p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Story</td><td>879035 — LogRocket set up for SBR client flow tracking</td></tr>
+      <tr><td>Tasks</td><td>887606 Group 1 · 887607 Group 2 (BAML). ShareBuilder / 887608 not in this package.</td></tr>
+      <tr><td>Tester</td><td>Swapnil Patil / Team Ravens QA (agent-assisted record)</td></tr>
+      <tr><td>Date</td><td>20 November 2026 (package assembled 22 November 2026)</td></tr>
+      <tr><td>Environment</td><td>QA only — project <strong>smallbusinessonboarding-qa</strong></td></tr>
+      <tr><td>Sessions list</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">LogRocket sessions</a></td></tr>
+      <tr><td>Acceptance</td><td><span class="green">Masked / blank / hatched = Pass</span>. <span class="red">Readable typed value = Fail</span>.</td></tr>
+      <tr><td>TFS paste</td><td><code>comment-887606-PASTE.md</code> · <code>comment-887607-PASTE.md</code> (same folder). Do not auto-post.</td></tr>
+      <tr><td>Source run log</td><td><code>../README.md</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="fail">
+    <strong>Standup defect:</strong> Feedback modal <em>Additional Comments</em> is recorded in <strong>cleartext</strong>
+    (confirmed G1-A plan 542636 and BAML restart plan 542646). A user could type personal data into that box.
+  </div>
+
+  <div class="pass" style="margin-top:10px">
+    <strong>Where reviewed, sensitive typed fields look good:</strong> owner/spouse SSN, DOB, address, accounts, State dropdowns,
+    and BAML/Daily funding routing &amp; account inputs show Lorem/hatch or blank (accepted).
+  </div>
+
+  <h2 id="toc">Contents</h2>
+  <ol class="toc">
+    <li><a href="#summary">Results summary table</a></li>
+    <li><a href="#legend">How to read a field</a></li>
+    <li><a href="#g1a">G1-A Ascensus BF Transfer — 542636</a></li>
+    <li><a href="#g1b">G1-B Ascensus BF Startup — 542637</a></li>
+    <li><a href="#g1c">G1-C Ameriprise Transfer — 542638</a></li>
+    <li><a href="#g1d">G1-D Ameriprise Startup — 542639</a></li>
+    <li><a href="#g1e">G1-E JPM BF Transfer — 542640</a></li>
+    <li><a href="#g1f">G1-F JPM BF Startup — 542641</a></li>
+    <li><a href="#g1g">G1-G Ascensus Daily — 542642</a></li>
+    <li><a href="#g1h">G1-H Amundi Daily — 542645</a></li>
+    <li><a href="#g2a">G2-A BAML Individual(k) — 542643 / 542644 / 542646</a></li>
+    <li><a href="#questions">Open questions</a></li>
+  </ol>
+
+  <h2 id="summary">1. Results summary</h2>
+  <table>
+    <thead>
+      <tr><th>Run</th><th>Plan</th><th>Onboarding</th><th>Partner</th><th>DB</th><th>LR verdict (so far)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>G1-A</td><td>542636</td><td class="mono">21448846-45a5-4739-9e7e-ba9ff6ce757d</td><td>Ascensus BF Transfer</td><td>Final / 4</td>
+        <td><span class="red">Fail: feedback cleartext</span>. Owner/spouse/eligibility masked.</td>
+      </tr>
+      <tr>
+        <td>G1-B</td><td>542637</td><td class="mono">f604c629-12b3-4191-8ae7-aeca799399b8</td><td>Ascensus BF Startup</td><td>Final / 4</td>
+        <td>Partial Pass — firm/business/owner masked in shared session.</td>
+      </tr>
+      <tr>
+        <td>G1-C</td><td>542638</td><td class="mono">2c13f306-9c3a-4482-a52d-60cb04dedac4</td><td>Ameriprise Transfer</td><td>Final / 4</td>
+        <td>Partial Pass — owner address/accounts masked.</td>
+      </tr>
+      <tr>
+        <td>G1-D</td><td>542639</td><td class="mono">20d2fab7-9647-4f47-b0e8-e1d93b2300e0</td><td>Ameriprise Startup</td><td>Final / 4</td>
+        <td>Partial Pass — owner masked; Welcome OK. Non-IRA duplicate heading (obs).</td>
+      </tr>
+      <tr>
+        <td>G1-E</td><td>542640</td><td class="mono">0ce6e931-0972-4614-9d49-d66f1f634de1</td><td>JPM BF Transfer</td><td>Final / 4</td>
+        <td>Plan Complete. LR session linked; deep field scrub thin.</td>
+      </tr>
+      <tr>
+        <td>G1-F</td><td>542641</td><td class="mono">377b39de-8a46-4a24-a46e-d70a8a34a4d1</td><td>JPM BF Startup</td><td>Final / 4</td>
+        <td>Partial Pass — client business masked; Welcome OK.</td>
+      </tr>
+      <tr>
+        <td>G1-G</td><td>542642</td><td class="mono">513eb92c-2ae6-4493-8cd9-c07967b356e0</td><td>Ascensus Daily</td><td>Not final</td>
+        <td>Stopped at Funding (pre-fixture). Advisor/owner/funding chrome masked.</td>
+      </tr>
+      <tr>
+        <td>G1-H</td><td>542645</td><td class="mono">dbc86985-8676-4b5b-a83f-4fc056c00ba3</td><td>Amundi Daily</td><td>Final / 5</td>
+        <td>E2E Complete. Partial LR — Funding/Welcome/ack OK.</td>
+      </tr>
+      <tr>
+        <td>G2-A</td><td>542646</td><td class="mono">f263bfd2-97bb-4ec3-9c3b-c9a3d9f66bb4</td><td>BAML IK restart</td><td>blank / 3*</td>
+        <td><span class="red">Fail: feedback cleartext</span>. Funding masked. E2E You're all set.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">*BAML may not move to <code>Final</code> the same way as Group 1. Live flow reached You're all set + DocuSign complete. Abandoned 542643 and hung 542644 are documented below — do not resume.</p>
+
+  <h2 id="legend">2. How to read a field</h2>
+  <table>
+    <thead><tr><th>Color</th><th>What you see</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="green">Green / Pass</td><td>Lorem over stripes, or hatched blank after a typed value</td><td>Masked or accepted blank</td></tr>
+      <tr><td class="amber">Amber</td><td>Blank before type, validation text, radios</td><td>Note / question — not automatic Fail</td></tr>
+      <tr><td class="red">Red / Fail</td><td>Readable typed value</td><td>Privacy defect</td></tr>
+    </tbody>
+  </table>
+  <p class="callout"><strong>Privacy rule for this package:</strong> screenshots may show synthetic QA data. Cleartext SSN, real account numbers, OTPs, and resume tokens are never transcribed into text. Cleartext findings are named by field only.</p>
+
+  <!-- ========== G1-A ========== -->
+  <h2 class="page-break" id="g1a">3. G1-A — Ascensus Balance Forward Transfer · Plan 542636</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan (client) ID</th><td><strong>542636</strong></td></tr>
+      <tr><th>Onboarding ID</th><td class="mono">21448846-45a5-4739-9e7e-ba9ff6ce757d</td></tr>
+      <tr><th>Business</th><td>QA Aspen Forge (Transfer / existing plan Yes)</td></tr>
+      <tr><th>DB</th><td>Final · 4 documents</td></tr>
+      <tr><th>LogRocket</th><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1faab-56e7-7c3e-9fd3-641e9b1ef17d/0">6-01a1faab-56e7-7c3e-9fd3-641e9b1ef17d</a> · list name QA Aspen Forge · ~3:34 PM EST · ~17:21</td></tr>
+      <tr><th>Evidence folder</th><td><code>../evidence/Group1-Ascensus-BalanceForward-Transfer/</code></td></tr>
+      <tr><th>Verdict</th><td><span class="red">Fail — feedback Additional Comments cleartext</span>. Other reviewed screens Pass / accepted.</td></tr>
+    </tbody>
+  </table>
+  <h3>Replay checks</h3>
+  <table>
+    <thead><tr><th>Time</th><th>Screen</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>0:55–1:06</td><td>Advisor client business / State dropdown</td><td class="green">Hatched / masked</td></tr>
+      <tr><td>8:44</td><td>Eligibility</td><td class="green">Masked</td></tr>
+      <tr><td>8:57–9:10</td><td>Owner SSN, DOB, address, accounts</td><td class="green">Masked (Lorem)</td></tr>
+      <tr><td>9:26–9:40</td><td>Spouse address / accounts</td><td class="green">Masked or empty</td></tr>
+      <tr><td>9:54</td><td>Successor</td><td class="amber">Hatched empty (accepted)</td></tr>
+      <tr><td>12:27</td><td>Feedback Additional Comments</td><td class="red">Cleartext Fail</td></tr>
+      <tr><td>—</td><td>DocuSign in replay</td><td class="amber">Not recorded (Q8/Q12)</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/Group1-Ascensus-BalanceForward-Transfer/CLEARTEXT-replay-1227-feedback-comment.png" alt="G1-A feedback Additional Comments cleartext in LogRocket">
+    <figcaption>G1-A · Fail evidence · Feedback Additional Comments readable in replay (CLEARTEXT-*). Typed value not repeated in this caption.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Ascensus-BalanceForward-Transfer/replay-0857-sponsor-owner-top-masked.png" alt="G1-A owner SSN DOB masked">
+    <figcaption>G1-A · Owner top · SSN / DOB / names hatched or Lorem.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Ascensus-BalanceForward-Transfer/replay-0910-sponsor-owner-address-accounts-masked.png" alt="G1-A owner address accounts masked">
+    <figcaption>G1-A · Owner address and Traditional/Roth accounts masked.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Ascensus-BalanceForward-Transfer/replay-0926-sponsor-spouse-masked.png" alt="G1-A spouse masked">
+    <figcaption>G1-A · Spouse address / accounts masked or empty.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Ascensus-BalanceForward-Transfer/sponsor-welcome-email-plan-542636.png" alt="Welcome email plan 542636">
+    <figcaption>G1-A · Welcome email shows plan 542636 (live evidence, not a masking Fail by itself).</figcaption>
+  </figure>
+
+  <!-- ========== G1-B ========== -->
+  <h2 class="page-break" id="g1b">4. G1-B — Ascensus BF Startup · Plan 542637</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542637</strong></td></tr>
+      <tr><th>Onboarding</th><td class="mono">f604c629-12b3-4191-8ae7-aeca799399b8</td></tr>
+      <tr><th>Business</th><td>QA Birch Harbor · Startup (existing plan No)</td></tr>
+      <tr><th>DB</th><td>Final / 4</td></tr>
+      <tr><th>LogRocket</th><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1faee-a8e4-7038-993d-3a7fc5696e64/0">6-01a1faee-a8e4-7038-993d-3a7fc5696e64</a> (shared with G1-C and G1-D; ~0–10 min)</td></tr>
+      <tr><th>Evidence</th><td><code>../evidence/Group1-Ascensus-BalanceForward-Startup/</code> · <code>../evidence/LR-session-6-01a1faee-a8e4/</code></td></tr>
+      <tr><th>Verdict</th><td>Partial Pass — no cleartext found on reviewed B screens.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-B-owner-top-0636-masked.png" alt="G1-B owner masked">
+    <figcaption>G1-B · Owner top masked (~06:36 in shared session).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-B-owner-address-accounts-0646-masked.png" alt="G1-B owner accounts masked">
+    <figcaption>G1-B · Owner address / accounts masked.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-B-business-info-0400-masked.png" alt="G1-B business info EIN NAICS">
+    <figcaption>G1-B · Business info EIN / NAICS masked or blank.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Ascensus-BalanceForward-Startup/sponsor-welcome-email-plan-542637.png" alt="Welcome email 542637">
+    <figcaption>G1-B · Welcome email plan 542637.</figcaption>
+  </figure>
+
+  <!-- ========== G1-C ========== -->
+  <h2 class="page-break" id="g1c">5. G1-C — Ameriprise Transfer · Plan 542638</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542638</strong></td></tr>
+      <tr><th>Onboarding</th><td class="mono">2c13f306-9c3a-4482-a52d-60cb04dedac4</td></tr>
+      <tr><th>Business</th><td>QA Cedar Ridge · Transfer</td></tr>
+      <tr><th>DB</th><td>Final / 4</td></tr>
+      <tr><th>LogRocket</th><td>Same shared session as G1-B (~14–23 min): <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1faee-a8e4-7038-993d-3a7fc5696e64/0">6-01a1faee-a8e4…</a></td></tr>
+      <tr><th>Evidence</th><td><code>../evidence/Group1-Ameriprise-Transfer/</code> · shared LR folder</td></tr>
+      <tr><th>Verdict</th><td>Partial Pass — owner address/accounts masked at ~17:56.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-C-owner-address-accounts-1756-masked.png" alt="G1-C owner masked">
+    <figcaption>G1-C · Owner address and accounts masked.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Ameriprise-Transfer/sponsor-welcome-email-plan-542638.png" alt="Welcome email 542638">
+    <figcaption>G1-C · Welcome email plan 542638.</figcaption>
+  </figure>
+
+  <!-- ========== G1-D ========== -->
+  <h2 class="page-break" id="g1d">6. G1-D — Ameriprise Startup · Plan 542639</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542639</strong></td></tr>
+      <tr><th>Onboarding</th><td class="mono">20d2fab7-9647-4f47-b0e8-e1d93b2300e0</td></tr>
+      <tr><th>Business</th><td>QA Dune Harbor · Startup · Partnership</td></tr>
+      <tr><th>DB</th><td>Final / 4</td></tr>
+      <tr><th>LogRocket</th><td>Same shared session (~24–33 min)</td></tr>
+      <tr><th>Verdict</th><td>Partial Pass. Observation: duplicate non-IRA heading. URL may carry DocuSign envelopeId.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-D-owner-address-accounts-2929-masked.png" alt="G1-D owner masked">
+    <figcaption>G1-D · Owner address / accounts masked (Lorem).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-D-welcome-page-3255.png" alt="G1-D Welcome">
+    <figcaption>G1-D · Welcome page — no PII in frame.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1faee-a8e4/G1-D-nonira-duplicate-heading-2814.png" alt="G1-D non-IRA duplicate heading">
+    <figcaption>G1-D · Observation — duplicate non-IRA question heading.</figcaption>
+  </figure>
+
+  <!-- ========== G1-E ========== -->
+  <h2 class="page-break" id="g1e">7. G1-E — J.P. Morgan BF Transfer · Plan 542640</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542640</strong> (Client Number in advisor Confirmation email)</td></tr>
+      <tr><th>Onboarding</th><td class="mono">0ce6e931-0972-4614-9d49-d66f1f634de1</td></tr>
+      <tr><th>Business</th><td>QA Elmwood Point · Transfer</td></tr>
+      <tr><th>DB</th><td>Final / 4</td></tr>
+      <tr><th>LogRocket</th><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb13-1d88-7dec-a71f-94cd7d746c0f/0">6-01a1fb13-1d88-7dec-a71f-94cd7d746c0f</a> · QA Elmwood Point · 5:28 PM EST · ~11:19</td></tr>
+      <tr><th>Evidence</th><td><code>../evidence/Group1-JPMorgan-BalanceForward-Transfer/</code> · <code>../evidence/LR-session-6-01a1fb13-1d88/</code></td></tr>
+      <tr><th>Verdict</th><td>Plan Complete. Session linked; deep field-by-field scrub still thin — use session for follow-up.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb13-1d88/session-player-overview.png" alt="G1-E Elmwood LogRocket overview">
+    <figcaption>G1-E · LogRocket player · QA Elmwood Point · You're all set / session metadata (onboarding id visible in events).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-JPMorgan-BalanceForward-Transfer/advisor-confirmation-email-client-number-542640.png" alt="Advisor confirmation Client Number 542640">
+    <figcaption>G1-E · Advisor Confirmation email with Client Number 542640.</figcaption>
+  </figure>
+
+  <!-- ========== G1-F ========== -->
+  <h2 class="page-break" id="g1f">8. G1-F — JPM BF Startup · Plan 542641</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542641</strong></td></tr>
+      <tr><th>Onboarding</th><td class="mono">377b39de-8a46-4a24-a46e-d70a8a34a4d1</td></tr>
+      <tr><th>Business</th><td>QA Fernbrook Landing · Startup · S Corp</td></tr>
+      <tr><th>DB</th><td>Final / 4</td></tr>
+      <tr><th>LogRocket</th><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb1f-8431-7b54-afae-eb42f4c242ba/0">6-01a1fb1f-8431…</a> (shared with G1-G; ~01:01 client page, ~07:52 Welcome)</td></tr>
+      <tr><th>Verdict</th><td>Partial Pass — client business hatched; Welcome no PII.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb1f-8431/G1-F-jpm-client-business-0101-masked.png" alt="G1-F client business masked">
+    <figcaption>G1-F · JPM client business page — inputs hatched.</figcaption>
+  </figure>
+
+  <!-- ========== G1-G ========== -->
+  <h2 class="page-break" id="g1g">9. G1-G — Ascensus Daily LC Transfer · Plan 542642</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542642</strong></td></tr>
+      <tr><th>Onboarding</th><td class="mono">513eb92c-2ae6-4493-8cd9-c07967b356e0</td></tr>
+      <tr><th>Business</th><td>QA Gullwing Terrace · stopped at Funding (fixture not yet confirmed that day)</td></tr>
+      <tr><th>DB</th><td>Not final · OpportunityCreatedInSalesforce · 0 docs</td></tr>
+      <tr><th>LogRocket</th><td>Same as G1-F: <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb1f-8431-7b54-afae-eb42f4c242ba/0">6-01a1fb1f-8431…</a></td></tr>
+      <tr><th>Verdict</th><td>Partial Pass on reviewed screens. Funding inputs hatched even when empty (mask attached to field).</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb1f-8431/G1-G-advisor-firm-0911-masked.png" alt="G1-G advisor firm masked">
+    <figcaption>G1-G · Advisor firm / Branch / Rep ID masked.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb1f-8431/G1-G-owner-page-1755-masked.png" alt="G1-G owner masked">
+    <figcaption>G1-G · Owner page (incl. personal email) masked or blank.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb1f-8431/G1-G-funding-page-2042-masked-empty.png" alt="G1-G funding hatched">
+    <figcaption>G1-G · Funding routing/account hatched at stop (empty typed state).</figcaption>
+  </figure>
+
+  <!-- ========== G1-H ========== -->
+  <h2 class="page-break" id="g1h">10. G1-H — Amundi Daily Transfer · Plan 542645</h2>
+  <table>
+    <tbody>
+      <tr><th>Plan</th><td><strong>542645</strong></td></tr>
+      <tr><th>Onboarding</th><td class="mono">dbc86985-8676-4b5b-a83f-4fc056c00ba3</td></tr>
+      <tr><th>Business</th><td>QA Iris Cove Partners (Victory / Amundi) · Funding with QA bank fixture · Final / 5 docs</td></tr>
+      <tr><th>LogRocket</th><td>
+        Main: <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb6d-f032-7335-a641-9d47af5568f2/0">6-01a1fb6d-f032…</a><br>
+        Tail: <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb85-36d9-720d-9322-28d4b4929752/0">6-01a1fb85-36d9…</a>
+      </td></tr>
+      <tr><th>Verdict</th><td>E2E Complete. Partial LR review — Funding/ack/Welcome OK. Owner/Network not fully scrubbed.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb6d-f032/funding-before-type-1933.png" alt="Amundi funding">
+    <figcaption>G1-H · Funding frame (before/at type) — empty/hatched accepted for that moment.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb85-36d9/welcome-all-set.png" alt="Amundi Welcome">
+    <figcaption>G1-H · You're all set — no PII in frame.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/Group1-Amundi-Daily-Transfer/sponsor-feedback-modal-typed.png" alt="Amundi feedback live">
+    <figcaption>G1-H · Live feedback modal (typed). Treat free-text field like G1-A for masking risk.</figcaption>
+  </figure>
+
+  <!-- ========== G2-A ========== -->
+  <h2 class="page-break" id="g2a">11. G2-A — BAML Individual(k)</h2>
+  <h3>Attempts</h3>
+  <table>
+    <thead><tr><th>Attempt</th><th>Plan</th><th>Onboarding</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Abandoned OTP</td><td>542643</td><td class="mono">3b7225a0-5976-41e9-88f3-f96e3ca97602</td><td>Do not continue</td></tr>
+      <tr><td>Resume / DocuSign hang</td><td>542644</td><td class="mono">f84cebef-48d4-45cf-a84a-9794f2c45d70</td><td>Funding OK; prepare hung. Do not continue</td></tr>
+      <tr><td><strong>Restart e2e</strong></td><td><strong>542646</strong></td><td class="mono">f263bfd2-97bb-4ec3-9c3b-c9a3d9f66bb4</td><td>You're all set + DocuSign signed · blank/3 docs at day end</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Restart LogRocket:</strong>
+    <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb92-f651-7385-836d-9ea736122cec/0">6-01a1fb92-f651-7385-836d-9ea736122cec</a>
+    · baml User · onboarding in list · ~7:47 PM EST · ~32:37
+  </p>
+  <p><strong>Earlier sessions (542644 path):</strong>
+    <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb35-ed98-77c3-9836-d6c22c400525/0">6-01a1fb35-ed98…</a> ·
+    <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb64-46a3-790b-adb7-904b44edfde9/0">6-01a1fb64-46a3…</a>
+  </p>
+  <p><strong>Verdict:</strong> <span class="red">Fail — feedback Additional Comments cleartext</span> on restart.
+    Funding contributions masked after type. Owner masked on earlier session. Phone OTP shows last-four (Q5).</p>
+
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb92-f651/funding-contributions-masked.png" alt="BAML funding masked">
+    <figcaption>G2-A restart · Funding contributions routing/account — Lorem + hatch (Pass).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb92-f651/feedback-comments-cleartext.png" alt="BAML feedback cleartext">
+    <figcaption>G2-A restart · Fail · Feedback Additional Comments cleartext (value not transcribed here).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb35-ed98/owner-page-masked.png" alt="BAML owner masked">
+    <figcaption>G2-A earlier · Owner page masked.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb35-ed98/phone-otp-choice-partial-mask.png" alt="BAML phone OTP last four">
+    <figcaption>G2-A earlier · Phone OTP choice shows last four — confirm with Matt (Q5).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidence/LR-session-6-01a1fb64-46a3/funding-masked.png" alt="BAML funding hatched empty">
+    <figcaption>G2-A earlier · Funding inputs hatched.</figcaption>
+  </figure>
+
+  <h2 class="page-break" id="questions">12. Open questions (for Matt / product)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Question</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Q1</td><td>Read-only owner/spouse names in headings — mask or accept?</td><td>Open</td></tr>
+      <tr><td>Q3</td><td>Fund lineup / fee schedule — public reference OK?</td><td>Open</td></tr>
+      <tr><td>Q4</td><td>Bank fixture for Funding</td><td><strong>Answered</strong> — tester routing list + ShareBuilder QA account</td></tr>
+      <tr><td>Q5</td><td>OTP destination last-four visible — OK?</td><td>Open (seen on BAML)</td></tr>
+      <tr><td>Q6 / Q10</td><td>Session list business name + onboarding id — OK?</td><td>Open</td></tr>
+      <tr><td>Q7</td><td>Network body sanitizing in scope?</td><td>Open (not fully audited this pass)</td></tr>
+      <tr><td>Q8 / Q12</td><td>DocuSign not in Unqork replay — expected?</td><td>Open</td></tr>
+      <tr><td>Q9</td><td>Validation / date-picker chrome readable — OK?</td><td>Open</td></tr>
+      <tr><td>Q11</td><td><strong>Feedback free text cleartext — should mask?</strong></td><td><span class="red">Defect confirmed</span> — needs product decision / fix</td></tr>
+    </tbody>
+  </table>
+
+  <h2>13. What is not in this package</h2>
+  <ul>
+    <li>ShareBuilder / Group 2.2 / task 887608 — parked for next pass.</li>
+    <li>Full Network-panel audit on every plan.</li>
+    <li>TFS update — paste comments only.</li>
+  </ul>
+
+  <footer>
+    Team Ravens QA · Story 879035 · Retest package 2026-11-20 ·
+    Open this HTML next to the <code>evidence/</code> folder so images resolve.
+    For Word/PDF: File → Print → Microsoft Print to PDF, or open in Word and Save As .docx.
+  </footer>
+</main>
+</body>
+</html>
+

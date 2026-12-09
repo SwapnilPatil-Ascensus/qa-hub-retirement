@@ -1,0 +1,89 @@
+﻿{
+    "id":  893804,
+    "rev":  9,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 111",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.CreatedDate":  "2026-11-18T04:29:11.4Z",
+                   "System.CreatedBy":  "Palak Bhatt \u003cRSD\\pbhatt\u003e",
+                   "System.ChangedDate":  "2026-11-18T14:49:58.493Z",
+                   "System.ChangedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1332202045.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  3.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eAs a\u0026nbsp;user reviewing an investment with a custom ML plan that does not allow Models \u003c/div\u003e\u003cdiv\u003eI want\u0026nbsp;the Edit control hidden in the Models Portfolio section on the Review Screen \u003c/div\u003e\u003cdiv\u003eSo that\u0026nbsp;I am not offered an edit path that does not apply and the screen matches what the plan actually includes \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003e\u003col\u003e\u003cli\u003e\u003cp\u003e\u003cspan\u003eGiven\u003c/span\u003e\u0026nbsp;an investment where\u0026nbsp;\u003ccode\u003eskipModelsCustomML = \u0027yes\u0027\u003c/code\u003e\u003cbr\u003e\u0026nbsp;\u003cspan\u003eWhen\u003c/span\u003e\u0026nbsp;the user opens the Review Screen\u003cbr\u003e\u0026nbsp;\u003cspan\u003eThen\u003c/span\u003e\u0026nbsp;the Edit button is not shown in the Models Portfolio section. \u003c/p\u003e \u003c/li\u003e\u003cli\u003e\u003cp\u003e\u003cspan\u003eGiven\u003c/span\u003e\u0026nbsp;an investment where\u0026nbsp;\u003ccode\u003eskipModelsCustomML\u003c/code\u003e\u0026nbsp;is not\u0026nbsp;\u003ccode\u003e\u0027yes\u0027\u003c/code\u003e\u0026nbsp;(or is unset / uses another value per product rules)\u003cbr\u003e\u0026nbsp;\u003cspan\u003eWhen\u003c/span\u003e\u0026nbsp;the user opens the Review Screen\u003cbr\u003e\u0026nbsp;\u003cspan\u003eThen\u003c/span\u003e\u0026nbsp;the Models Portfolio section behaves as today (Edit visible when editing is allowed). \u003c/p\u003e \u003c/li\u003e\u003cli\u003e\u003cp\u003e\u003cspan\u003eGiven\u003c/span\u003e\u0026nbsp;any other Review Screen sections\u003cbr\u003e\u0026nbsp;\u003cspan\u003eWhen\u003c/span\u003e\u0026nbsp;\u003ccode\u003eskipModelsCustomML = \u0027yes\u0027\u003c/code\u003e\u003cbr\u003e\u0026nbsp;\u003cspan\u003eThen\u003c/span\u003e\u0026nbsp;only Models Portfolio Edit is affected; other sections are unchanged unless specified elsewhere. \u003c/p\u003e \u003c/li\u003e \u003c/ol\u003e\u003chr\u003e\u003ch3\u003eNotes \u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003cspan\u003eField:\u003c/span\u003e\u0026nbsp;\u003ccode\u003eskipModelsCustomML = \u0027yes\u0027\u003c/code\u003e\u0026nbsp;indicates ML plans that skip Models. \u003c/li\u003e\u003cli\u003e\u003cspan\u003eScope:\u003c/span\u003e\u0026nbsp;UI visibility of Edit on Review Screen → Models Portfolio only. \u003c/li\u003e\u003cli\u003e\u003cspan\u003eOut of scope (unless stated):\u003c/span\u003e\u0026nbsp;Hiding the whole Models Portfolio block, backend validation, or edit flows on other screens. \u003c/li\u003e \u003c/ul\u003e\u003chr\u003e\u003ch3\u003eDefinition of done (suggested) \u003c/h3\u003e\u003cul\u003e\u003cli\u003eLogic tied to\u0026nbsp;\u003ccode\u003eskipModelsCustomML = \u0027yes\u0027\u003c/code\u003e\u0026nbsp;on Review Screen Models Portfolio. \u003c/li\u003e\u003cli\u003eManual or automated check for both flag values. \u003c/li\u003e\u003cli\u003eNo regression on non–skip-Models investments. \u003c/li\u003e \u003c/ul\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Tags":  "IST; Team Ravens"
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894087",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894088",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894168",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/894170",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893804"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893804/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893804/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893804/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/893804"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/893804"
+}

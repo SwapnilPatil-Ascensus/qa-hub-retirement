@@ -1,0 +1,9 @@
+﻿IK-06 advisor review Fee Collection (expanded)
+- How will your advisor fees be collected: Flat Amount
+- Annual fee: $2500
+- Dealer name: QA River Dealer
+- Dealer EIN: 728891357
+- RIA payment contact information: Same as the dealer information
+- Advisor account number: 88001356
+- Address: 1 Test Drive, Harrisburg, PA 17110
+- OBS: 'How should the fees be deducted' label present in DOM but no readonly value shown on review expand (Pro rata was selected on fee page).

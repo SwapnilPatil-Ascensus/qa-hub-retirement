@@ -1,0 +1,217 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><title>893804 payloads and steps</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1b1b1b;line-height:1.45}h1{font-size:24px}h2{font-size:20px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:32px}h3{font-size:16px;margin-top:22px}table{border-collapse:collapse;margin:10px 0;width:100%}th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top;font-size:14px}th{background:#eef2f5}pre{background:#f5f5f5;border:1px solid #ddd;padding:10px;overflow:auto;position:relative}code{background:#f0f0f0;padding:1px 4px;font-family:Consolas,monospace;font-size:13px}pre code{background:none;padding:0}button.copy{float:right;margin:-4px 0 4px 8px;font-size:12px;cursor:pointer}</style></head><body>
+<h1>893804 — payloads, Swagger links and screen-by-screen steps</h1>
+<p>Story: IST — Hide Models Portfolio Edit on Review Screen when ML skips Models (task 894170).</p>
+<p>Tested in QA on 2026-11-19 and 2026-11-20. Result: Pass. Nothing submitted. No TFS update.</p>
+<p>This page is for anyone who needs to create the test links and run the check again, in QA or in Prod.</p>
+<h2>1. Swagger and API links</h2>
+<table><thead><tr><th>Environment</th><th>What</th><th>Link</th></tr></thead><tbody>
+<tr><td>QA</td><td>Swagger (Onboarding.Api)</td><td><a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html" target="_blank" rel="noopener">https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html</a></td></tr>
+<tr><td>QA</td><td>Create an investment</td><td><code>POST <a href="https://internal-api-qa.ascensus.com/onboarding/api/investments" target="_blank" rel="noopener">https://internal-api-qa.ascensus.com/onboarding/api/investments</a></code></td></tr>
+<tr><td>QA</td><td>Read it back, gives <code>data.portalLink</code></td><td><code>GET <a href="https://internal-api-qa.ascensus.com/onboarding/api/investments/{investmentId}" target="_blank" rel="noopener">https://internal-api-qa.ascensus.com/onboarding/api/investments/{investmentId}</a></code></td></tr>
+<tr><td>QA</td><td>IST app the portal link lands in</td><td><a href="https://retsupport-qax.unqork.io/app/ist?style=ist-ascensus" target="_blank" rel="noopener">https://retsupport-qax.unqork.io/app/ist?style=ist-ascensus</a></td></tr>
+<tr><td>QA</td><td>Command Center options (health check)</td><td><code>GET <a href="https://internal-api-qa.ascensus.com/onboarding/api/investments/commandcenter/options" target="_blank" rel="noopener">https://internal-api-qa.ascensus.com/onboarding/api/investments/commandcenter/options</a></code></td></tr>
+<tr><td>Prod</td><td>Swagger, create and read</td><td><strong>Not documented.</strong> We do not have the Prod host in any file and did not open Prod. Ask Aashay Bhargava, Himanshu Mishra or Erik Youdal for the Prod onboarding API base and Prod Swagger link, then write them here.</td></tr>
+</tbody></table>
+<p>QA needs no Authorization header from the Ascensus network (checked 2026-11-13 and again 2026-11-20). If a call returns 401 or 403, stop and ask. Do not copy cookies or tokens.</p>
+<p>The local IST Studio (<a href="http://localhost:5088" target="_blank" rel="noopener">http://localhost:5088</a>) is not enough for this story. It does not send <code>estimatedAssets</code>.</p>
+<h2>2. What drives the story</h2>
+<p>Command Center row 160 (ML, 3(21), Merrill Lynch, &quot;ML -FAS&quot;) has the flag <code>skipModelsCustomML = yes</code>.</p>
+<table><thead><tr><th>Installation</th><th>Estimated assets</th><th>Models question on the flow</th><th>Edit on Model Portfolios (Review)</th></tr></thead><tbody>
+<tr><td>Startup</td><td>any</td><td>not shown</td><td>hidden</td></tr>
+<tr><td>Takeover (API value <code>Transfer</code>)</td><td>under 1,000,000</td><td>not shown</td><td>hidden</td></tr>
+<tr><td>Takeover</td><td>1,000,000 or more</td><td>shown</td><td>shown</td></tr>
+<tr><td>CC 23 (Ascensus, not an ML skip row)</td><td>any</td><td>shown</td><td>shown</td></tr>
+</tbody></table>
+<p>Exactly 1,000,000 on a Takeover shows models (QA, observation O-4). Erik has not said whether that is intended.</p>
+<h2>3. Payloads (JSON)</h2>
+<p>Rules for every payload:</p>
+<ul>
+<li><code>salesProposalId</code> must be new every time. Use 12 digits, for example <code>yyMMddHHmmss</code>. The API accepts duplicates, so a reused id gives two records.</li>
+<li>Put the same id in <code>businessName</code> so the record is easy to find.</li>
+<li><code>planType</code> is required for a Takeover. Without it QA returns <code>500 No Gateway Result Found</code> at Non-Liquid Assets.</li>
+<li><code>estimatedAssets</code> is a number, not text.</li>
+<li>Use only the advisor name and email below. Do not put a real SSN, password or token in a payload.</li>
+</ul>
+<h3>3.1 Template (CC 160, ML skip row)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 &lt;case&gt; &lt;proposalId&gt;&quot;,
+  &quot;salesProposalId&quot;: &quot;&lt;12 digit unique id&gt;&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: null,
+  &quot;installationType&quot;: &quot;Startup&quot;,
+  &quot;estimatedAssets&quot;: 500000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.2 S1 — Startup, 500,000 (expect: models hidden)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 S1 261120100001&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100001&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: null,
+  &quot;installationType&quot;: &quot;Startup&quot;,
+  &quot;estimatedAssets&quot;: 500000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.3 S2 — Startup, 2,000,000 (expect: models hidden)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 S2 261120100002&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100002&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: null,
+  &quot;installationType&quot;: &quot;Startup&quot;,
+  &quot;estimatedAssets&quot;: 2000000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.4 S3 — Takeover, 500,000 (expect: models hidden)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 S3 261120100003&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100003&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: &quot;401(k)&quot;,
+  &quot;installationType&quot;: &quot;Transfer&quot;,
+  &quot;estimatedAssets&quot;: 500000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.5 S4 — Takeover, 2,000,000, answer No (expect: models question shown, Edit shown)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 S4 261120100004&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100004&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: &quot;401(k)&quot;,
+  &quot;installationType&quot;: &quot;Transfer&quot;,
+  &quot;estimatedAssets&quot;: 2000000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.6 S5 — Takeover, 2,000,000, answer Yes (expect: models screens, Edit shown)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 S5 261120100005&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100005&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: &quot;401(k)&quot;,
+  &quot;installationType&quot;: &quot;Transfer&quot;,
+  &quot;estimatedAssets&quot;: 2000000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.7 B1 — Takeover, exactly 1,000,000 (boundary)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 B1 261120100006&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100006&quot;,
+  &quot;productName&quot;: &quot;ML&quot;,
+  &quot;planType&quot;: &quot;401(k)&quot;,
+  &quot;installationType&quot;: &quot;Transfer&quot;,
+  &quot;estimatedAssets&quot;: 1000000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;3(21)&quot;,
+  &quot;fiduciaryServiceProvider&quot;: &quot;Merrill Lynch&quot;,
+  &quot;managedAccountProvider&quot;: null,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<h3>3.8 C23 — baseline, not a skip row (expect: models question shown, Edit shown)</h3>
+<pre><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').innerText)">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 893804 C23 261120100007&quot;,
+  &quot;salesProposalId&quot;: &quot;261120100007&quot;,
+  &quot;productName&quot;: &quot;Ascensus&quot;,
+  &quot;planType&quot;: &quot;401(k)&quot;,
+  &quot;installationType&quot;: &quot;Startup&quot;,
+  &quot;estimatedAssets&quot;: 500000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;None&quot;,
+  &quot;fiduciaryServiceProvider&quot;: null,
+  &quot;managedAccountProvider&quot;: &quot;None&quot;,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<p>The ids above are examples. Replace them with new ones every time.</p>
+<h2>4. Create the link in Swagger (no script)</h2>
+<ol>
+<li>Open the Swagger link for the environment (section 1).</li>
+<li>Open <code>POST /onboarding/api/investments</code>. Click <strong>Try it out</strong>.</li>
+<li>Paste one payload from section 3. Click <strong>Execute</strong>.</li>
+<li>Copy <code>investmentId</code> from the response (HTTP 200 or 201).</li>
+<li>Open <code>GET /onboarding/api/investments/{id}</code>. Click <strong>Try it out</strong>. Paste the <code>investmentId</code>. Click <strong>Execute</strong>.</li>
+<li>In the response check <code>commandCenterCode</code> is <code>160</code> (or <code>23</code> for the baseline), and <code>estimatedAssets</code> and <code>installationType</code> match the payload.</li>
+<li>Copy <code>data.portalLink</code>. That is the test link. It holds a session token, so share it only with the person who will test, and do not put it in a document or a screenshot.</li>
+</ol>
+<p>PowerShell alternative, QA: <code>retest-2026-11-20\New-RetestLinks.ps1</code> in this folder. It builds S1 to S5, B1 and C23 in one run.</p>
+<h2>5. Test the link, screen by screen</h2>
+<p>Use a private window or a clean browser profile. Do <strong>not</strong> click Submit on the last screen.</p>
+<table><thead><tr><th>#</th><th>Screen you see</th><th>What you do</th><th>What to check</th></tr></thead><tbody>
+<tr><td>1</td><td>Loading page, then <strong>Let&#39;s get started!</strong></td><td>Click <strong>Let&#39;s do it</strong></td><td>Welcome text shows the business name from the payload</td></tr>
+<tr><td>2</td><td><strong>Build a fund lineup</strong></td><td>Type <code>VFIAX</code> in the Ticker box, pick the row. Repeat for <code>VTSAX</code> and <code>VBTLX</code>. Click <strong>Save and continue</strong></td><td>The screen says you need at least 3 funds. &quot;3 funds added&quot; shows</td></tr>
+<tr><td>3</td><td><strong>Do you want to include model portfolios in this plan?</strong></td><td>See the table in section 2</td><td><strong>Startup, or Takeover under 1,000,000: this screen must NOT appear.</strong> You go straight to Plan Default. <strong>Takeover 1,000,000 or more: it must appear.</strong> Choose <strong>No</strong> (S4) or <strong>Yes</strong> (S5)</td></tr>
+<tr><td>3a</td><td>Only after <strong>Yes</strong>: <strong>Create model portfolios</strong></td><td>Fill three columns (for example Conservative, Conservative to Moderate, Moderate). Per column the three funds must total 100%, such as 60 / 20 / 20, 40 / 30 / 30, 30 / 35 / 35. Pick a rebalance frequency (Quarterly). <strong>Save and continue</strong></td><td>The three column totals show 100%</td></tr>
+<tr><td>4</td><td><strong>Select the investment default for participants who don&#39;t make elections</strong></td><td>Choose <strong>Select individual fund</strong>, pick <code>VBTLX</code> in Select default fund. <strong>Save and continue</strong></td><td>A selection is required, so the button will not move on without one</td></tr>
+<tr><td>5</td><td><strong>Select the designated investment</strong> (Forfeiture and AFCA)</td><td>Pick <code>VBTLX</code> in both lists. <strong>Save and continue</strong></td><td>Both are required</td></tr>
+<tr><td>6</td><td><strong>Do you want to save these fund selections ... to your favorites?</strong></td><td>Choose <strong>No</strong>. <strong>Save and continue</strong></td><td>Nothing is saved as a favorite</td></tr>
+<tr><td>7</td><td><strong>Takeover only:</strong> Non-Liquid Assets</td><td>Choose <strong>None of these</strong>. <strong>Save and continue</strong></td><td>A Startup skips this screen</td></tr>
+<tr><td>8</td><td><strong>Takeover only:</strong> Choose transfer method</td><td>Choose <strong>Liquidate &amp; re-enroll</strong> in the dropdown. <strong>Save and continue</strong></td><td>A Startup skips this screen</td></tr>
+<tr><td>9</td><td><strong>Review the plan</strong></td><td>Look at the Model Portfolios card. Take a screenshot at the top, then scroll down for a second one</td><td>See the expected result below</td></tr>
+</tbody></table>
+<p>Expected result on <strong>Review the plan</strong>:</p>
+<table><thead><tr><th>Case</th><th>Model Portfolios card</th></tr></thead><tbody>
+<tr><td>S1, S2, S3</td><td>Shows <strong>Complete</strong>, has <strong>no Edit button</strong></td></tr>
+<tr><td>S4, S5, B1, C23</td><td>Shows <strong>Complete</strong>, <strong>has an Edit button</strong></td></tr>
+<tr><td>All cases</td><td>Fund Lineup, Plan Default and Designated Investment Account(s) keep their Edit buttons. Takeover also shows Transfer Plan Details with Edit</td></tr>
+</tbody></table>
+<p>Pass means the Edit button is hidden exactly in the skip cases (S1, S2, S3) and present in the others. Fail is any Edit button on Model Portfolios in S1, S2 or S3, or a missing Edit in S4, S5, B1 or C23.</p>
+<h2>6. Prod notes</h2>
+<ul>
+<li>QA payloads and ids must not be reused in Prod. Make new ones.</li>
+<li>The Prod portal link opens a different Unqork host than <code>retsupport-qax.unqork.io</code>. Do not assume the QA address.</li>
+<li>Check that Command Center row 160 exists in Prod and that the Prod code sets <code>skipModelsCustomML</code>. If the Prod <code>commandCenterCode</code> is not 160, a Startup would show models and the check would not apply.</li>
+<li>Prod records are real records. Use a name that makes it clear it is a test (<code>QA 893804 ...</code>) and send the plan ids, offering and type to Operations for clean-up, as for the other Prod test plans.</li>
+<li>Do not Submit. Stop on Review.</li>
+<li>The simplest Prod check is S1 (Startup, 500,000) and S3 (Takeover, 500,000). Add S4 (Takeover, 2,000,000, No) to show Edit stays when models are offered.</li>
+</ul>
+<h2>7. Evidence from the QA retest (2026-11-20)</h2>
+<p>Screenshots are in <code>evidence/16</code> to <code>evidence/24</code>. The Word summary with them is <code>893804-qa-summary.docx</code>. LogRocket session today: <code>6-01a1f953-4988-7373-b29f-364b7f6cb4fe</code> in project <code>smallbusinessonboarding-qa</code>.</p>
+</body></html>
+

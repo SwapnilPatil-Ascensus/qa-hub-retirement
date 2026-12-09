@@ -1,0 +1,10 @@
+﻿Review Fee Collection (LOCKED-RJ-08)
+Asset Based Amount
+Annual fee: 0.5%
+Pro rata
+Dealer name: QA River Dealer
+Dealer EIN: 728891374
+RIA: Same as the dealer information
+Advisor account number: 88001373
+Address: 1 Test Drive, Harrisburg, PA 17110
+Onboarding: 7d30f516-15e6-4d03-8734-f6cdd2d0b547

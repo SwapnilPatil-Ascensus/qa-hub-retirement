@@ -1,0 +1,16 @@
+{
+    "id":  "232103206",
+    "title":  "Ascensus Txn Codes To Schwab Allocation Codes Mapping",
+    "url":  "https://confluence.ascensus.com/display/MTP/Ascensus+Txn+Codes+To+Schwab+Allocation+Codes+Mapping",
+    "version":  28,
+    "modified":  "2024-02-16T10:55:27.563-05:00",
+    "modifiedBy":  "Federico Pizzaro",
+    "created":  "2023-11-07T12:25:28.373-05:00",
+    "createdBy":  "Anitha Moturi",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Schwab Trade Platform",
+                      "Notice of Deposit File"
+                  ]
+}

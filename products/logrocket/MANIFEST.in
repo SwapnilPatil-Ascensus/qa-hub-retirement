@@ -1,0 +1,4 @@
+include README.md pyproject.toml requirements.txt
+recursive-include config *.yaml
+recursive-include resources *.yaml
+recursive-include docs *.md

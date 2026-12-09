@@ -1,0 +1,176 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=23533299 | id 23533299 | title: 06/09/2016 ARK Implementation Planning | version 4 | modified 2016-06-06T14:01:59.170-04:00 by Unknown User (kwidmar) | created 2016-06-06T13:44:40.327-04:00 by Unknown User (kwidmar) -->
+<h1>06/09/2016 ARK Implementation Planning</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:2pt; margin-bottom:2pt; font-size:12pt">
+<span style="font-family:'Times New Roman'">Sprint 26 &amp; 27 – Middle Tier / ARK implementation 06/09</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt; font-size:12pt">
+<span style="font-family:'Times New Roman'">What is new</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Transfers service – ValidateSubmitResultantTransfer, SubmitResultantTransfer</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Deferrals service- ValidateSetDeferrals </span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Fund descriptions – creation of Investments..FundDescriptions</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt; font-size:12pt">
+<span style="font-family:'Times New Roman'">What is changing</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Investment Elections service- GetAllowedFunds - Fund category mapping for profiles</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Hardship service– ValidateSubmitHardshipDistributionRequest – added in confirmmartialstatus</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">InService service– ValidateSubmitFiftyNineAndAHalfDistributionRequestRequest - added in confirmmartialstatus</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt; font-size:12pt">
+<span style="font-family:'Times New Roman'">What is consumed</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Nothing in production</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt; font-size:12pt">
+<span style="font-family:'Times New Roman'">Who needs to be informed – Karen or Christy to publish</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.52pt; padding-left:7.48pt; font-family:serif; font-size:12pt">
+<span style="font-family:Calibri; font-size:11pt">ValidateSubmitResultantTransfer – by Team Pink</span>
+</li>
+<li style="margin-left:28.52pt; padding-left:7.48pt; font-family:serif; font-size:12pt">
+<span style="font-family:Calibri; font-size:11pt">GetAllowedFunds – by Team Black </span>
+</li>
+<li style="margin-left:28.52pt; padding-left:7.48pt; font-family:serif; font-size:12pt">
+<span style="font-family:Calibri; font-size:11pt">ValidateSubmitHardshipDistributionRequest – by Team Green</span>
+</li>
+<li style="margin-left:28.52pt; margin-bottom:2pt; padding-left:7.48pt; font-family:serif; font-size:12pt">
+<span style="font-family:Calibri; font-size:11pt">ValidateSubmitFiftyNineAndAHalfDistributionRequestRequest – by Team Green</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt; font-size:12pt">
+<span style="width:36pt; display:inline-block"> </span>
+<span style="font-size:11pt">Team Black – new version in Master branch (Main) available, will be deployed to it2 on 06/09</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt; text-indent:36pt">
+<span>Team Pink - new version in Master branch (Main) available </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt; text-indent:36pt">
+<span>Team Green - new versions in Master branch (Main) available</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>How will we PRO test 06/09 8:00PM eastern:</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">who will test – Shubham, Zina (data setup)</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">when will we test – Friday 06/10</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt; text-indent:36pt">
+<span>Hint:</span>
+<span> </span>
+<span> </span>
+<span>Needs to be night of IMP if consumed</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>QA Approval (100% tests pass, TrakIT form) </span>
+<span style="color:#ff0000">Tuesday 06/07 4:00 eastern</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">assignment – Kyle - MUST include actual testing affirmation (what is this 100% test passing?)</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>PRO Approval – Christy and/or Karen (TrakIT form)</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>RCA – Rimma - if any </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span>DATABASE</span>
+<span>    </span>
+<span>FILE NAME</span>
+<span>        </span>
+<br/>
+<span>Profiles</span>
+<span>            </span>
+<br/>
+<span>Profiles</span>
+<span>    </span>
+<span>unc_FundCategoryMapping_idx1.sql</span>
+<span>        </span>
+<br/>
+<span>Staging</span>
+<span>    </span>
+<span>Datawarehouse_2.0.109.sql *** see note below</span>
+<span>        </span>
+<br/>
+<span>RKPlatformMT</span>
+<span>    </span>
+<span>CheckPendingTransactions.sql</span>
+<span>        </span>
+<br/>
+<span>RKPlatformMT</span>
+<span>    </span>
+<span>LoadFundMTGBalance.sql</span>
+<span>        </span>
+<br/>
+<span>Investments</span>
+<span>    </span>
+<span>FundDescriptions.sql</span>
+<span>        </span>
+<br/>
+<span>Investments</span>
+<span>    </span>
+<span>uc_FundDescriptions_GlobFundID.sql</span>
+<span>        </span>
+<br/>
+<span>Investments</span>
+<span>    </span>
+<span>trg_iu_FundDescriptions.sql</span>
+<span>        </span>
+<br/>
+<span>Investments</span>
+<span>    </span>
+<span>GetFundDescription.sql</span>
+<span>        </span>
+<br/>
+<span>Investments</span>
+<span>    </span>
+<span>UpdateFundDescription.sql</span>
+<span>        </span>
+<br/>
+<span>RKPlatformMT</span>
+<span>    </span>
+<span>GetParticipantFundBalance.sql</span>
+<span>        </span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

@@ -1,0 +1,18 @@
+{
+    "id":  "174883552",
+    "title":  "Cashiering Return File Test Case",
+    "url":  "https://confluence.ascensus.com/display/MTP/Cashiering+Return+File+Test+Case",
+    "version":  3,
+    "modified":  "2022-10-18T11:17:52.640-04:00",
+    "modifiedBy":  "Matthew Cox",
+    "created":  "2022-08-29T15:13:35.637-04:00",
+    "createdBy":  "Anitha Moturi",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Testing Documentation"
+                  ]
+}

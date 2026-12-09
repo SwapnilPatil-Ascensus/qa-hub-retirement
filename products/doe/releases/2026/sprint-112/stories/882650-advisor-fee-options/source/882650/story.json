@@ -1,0 +1,169 @@
+{
+    "id":  882650,
+    "rev":  15,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-10-28T12:41:26.123Z",
+                   "System.CreatedBy":  "Palak Bhatt \u003cRSD\\pbhatt\u003e",
+                   "System.ChangedDate":  "2026-12-03T01:18:32.403Z",
+                   "System.ChangedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "[Group 2.2 Advisor Sold] - Revised Advisor Fee options form ",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1380241488.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  5.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003e\u003cspan\u003eAs Team Ravens\u003c/span\u003e,\u003cbr\u003e\u003cspan\u003eI want\u003c/span\u003e\u0026nbsp;the correct, product-specific Advisor Fee Option form for my plan type,\u003cbr\u003e\u003cspan\u003eSo that\u003c/span\u003e\u0026nbsp;advisor fee elections are captured on the right template and remain compliant with each Essentials / Raymond James products.\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003e\u003cspan style=\"color:rgb(50, 49, 48);font-family:Calibri, Arial, Helvetica, sans-serif;font-size:14.6667px;display:inline !important;\"\u003eThe Advisor Fee Option Form is being updated.\u0026nbsp;\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(50, 49, 48);font-family:Calibri, Arial, Helvetica, sans-serif;font-size:14.6667px;display:inline !important;\"\u003eWe need to replace the Advisor Fee Option form for all and 2.2.\u0026nbsp;\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan style=\"color:rgb(50, 49, 48);font-family:Calibri, Arial, Helvetica, sans-serif;font-size:14.6667px;display:inline !important;\"\u003e3 new documents:\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cul\u003e\u003cli\u003e\u003cspan style=\"color:rgb(50, 49, 48);font-family:Calibri, Arial, Helvetica, sans-serif;font-size:14.6667px;display:inline !important;\"\u003e\u0026nbsp;Ascensus Essentials I(k),\u0026nbsp;\u003c/span\u003e \u003c/li\u003e\u003cli\u003e\u003cspan style=\"color:rgb(50, 49, 48);font-family:Calibri, Arial, Helvetica, sans-serif;font-size:14.6667px;display:inline !important;\"\u003eAscensus Essentials Group and\u0026nbsp;\u003c/span\u003e \u003c/li\u003e\u003cli\u003e\u003cspan style=\"color:rgb(50, 49, 48);font-family:Calibri, Arial, Helvetica, sans-serif;font-size:14.6667px;display:inline !important;\"\u003eRaymond James Group\u003c/span\u003e \u003c/li\u003e \u003c/ul\u003e \u003c/div\u003e",
+                   "System.Tags":  "Onboarding; Team Ravens",
+                   "System.Parent":  809070
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900864",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900865",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/809070",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900869",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900867",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900863",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900904",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900866",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900860",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "AttachedFile",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/attachments/9f8c2de7-4ba0-4148-bd34-773b78c6c44a",
+                          "attributes":  {
+                                             "authorizedDate":  "2026-11-24T22:39:45.27Z",
+                                             "id":  722322,
+                                             "resourceCreatedDate":  "2026-11-24T22:39:35.817Z",
+                                             "resourceModifiedDate":  "2026-11-16T18:29:55.977Z",
+                                             "revisedDate":  "9999-01-01T00:00:00Z",
+                                             "resourceSize":  185635,
+                                             "name":  "UFE Advisor Fee Options and Elections.pdf"
+                                         }
+                      },
+                      {
+                          "rel":  "AttachedFile",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/attachments/28bc718a-a6aa-478a-8483-0b0f65cb464a",
+                          "attributes":  {
+                                             "authorizedDate":  "2026-11-24T22:39:45.27Z",
+                                             "id":  722324,
+                                             "resourceCreatedDate":  "2026-11-24T22:39:40.24Z",
+                                             "resourceModifiedDate":  "2026-11-16T18:17:38.777Z",
+                                             "revisedDate":  "9999-01-01T00:00:00Z",
+                                             "resourceSize":  170083,
+                                             "name":  "Individual(k) Advisor Fee Options and Elections CP.pdf"
+                                         }
+                      },
+                      {
+                          "rel":  "AttachedFile",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/attachments/d7fc89f5-b894-4a16-a83e-eaac197d7915",
+                          "attributes":  {
+                                             "authorizedDate":  "2026-11-24T22:39:45.27Z",
+                                             "id":  722323,
+                                             "resourceCreatedDate":  "2026-11-24T22:39:38.047Z",
+                                             "resourceModifiedDate":  "2026-11-16T18:18:25.81Z",
+                                             "revisedDate":  "9999-01-01T00:00:00Z",
+                                             "resourceSize":  188360,
+                                             "name":  "UFE Advisor Fee Options and Elections h.PAI RJ.pdf"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882650"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882650/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882650/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882650/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/882650"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/882650"
+}

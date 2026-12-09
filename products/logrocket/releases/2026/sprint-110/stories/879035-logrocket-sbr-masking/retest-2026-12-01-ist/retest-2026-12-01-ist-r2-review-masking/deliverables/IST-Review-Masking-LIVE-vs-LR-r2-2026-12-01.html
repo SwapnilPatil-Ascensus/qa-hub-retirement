@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html><html><head><meta charset='utf-8'><title>IST LogRocket Review masking r2 - 2026-12-01</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:980px;margin:24px auto;color:#1c2b33}h1{color:#003a4d}h2{color:#005b73;border-bottom:2px solid #00b09b;padding-bottom:4px}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left;font-size:14px}th{background:#e6f4f1}figure{margin:16px 0}img{max-width:100%;border:1px solid #999}figcaption{font-size:13px;color:#444;margin-top:4px}.pass{color:#0a7d35;font-weight:600}.note{background:#fff7e0;border-left:4px solid #e0a800;padding:8px 12px}</style></head><body>
+<h1>IST - LogRocket Review masking (r2), 2026-12-01</h1>
+<p>Story 879035 - Task 889913 (IST). Project <b>smallbusinessonboarding-qa</b>. LogRocket session: <a href='https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a2331f-64c3-71c3-ae97-53f6dd76a4ed/0'>6-01a2331f-64c3-71c3-ae97-53f6dd76a4ed</a> (C23 morning walk). Companion: original pack <code>IST-LogRocket-2026-12-01.docx</code> (kept).</p>
+<h2>Conclusion</h2>
+<p class='pass'>Masking: PASS. The Review screen is readable in the live product and masked (black / diagonal hatch) in the LogRocket replay. Earlier packs mixed the two views, which is why the last LogRocket image looked empty.</p>
+<table><tr><th>View</th><th>What shows on Review</th></tr>
+<tr><td>LIVE product (what the advisor sees)</td><td>Fund Lineup tickers and names, model tables with percentages, Plan Default, Forfeiture/AFCA, Edit, Download, Back, Submit, footer links - all readable</td></tr>
+<tr><td>LogRocket replay (what is recorded)</td><td>Section bodies black or hatched; header, Download button, Complete/Edit chrome and footer may show. Tickers and tables are not readable</td></tr></table>
+<p class='note'>The LogRocket player also warns "CSS files or other assets failed to download for this session", so some chrome can look unstyled. The body hashing is still the privacy masking. businessName in Logs was accepted by the team earlier today.</p>
+<h2>A. LIVE product - clear (proper full-screen caps, footers included)</h2>
+<h3>C23 Custom (proposal 261201163758): Review, expand, Download, Submit E2E</h3>
+<figure><img src='images/01-LIVE-C23-Review-top-CLEAR.png' alt='C23 Review - top section clear'><figcaption>C23 Review - top section clear</figcaption></figure>
+<figure><img src='images/03-LIVE-C23-Review-Models-CLEAR.png' alt='C23 Review - Fund Lineup tickers and Model Portfolios (No) clear'><figcaption>C23 Review - Fund Lineup tickers and Model Portfolios (No) clear</figcaption></figure>
+<figure><img src='images/02-LIVE-C23-Review-Plan-Accounts-Submit-CLEAR.png' alt='C23 Review - Plan Default VFIAX, Forfeiture and AFCA, Back, Submit, footer'><figcaption>C23 Review - Plan Default VFIAX, Forfeiture and AFCA, Back, Submit, footer</figcaption></figure>
+<figure><img src='images/04-LIVE-C23-Review-footer-CLEAR.png' alt='C23 Review - footer Terms, Privacy, Copyright'><figcaption>C23 Review - footer Terms, Privacy, Copyright</figcaption></figure>
+<figure><img src='images/05-LIVE-C23-Submitted-footer-CLEAR.png' alt='C23 Submitted confirmation with footer'><figcaption>C23 Submitted confirmation with footer</figcaption></figure>
+<h3>M7 Fixed fund / PickOne models (261201163805)</h3>
+<figure><img src='images/06-LIVE-M7-Review-FundLineup-CLEAR.png' alt='M7 Review - Fund Lineup (31 funds, page 1-10) clear'><figcaption>M7 Review - Fund Lineup (31 funds, page 1-10) clear</figcaption></figure>
+<figure><img src='images/07-LIVE-M7-Review-ModelTables-CLEAR.png' alt='M7 Review - model tables with percentages clear'><figcaption>M7 Review - model tables with percentages clear</figcaption></figure>
+<figure><img src='images/08-LIVE-M7-Review-footer-CLEAR.png' alt='M7 Review - Plan default, Forfeiture/AFCA, Submit, footer'><figcaption>M7 Review - Plan default, Forfeiture/AFCA, Submit, footer</figcaption></figure>
+<h3>M8 PickOne fund / Custom models (261201163815)</h3>
+<figure><img src='images/09-LIVE-M8-Review-FundLineup-CLEAR.png' alt='M8 Review - Fund Lineup expanded clear'><figcaption>M8 Review - Fund Lineup expanded clear</figcaption></figure>
+<figure><img src='images/10-LIVE-M8-Review-ModelTables-CLEAR.png' alt='M8 Review - Cetera Retire Active Conservative model table clear'><figcaption>M8 Review - Cetera Retire Active Conservative model table clear</figcaption></figure>
+<figure><img src='images/11-LIVE-M8-Review-PlanDefault-footer-Submit-CLEAR.png' alt='M8 Review - rebalance, Plan Default, Designated Accounts, Submit, footer'><figcaption>M8 Review - rebalance, Plan Default, Designated Accounts, Submit, footer</figcaption></figure>
+<p class='note'>M8 showed a one-time "No Gateway Result Found" error modal on Review. OK dismissed it; Review rendered. Worth a developer look (not a masking issue).</p>
+<h2>B. LogRocket replay - masked</h2>
+<figure><img src='images/12-LR-Review-HASHED-MASKED-A.png' alt='LR Review - section bodies hashed'><figcaption>LR Review - section bodies hashed</figcaption></figure>
+<figure><img src='images/15-LR-istreview-MASKED-panels.png' alt='LR istreview - panels masked'><figcaption>LR istreview - panels masked</figcaption></figure>
+<figure><img src='images/16-LR-Review-MASKED-hashed-B.png' alt='LR Review - masked / hashed (second capture)'><figcaption>LR Review - masked / hashed (second capture)</figcaption></figure>
+<figure><img src='images/13-LR-Review-BLACKED-user-cap.png' alt='LR Review - black body (your capture)'><figcaption>LR Review - black body (your capture)</figcaption></figure>
+<figure><img src='images/14-LR-Review-HASHED-user-cap.png' alt='LR Review - diagonal hatch (your capture)'><figcaption>LR Review - diagonal hatch (your capture)</figcaption></figure>
+<h2>C. Coverage this pass</h2>
+<table><tr><th>Key</th><th>Shape</th><th>LIVE Review caps</th><th>Footer</th><th>Download</th><th>Submit</th></tr>
+<tr><td>C23</td><td>Custom</td><td>Yes</td><td>Yes</td><td>Clicked</td><td>Yes - Submitted</td></tr>
+<tr><td>M7</td><td>Fixed fund, PickOne models</td><td>Yes</td><td>Yes</td><td>-</td><td>No</td></tr>
+<tr><td>M8</td><td>PickOne fund, models</td><td>Yes</td><td>Yes</td><td>-</td><td>No</td></tr>
+<tr><td>H189</td><td>Hybrid QDIA</td><td colspan=4><b>Not re-run in r2</b> - QA Unqork SSO returned "Error processing request" on fresh links (H189, M2, B1 tried)</td></tr>
+<tr><td>M2</td><td>Custom Transfer</td><td colspan=4>Not re-run in r2 (same SSO error). Earlier pass: <code>06-M2-review-EXPANDED.png</code> in original pack</td></tr>
+<tr><td>S1</td><td>Hide-models Startup</td><td colspan=4>Not re-run in r2 (same SSO error)</td></tr>
+<tr><td>B1</td><td>Transfer boundary</td><td colspan=4>Not re-run in r2 (same SSO error)</td></tr></table>
+<p>Footer links (Terms &amp; Conditions, Privacy Information, Copyright Information) shown on landing, every wizard screen, Review and Submitted. Link click-through not exercised.</p>
+</body></html>

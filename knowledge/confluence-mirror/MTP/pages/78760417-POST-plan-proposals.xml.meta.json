@@ -1,0 +1,19 @@
+{
+    "id":  "78760417",
+    "title":  "POST | plan-proposals.xml",
+    "url":  "https://confluence.ascensus.com/display/MTP/POST+%7C+plan-proposals.xml",
+    "version":  1,
+    "modified":  "2019-07-19T09:56:20.820-04:00",
+    "modifiedBy":  "Unknown User (bwilliam)",
+    "created":  "2019-07-19T09:56:20.820-04:00",
+    "createdBy":  "Unknown User (bwilliam)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "3(38) Parking Lot",
+                      "UBS Parking Lot",
+                      "API Specs | File Exchange Workflows",
+                      "Individual Endpoints and Requirements Elicitation"
+                  ]
+}

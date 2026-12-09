@@ -1,0 +1,108 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=40829773 | id 40829773 | title: MFA Signup (Migration) | version 10 | modified 2017-08-22T12:46:40.167-04:00 by Unknown User (dcassar) | created 2017-06-27T13:55:57.490-04:00 by Unknown User (dcassar) -->
+<h1>MFA Signup (Migration)</h1>
+<h1 id="MFASignup(Migration)-1.EnterUsername">1. Enter Username</h1><p>The UI asks the user for their current username.  Then the application calls <strong>Biz.Security.GetUser </strong>determine what to do next.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> QueryUserWithContext</li>
+                            </ul>
+</div>
+</p><p>If<strong> Biz.Security.GetUser </strong>does not return any results, then the application can respond that the username is invalid. If it does return a result, it will include a ContactId (which will be used in step #3, below) as well as an MFA Status that will have one of the following values:</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/><col/><col/></colgroup><tbody><tr><th class="confluenceTh">MFA Status</th><th class="confluenceTh">Value</th><th colspan="1" class="confluenceTh">Description</th><th colspan="1" class="confluenceTh">Next Steps</th></tr><tr><td class="confluenceTd">Active</td><td class="confluenceTd">1</td><td colspan="1" class="confluenceTd">The user is fully set up for MFA. This user either created their account after our release of the MFA experience or has already migrated to it.</td><td colspan="1" class="confluenceTd">MFA Login</td></tr><tr><td class="confluenceTd">Registering</td><td class="confluenceTd">2</td><td colspan="1" class="confluenceTd">The user started the process of signing up for MFA, but did not complete the process.</td><td colspan="1" class="confluenceTd">Delete, then Register/Migrate</td></tr><tr><td colspan="1" class="confluenceTd">NameCollision</td><td colspan="1" class="confluenceTd">3</td><td colspan="1" class="confluenceTd">The user was found and has not yet signed up for MFA, but must select a new username in order to sign up.</td><td colspan="1" class="confluenceTd">Legacy Login, then Migrate</td></tr><tr><td colspan="1" class="confluenceTd">PreRegistration</td><td colspan="1" class="confluenceTd">4</td><td colspan="1" class="confluenceTd">The user was created but never set a password and is therefore in an unusable state. Likely indicates some kind of system problem.</td><td colspan="1" class="confluenceTd">Delete, then <span>Register/Migrate</span></td></tr><tr><td colspan="1" class="confluenceTd">AwaitingMigration</td><td colspan="1" class="confluenceTd">5</td><td colspan="1" class="confluenceTd">The user was found and has not yet signed up for MFA, and they can use their existing username when migrating.</td><td colspan="1" class="confluenceTd">Legacy Login, then Migrate</td></tr></tbody></table></div><p>If the user's MFA status is Registering or PreRegistration, the system should call <strong>Biz.Security.DeleteUser</strong> to clean up the existing information before moving on. This will clean up that temporary user information, allowing the user to start over.</p><h1 id="MFASignup(Migration)-2.LegacyLogin">2. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39161697" rel="nofollow">Legacy Login</a></h1><p>Assuming the user's MFA Status is 5 or 3, we need to authenticate the user using existing services to authenticate the user against Web..wlogin, but before doing that, we want the ability to measure their password's strength so we can prompt them to update it if necessary.</p><p>To do this, when loading the page, the UI needs to download several scripts from the Biz.Security service:</p><ol><li>A script that captures a wide array of information about the user's computer that together is called the user's Device Fingerprint. This is used by the security system to detect potential threats.</li><li>A script that measures the strength and validity of a user's password, and</li><li>A script that validates the user's username.</li></ol><p>These scripts will be downloaded by calling methods on Biz.Security:</p><ol><li><strong>Biz.Security.GetDeviceFingerprintJs</strong></li><li><strong>Biz.Security.GetCheckPasswordStrengthJs</strong></li><li><strong>Biz.Security.GetCheckUsernameValidityJs</strong></li></ol><p>All three of these methods return general JavaScript functions that the consuming web page can then leverage.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Javascript Download Endpoints</li>
+                            </ul>
+</div>
+</p><p>With this done, it can measure the entered password's strength and then decide whether the user needs to change it.</p><h1 id="MFASignup(Migration)-3.CreateNewUsernameand/orPassword"><span style="font-size: 24.0px;line-height: 1.25;">3. Create New Username and/or Password</span></h1><p>After authenticating, we can begin the migration process.</p><p>The first step of this is to create a contact that represents this participant, but to do this, they will need three pieces of information: Social Security Number, Zip Code and Date of Birth.</p><p>To get the SSN, the UI should first call <strong>Biz.LegacyUsers.GetLegacyUser</strong>, passing the username.  Then, it will use the SSN to get the user's date of birth and zip code from their account information by calling <strong>Core.Accounts.QueryAccounts</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> GetLegacyUser and QueryAccounts</li>
+                            </ul>
+</div>
+</p><p>Now it should call <strong>Biz.Contact.CreateContact</strong>, passing the SSN, Date of Birth and Zip Code. The service will return the new ContactId.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> CreateContact</li>
+                            </ul>
+</div>
+</p><p>If the user's MFA Status (returned by GetContact in step #1, above) is Collision, they will also be asked to define a new username. This username needs to be checked for validity by calling <strong>Biz.Security.ValidateCreateUserRequest</strong>. Otherwise, the UI will assume that they are using their current username. It should call <strong>Biz.Security.CreateUser</strong>, passing the Username and ContactId.</p><p>The next step is to begin a security session in order to start capturing evidence being provided during the migration process. So before setting the new user's password, we need to establish a session by calling <strong>Biz.Security.BeginSession</strong>, passing the Device Fingerprint (captured in Step #2 above) and IP address as well as the user's username and the appropriate SessionType (&quot;Registration&quot;).</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> BeginSession</li>
+                            </ul>
+</div>
+</p><p>Finally, the UI should call <strong>Biz.Security.CreatePassword</strong> in order to set up the user's password.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> CreatePassword</li>
+                            </ul>
+</div>
+</p><h2 id="MFASignup(Migration)-3.">3. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162506">Add and Verify User Phone Number</a></h2><p>Once the user's registration session has begun, we can begin the device registration process, the first step of which is phone number verification.</p><p>The user will enter a phone number, select a delivery method, and then click &quot;Verify&quot;.</p><p>Once this happens, the website should first add the number to the user's account by calling <strong>Biz.Security.UpdateUser</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> UpdateUserPhone</li>
+                            </ul>
+</div>
+</p><p>Then, call <strong>Biz.Security.SendOtp</strong> to send a verification code to that device.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> SendOtp</li>
+                            </ul>
+</div>
+</p><h2 id="MFASignup(Migration)-4.">4. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162510">Verify Phone OTP</a></h2><p>After sending the OTP, the system should verify that the user has entered a value that matched the one sent to the device. This is done by calling <strong>Biz.Security.VerifyOtp</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> VerifyOtp</li>
+                            </ul>
+</div>
+</p><h2 id="MFASignup(Migration)-5.AddandVerifyUserEmailAddress">5. Add and Verify User Email Address</h2><p>In much the same way, the UI should then prompt for an email address. When the user submits this information, the site should call <strong>Biz.Security.UpdateUser</strong> to add it to the user account.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> UpdateUserEmail</li>
+                            </ul>
+</div>
+</p><p>Then, call <strong>Biz.Security.SendOtp</strong> to send a verification code to that email address.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> SendOtpEmail</li>
+                            </ul>
+</div>
+</p><h2 id="MFASignup(Migration)-6.VerifyEmailOTP">6. Verify Email OTP</h2><p>To confirm that this email belongs to the user in question, the user should enter the code they received into the web page, and then the website should verify it by calling <strong>Biz.Security.VerifyOtp</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> VerifyEmailOtp</li>
+                            </ul>
+</div>
+</p><h2 id="MFASignup(Migration)-7.">7. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162528">Complete MFA Signup</a></h2><p>At this point, we have collected all of the necessary information to complete the user's registration.</p><p>The application should call <strong>Biz.Security.CommitUser</strong>. This will validate that all of the necessary information is in place, then copy the information from the session into LDS, and also call <strong>Biz.LegacyUsers.UpdateUserEmail</strong> so that the proper email address gets propagated into <strong>Web..wlogin</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> CommitUser</li>
+                            </ul>
+</div>
+</p><p>Then, the user also has the option to set their trusted device. It can do that by calling <strong>Biz.Security.SetTrustedDevice</strong> service. This informs the system that the Device Fingerprint associated with the current session should be treated as evidence of the user's identity.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> SetTrustedDevice</li>
+                            </ul>
+</div>
+</p><p>Then, in order to log in, the application needs to get a token that grants access to the user. This is accomplished by calling <strong>Biz.Security.GetSecurityToken</strong>. This method checks the evidence stored in the specified session and if it is sufficient to perform the operation that matches the session type, it returns a token that acts as a key to access our systems.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> GetSecurityToken</li>
+                            </ul>
+</div>
+</p>

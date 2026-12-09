@@ -1,0 +1,16 @@
+{
+    "id":  "283922658",
+    "title":  "EE_PLAN Trigger",
+    "url":  "https://confluence.ascensus.com/display/MTP/EE_PLAN+Trigger",
+    "version":  13,
+    "modified":  "2024-10-29T08:32:45.793-04:00",
+    "modifiedBy":  "Federico Pizzaro",
+    "created":  "2024-10-21T09:50:15.937-04:00",
+    "createdBy":  "Federico Pizzaro",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Regression Tests"
+                  ]
+}

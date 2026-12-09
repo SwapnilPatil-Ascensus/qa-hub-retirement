@@ -1,0 +1,6 @@
+Title: Fix 2 High Severity Accessibility Issues
+State: Committed
+Assigned: Matheus Pimentel
+Area: Portfolio\Team Ravens
+Iteration: Portfolio\Team Raven 2026\Sprint 112
+Tags: Group 2; Group 2.2; Team Ravens

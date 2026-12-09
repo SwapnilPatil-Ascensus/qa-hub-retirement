@@ -1,0 +1,18 @@
+{
+    "id":  "12484906",
+    "title":  "GetAllowedDeferralRules Sample",
+    "url":  "https://confluence.ascensus.com/display/MTP/GetAllowedDeferralRules+Sample",
+    "version":  1,
+    "modified":  "2015-06-19T11:35:46.293-04:00",
+    "modifiedBy":  "Rimma Guberman",
+    "created":  "2015-06-19T11:35:46.293-04:00",
+    "createdBy":  "Rimma Guberman",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Documentation",
+                      "Services Inventory - business details",
+                      "Deferral Manager - business details",
+                      "Technical Architecture - deferrals"
+                  ]
+}

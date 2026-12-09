@@ -1,0 +1,338 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plan+Highlights+-+Vesting | id 16056856 | title: Plan Highlights - Vesting | version 1 | modified 2015-08-10T15:06:13.737-04:00 by Franklin Zabala | created 2015-08-10T15:06:13.737-04:00 by Franklin Zabala -->
+<h1>Plan Highlights - Vesting</h1>
+<p> </p><p>EmployerMatchVestingScheduleQueryHandler.Execute</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public QueryResult Execute(PlanVestingScheduleQuery query)
+        {
+            var enrollTxnScript = new EnrollmentTransactionScript();
+            var hasEmployeeMoneyTypes = enrollTxnScript.DoesPlanAllowEmployeeContribution(query.GenPlanIDSys);
+            VestingSchedule safeHarborVest = enrollTxnScript.GetSafeHarborVestingSchedule(query.GenPlanIDSys);
+            VestingSchedule erMatchVest = enrollTxnScript.GetErVestingSchedule(query.GenPlanIDSys);
+            VestingSchedule psVest = enrollTxnScript.GetProfitSharingVestingSchedule(query.GenPlanIDSys);
+            return new PlanVestingScheduleResult
+            {
+                Plan = query.GenPlanIDSys,
+                EmployerMatch = erMatchVest,
+                ProfitSharing = psVest,
+                SafeHarbor = safeHarborVest,
+                HasAvailableEmployeeMoneyTypes = hasEmployeeMoneyTypes
+            };
+        }</pre>
+ </div>
+</div><p>DoesPlanAllowEmployeeContribution</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public bool DoesPlanAllowEmployeeContribution(string plan)
+        {
+            var client = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanInfo.PlanInfoClient&gt;();
+            var mtypes = client.GetMoneyTypes(plan);
+            var mtVests = client.GetMoneyTypeVestPct(plan);
+            if (mtypes.Status.Code != 0) return false;
+            return mtypes.Results
+                .Where(mt =&gt; mt.MTLegalDefSource == (int)MoneyTypeSource.Employee 
+                    &amp;&amp; mt.MTContAllowedInd == 1)
+                .Count() &gt; 0;
+        }</pre>
+ </div>
+</div><p><span style="line-height: 1.4285715;">GetSafeHarborVestingSchedule</span></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public VestingSchedule GetSafeHarborVestingSchedule(string plan)
+        {
+            var client = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanInfo.PlanInfoClient&gt;();
+            var mtypes = client.GetMoneyTypes(plan);
+            var mtVests = client.GetMoneyTypeVestPct(plan);
+            if (mtypes.Status.Code != 0) return null;
+            var safeHarborMt = mtypes.Results.Where(mt =&gt; (mt.MTNumber == (int)MoneyTypeType.SafeHarbor || mt.MTNumber == (int)MoneyTypeType.SafeHarborAlt)
+                &amp;&amp; mt.MTLegalDefSource == (int)MoneyTypeSource.Employer
+                &amp;&amp; mt.MTContAllowedInd == 1).FirstOrDefault();
+            VestingSchedule safeHarborVest = null;
+            if (safeHarborMt != null)
+            {
+                safeHarborVest = new VestingSchedule
+                {
+                    MoneyType = new MoneyType { Id = safeHarborMt.MTNumber, LongName = safeHarborMt.MTLongName },
+                    VestingMethod = new VestingMethod().CodeToDisplayName(safeHarborMt.MTVestMeth),
+                    VestTiers = new List&lt;VestTier&gt;{
+                        new VestTier{ YearsOfService=0, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=1, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=2, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=3, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=4, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=5, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=6, VestedPercent = 1 },
+                        new VestTier{ YearsOfService=7, VestedPercent = 1 }, 
+                    }
+                };
+            }
+            return safeHarborVest;
+        }</pre>
+ </div>
+</div><p>GetErVestingSchedule</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public VestingSchedule GetErVestingSchedule(string plan)
+        {
+            var client = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanInfo.PlanInfoClient&gt;();
+            var mtypes = client.GetMoneyTypes(plan);
+            var mtVests = client.GetMoneyTypeVestPct(plan);
+            if (mtypes.Status.Code != 0) return null;
+            var erMatch = mtypes.Results.Where(mt =&gt; mt.MTNumber == (int)MoneyTypeType.EmployerMatch 
+                &amp;&amp; mt.MTLegalDefSource == (int)MoneyTypeSource.Employer
+                &amp;&amp; mt.MTContAllowedInd == 1).ToList();
+            var erVestable = (from vest in mtVests.Results
+                              join mt in erMatch on vest.MTNumber equals mt.MTNumber
+                              select vest).FirstOrDefault();
+            VestingSchedule erMatchVest = null;
+            var erMt = erMatch.FirstOrDefault();
+            if (erMt != null)
+            {
+                erMatchVest = new VestingSchedule
+                {
+                    MoneyType = new MoneyType { Id = erMt.MTNumber, LongName = erMt.MTLongName },
+                    VestingMethod = new VestingMethod().CodeToDisplayName(erMt.MTVestMeth),
+                };
+                if (erVestable != null)
+                {
+                    erMatchVest.VestTiers = new List&lt;VestTier&gt;
+                    {
+                        new VestTier{ YearsOfService=0, VestedPercent = erVestable.GlobVestTblPctYr_0 },
+                        new VestTier{ YearsOfService=1, VestedPercent = erVestable.GlobVestTblPctYr_1 },
+                        new VestTier{ YearsOfService=2, VestedPercent = erVestable.GlobVestTblPctYr_2 },
+                        new VestTier{ YearsOfService=3, VestedPercent = erVestable.GlobVestTblPctYr_3 },
+                        new VestTier{ YearsOfService=4, VestedPercent = erVestable.GlobVestTblPctYr_4 },
+                        new VestTier{ YearsOfService=5, VestedPercent = erVestable.GlobVestTblPctYr_5 },
+                        new VestTier{ YearsOfService=6, VestedPercent = erVestable.GlobVestTblPctYr_6 },
+                        new VestTier{ YearsOfService=7, VestedPercent = erVestable.GlobVestTblPctYr_7 },
+                    };
+                }
+            }
+            return erMatchVest;
+        }</pre>
+ </div>
+</div><p>GetProfitSharingVestingSchedule</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public VestingSchedule GetProfitSharingVestingSchedule(string plan)
+        {
+            var client = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanInfo.PlanInfoClient&gt;();
+            var mtypes = client.GetMoneyTypes(plan);
+            var mtVests = client.GetMoneyTypeVestPct(plan);
+            if (mtypes.Status.Code != 0) return null;
+            var profitShare = mtypes.Results.Where(mt =&gt; mt.MTNumber == (int)MoneyTypeType.ProfitSharing
+                &amp;&amp; mt.MTLegalDefSource == (int)MoneyTypeSource.Employer
+                &amp;&amp; mt.MTContAllowedInd == 1).ToList();
+            var psVestable = (from vest in mtVests.Results
+                              join mt in profitShare on vest.MTNumber equals mt.MTNumber
+                              select vest).FirstOrDefault();
+            VestingSchedule psVest = null;
+            var psMt = profitShare.FirstOrDefault();
+            if (psMt != null)
+            {
+                psVest = new VestingSchedule
+                {
+                    MoneyType = new MoneyType { Id = psMt.MTNumber, LongName = psMt.MTLongName },
+                    VestingMethod = new VestingMethod().CodeToDisplayName(psMt.MTVestMeth),
+                };
+                if (psVestable != null)
+                {
+                    psVest.VestTiers = new List&lt;VestTier&gt;
+                    {
+                        new VestTier{ YearsOfService=0, VestedPercent = psVestable.GlobVestTblPctYr_0 },
+                        new VestTier{ YearsOfService=1, VestedPercent = psVestable.GlobVestTblPctYr_1 },
+                        new VestTier{ YearsOfService=2, VestedPercent = psVestable.GlobVestTblPctYr_2 },
+                        new VestTier{ YearsOfService=3, VestedPercent = psVestable.GlobVestTblPctYr_3 },
+                        new VestTier{ YearsOfService=4, VestedPercent = psVestable.GlobVestTblPctYr_4 },
+                        new VestTier{ YearsOfService=5, VestedPercent = psVestable.GlobVestTblPctYr_5 },
+                        new VestTier{ YearsOfService=6, VestedPercent = psVestable.GlobVestTblPctYr_6 },
+                        new VestTier{ YearsOfService=7, VestedPercent = psVestable.GlobVestTblPctYr_7 },
+                    };
+                }
+            }
+            return psVest;
+        }</pre>
+ </div>
+</div><p>GetMoneyTypes</p><p><strong>BISYS..GetPRMTsForPlan</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">                public ArrayReturn&lt;MoneyType&gt; GetMoneyTypes(string GenPlanIDSys)
+        {
+            ArrayReturn&lt;MoneyType&gt; oReturn = new ArrayReturn&lt;MoneyType&gt;();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("BISYS..GetPRMTsForPlan");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.VarChar, 12).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Money Type information was found for plan '{0}'.", GenPlanIDSys));
+                }
+                foreach (DataRow oRow in dtbData.Rows)
+                {
+                    MoneyType oMoneyType = new MoneyType();
+                    oMoneyType.ADPMTTestCode = DBConvert.ToInt(oRow, "ADPMTTestCode");
+                    oMoneyType.GenPlanIDSys = DBConvert.ToString(oRow, "GenPlanIDSys");
+                    oMoneyType.IVRIndex = DBConvert.ToInt(oRow, "IVRIndex");
+                    oMoneyType.IVROrder = DBConvert.ToInt(oRow, "IVROrder");
+                    oMoneyType.MT24MoGroupNum = DBConvert.ToInt(oRow, "MT24MoGroupNum");
+                    oMoneyType.MTAccrSplitFundInd = DBConvert.ToInt(oRow, "MTAccrSplitFundInd");
+                    oMoneyType.MTContAccrInd = DBConvert.ToInt(oRow, "MTContAccrInd");
+                    oMoneyType.MTContAllowedInd = DBConvert.ToInt(oRow, "MTContAllowedInd");
+                    oMoneyType.MTContDedPctMax = DBConvert.ToDecimal(oRow, "MTContDedPctMax");
+                    oMoneyType.MTContDedPctMin = DBConvert.ToDecimal(oRow, "MTContDedPctMin");
+                    oMoneyType.MTInvGroupNum = DBConvert.ToInt(oRow, "MTInvGroupNum");
+                    oMoneyType.MTLegalDefMatch = DBConvert.ToDecimal(oRow, "MTLegalDefMatch");
+                    oMoneyType.MTLegalDefSource = DBConvert.ToInt(oRow, "MTLegalDefSource");
+                    oMoneyType.MTLegalDefTax = DBConvert.ToInt(oRow, "MTLegalDefTax");
+                    oMoneyType.MTLegalEEMatch = DBConvert.ToInt(oRow, "MTLegalEEMatch");
+                    oMoneyType.MTLegalERMatch = DBConvert.ToInt(oRow, "MTLegalERMatch");
+                    oMoneyType.MTLoanInd = DBConvert.ToInt(oRow, "MTLoanInd");
+                    oMoneyType.MTLongName = DBConvert.ToString(oRow, "MTLongName");
+                    oMoneyType.MTMatchERMTCode = DBConvert.ToInt(oRow, "MTMatchERMTCode");
+                    oMoneyType.MTMatchPct = DBConvert.ToDecimal(oRow, "MTMatchPct");
+                    oMoneyType.MTMatchPctMax = DBConvert.ToDecimal(oRow, "MTMatchPctMax");
+                    oMoneyType.MTMatchPlanYrMax = DBConvert.ToDecimal(oRow, "MTMatchPlanYrMax");
+                    oMoneyType.MTMatchSource = DBConvert.ToInt(oRow, "MTMatchSource");
+                    oMoneyType.MTMaxYearlyCont = DBConvert.ToDecimal(oRow, "MTMaxYearlyCont");
+                    oMoneyType.MTNumber = DBConvert.ToInt(oRow, "MTNumber");
+                    oMoneyType.MTShortName = DBConvert.ToString(oRow, "MTShortName");
+                    oMoneyType.MTSuspGroupNum = DBConvert.ToInt(oRow, "MTSuspGroupNum");
+                    oMoneyType.MTVestCustomName = DBConvert.ToString(oRow, "MTVestCustomName");
+                    oMoneyType.MTVestMeth = DBConvert.ToInt(oRow, "MTVestMeth");
+                    oMoneyType.MTVestTbl1ID = DBConvert.ToInt(oRow, "MTVestTbl1ID");
+                    oMoneyType.MTVestTbl2ID = DBConvert.ToInt(oRow, "MTVestTbl2ID");
+                    oMoneyType.EEAfterTaxDesc = DBConvert.ToString(oRow, "EEAfterTaxDesc");
+                    oMoneyType.EEAfterTaxID = DBConvert.ToInt(oRow, "EEAfterTaxID");
+                    oMoneyType.MTMaxCombinePctInd = DBConvert.ToInt(oRow, "MTMaxCombinePctInd");
+                    oMoneyType.DefinedMoneyTypes = SetDefinedMoneyTypes(oMoneyType);
+                    oReturn.Results.Add(oMoneyType);
+                }
+            }
+            catch (SybaseException oSybEx)
+            {
+                oReturn.HandleExeption(oSybEx, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                if (oComm != null)
+                {
+                    oComm.Dispose();
+                    oComm = null;
+                }
+                if (oDA != null)
+                {
+                    oDA.Dispose();
+                    oDA = null;
+                }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p>GetMoneyTypeVestPct</p><p><strong>BISYS..GetMTAvail</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        [OperationContract]
+        [BRSMethod(Name = "GetMoneyTypeVestPct", Desc = "Return a list of vesting schedules and custom vesting names for a Plan ID")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        public ArrayReturn&lt;MoneyTypeVest&gt; GetMoneyTypeVestPct(string GenPlanIDSys)
+        {
+            ArrayReturn&lt;MoneyTypeVest&gt; oReturn = new ArrayReturn&lt;MoneyTypeVest&gt;();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("BISYS..GetMTAvail");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.Char, 12).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Money Type Vest Pct information was found for plan '{0}'.", GenPlanIDSys));
+                }
+                foreach (DataRow oRow in dtbData.Rows)
+                {
+                    MoneyTypeVest oMoneyType = new MoneyTypeVest();
+                    oMoneyType.MTNumber = DBConvert.ToInt(oRow, "MTNumber");
+                    oMoneyType.MTLongName = DBConvert.ToString(oRow, "MTLongName");
+                    oMoneyType.MTShortName = DBConvert.ToString(oRow, "MTShortName");
+                    oMoneyType.MTVestCustomName = DBConvert.ToString(oRow, "MTVestCustomName");
+                    oMoneyType.GlobVestTblPctYr_0 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_0");
+                    oMoneyType.GlobVestTblPctYr_1 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_1");
+                    oMoneyType.GlobVestTblPctYr_2 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_2");
+                    oMoneyType.GlobVestTblPctYr_3 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_3");
+                    oMoneyType.GlobVestTblPctYr_4 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_4");
+                    oMoneyType.GlobVestTblPctYr_5 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_5");
+                    oMoneyType.GlobVestTblPctYr_6 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_6");
+                    oMoneyType.GlobVestTblPctYr_7 = DBConvert.ToDecimal(oRow, "GlobVestTblPctYr_7");
+                    oReturn.Results.Add(oMoneyType);
+                }
+            }
+            catch (SybaseException oSybExp)
+            {
+                oReturn.HandleExeption(oSybExp, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                try { if (oDA != null) oDA.Dispose(); }
+                catch { }
+                try
+                {
+                    if (oComm != null)
+                    {
+                        oComm.Dispose();
+                    }
+                }
+                catch { }
+                try { if (dtbData != null) dtbData.Dispose(); }
+                catch { }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p>Some data is coming from:</p><div class="WordSection1"><p><a href="http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents</a></p><p> </p><p>And some from:</p><p><a href="http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents</a></p></div>

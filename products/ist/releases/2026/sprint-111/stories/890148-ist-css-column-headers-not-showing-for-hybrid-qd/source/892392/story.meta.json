@@ -1,0 +1,16 @@
+﻿{
+    "id":  892392,
+    "type":  "Task",
+    "state":  "In Progress",
+    "title":  "Test in QA",
+    "sprint":  "Sprint 111",
+    "assigned":  "Swapnil Patil",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/892392",
+    "parent":  {
+                   "id":  890148,
+                   "title":  "IST (CSS) - Column Headers not showing for Hybrid QDIA Target Series on Review Screen"
+               },
+    "children":  [
+
+                 ]
+}

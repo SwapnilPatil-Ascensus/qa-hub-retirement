@@ -1,0 +1,19 @@
+{
+    "id":  "204113175",
+    "title":  "Money Transfer Acknowledgment File Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/Money+Transfer+Acknowledgment+File+Diagram",
+    "version":  7,
+    "modified":  "2023-05-15T10:41:36.263-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2023-05-01T15:34:50.877-04:00",
+    "createdBy":  "Unknown User (zilchenk)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab/Matrix PCRA",
+                      "Schwab/Matrix Documentation",
+                      "Matrix Files in Scope",
+                      "Money Transfer Acknowledgement File"
+                  ]
+}

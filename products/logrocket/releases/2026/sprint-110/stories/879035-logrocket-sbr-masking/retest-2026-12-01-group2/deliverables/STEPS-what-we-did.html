@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 2 BAML IK — what we did (steps)</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 28px; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    .amber { color: #855500; font-weight: 700; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+    ol { margin: 6px 0 12px 22px; }
+    li { margin: 4px 0; }
+    .callout { padding: 12px 14px; border-left: 5px solid var(--brand); background: var(--pale); }
+    a { color: #1b5794; }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>1 Dec 2026</span></header>
+  <h1>Group 2 BAML Individual(k) — what we did</h1>
+  <p class="subtitle">Steps · test plan coverage · Task 887607 retest</p>
+
+  <div class="callout">
+    Findings + screenshots: <code>Group2-BAML-IK-LogRocket-2026-12-01.html</code>.
+    LogRocket Tab 2:
+    <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a23271-9c90-7fc6-a92c-271590f55f36/0/2e258f7e-8946-4bbf-9756-819172682ad3">session 6-01a23271… / 2e258f7e…</a>
+  </div>
+
+  <h2 id="create">1. How we created the session</h2>
+  <ol>
+    <li>Opened BAML IK from Product Links QA: <code>secure-qa</code> → Unqork <code>retsupport-qax</code> (<code>Open-QaApp.ps1 -Group 2 -App BamlIk</code> / portal initialize).</li>
+    <li>Abandoned first onboarding at phone OTP; restarted with onboarding <code>1542e31d-0165-4c9f-aa6b-0bd22effca0c</code>.</li>
+    <li>Pulled email and phone OTP from QA SQL with <code>Get-QaOtp.ps1</code> (not email/SMS).</li>
+    <li>Completed Business Information, Plan Details (owner + spouse), Funding (bank for fees), Confirm &amp; Sign / DocuSign, You're All Set, feedback.</li>
+    <li>Business <strong>QA SWP 1201 BAML IK</strong> · EIN 72-8891043 · NAICS 541511. Typed synthetic PII (SSN area 900, QA bank fixture, feedback comment).</li>
+    <li>Opened matching LogRocket session in <code>smallbusinessonboarding-qa</code> (listed as <strong>baml User</strong>). Scrubbed <strong>Tab 2</strong> only.</li>
+    <li>Filtered Events for <code>participantSSN</code>, <code>achAccount</code>, <code>feedback</code>; captured Pass screenshots into <code>evidence/BAML-IK/</code>.</li>
+  </ol>
+
+  <h2 id="criteria">2. Acceptance criteria</h2>
+  <table>
+    <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="green">Pass / Masked</span></td><td>Typed value hidden (hatch, Lorem, or blank) — no readable PII</td></tr>
+      <tr><td>Empty (note)</td><td>Typed but blank in replay — developer note; not cleartext fail</td></tr>
+      <tr><td>Cleartext Fail</td><td>Readable typed sensitive value (SSN, account, etc.)</td></tr>
+      <tr><td>Feedback OK</td><td>Free-text Lorem/hatch accepted by team</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="steps">3. BAML IK steps exercised</h2>
+  <table>
+    <thead><tr><th>#</th><th>Step</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Landing / disclosure</td><td>QA portal → PDF ack</td></tr>
+      <tr><td>2</td><td>Email + phone OTP</td><td>SQL OTP via <code>Get-QaOtp.ps1</code></td></tr>
+      <tr><td>3</td><td>Business information</td><td>Name, EIN, NAICS, taxes</td></tr>
+      <tr><td>4</td><td>Plan contacts</td><td>Owner + spouse SSN, DOB, address</td></tr>
+      <tr><td>5</td><td>Funding</td><td>Bank routing/account for fees (QA fixture)</td></tr>
+      <tr><td>6</td><td>DocuSign</td><td>Sign ACH / plan docs</td></tr>
+      <tr><td>7</td><td>You're All Set + feedback</td><td>Easy + Additional Comments</td></tr>
+      <tr><td>8</td><td>LogRocket scrub</td><td>Tab 2 events → screenshots even on Pass</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="out">4. Out of this pass</h2>
+  <ul>
+    <li>ShareBuilder Group Add employee — deferred (no test card).</li>
+    <li>ShareBuilder SoloK — purchase Success; welcome/onboarding LR still pending.</li>
+    <li>Group 2.2 Sales Portal · IST — later in sequence.</li>
+  </ul>
+
+  <footer>Story 879035 · Task 887607 · Do not update TFS from the agent — paste draft only.</footer>
+</main>
+</body>
+</html>

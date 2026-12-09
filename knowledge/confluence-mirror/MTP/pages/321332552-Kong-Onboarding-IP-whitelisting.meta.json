@@ -1,0 +1,17 @@
+{
+    "id":  "321332552",
+    "title":  "Kong  Onboarding IP whitelisting",
+    "url":  "https://confluence.ascensus.com/display/MTP/Kong++Onboarding+IP+whitelisting",
+    "version":  2,
+    "modified":  "2025-05-09T07:22:11.630-04:00",
+    "modifiedBy":  "Unknown User (istensky)",
+    "created":  "2025-05-09T07:19:05.763-04:00",
+    "createdBy":  "Unknown User (istensky)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "DevOps information for Onboarding",
+                      "Fortify site and  correlated teamcity settings  for fortify scan  -DRAFT"
+                  ]
+}

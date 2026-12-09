@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>894170 - QA Review - IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 760px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 760px; }
+    #comment p { margin: 0 0 12px; }
+    #comment ol, #comment ul { margin: 0 0 12px; padding-left: 22px; }
+    #comment li { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 894170.</strong> Click Copy comment, then paste into the Discussion box. Headings and bullets stay formatted. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>894170 - QA Review - IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue</strong></p>
+    <p><strong>Summary</strong></p>
+    <p>QA environment. Command Center 160 (ML -FAS). I walked the Startup and Takeover scenarios from this task and checked the Edit button on Model Portfolios on the Review screen. Four of the five scenarios pass. The fifth reached the Models screens but I did not finish it to Review. Nothing was submitted.</p>
+    <p><strong>Steps performed</strong></p>
+    <ol>
+      <li>Created a fresh investment for each scenario on CC 160 with the installation type and estimated assets from the task. Takeover used planType 401(k).</li>
+      <li>Walked each one: fund lineup (VFIAX, VTSAX, VBTLX), plan default, forfeiture and AFCA, save favorite, and for Takeover the Non-Liquid Assets and Plan Asset Conversion steps, then Review. I did not press Submit.</li>
+      <li>Read skipModelsCustomML, the step list, and the Edit buttons on every Review section.</li>
+      <li>Used the browser Back and Forward buttons, refresh and reopen on Review, and an Edit round trip on another section.</li>
+      <li>Ran a baseline on CC 23 where the flag is no, and a Takeover with exactly 1,000,000.</li>
+    </ol>
+    <p><strong>Results</strong></p>
+    <ul>
+      <li>Scenario 1 (Startup, 500,000): flag yes, no Model steps, Models shows Complete with no Edit. Pass.</li>
+      <li>Scenario 2 (Startup, 2,000,000): same. Pass.</li>
+      <li>Scenario 3 (Takeover, 500,000): flag yes, no Model steps, no Models Edit. Pass.</li>
+      <li>Scenario 4 (Takeover, 2,000,000, No): flag no, Models question shown, Models Edit shown on Review. Pass.</li>
+      <li>Scenario 5 (Takeover, 2,000,000, Yes): Models question shown and Yes opens Create model portfolios. Not walked to Review, so the Edit check is Not run.</li>
+      <li>Other Review sections (Fund Lineup, Plan Default, Designated Investment Account(s), Transfer Plan Details) keep Edit when the flag is yes.</li>
+      <li>CC 23 baseline (flag no): all four sections have Edit. Pass.</li>
+      <li>Back and Forward, refresh and reopen: the order was correct, no Models screen appeared on CC 160, and Models Edit stayed hidden. On the Takeover with 1,000,000, Edit stayed shown after Forward.</li>
+    </ul>
+    <p><strong>Defects</strong></p>
+    <ul>
+      <li>None found for this story.</li>
+    </ul>
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>A Takeover on CC 160 created with no plan type fails at Non-Liquid Assets with 500 "No Gateway Result Found" (Check planType="Cash Balance"). With planType 401(k) it passes, and a CC 23 Takeover also passes. I treated it as test data, not a story defect.</li>
+      <li>Exactly 1,000,000 on a Takeover shows models. The task says under and over only.</li>
+      <li>With models skipped, the Model Portfolios block still shows as Complete, with no Edit. This matches the story.</li>
+      <li>CC 161 (ML 3(38)) returns model NotAllowed and the Models section is absent. The workbook says Custom.</li>
+      <li>QA already carries the fix, so I could not see the before state.</li>
+      <li>Questions for Erik: which CC rows carry the flag, how QA can set another value, the 1,000,000 boundary, and the CC 161 data.</li>
+    </ul>
+    <p><strong>Verdict: </strong>Pass with observations. Scenarios 1 to 4 pass. Scenario 5 on Review is Not run.</p>
+  </article>
+  <script>
+    document.getElementById("copy").addEventListener("click", function () {
+      var el = document.getElementById("comment");
+      var html = "<html><body>" + el.innerHTML + "</body></html>";
+      var text = el.innerText;
+      var done = function () {
+        document.getElementById("status").textContent = "Copied. Paste it into the work item.";
+      };
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          })
+        ]).then(done).catch(function () {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand("copy");
+          done();
+        });
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        done();
+      }
+    });
+  </script>
+</body>
+</html>
+

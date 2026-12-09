@@ -1,0 +1,46 @@
+﻿{
+    "createdAt":  "2026-12-07T08:41:14.2903832-05:00",
+    "status":  "Created",
+    "storyId":  "901542",
+    "note":  "901542 model total rounding, Mercer Fixed models, first open",
+    "investmentId":  "8215e1a0-fd1c-41d5-ba3d-644ccdd10928",
+    "istStatus":  "In Progress",
+    "completeInvestmentStatus":  "NotStarted",
+    "businessName":  "QA 901542 C288 261207084105",
+    "salesProposalId":  "261207084105",
+    "commandCenterCode":  288,
+    "expectedCommandCenterId":  288,
+    "fundListName":  "Ascensus Mercer 3(38)",
+    "eligibleFundListPath":  "Mercer Advisors 3(38) Ascensus Fund Lineup.xls",
+    "fundListExperience":  "Fixed",
+    "modelExperience":  "Fixed",
+    "planDefaultExperience":  "Fixed",
+    "planElectionExperienceFFR":  "Fixed",
+    "planElectionExperienceAFCA":  "Fixed",
+    "satelliteFundExperience":  "No",
+    "matchedCommandCenterCodes":  [
+                                      null
+                                  ],
+    "warnings":  [
+
+                 ],
+    "request":  {
+                    "businessName":  "QA 901542 C288 261207084105",
+                    "salesProposalId":  "261207084105",
+                    "productName":  "Ascensus",
+                    "planType":  null,
+                    "installationType":  "Startup",
+                    "channel":  "Advisor Sold",
+                    "advisorCompensationModel":  "Fee Based",
+                    "fiduciaryServiceType":  "3(38)",
+                    "fiduciaryServiceProvider":  "Mercer Advisors",
+                    "managedAccountProvider":  null,
+                    "managedAccountType":  null,
+                    "fundListCrm":  null,
+                    "levelCompensationBPS":  null,
+                    "custodialStructure":  null,
+                    "advisorFirstName":  "Swapnil",
+                    "advisorLastName":  "Patil",
+                    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+                }
+}

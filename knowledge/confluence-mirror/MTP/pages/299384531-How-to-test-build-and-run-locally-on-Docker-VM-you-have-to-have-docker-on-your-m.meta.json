@@ -1,0 +1,16 @@
+{
+    "id":  "299384531",
+    "title":  "How to test  build  and run locally on Docker VM  you have to have docker on your machine to be able to run it",
+    "url":  "https://confluence.ascensus.com/display/MTP/How+to+test++build++and+run+locally+on+Docker+VM++you+have+to+have+docker+on+your+machine+to+be+able+to+run+it",
+    "version":  3,
+    "modified":  "2025-02-19T17:14:10.970-05:00",
+    "modifiedBy":  "Shankar Satijani",
+    "created":  "2025-01-15T15:43:47.473-05:00",
+    "createdBy":  "Unknown User (istensky)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "DevOps information for Onboarding"
+                  ]
+}

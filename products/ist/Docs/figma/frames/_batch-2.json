@@ -1,0 +1,362 @@
+[
+    {
+        "seq":  37,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11689:16265",
+        "name":  "Plan Defaults - Forfeiture Only (Blank)",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\037-plan-defaults-forfeiture-only-blank-11689_16265.png"
+    },
+    {
+        "seq":  38,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:17788",
+        "name":  "Plan Defaults - Forfeiture \u0026 AFCA Accounts (Filled)",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\038-plan-defaults-forfeiture-and-afca-accounts-filled-11235_17788.png"
+    },
+    {
+        "seq":  39,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15675:22671",
+        "name":  "Plan Defaults - Forfeiture \u0026 AFCA Accounts (Previously Added Fund No Longer Available)",
+        "w":  "1280",
+        "h":  "884",
+        "file":  "custom\\039-plan-defaults-forfeiture-and-afca-accounts-previously-added-fund-no-longer-available-15675_22671.png"
+    },
+    {
+        "seq":  40,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11689:16302",
+        "name":  "Plan Defaults - Forfeiture Only (Filled)",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\040-plan-defaults-forfeiture-only-filled-11689_16302.png"
+    },
+    {
+        "seq":  41,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:17866",
+        "name":  "Plan Default Options - Open Architecture",
+        "w":  "1280",
+        "h":  "942",
+        "file":  "custom\\041-plan-default-options-open-architecture-11235_17866.png"
+    },
+    {
+        "seq":  42,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11334:38625",
+        "name":  "Plan Default Options - Open Architecture (Target Date Series Selected)",
+        "w":  "1280",
+        "h":  "942",
+        "file":  "custom\\042-plan-default-options-open-architecture-target-date-series-selected-11334_38625.png"
+    },
+    {
+        "seq":  43,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11391:17926",
+        "name":  "Plan Default Options - Open Architecture (Model Portfolio Selected)",
+        "w":  "1280",
+        "h":  "1085",
+        "file":  "custom\\043-plan-default-options-open-architecture-model-portfolio-selected-11391_17926.png"
+    },
+    {
+        "seq":  44,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "12481:17733",
+        "name":  "Plan Default Options - Open Architecture (Universal Model Default)",
+        "w":  "1280",
+        "h":  "1228",
+        "file":  "custom\\044-plan-default-options-open-architecture-universal-model-default-12481_17733.png"
+    },
+    {
+        "seq":  45,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "12481:18005",
+        "name":  "Plan Default Options - Open Architecture (Age-Based Model Default)",
+        "w":  "1280",
+        "h":  "1085",
+        "file":  "custom\\045-plan-default-options-open-architecture-age-based-model-default-12481_18005.png"
+    },
+    {
+        "seq":  46,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11398:18072",
+        "name":  "Plan Default Options - Open Architecture (Individual Fund Selected)",
+        "w":  "1280",
+        "h":  "1098",
+        "file":  "custom\\046-plan-default-options-open-architecture-individual-fund-selected-11398_18072.png"
+    },
+    {
+        "seq":  47,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11334:38740",
+        "name":  "Plan Default Options - Open Architecture (Managed Account Selected)",
+        "w":  "1280",
+        "h":  "1177",
+        "file":  "custom\\047-plan-default-options-open-architecture-managed-account-selected-11334_38740.png"
+    },
+    {
+        "seq":  48,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15675:22164",
+        "name":  "Plan Default Options - Open Architecture (Previously Added Fund No Longer Available)",
+        "w":  "1280",
+        "h":  "998",
+        "file":  "custom\\048-plan-default-options-open-architecture-previously-added-fund-no-longer-available-15675_22164.png"
+    },
+    {
+        "seq":  49,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15648:29349",
+        "name":  "Cash Balance Plans - Investment Allocations (Default)",
+        "w":  "1280",
+        "h":  "1565",
+        "file":  "custom\\049-cash-balance-plans-investment-allocations-default-15648_29349.png"
+    },
+    {
+        "seq":  50,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15765:22404",
+        "name":  "Cash Balance Plans - Investment Allocations (Filled)",
+        "w":  "1280",
+        "h":  "1565",
+        "file":  "custom\\050-cash-balance-plans-investment-allocations-filled-15765_22404.png"
+    },
+    {
+        "seq":  51,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15765:22721",
+        "name":  "Cash Balance Plans - Investment Allocations (Previously Added Fund No Longer Available)",
+        "w":  "1280",
+        "h":  "1175",
+        "file":  "custom\\051-cash-balance-plans-investment-allocations-previously-added-fund-no-longer-available-15765_22721.png"
+    },
+    {
+        "seq":  52,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11334:37507",
+        "name":  "Model Porfolio Building - Open Architecture (Error State)",
+        "w":  "1280",
+        "h":  "1585",
+        "file":  "custom\\052-model-porfolio-building-open-architecture-error-state-11334_37507.png"
+    },
+    {
+        "seq":  53,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15763:27710",
+        "name":  "Model Porfolio Building - Open Architecture (Previously Added Fund No Longer Available)",
+        "w":  "1280",
+        "h":  "1585",
+        "file":  "custom\\053-model-porfolio-building-open-architecture-previously-added-fund-no-longer-available-15763_27710.png"
+    },
+    {
+        "seq":  54,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15762:26157",
+        "name":  "Model Porfolio Building - Open Architecture (Filled)",
+        "w":  "1280",
+        "h":  "1585",
+        "file":  "custom\\054-model-porfolio-building-open-architecture-filled-15762_26157.png"
+    },
+    {
+        "seq":  55,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "15761:24692",
+        "name":  "Model Portfolio Building - Open Architecture (Blank)",
+        "w":  "1280",
+        "h":  "1585",
+        "file":  "custom\\055-model-portfolio-building-open-architecture-blank-15761_24692.png"
+    },
+    {
+        "seq":  56,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:18702",
+        "name":  "Fund Lineup - Open Architecture (Available Funds)",
+        "w":  "1280",
+        "h":  "1464",
+        "file":  "custom\\056-fund-lineup-open-architecture-available-funds-11235_18702.png"
+    },
+    {
+        "seq":  57,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:19244",
+        "name":  "Fund Lineup - Open Architecture (Fund Unavailable)",
+        "w":  "1280",
+        "h":  "564",
+        "file":  "custom\\057-fund-lineup-open-architecture-fund-unavailable-11235_19244.png"
+    },
+    {
+        "seq":  58,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "23241:50719",
+        "name":  "Fund Lineup - Open Architecture (Previously Added Fund No Longer Available)",
+        "w":  "1280",
+        "h":  "967",
+        "file":  "custom\\058-fund-lineup-open-architecture-previously-added-fund-no-longer-available-23241_50719.png"
+    },
+    {
+        "seq":  59,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:19841",
+        "name":  "Fund Lineup - Open Architecture (Duplicate Ticker)",
+        "w":  "1280",
+        "h":  "552",
+        "file":  "custom\\059-fund-lineup-open-architecture-duplicate-ticker-11235_19841.png"
+    },
+    {
+        "seq":  60,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22267",
+        "name":  "Fund Lineup - Open Architecture (Empty)",
+        "w":  "1280",
+        "h":  "1012",
+        "file":  "custom\\060-fund-lineup-open-architecture-empty-11235_22267.png"
+    },
+    {
+        "seq":  61,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22404",
+        "name":  "Set Up ? Start Blank",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\061-set-up-start-blank-11235_22404.png"
+    },
+    {
+        "seq":  62,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22477",
+        "name":  "Set Up ? Use a Favorite",
+        "w":  "1280",
+        "h":  "981",
+        "file":  "custom\\062-set-up-use-a-favorite-11235_22477.png"
+    },
+    {
+        "seq":  63,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22555",
+        "name":  "Favorites Info Modal",
+        "w":  "1280",
+        "h":  "806",
+        "file":  "custom\\063-favorites-info-modal-11235_22555.png"
+    },
+    {
+        "seq":  64,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22561",
+        "name":  "Set Up ? Blank vs. Favorite",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\064-set-up-blank-vs-favorite-11235_22561.png"
+    },
+    {
+        "seq":  65,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22634",
+        "name":  "Intro Screen - Ascensus",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\065-intro-screen-ascensus-11235_22634.png"
+    },
+    {
+        "seq":  66,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22709",
+        "name":  "Intro Screen - Vanguard",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\066-intro-screen-vanguard-11235_22709.png"
+    },
+    {
+        "seq":  67,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22785",
+        "name":  "Intro Screen - State Farm",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\067-intro-screen-state-farm-11235_22785.png"
+    },
+    {
+        "seq":  68,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "27096:29018",
+        "name":  "Unbranded Specs",
+        "w":  "3545",
+        "h":  "1059",
+        "file":  "custom\\068-unbranded-specs-27096_29018.png"
+    },
+    {
+        "seq":  69,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:22984",
+        "name":  "Model Portfolios",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\069-model-portfolios-11235_22984.png"
+    },
+    {
+        "seq":  70,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11334:36077",
+        "name":  "Model Portfolios - Yes",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\070-model-portfolios-yes-11334_36077.png"
+    },
+    {
+        "seq":  71,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11334:36144",
+        "name":  "Model Portfolios - No",
+        "w":  "1280",
+        "h":  "832",
+        "file":  "custom\\071-model-portfolios-no-11334_36144.png"
+    },
+    {
+        "seq":  72,
+        "section":  "Custom",
+        "sectionSlug":  "custom",
+        "nodeId":  "11235:23562",
+        "name":  "Plan Default Options - Open Architecture (Build Target Date Series - Filled)",
+        "w":  "1280",
+        "h":  "1952",
+        "file":  "custom\\072-plan-default-options-open-architecture-build-target-date-series-filled-11235_23562.png"
+    }
+]

@@ -1,0 +1,10 @@
+﻿2026-12-04 16:17:44  setup started (Administrator)
+2026-12-04 16:17:45  urlacl ok http://qahub.localhost:80/
+2026-12-04 16:17:46  urlacl ok http://www.qahub.localhost:80/
+2026-12-04 16:17:46  urlacl ok http://localhost:5090/
+2026-12-04 16:17:47  urlacl ok http://localhost:5091/
+2026-12-04 16:17:48  urlacl ok http://localhost:5092/
+2026-12-04 16:17:48  urlacl ok http://localhost:5093/
+2026-12-04 16:17:49  urlacl ok http://localhost:5094/
+2026-12-04 16:17:50  urlacl ok http://localhost:5095/
+2026-12-04 16:17:50  setup finished OK

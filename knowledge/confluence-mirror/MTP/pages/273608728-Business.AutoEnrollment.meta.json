@@ -1,0 +1,16 @@
+{
+    "id":  "273608728",
+    "title":  "Business.AutoEnrollment",
+    "url":  "https://confluence.ascensus.com/display/MTP/Business.AutoEnrollment",
+    "version":  1,
+    "modified":  "2024-08-29T14:28:35.703-04:00",
+    "modifiedBy":  "Chris Reynolds",
+    "created":  "2024-08-29T14:28:26.717-04:00",
+    "createdBy":  "Chris Reynolds",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Eligibility References in Other Projects"
+                  ]
+}

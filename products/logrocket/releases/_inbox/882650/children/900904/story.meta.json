@@ -1,0 +1,16 @@
+﻿{
+    "id":  900904,
+    "type":  "Task",
+    "state":  "Done",
+    "title":  "Work with RPS Pro Serv team to unprotect the pdf and add sign",
+    "sprint":  "Sprint 112",
+    "assigned":  "Aashay Bhargava",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/900904",
+    "parent":  {
+                   "id":  882650,
+                   "title":  "[Group 2.2 Advisor Sold] - Revised Advisor Fee options form "
+               },
+    "children":  [
+
+                 ]
+}

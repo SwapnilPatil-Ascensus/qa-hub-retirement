@@ -1,0 +1,288 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Set+by+All+Sources | id 7176596 | title: Set by All Sources | version 41 | modified 2015-05-05T15:19:41.537-04:00 by Unknown User (kwidmar) | created 2015-04-24T13:24:05.267-04:00 by Franklin Zabala -->
+<h1>Set by All Sources</h1>
+<h2 id="SetbyAllSources-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=32481" class="external-link" rel="nofollow">34281</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="SetbyAllSources-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td class="confluenceTd">Valid Plan</td><td class="confluenceTd">380224</td></tr><tr><td colspan="1" class="confluenceTd">Valid Participant with Multiple Sources</td><td colspan="1" class="confluenceTd"><p>198-36-3279</p><p>531-13-0241 </p></td></tr><tr><td colspan="1" class="confluenceTd">What is the parameter <strong>Source</strong> passed in <strong>GLOBAL..GetNextLoadStepNum </strong>that is hard coded to 1?</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">What is ExpPID?</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd"><span>Do we need a separate research / build story for Auditing, Transaction and Mailing?</span></td><td colspan="1" class="confluenceTd">Yes</td></tr><tr><td colspan="1" class="confluenceTd">I have modified user story #34120 (Build - Contrib Elections -set funds) to include all scenarios we talked about this morning.<a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/Team%20White/_backlogs#_a=backlog&amp;hub=Backlog items&amp;filter=Features" class="external-link" rel="nofollow">34120 user story</a></td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div><h2 id="SetbyAllSources-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p><strong>Existing Internal Middle Tier endpoint:</strong></p><ul><li><a href="http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc?wsdl" class="external-link" rel="nofollow">http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc?wsdl</a></li><li><a href="http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc?wsdl" class="external-link" rel="nofollow">http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc?wsdl</a></li></ul><p><strong style="line-height: 1.4285;">ColdFusion Source Files and Key Stored Procedures:</strong></p><ul><li><strong>\\ntdevweb\wwwroot\VirtPart\Modify_AllocationAll.cfm</strong></li><li><strong>\\ntdevweb\wwwroot\PartSharedCode\elections\custConfirm_AllocationAll.cfm</strong></li><li><strong>\\ntdevweb\wwwroot\PartSharedCode\Queries\qryUpdateInvElec.cfm</strong><ul><li><span style="color: rgb(255,0,0);"><strong>Note: found two branches in the logic:</strong></span></li></ul><ul class="inline-task-list" data-inline-tasks-content-id="7176596"><li data-inline-task-id="1">IF participant is coming from Enhanced Online Enrollment (EOE), THEN: <ul><li>TBD - Per Karen, EOE is not part of the current research</li></ul></li><li data-inline-task-id="2">ELSE, use existing elections logic:<ol><li>Calls <strong>GLOBAL..GetNextLoadStepNum</strong><ul><li><p>Allocates the next larger ProcessStepNum from GLOBAL..WYKEYS.ProcessNum</p></li><li>Get StepNumber</li><li><p>This proc loads gets the participants IID based on the GenPlanIDSys and ExtPID that is passed </p></li><li><p>Returns 1 row containing IID</p></li><li>Calls <strong>Global..</strong><strong>MakeHigherProcStep_sp</strong> inside the proc<ul><li><p>Allocates the next larger ProcessStepNum from GLOBAL..WYKEYS.ProcessNum</p></li><li><p>Writes that number to WYKEYS and returns it in @out_ProcessStepNum</p></li><li><p>GLOBAL..WYKEYS is a one row table at all times, so no where clause is needed to access it</p></li></ul></li><li><p>Inserts into TRADE..PROCESS</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 45; theme: Confluence" data-theme="Confluence">   insert TRADE..PROCESS
+           (GenPlanIDSys, ProcessNum, Source,
+            SubmitTime, StartTime, EndTime,
+            ProcessDate,BatchProcessNum, Status,
+            TxnType, PrintQueueName, GroupID,UserName)
+    values (@GenPlanIDSys, @MyProcessNum, @Source,
+            @MyDateTime,@MyDateTime,NULL,
+            @MyDateTime,NULL,0,  -- Status of ready
+            NULL,NULL,NULL,@UserName)</pre>
+</div></div></li><li><u><em>Parameters</em></u><ul><li>GenPlanIDSys</li><li><span style="color: rgb(255,0,0);">Source - (Hard coded to 1) ??? What is 1?</span></li></ul></li><li><u><em><span style="color: rgb(0,0,0);">Returns</span></em></u><ul><li><span style="color: rgb(0,0,0);">ProcessNum</span><ul><li><span style="color: rgb(0,0,0);">Used as part of Confirmation Number if submission is successful after calling <strong>IVR..SubmitInvChange</strong></span></li></ul></li></ul></li></ul></li><li><span style="line-height: 1.4285;">Calls </span><strong style="line-height: 1.4285;">IVR..InsertPartMTGF</strong> for each <span>fund and percentage</span><ul><li>Used to to populate PLANS..PARTMTGF</li><li>This primes the SubmitInvChange proc for elections</li><li><pre>If MTGNumber = 0, it means that all sources will be updated (excluding restricted sources)</pre><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 52; theme: Confluence" data-theme="Confluence">if (@MTGNumber = 0)
+	begin
+		-- Exclude restricted MTGs
+		insert PartMTGF(sess_id,IID,FundCode,InvPct,MTGroupNumber)	
+		select @sess_id,@IID,@FundCode,round(@InvPct,2),MTGroupNumber
+		  from RULES..PRMTG 
+		 where GenPlanIDSys = @GenPlanIDSys
+		   and MTGroupInvElectOption &lt; 2 
+	end 
+else
+	... -- *** CODE FOR SPECIFIC MT / SOURCE ***</pre>
+</div></div></li><li><em><u>Parameters</u></em><ul><li>IID</li><li>Fund Code</li><li>Investment Percentage</li><li>MTGNumber</li><li>Session Id</li></ul></li><li>After execution, create TxnText used by TXNAudit table (IEFUND={fund code};IEPCT={InvPCT})</li></ul></li><li>Calls <strong>IVR..SubmitInvChange</strong><ul><li>Stored procedure updates participant's contributions for all transactions requested by both IVR and web<strong><br/></strong></li><li><p>Changed procedure to check for existing investment records that would have the same EffectiveDate as the records being inserted</p></li><li><p>Added check to make sure that the new investment election records totaled 100%</p></li><li><p>Added line to delete all pending records regardless of outcome of procedure</p></li><li>Modified code to check for existence of records = @Today. If records exist, delete them before inserting new Investment Elections Change records</li><li>Modified code to check for @TotalInvPct equal 100% based on IID, sess_id and MTG (1)</li><li><p>Added default value for input parameter @MTG. Added checks to see if @MTG was 0 - indicates operations should be done on all MTGs</p></li><li><p>Added join on PRMTG to include MTGroupNumber in All MTG </p></li><li><p>Inserts into PARTMTGF (except for restricted MTGs)</p></li><li>Modified call to CreateMailLog stored procedure to pass 0 for @OrigLoadStepNum input parameter</li><li>Added input parameter @in_ConfirmNum, and output parameter @out_ConfirmNum</li><li>Added call to IVR..CreateConfirmNumber stored procedure</li><li>Modified stored procedure to write transactions into AUDIT..IvrTxnAudit table</li><li>Table def for IvrTxnAudit was not correct, code now inserts to shared Web/IVR table AUDIT..TxnAudit</li><li>Added @MOToolboxUnenrollInd input parameter for Mutual of Omaha Toolbox Phase II project</li><li>Modified statement for setting @CountRestricted variable, based on records in BISYS..NoNewMoneyMTG and PartMTGF tables</li><li><p>Added check if data existed when entering the SPROC but was removed while in it, NoData variable</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 90; theme: Confluence" data-theme="Confluence">... -- *** SET UP TRANSACTION VARIABLES ***
+-- Set up @MTGInvElectOption output parameter. Even it has default value, if there is no restricted funds
+-- in unrestricted MTGs, and value is not set explicitly, stored procedure returns NULL to the application.
+-- @MTGInvElectOption value will be used to voice different confirmation messages.                           
+select @MTGCount = count(distinct MTGroupNumber)
+  from IVR..PartMTGF  
+ where IID = @IID 
+   and sess_id = @sess_id
+if (@MTGCount = 1)
+	... -- *** CODE FOR SPECIFIC MT / SOURCE ***
+else
+	begin
+		select @MTGCount = 0
+  	    -- 10/12/05, count restricted for new money MTG
+  	    select @CountRestricted = count(PM.MTGroupNumber)     
+  		  from IVR..PartMTGF PM,   
+        	   BISYS..NoNewMoneyMTG B
+         where PM.IID = @IID
+           and PM.sess_id = @sess_id  
+           and B.GenPlanIDSys = @GenPlanIDSys
+           and PM.MTGroupNumber = B.MTGroupNumber 
+           and PM.FundCode = B.FundCode       
+                   
+        --Remove all requests for defaulted MTGs with restrictions from session table
+        delete IVR..PartMTGF
+          from IVR..PartMTGF PM,
+        	   RULES..PRMTG MTG,
+        	   BISYS..NoNewMoneyMTG B
+         where PM.IID = @IID 
+           and PM.sess_id = @sess_id
+           and MTG.GenPlanIDSys = @GenPlanIDSys
+           and MTG.MTGroupInvElectOption &lt; 2
+           and B.GenPlanIDSys = MTG.GenPlanIDSys
+           and MTG.MTGroupNumber = B.MTGroupNumber
+           and PM.MTGroupNumber = B.MTGroupNumber 
+           and PM.FundCode = B.FundCode       
+        -- Check Total Investment percent for each remaining MTG
+        select MTGroupNumber,MTGInvPct = convert(int,sum(InvPct)* 100)
+          into #MTGInvPct
+          from PartMTGF
+         where IID = @IID
+           and sess_id = @sess_id
+        group by MTGroupNumber
+        -- Remove records for MTGs with Investment percent &lt; 100.
+        delete PartMTGF
+          from PartMTGF PT,
+               #MTGInvPct T
+         where PT.IID = @IID
+           and PT.sess_id = @sess_id
+           and PT.MTGroupNumber = T.MTGroupNumber
+           and T.MTGInvPct &lt; 100     
+        
+        if not exists (select 1 from IVR..PartMTGF
+             		    where IID = @IID
+                	      and sess_id = @sess_id)
+            return 9     
+              
+        -- 10/11/05,zi, modified to count MTG from PartMTGF instead of #MTGInvPct
+        select @MTGCount = count(distinct MTGroupNumber)
+          from IVR..PartMTGF
+         where IID = @IID 
+           and sess_id = @sess_id 
+		if (@CountRestricted &gt; 0)
+			begin
+                if (@MTGCount = 1)
+                	select @InvElectOption = 3  -- single unsrestricted MTG
+                else
+                	select @InvElectOption = 2  -- multiple unsrestricted MTG 
+			end
+		else
+			 select @InvElectOption = 1
+	end	           
+begin tran
+   if (@MTG = 0)
+		-- This section is executed by the IVR always, by the web if participant chooses to change 
+		-- Investment Elections for all sources. 
+        begin
+            delete PLANS..PARTMTGF
+             where IID = @IID
+               and EffectiveDate = @Today
+        
+            insert PLANS..PARTMTGF(EffectiveDate,FundCode,IID,InvPct,MTGroupNumber)
+            select @Today,FundCode,@IID,InvPct,MTGroupNumber
+              from IVR..PartMTGF
+             where IID = @IID
+               and sess_id = @sess_id               
+            -- store rowcount, if it is 0 return error, if &gt; 1, reset @InvElectOption to voice different
+            -- confirmation message.
+            if (@@rowcount = 0)
+                begin
+                    rollback tran
+                    select @rc = 9,@NoData = 1,@TranPassed = 0
+                end   
+		end  -- @MTG = 0
+    else
+        ... -- *** CODE FOR SPECIFIC MT / SOURCE ***
+        end  
+if (@@error != 0)
+    begin
+        rollback tran
+        -- If transaction failed clean up IVR..PartMTGF
+        select @rc = 9
+        select @TranPassed = 0
+    end
+else
+    commit tran
+... -- *** CONFIRMATION LOGIC ***
+... -- *** CLEAN UP LOGIC (REMOVE FROM IVR..PartMTGF ***
+... -- *** MAIL LOGIC ***
+... -- *** TRANSACTION AUDIT LOGIC ***
+return @rc
+End</pre>
+</div></div></li><li><u><em>Parameters</em></u><ul><li>IID</li><li>GenPlanIDSys</li><li>MTG</li><li>Session Id</li></ul></li><li><u><em>Returns</em></u><ul><li>0 - OK (Successful)</li><li>1 - Investment Elections not equal 100%</li><li>9 - Error, Transaction cancelled</li></ul></li></ul></li><li>Calls <strong>Web..GetEEMASTERGetIID</strong><ul><li><em><u>Parameters</u></em><ul><li>IID</li></ul></li><li><u><em>Returns</em></u><ul><li><span style="color: rgb(255,0,0);">ExtPID ??? </span></li></ul></li><li>After execution, concatenates ExtPID with &quot;ADJS00 INVE &quot; and TxnText </li></ul></li><li>Calls <strong>Web..GetPRGENDeduction</strong><ul><li>Returns records from RULES..PRGEN for specified GenPlanIDSys</li><li>Used to form Transaction Variables</li><li><em><u>Parameters</u></em><ul><li>GenPlanIDSys</li></ul></li></ul></li><li>Calls <strong>BISYS..ParticInvPct </strong><ul><li><span style="color: rgb(255,0,0);">Update TEMP Table (AH) - INSERT PER JM ???</span></li><li><p>This proc writes investment percentage data of a participant into BISYS..FundListByPlan table</p></li><li><u><em>Parameters</em></u><ul><li>IID</li></ul></li></ul></li><li><strong>Set transaction variables and insert them into TXNAudit table</strong></li></ol></li></ul>
+</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: false; theme: Confluence" data-theme="Confluence">&lt;cfif variables.ElectionsReturnCode EQ 0&gt;
+	&lt;cfset variables.ConfNum=NumberFormat(DayOfYear(Now()), &quot;000&quot;) &amp; NumberFormat((ProcessNum mod 1000000), &quot;000000&quot;)&gt;
+	&lt;cfset variables.TranPassed=1&gt;
+	&lt;cfset variables.Comment=&quot;&quot;&gt;
+&lt;cfelseif variables.ElectionsReturnCode EQ 1 or variables.ElectionsReturnCode EQ 9&gt;
+	&lt;cfset variables.TranPassed=0&gt;
+	&lt;cfset variables.ConfNum=0&gt;
+	&lt;cfset variables.Comment=&quot;You have recently submitted investment election changes. The current information has not been changed.&quot;&gt;
+&lt;cfelse&gt;
+	&lt;cfset variables.TranPassed=0&gt;
+	&lt;cfset variables.ConfNum=0&gt;
+	&lt;cfset variables.Comment=&quot;Your investment elections have not been changed.&quot;&gt;
+&lt;/cfif&gt;
+...
+&lt;cfset variables.CurrentYear = &quot;#Year(Now())#&quot;&gt;
+&lt;cfset variables.TodayMoDay = &quot;#Month(Now())#/#Day(Now())#&quot;&gt;
+&lt;cfset variables.TodayMoDay = DateFormat(TodayMoDay, &quot;MM/DD&quot;)&gt;
+&lt;cfset variables.BegPlanMoDay = &quot;#NumberFormat(GetPlanDates.GenBegPlanYrMo + 1, &quot;00&quot;)#/#NumberFormat(GetPlanDates.GenBegPlanYrDay, &quot;00&quot;)#&quot;&gt;
+&lt;cfset variables.EndPlanMoDay = &quot;#NumberFormat(GetPlanDates.GenEndPlanYrMo + 1, &quot;00&quot;)#/#NumberFormat(GetPlanDates.GenEndPlanYrDay, &quot;00&quot;)#&quot;&gt;
+&lt;cfif variables.TodayMoDay GTE variables.BegPlanMoDay&gt;
+	&lt;cfset variables.BegPlanYr = &quot;#variables.BegPlanMoDay#/#variables.CurrentYear#&quot;&gt;
+&lt;cfelse&gt;
+&lt;cfset variables.TheYr = variables.CurrentYear-1&gt;
+	&lt;cfset variables.BegPlanYr = &quot;#variables.BegPlanMoDay#/#variables.TheYr#&quot;&gt;
+&lt;/cfif&gt;
+&lt;cfif variables.TodayMoDay LTE variables.EndPlanMoDay&gt;
+	&lt;cfset variables.EndPlanYr = &quot;#variables.EndPlanMoDay#/#variables.CurrentYear#&quot;&gt;
+&lt;cfelse&gt;
+	&lt;cfset variables.TheYr = variables.CurrentYear+1&gt;
+	&lt;cfset variables.EndPlanYr = &quot;#variables.EndPlanMoDay#/#variables.TheYr#&quot;&gt;
+&lt;/cfif&gt;
+...
+&lt;cfset variables.TxnText2 =&quot;&quot;&gt;
+&lt;cfset variables.TxnText1 =&quot;&quot;&gt;
+&lt;cfset variables.TxnTextMaxSize=243&gt;
+&lt;cfset variables.TxnTextStringLength = len(variables.TxnText)&gt;
+&lt;cfif variables.TxnTextStringLength LTE variables.TxnTextMaxSize&gt;
+	&lt;cfset variables.Txntext1=variables.TxnText&gt;
+	&lt;cfset variables.Txntext2=&quot;&quot;&gt;
+	&lt;cfset variables.Txntext3=&quot;&quot;&gt;
+	&lt;cfset variables.Txntext4=&quot;&quot;&gt;
+&lt;cfelseif variables.TxnTextStringLength LTE variables.TxnTextMaxSize*2&gt;
+	&lt;cfset variables.Txntext1=Left(variables.TxnText, variables.TxnTextMaxSize)&gt;
+	&lt;cfset variables.Txntext2=Right(variables.TxnText, variables.TxnTextStringLength-variables.TxnTextMaxSize)&gt;
+	&lt;cfset variables.Txntext3=&quot;&quot;&gt;
+	&lt;cfset variables.Txntext4=&quot;&quot;&gt;
+&lt;cfelse&gt;
+	&lt;cfset variables.Txntext1=Left(variables.TxnText, variables.TxnTextMaxSize)&gt;
+	&lt;cfset variables.Txntext2=Left(Right(variables.TxnText, variables.TxnTextStringLength-variables.TxnTextMaxSize), variables.TxnTextMaxSize)&gt;
+	&lt;cfset variables.Txntext3=&quot;&quot;&gt;
+	&lt;cfset variables.Txntext4=&quot;&quot;&gt;
+&lt;/cfif&gt;	
+&lt;!--- 10/09/2002 Richard Reis centralized the insert to TXNAudit table ---&gt;
+&lt;cfset variables.SSN = GetSSNInsert.ExtPID&gt;
+&lt;cfset variables.TranPassed = 1&gt;
+&lt;cfset variables.TransType = 805&gt;
+&lt;cfset variables.IID = session.IID&gt;
+&lt;cfset variables.Txn1 = variables.TxnText1&gt;
+&lt;cfset variables.Txn2 = variables.TxnText2&gt;
+&lt;cfset variables.Comment = &quot;&quot;&gt;
+&lt;cfset variables.GenPlanIDSys = session.planid&gt;
+&lt;cfif IsDefined(&quot;variables.UpdateElectionsStruct.UserRole&quot;) and (len(trim(variables.UpdateElectionsStruct.UserRole)) gt 0)&gt;
+	&lt;cfset variables.UserRole = variables.UpdateElectionsStruct.UserRole&gt;
+&lt;cfelse&gt;
+	&lt;cfset variables.UserRole = &quot;&quot;&gt; &lt;!--- Default the value to nothing ---&gt;
+&lt;/cfif&gt;
+&lt;cfif IsDefined(&quot;variables.UpdateElectionsStruct.WebAppID&quot;) and (len(trim(variables.UpdateElectionsStruct.WebAppID)) gt 0)&gt;
+	&lt;cfif variables.UpdateElectionsStruct.WebAppID EQ 1&gt; &lt;!--- 1 = SponsorInSight ---&gt;
+		&lt;cfset variables.UserID = variables.UpdateElectionsStruct.PlanID&gt;
+	&lt;cfelseif variables.UpdateElectionsStruct.WebAppID EQ 2&gt; &lt;!--- 2 = LinkInSight ---&gt;
+		&lt;cfset variables.UserID = variables.UpdateElectionsStruct.UserID&gt;
+	&lt;/cfif&gt;
+&lt;cfelse&gt;
+	&lt;cfset variables.UserID = &quot;&quot;&gt; &lt;!--- Default the value to nothing ---&gt;
+&lt;/cfif&gt;
+...
+&lt;cfparam NAME=&quot;variables.TxnText1&quot; DEFAULT=&quot;&quot;&gt;
+&lt;cfparam NAME=&quot;variables.TxnText2&quot; DEFAULT=&quot;&quot;&gt;
+&lt;cfparam NAME=&quot;variables.TxnText3&quot; DEFAULT=&quot;&quot;&gt;
+&lt;cfparam NAME=&quot;variables.TxnText4&quot; DEFAULT=&quot;&quot;&gt;
+&lt;cfparam NAME=&quot;variables.UserID&quot; DEFAULT=&quot;&quot;&gt;
+&lt;cfparam NAME=&quot;variables.UserRole&quot; DEFAULT=&quot;&quot;&gt;
+&lt;cfif IsDefined(&quot;variables.UpdateElectionsStruct.UserRole&quot;) and (len(trim(variables.UpdateElectionsStruct.UserRole)) gt 0)&gt;
+	&lt;cfset variables.UserRole = variables.UpdateElectionsStruct.UserRole&gt;
+&lt;/cfif&gt;
+&lt;cfif IsDefined(&quot;variables.UpdateElectionsStruct.WebAppID&quot;) and (len(trim(variables.UpdateElectionsStruct.WebAppID)) gt 0)&gt;
+	&lt;cfif variables.UpdateElectionsStruct.WebAppID EQ 1&gt; &lt;!--- 1 = SponsorInSight ---&gt;
+		&lt;cfset variables.UserID = variables.UpdateElectionsStruct.PlanID&gt;
+	&lt;cfelseif variables.UpdateElectionsStruct.WebAppID EQ 2&gt; &lt;!--- 2 = LinkInSight ---&gt;
+		&lt;cfset variables.UserID = variables.UpdateElectionsStruct.UserID&gt;
+	&lt;cfelse&gt;
+		&lt;cfset variables.UserID = &quot;&quot;&gt; &lt;!--- if not 1 or 2 default the value to nothing ---&gt;
+	&lt;/cfif&gt;
+&lt;cfelseif IsDefined(&quot;variables.UpdateElectionsStruct.WystarID&quot;) and (len(trim(variables.UpdateElectionsStruct.WystarID)) gt 0)&gt;
+	&lt;cfset variables.UserID = session.WystarID&gt;
+&lt;/cfif&gt;
+&lt;cfif variables.TxnText1 EQ &quot;&quot; AND IsDefined(&quot;variables.Txn1&quot;)&gt;
+	&lt;cfset variables.TxnText1 = variables.Txn1&gt;
+&lt;/cfif&gt;
+&lt;cfif variables.TxnText2 EQ &quot;&quot; AND IsDefined(&quot;variables.Txn2&quot;)&gt;
+	&lt;cfset variables.TxnText2 = variables.Txn2&gt;
+&lt;/cfif&gt;
+&lt;cfif LEN(variables.Comment) GT 255&gt;
+	&lt;cfset variables.Comment = Left(variables.Comment,255)&gt;
+&lt;/cfif&gt;
+&lt;cfif LEN(variables.TxnText4) GT 255&gt;
+	&lt;cfset variables.TxnText4 = Left(variables.TxnText4,255)&gt;
+&lt;/cfif&gt;
+&lt;cfquery NAME=&quot;Audit&quot; DATASOURCE=&quot;CensusInfoSQL&quot;&gt;
+	INSERT INTO TXNAudit
+	(
+		SSN, 
+		TranPassed, 
+		ConfirmNum, 
+		TransDate, 
+		TransType, 
+		IID, 
+		GenPlanIDSys, 
+		TXNText1, 
+		TXNText2,
+		TXNText3,
+		TXNText4,
+		Comment, 
+		ServerName, 
+		URLPath, 
+		UserRole, 
+		UserID
+	) 
+	VALUES 
+	(
+		&#39;#variables.SSN#&#39;, 
+		#variables.TranPassed#, 
+		&#39;#variables.ConfNum#&#39;, 
+		#CreateODBCDateTime(Now())#, 
+		#variables.TransType#, 
+		#variables.IID#, 
+		&#39;#variables.GenPlanIDSys#&#39;, 
+		&#39;#variables.TxnText1#&#39;, 
+		&#39;#variables.TxnText2#&#39;,
+		&#39;#variables.TxnText3#&#39;, 
+		&#39;#variables.TxnText4#&#39;,  
+		&#39;#variables.Comment#&#39;,
+		&#39;#CGI.HTTP_HOST#&#39;,
+		&#39;#CGI.PATH_INFO#&#39;,
+		&#39;#variables.UserRole#&#39;,
+		&#39;#variables.UserID#&#39;
+	)
+&lt;/cfquery&gt;</pre>
+</div></div><h2 id="SetbyAllSources-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="7176596"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p>

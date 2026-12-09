@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>893180 — IST module promotion revalidation</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px;max-width:980px;color:#1a1a1a;line-height:1.45}
+h1{color:#12324a;border-bottom:3px solid #12324a;padding-bottom:6px}
+h2{color:#12324a;margin-top:28px}
+h3{color:#1f5f8b}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid #cfd6dd;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#e6edf3}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e3e9ef}
+.ok{background:#cdeed2}.warn{background:#fff3cd}.bad{background:#f7d4d4}
+.note{font-size:13px;color:#555}
+code{background:#eef3f7;padding:0 4px;border-radius:3px}
+a{color:#1f5f8b}
+.box{background:#f5f7f9;border:1px solid #d5dce2;padding:12px 14px;border-radius:6px;margin:12px 0}
+</style></head><body>
+<h1>893180 — IST module promotion revalidation</h1>
+<p class="note">For Swapnil Patil. Local HTML. Read-only TFS research. Nothing posted to TFS. No PRO opened. Built 2026-11-22. Share the Word file, not this HTML.</p>
+
+<div class="box">
+<strong>Verdict:</strong> Emma’s seven candidates on <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/890142">890142</a> still hold as <span class="pill warn">candidates</span>, not confirmed PRO misses.
+Aashay closed <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/890141">890141</a> (workbook). Open follow-up is <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/895586">895586</a> (date compare). Differences for Emma are in <code>comments-for-emma.md</code> / the Word appendix for him.
+</div>
+
+<h2>Story map</h2>
+<table>
+<tr><th>Item</th><th>State</th><th>Owner</th><th>Role</th></tr>
+<tr><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/890140">890140</a> Identify IST modules yet to be promoted</td><td>Committed</td><td>Aashay</td><td>Parent story</td></tr>
+<tr><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/890142">890142</a> Scan TFS (Emma)</td><td><span class="pill ok">Done</span></td><td>Emanuel Pedraza</td><td>Seven candidates</td></tr>
+<tr><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/890141">890141</a> Verify QA vs Pro module list</td><td><span class="pill ok">Done</span> 2026-11-20</td><td>Aashay</td><td>Workbook — no conclusion comment</td></tr>
+<tr><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/893180">893180</a> Validate Emma’s scan</td><td><span class="pill warn">In Progress</span></td><td>Swapnil</td><td>This task</td></tr>
+<tr><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/895586">895586</a> Compare modified dates Dev/QA/Prod</td><td><span class="pill">To Do</span></td><td>Unassigned</td><td>Open mechanical check</td></tr>
+<tr><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/885173">885173</a> Roll to PROD 11/11</td><td><span class="pill ok">Done</span></td><td>Aashay</td><td>Where the miss was found</td></tr>
+</table>
+
+<h2>How the miss happened (plain language)</h2>
+<ol>
+<li>Someone edits an Unqork module → a <strong>new module version</strong> exists in that environment.</li>
+<li>QA can have a version that PRO does not, if the promote step is skipped or the wrong module id is listed.</li>
+<li>On 11/11 they found Open Arc File Upload fixed in QA and missing in PRO. They analyzed and promoted it during that release.</li>
+<li>890140 asks: are there more like that?</li>
+</ol>
+
+<h2>Emma’s seven — recheck</h2>
+<table>
+<tr><th>Id</th><th>Title</th><th>QA evidence</th><th>PRO comment</th><th>Call</th></tr>
+<tr><td>843857</td><td>Open Arc — proceed without model default</td><td>Yes</td><td>None</td><td>Keep candidate</td></tr>
+<tr><td>836837</td><td>Similar tickers mapping</td><td>Yes</td><td>None</td><td>Keep candidate</td></tr>
+<tr><td>823562</td><td>Model data not fetched</td><td>Yes (comments)</td><td>None</td><td>Keep candidate</td></tr>
+<tr><td>811562</td><td>Proceed without New plan</td><td>Yes</td><td>None</td><td>Keep candidate</td></tr>
+<tr><td>805265</td><td>Progress bar</td><td>Yes</td><td>None</td><td>Keep candidate</td></tr>
+<tr><td>863519</td><td>PDF branding header</td><td>QA tag; weak comment</td><td>None</td><td>Keep, lower risk</td></tr>
+<tr><td>876945</td><td>CSS / Open Arc File Upload</td><td>Strong via parent 876397 + 879441</td><td>None</td><td>Keep; closest to 11/11 miss</td></tr>
+</table>
+<p>Exclusion <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/882324">882324</a> still correct: comment “Changes promoted on PROD.”</p>
+
+<h2>Open questions that block “all clear”</h2>
+<ul>
+<li>Workbook versions still not verified in this folder.</li>
+<li>Module id <code>68f1df1553e6a685d9443efc</code> (885173 comment) vs <code>6a61e8afb7483b6fda76d112</code> (rollout table) — same module or not?</li>
+<li>Task 895586 not started.</li>
+</ul>
+
+<h2>What is different for Emma</h2>
+<p>See <code>comments-for-emma.md</code>. Short list:</p>
+<ol>
+<li>Wrong link <strong>525592</strong> → should be <strong>825592</strong>.</li>
+<li>876945 has clearer QA evidence than his comment text says.</li>
+<li>Nine extra same-pattern candidates (upload / CSS / Review / Submitted / PickOne) for him to keep or drop.</li>
+</ol>
+
+<h2>Files to share</h2>
+<ul>
+<li><strong>Standup / Emma:</strong> <code>893180-module-promotion-revalidation.docx</code></li>
+<li><strong>Emma deltas only:</strong> paste or print from <code>comments-for-emma.md</code> (also in the Word “Notes for Emma” section)</li>
+<li><strong>TFS paste when ready:</strong> <code>ado-comment-draft.html</code></li>
+</ul>
+
+<p class="note">Folder: <code>ISTAppAutomation\releases\2026\sprint-110\stories\893180-ist-module-promotion-review\</code></p>
+</body></html>

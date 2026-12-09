@@ -1,0 +1,47 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/How+to+set+txnText | id 20218686 | title: How to set txnText | version 1 | modified 2016-01-02T09:30:19.087-05:00 by Rimma Guberman | created 2016-01-02T09:30:19.087-05:00 by Rimma Guberman -->
+<h1>How to set txnText</h1>
+<p> </p><pre class="prettyprint linenums"><code>File: <span>qrySubmitPartHardship</span>.<span>cfm</span>	</code></pre><pre class="prettyprint linenums"><code><br/></code></pre><pre class="prettyprint linenums"><code>&lt;CFSET Variables.TxnText = &quot;#Trim(Session.UserSSN)# PAYO01 DT=#DateFormat(Now(), &quot;mm/dd/yyyy&quot;)#;&quot;&gt;
+	&lt;CFIF IsDefined(&quot;FORM.HardshipMaxAmount&quot;)&gt;
+		&lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;PTYPE=AllAvailable;&quot;&gt;
+	&lt;CFELSE&gt;
+		&lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;PTYPE=PartialPayment;&quot;&gt;
+	&lt;/CFIF&gt;	
+	&lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;PREASON=Hardship;&quot;&gt;
+	&lt;CFIF IsDefined(&quot;FORM.HardshipMaxAmount&quot;)&gt;
+		&lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;AMTSPEC=T;&quot;&gt;
+	&lt;CFELSE&gt;
+		&lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;AMTSPEC=D;AMT=#FORM.HardshipAmount#00;&quot;&gt;
+	&lt;/CFIF&gt;	
+	&lt;CFIF (FORM.DefTaxWith EQ 0)&gt;
+	    &lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;DWDN=2;ORDER=CF&quot;&gt;
+	&lt;CFELSE&gt;
+	    &lt;CFSET Variables.TxnText = Variables.TxnText&amp;&quot;DWDN=2;ORDER=CF;FEDPCT=&quot;&amp;FORM.DefTaxWith&gt;
+	&lt;/cfif&gt;
+	
+	&lt;!---#TxnText#---&gt;
+	&lt;CFSET Variables.NumTxns =1&gt;
+	&lt;CFSET Variables.TxnType2 =&quot;0&quot;&gt;
+
+	&lt;CFIF FORM.Status EQ &quot;1&quot;&gt;
+		&lt;CFSET Variables.StatusText = &quot;#Trim(Session.UserSSN)# ADJS00 PSTAT=SUSC;DSTAT=#DateFormat(Now(), &quot;mm/dd/yyyy&quot;)#&quot;&gt;
+		&lt;CFIF len(Variables.StatusText) gt 255&gt;
+			&lt;CFSET Variables.Txn4 = right(Variables.StatusText, (len(Variables.StatusText) - 255))&gt;
+			&lt;CFSET Variables.Txn3 = left(Variables.StatusText, 255)&gt;
+		&lt;CFELSE&gt;
+			&lt;CFSET Variables.Txn3 = Variables.StatusText&gt;
+			&lt;CFSET Variables.Txn4 = &quot;&quot;&gt;
+		&lt;/CFIF&gt;
+		&lt;CFSET Variables.NumTxns =2&gt;
+		&lt;CFSET Variables.TxnType2 =800&gt;
+	&lt;CFELSE&gt;	
+			&lt;CFSET Variables.Txn3 = &quot;&quot;&gt;
+			&lt;CFSET Variables.Txn4 = &quot;&quot;&gt;
+	&lt;/CFIF&gt;
+	
+	&lt;CFIF len(Variables.TxnText) gt 255&gt;
+		&lt;CFSET Variables.Txn2 = right(Variables.TxnText, (len(Variables.TxnText) - 255))&gt;
+		&lt;CFSET Variables.Txn1 = left(Variables.TxnText, 255)&gt;
+	&lt;CFELSE&gt;
+		&lt;CFSET Variables.Txn1 = Variables.TxnText&gt;
+		&lt;CFSET Variables.Txn2 = &quot;&quot;&gt;
+	&lt;/CFIF&gt;</code></pre><pre class="prettyprint linenums"><code><br/></code></pre>

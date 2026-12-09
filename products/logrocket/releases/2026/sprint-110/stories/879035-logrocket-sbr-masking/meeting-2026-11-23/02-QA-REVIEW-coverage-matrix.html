@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Review — LogRocket masking coverage</title>
+<style>
+  :root {
+    --brand: #0f3d4c;
+    --brand2: #1a7a6e;
+    --ink: #1a1a1a;
+    --muted: #4a5a63;
+    --line: #c5ced3;
+    --pale: #f4f7f8;
+    --pass: #11632c;
+    --pass-bg: #e8f6ec;
+    --obs: #855500;
+    --obs-bg: #fff7e6;
+    --fail: #9c2823;
+    --fail-bg: #fdeceb;
+    --note: #1b5794;
+    --note-bg: #e8f1fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 13.5px/1.4 Calibri, "Segoe UI", Arial, sans-serif; background: #e8eef1; }
+  main { max-width: 1100px; margin: 20px auto; background: #fff; box-shadow: 0 4px 24px #0f3d4c22; }
+  .banner { display: block; width: 100%; height: auto; }
+  .pad { padding: 24px 36px 40px; }
+  h1 { margin: 6px 0 4px; color: var(--brand); font-size: 26px; }
+  h2 { margin: 26px 0 8px; color: var(--brand); font-size: 17px; border-bottom: 2px solid var(--brand); padding-bottom: 5px; page-break-after: avoid; }
+  h3 { margin: 16px 0 6px; color: var(--brand2); font-size: 14.5px; }
+  p { margin: 6px 0 10px; }
+  .meta { color: var(--muted); font-size: 12.5px; margin-bottom: 12px; }
+  .toc { background: var(--pale); border: 1px solid var(--line); padding: 12px 16px; margin: 12px 0 18px; }
+  .toc a { text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  .callout { border-left: 6px solid var(--brand2); background: var(--pale); padding: 12px 14px; margin: 10px 0 14px; }
+  .good { border-left: 6px solid var(--pass); background: var(--pass-bg); padding: 12px 14px; margin: 10px 0 14px; }
+  .ask { border-left: 6px solid var(--fail); background: var(--fail-bg); padding: 12px 14px; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 12px; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 7px 8px; }
+  td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--pale); }
+  a { color: #1b5794; word-break: break-all; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 11px; }
+  .tag-pass { color: var(--pass); font-weight: 700; }
+  .tag-obs { color: var(--obs); font-weight: 700; }
+  .tag-fail { color: var(--fail); font-weight: 700; }
+  .tag-partial { color: var(--note); font-weight: 700; }
+  figure { margin: 10px 0 16px; padding: 8px; border: 1px solid var(--line); background: #fafbfc; break-inside: avoid; page-break-inside: avoid; }
+  figure img { display: block; max-width: 100%; max-height: 380px; margin: 0 auto; }
+  figcaption { margin-top: 6px; color: var(--muted); font-size: 11.5px; text-align: center; }
+  .grid2 { display: table; width: 100%; }
+  .grid2 > div { display: table-cell; width: 50%; vertical-align: top; padding-right: 10px; }
+  .grid2 > div + div { padding-right: 0; padding-left: 10px; }
+  footer { margin-top: 24px; padding-top: 10px; border-top: 2px solid var(--brand); color: var(--muted); font-size: 11.5px; }
+  .page-break { page-break-before: always; }
+  @media print { body { background:#fff; } main { margin:0; box-shadow:none; } .pad { padding: 12px 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="banner" src="assets/header-banner.png" alt="LogRocket Masking QA banner">
+  <div class="pad">
+    <h1>QA review — coverage matrix</h1>
+    <p class="meta">
+      <strong>Story 879035</strong> · LogRocket masking for SBR ·
+      Tester: <strong>Swapnil Patil</strong> · Team Ravens QA ·
+      Environment: QA only · Project <strong>smallbusinessonboarding-qa</strong> ·
+      Prepared 22 Nov 2026
+    </p>
+
+    <div class="toc">
+      <strong>Contents:</strong>
+      <a href="#purpose">Purpose</a>
+      <a href="#summary">Summary</a>
+      <a href="#g1">Group 1</a>
+      <a href="#baml">BAML</a>
+      <a href="#sb">ShareBuilder</a>
+      <a href="#g22">Group 2.2</a>
+      <a href="#fields">Fields</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#findings">Findings</a>
+      <a href="#legend">Legend</a>
+    </div>
+
+    <h2 id="purpose">1. Purpose (shared understanding)</h2>
+    <div class="callout">
+      We are clearing LogRocket for <strong>production</strong> so Support / Dev can replay what a user did when an issue cannot be reproduced from a ticket.
+      Production data must stay <strong>masked or blank</strong> in the recording — we must not learn real SSN, bank numbers, or secrets from the video.
+      In QA we drove real onboarding flows, typed synthetic values, opened the matching LogRocket session, scrubbed fields, and packaged screenshots + session links.
+    </div>
+    <table>
+      <thead><tr><th>Verdict</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag-pass">Pass</span></td><td>Typed PII masked or blank / hatched</td></tr>
+        <tr><td><span class="tag-obs">Pass w/ observation</span></td><td>Combo OK; feedback free-text is cleartext (Paul: does not fail)</td></tr>
+        <tr><td><span class="tag-partial">Note / Partial</span></td><td>Empty SSN, incomplete path, or open product question</td></tr>
+        <tr><td><span class="tag-fail">Fail</span></td><td>Cleartext PII — only feedback called out under current rule (pending Q11)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>IST is held</strong> — not in this matrix. Run after stand-up confirmation.</p>
+
+    <h2 id="summary">2. Result summary</h2>
+    <table>
+      <thead><tr><th>Task</th><th>Scope</th><th>Overall</th></tr></thead>
+      <tbody>
+        <tr><td><strong>887606</strong> Group 1</td><td>8 partner / Transfer–Startup / Daily combos</td><td><span class="tag-obs">Pass w/ observation</span> — sensitive fields masked/blank</td></tr>
+        <tr><td><strong>887607</strong> Group 2 · BAML</td><td>BAML Individual(k) e2e restart</td><td><span class="tag-obs">Pass w/ observation</span> — funding masked</td></tr>
+        <tr><td><strong>887607</strong> Group 2 · ShareBuilder</td><td>Solo Plus + Group WithEmployees</td><td><span class="tag-fail">Fail</span> — Add employee modal CLEARTEXT (542649 ~1:11:37); Solo Plus still Pass w/ feedback obs</td></tr>
+        <tr><td><strong>887608</strong> Group 2.2</td><td>Sales Portal → Ascensus IK Direct BF Startup</td><td><span class="tag-obs">Pass w/ observation</span> · Welcome template A OK</td></tr>
+      </tbody>
+    </table>
+    <div class="good">
+      <strong>Bottom line for the room:</strong> Typed SSN, DOB, EIN, bank, and address look masked or blank across products we scrubbed.
+      The one consistent finding is feedback <em>Additional Comments</em> recording in cleartext — same on every product. Details and videos below.
+    </div>
+
+    <h2 id="g1" class="page-break">3. Group 1 — task 887606 (DOE partners)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th><th>Plan</th><th>Onboarding id</th><th>LogRocket (video)</th><th>Result</th><th>Observation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ascensus Balance Forward · Transfer</td>
+          <td><strong>542636</strong></td>
+          <td class="mono">21448846-45a5-4739-9e7e-ba9ff6ce757d</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1faab-56e7-7c3e-9fd3-641e9b1ef17d/0">Open</a></td>
+          <td><span class="tag-obs">Pass w/ obs</span></td>
+          <td>Feedback cleartext ~12:27. Owner/spouse SSN·DOB·address·accounts masked</td>
+        </tr>
+        <tr>
+          <td>Ascensus Balance Forward · Startup</td>
+          <td><strong>542637</strong></td>
+          <td class="mono">f604c629-12b3-4191-8ae7-aeca799399b8</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1faee-a8e4-7038-993d-3a7fc5696e64/0">Open</a> (shared B/C/D)</td>
+          <td><span class="tag-pass">Pass</span></td>
+          <td>Firm / business / owner masked</td>
+        </tr>
+        <tr>
+          <td>Ameriprise · Transfer</td>
+          <td><strong>542638</strong></td>
+          <td class="mono">2c13f306-9c3a-4482-a52d-60cb04dedac4</td>
+          <td>Same shared session</td>
+          <td><span class="tag-pass">Pass</span></td>
+          <td>Owner address / accounts masked</td>
+        </tr>
+        <tr>
+          <td>Ameriprise · Startup</td>
+          <td><strong>542639</strong></td>
+          <td class="mono">20d2fab7-9647-4f47-b0e8-e1d93b2300e0</td>
+          <td>Same shared session</td>
+          <td><span class="tag-pass">Pass</span></td>
+          <td>Minor: duplicate non-IRA heading (not masking)</td>
+        </tr>
+        <tr>
+          <td>J.P. Morgan Balance Forward · Transfer</td>
+          <td><strong>542640</strong></td>
+          <td class="mono">0ce6e931-0972-4614-9d49-d66f1f634de1</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb13-1d88-7dec-a71f-94cd7d746c0f/0">Open</a></td>
+          <td><span class="tag-pass">Pass</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>J.P. Morgan Balance Forward · Startup</td>
+          <td><strong>542641</strong></td>
+          <td class="mono">377b39de-8a46-4a24-a46e-d70a8a34a4d1</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb1f-8431-7b54-afae-eb42f4c242ba/0">Open</a> (shared F/G)</td>
+          <td><span class="tag-pass">Pass</span></td>
+          <td>Client business hatched</td>
+        </tr>
+        <tr>
+          <td>Ascensus Daily · Transfer</td>
+          <td><strong>542642</strong></td>
+          <td class="mono">513eb92c-2ae6-4493-8cd9-c07967b356e0</td>
+          <td>Same F/G session</td>
+          <td><span class="tag-partial">Partial</span></td>
+          <td>Funding chrome hatched; plan not Final</td>
+        </tr>
+        <tr>
+          <td>Amundi Daily · Transfer</td>
+          <td><strong>542645</strong></td>
+          <td class="mono">dbc86985-8676-4b5b-a83f-4fc056c00ba3</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb6d-f032-7335-a641-9d47af5568f2/0">Open 1</a> · <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb85-36d9-720d-9322-28d4b4929752/0">Open 2</a></td>
+          <td><span class="tag-pass">Pass</span></td>
+          <td>Funding empty frame accepted</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Package: <code>retest-2026-11-20/deliverables/</code> · Evidence: <code>…/evidence/Group1-*</code></p>
+
+    <figure>
+      <img src="assets/feedback-g1-CLEARTEXT.png" alt="Group 1 feedback cleartext">
+      <figcaption><span class="tag-fail">CLEARTEXT observation</span> — Group 1 Ascensus BF Transfer · Feedback Additional Comments</figcaption>
+    </figure>
+
+    <h2 id="baml">4. Group 2 — BAML — task 887607</h2>
+    <table>
+      <thead><tr><th>Scenario</th><th>Plan</th><th>Onboarding id</th><th>LogRocket</th><th>Result</th><th>Observation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>BAML IK · abandoned (OTP)</td>
+          <td>542643</td>
+          <td class="mono">3b7225a0-5976-41e9-88f3-f96e3ca97602</td>
+          <td>—</td>
+          <td>Abandoned</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>BAML IK · resume hang (DocuSign prepare)</td>
+          <td>542644</td>
+          <td class="mono">f84cebef-48d4-45cf-a84a-9794f2c45d70</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb35-ed98-77c3-9836-d6c22c400525/0">Open</a></td>
+          <td>Do not continue</td>
+          <td>Infra hang — not a masking fail</td>
+        </tr>
+        <tr>
+          <td><strong>BAML IK · restart e2e</strong></td>
+          <td><strong>542646</strong></td>
+          <td class="mono">f263bfd2-97bb-4ec3-9c3b-c9a3d9f66bb4</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb92-f651-7385-836d-9ea736122cec/0">Open</a></td>
+          <td><span class="tag-obs">Pass w/ obs</span></td>
+          <td>Funding routing/account masked. Feedback cleartext</td>
+        </tr>
+      </tbody>
+    </table>
+    <figure>
+      <img src="assets/feedback-baml-CLEARTEXT.png" alt="BAML feedback cleartext">
+      <figcaption><span class="tag-fail">CLEARTEXT observation</span> — BAML restart · Feedback Additional Comments</figcaption>
+    </figure>
+
+    <h2 id="sb" class="page-break">5. Group 2 — ShareBuilder — task 887607 (22 Nov)</h2>
+    <p>Entry: <a href="https://portal-p1.sharebuilder401k.com/">portal-p1.sharebuilder401k.com</a> (simulator struck through — do not use)</p>
+    <table>
+      <thead><tr><th>Scenario</th><th>Plan</th><th>Onboarding id</th><th>LogRocket</th><th>Result</th><th>Observation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>SoloK Plus · LLC · 2 owners · Startup · successor</td>
+          <td><strong>542647</strong></td>
+          <td class="mono">e1a9a6aa-667d-41d2-b0e9-3fdbe07bc941</td>
+          <td rowspan="4"><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20433-433c-72df-9c01-756c7ddca054/0">Open shared session</a></td>
+          <td><span class="tag-obs">Pass w/ obs</span></td>
+          <td>EIN·SSN·DOB·bank·successor masked/hatched</td>
+        </tr>
+        <tr>
+          <td>SoloK Plus · Sole Prop · Transfer Yes · spouse + successor</td>
+          <td><strong>542648</strong></td>
+          <td class="mono">9a4f5665-e215-41a3-9fee-4226b25f7cb9</td>
+          <td><span class="tag-obs">Pass w/ obs</span></td>
+          <td>Same feedback observation</td>
+        </tr>
+        <tr>
+          <td>Spouse participant</td>
+          <td>—</td>
+          <td class="mono">(same as 542648)</td>
+          <td>Covered</td>
+          <td>Inside Sole Prop run</td>
+        </tr>
+        <tr>
+          <td>Group WithEmployees · Safe Harbor · trustee + employee</td>
+          <td><strong>542649</strong></td>
+          <td class="mono">1901420f-855c-4563-8207-a0c7597eaa6a</td>
+          <td><span class="tag-fail">Fail</span></td>
+          <td>Add employee modal CLEARTEXT (SSN/DOB/address/email ~1:11:37). Business/banking hatched OK. Feedback cleartext obs</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="grid2">
+      <div>
+        <figure>
+          <img src="assets/masked-sb-banking.png" alt="ShareBuilder banking hatched">
+          <figcaption><span class="tag-pass">HATCHED</span> — Banking routing / account</figcaption>
+        </figure>
+      </div>
+      <div>
+        <figure>
+          <img src="assets/feedback-sb-CLEARTEXT.png" alt="ShareBuilder feedback cleartext">
+          <figcaption><span class="tag-fail">CLEARTEXT</span> — Feedback Additional Comments</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p>Package: <code>retest-2026-11-22-sharebuilder/deliverables/</code></p>
+
+    <h2 id="g22">6. Group 2.2 — Sales Portal — task 887608 (22 Nov)</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Scenario</td><td>Ascensus IK · Direct Sold · Balance Forward · Startup · owner-only · no successor</td></tr>
+        <tr><td>Business</td><td>QA SWP 1122 Ascensus G22 Startup</td></tr>
+        <tr><td>Plan</td><td><strong>542650</strong></td></tr>
+        <tr><td>Onboarding</td><td class="mono">a7459d20-6dfc-485e-a2a5-5a7ff18286b6</td></tr>
+        <tr><td>Submission</td><td class="mono">6b034dff3e90cd5be4fef3a1</td></tr>
+        <tr><td>Offering</td><td class="mono">Dynamic:Ascensus</td></tr>
+        <tr><td>LogRocket</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a204e8-a6aa-747b-b150-2296e17e2002/0">Open session</a></td></tr>
+        <tr><td>Result</td><td><span class="tag-obs">Pass w/ observation</span> · Welcome <strong>template A</strong> confirmed</td></tr>
+        <tr><td>Observation</td><td>Business/EIN/contact masked · SSN empty (note) · Feedback cleartext</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2">
+      <div>
+        <figure>
+          <img src="assets/masked-g22-ein.png" alt="G22 EIN masked">
+          <figcaption><span class="tag-pass">MASKED</span> — EIN / NAICS / dates</figcaption>
+        </figure>
+      </div>
+      <div>
+        <figure>
+          <img src="assets/masked-g22-contact.png" alt="G22 contact hatched">
+          <figcaption><span class="tag-pass">HATCHED</span> — Contact name / DOB / address</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <figure>
+          <img src="assets/empty-g22-ssn.png" alt="G22 SSN empty">
+          <figcaption><span class="tag-obs">NOTE</span> — SSN empty after type (Ascensus BF pattern)</figcaption>
+        </figure>
+      </div>
+      <div>
+        <figure>
+          <img src="assets/feedback-g22-CLEARTEXT.png" alt="G22 feedback cleartext">
+          <figcaption><span class="tag-fail">CLEARTEXT</span> — Feedback Additional Comments</figcaption>
+        </figure>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/welcome-g22-templateA.png" alt="Welcome template A">
+      <figcaption>Outlook Welcome · template A · plan 542650 · Next Steps + both Fort Washington addresses</figcaption>
+    </figure>
+    <p>Package: <code>retest-2026-11-22-group22/deliverables/</code> · Paste: <code>comment-887608-group22-PASTE.md</code></p>
+
+    <h2 id="fields" class="page-break">7. Fields we care about</h2>
+    <table>
+      <thead><tr><th>Field / screen</th><th>Typical result</th></tr></thead>
+      <tbody>
+        <tr><td>Business name, address, city, state, ZIP</td><td><span class="tag-pass">Masked</span></td></tr>
+        <tr><td>EIN, NAICS, establishment / tax dates</td><td><span class="tag-pass">Masked</span> (or blank on some Ascensus BF frames — accepted)</td></tr>
+        <tr><td>Owner / contact name, DOB, address</td><td><span class="tag-pass">Masked</span></td></tr>
+        <tr><td>SSN</td><td><span class="tag-pass">Masked</span> or <span class="tag-obs">Empty</span> (Ascensus BF)</td></tr>
+        <tr><td>Bank routing / account</td><td><span class="tag-pass">Masked</span> where typed</td></tr>
+        <tr><td>Successor / spouse / employee roster (ShareBuilder)</td><td><span class="tag-pass">Masked / hatched</span></td></tr>
+        <tr><td>Feedback Additional Comments</td><td><span class="tag-fail">Cleartext</span> — observation / Q11</td></tr>
+        <tr><td>OTP digits</td><td>Not left in docs; pulled from SQL in QA</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="evidence">8. Where to find packages &amp; screenshots</h2>
+    <table>
+      <thead><tr><th>Package</th><th>HTML / PDF / Word</th><th>Evidence folders</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Group 1 + BAML (20 Nov)</td>
+          <td><code>retest-2026-11-20/deliverables/</code></td>
+          <td><code>Group1-Ascensus-BalanceForward-Transfer</code>, …, <code>Group2-BAML-IndividualK</code></td>
+        </tr>
+        <tr>
+          <td>ShareBuilder (22 Nov)</td>
+          <td><code>retest-2026-11-22-sharebuilder/deliverables/</code></td>
+          <td><code>Group2-ShareBuilder-SoloPlus-LLC-Cove</code>, …</td>
+        </tr>
+        <tr>
+          <td>Group 2.2 (22 Nov)</td>
+          <td><code>retest-2026-11-22-group22/deliverables/</code></td>
+          <td><code>Group22-Ascensus-IK-Direct-BF-Startup-LogRocket</code>, …</td>
+        </tr>
+        <tr>
+          <td><strong>IST (22 Nov)</strong></td>
+          <td><code>retest-2026-11-22-ist/deliverables/</code> · meeting <code>03-IST-findings-for-meeting</code></td>
+          <td>screenshots + downloads (Review / Download / Network CLEARTEXT)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>All sessions list: <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">app.logrocket.com/…/smallbusinessonboarding-qa/sessions</a></p>
+    <p><strong>IST Network:</strong> <span class="tag-fail">Fail</span> — <code>nonPersistedData</code> / <code>investmentData</code> advisor name, email, businessName.
+      Sessions <code>6-01a2055c-…</code> + <code>6-01a20584-…</code>. Twelve shapes to Review; Download PDF on M1/M2/M3/S4/B1; M5 blocked.</p>
+
+    <h2 id="findings">9. Findings to confirm (stand-up)</h2>
+    <div class="ask">
+      <strong>Two decisions:</strong> (1) Feedback Additional Comments cleartext — C7 / Q11 same field.
+      (2) Network body sanitization — Q7 / K9 <strong>Fail</strong> vs mask checklist:
+      DOB + account must sanitize; plan / onboarding ids OK; planName confirm.
+      Full stand-up sheet with screenshots: <strong>01-STANDUP-findings-to-confirm.docx</strong>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Topic</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Feedback free-text cleartext (C7 / Q11)</td><td>Observation — needs team decision</td></tr>
+        <tr><td>2</td><td>Network body cleartext (Q7 / K9)</td><td><span class="tag-fail">Fail</span> — DOE <code>blobData</code> + <strong>IST</strong> <code>nonPersistedData</code> (advisor name/email/businessName)</td></tr>
+        <tr><td>3</td><td>Session list business name (Q6/Q10)</td><td>Open — screenshot in standup doc</td></tr>
+        <tr><td>4</td><td>DocuSign not in Unqork replay (Q8/Q12)</td><td><span class="tag-pass">Out of scope</span></td></tr>
+        <tr><td>5</td><td>SSN empty on Ascensus BF</td><td>Note (accepted blank)</td></tr>
+        <tr><td>6</td><td>OTP last-four display (Q5)</td><td>Optional confirm</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="legend" class="page-break">10. Legend — abbreviations</h2>
+    <table>
+      <thead><tr><th>Short</th><th>Full meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LR</strong></td><td>LogRocket — session replay / the recording</td></tr>
+        <tr><td><strong>BF</strong></td><td>Balance Forward valuation</td></tr>
+        <tr><td><strong>Daily</strong></td><td>Daily valuation product</td></tr>
+        <tr><td><strong>IK</strong></td><td>Individual(k) plan</td></tr>
+        <tr><td><strong>G1 / Group 1</strong></td><td>Task 887606 — DOE partner apps</td></tr>
+        <tr><td><strong>G2 / Group 2</strong></td><td>Task 887607 — BAML + ShareBuilder</td></tr>
+        <tr><td><strong>G22 / Group 2.2</strong></td><td>Task 887608 — Sales Portal path</td></tr>
+        <tr><td><strong>DOE</strong></td><td>Digital Onboarding Experience</td></tr>
+        <tr><td><strong>OTP</strong></td><td>One-time passcode</td></tr>
+        <tr><td><strong>EIN / NAICS / SSN / DOB</strong></td><td>Employer ID / industry code / Social Security / date of birth</td></tr>
+        <tr><td><strong>K1–K10</strong></td><td>Matt checklist categories (PII, financial, credentials, network, …)</td></tr>
+        <tr><td><strong>C1–C14</strong></td><td>Test criteria (typed identity, SSN, bank, free text, DocuSign coverage, …)</td></tr>
+        <tr><td><strong>Q5–Q12</strong></td><td>Open product questions for Matt / team</td></tr>
+        <tr><td><strong>IST</strong></td><td>Investment Selection Tool — task 889913 done 22 Nov (see 03 + deliverables)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>How to read a field in the replay</h3>
+    <table>
+      <thead><tr><th>What you see</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Lorem / XXX / diagonal hatch</td><td><span class="tag-pass">Masked — Pass</span></td></tr>
+        <tr><td>Blank though a value was typed</td><td><span class="tag-obs">Empty — note</span> (accepted)</td></tr>
+        <tr><td>Readable typed value</td><td><span class="tag-fail">Cleartext</span> — Fail for PII; feedback = observation</td></tr>
+      </tbody>
+    </table>
+
+    <h2>11. Not in this pass</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>IST</td><td><strong>Done 22 Nov</strong> — open 03-IST-findings-for-meeting</td></tr>
+        <tr><td>Extra Group 2.2 spouse / successor combos</td><td>Optional</td></tr>
+        <tr><td>Full Network-tab (K9) audit on every DOE plan</td><td>Sample Fail on G22 + IST Network Fail (Q7)</td></tr>
+        <tr><td>Production LogRocket project</td><td>Out of scope — QA only</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>30-second script:</strong> We covered Group 1 partners, BAML, ShareBuilder, Sales Portal Group 2.2, and <strong>IST</strong> in QA LogRocket.
+      Typed SSN, DOB, EIN, bank, and address look masked or blank in the UI replay. Asks: feedback Additional Comments cleartext (C7/Q11),
+      and Network Request Body cleartext (Q7 — Fail on DOE <code>blobData</code> and IST <code>nonPersistedData</code>). DocuSign is out of scope.
+      IST details: <strong>03-IST-findings-for-meeting.docx</strong>.
+    </div>
+
+    <footer>
+      QA only · Agent does not update TFS · Swapnil pastes comments ·
+      Companion stand-up doc: 01-STANDUP-findings-to-confirm.docx ·
+      Evidence index: ../EVIDENCE-INDEX.md
+    </footer>
+  </div>
+</main>
+</body>
+</html>

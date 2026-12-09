@@ -1,0 +1,10 @@
+GRP-07 review fee values (pre-continue)
+- Asset Based Amount / Annual fee 0.5% / Pro rata
+- Dealer name QA River Dealer
+- Dealer EIN 728891361
+- RIA: Same as the dealer information
+- Advisor account number 88001360
+- Address 1 Test Drive Harrisburg PA 17110
+- onboardingId fde662e8-1a78-44af-ab75-bc343c0b3717
+- planId 554532
+- submission 6b19683604a2a1493d345851

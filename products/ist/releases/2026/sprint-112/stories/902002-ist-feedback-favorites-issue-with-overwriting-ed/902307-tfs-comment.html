@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>902307 - QA Review - Favorites second runthrough</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .obs { background: #fef3c7; font-weight: 700; }
+    .nr { background: #f3f4f6; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 902307.</strong> Paste into Discussion on the QA task. Nothing here has been posted to TFS.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>902307 — QA Review — Favorites overwriting edits on second runthrough</strong></p>
+    <p><strong>Verdict: Pass with observations.</strong> Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902002">902002</a> works as intended. Submit was not clicked. Target-date findings below are <strong>not</strong> story failures.</p>
+    <p><strong>Related work</strong></p>
+    <ul>
+      <li>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902002">902002</a></li>
+      <li><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902004">902004</a> Development (Erik skip rules) · <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902007">902007</a> Promotion</li>
+      <li>This task <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902307">902307</a></li>
+    </ul>
+    <p><strong>Link used</strong> (no portal token stored)</p>
+    <table>
+      <tr><th>Walk</th><th>CC</th><th>Proposal</th><th>Investment</th><th>QA address</th></tr>
+      <tr>
+        <td>Favorites retest</td>
+        <td>23</td>
+        <td>261207141103</td>
+        <td>5ece3e3b-dcc8-4c05-bbc4-5e9e428e3d0b</td>
+        <td><a href="https://retsupport-qax.unqork.io/app/ist?style=ist-ascensus#/workflow/ist/loadingpage?investmentId=5ece3e3b-dcc8-4c05-bbc4-5e9e428e3d0b&amp;userRole=Advisor">Open in QA</a></td>
+      </tr>
+    </table>
+    <p>Business: <strong>QA 902002 C23 261207141103</strong>.</p>
+    <p><strong>Criteria checked</strong></p>
+    <ul>
+      <li>After favorite edits, reopen skips Use Saved Favorite / blank fund list.</li>
+      <li>Fund lineup edits remain.</li>
+      <li>First open can still show favorite selection.</li>
+      <li>Submit not clicked.</li>
+    </ul>
+    <p><strong>Results</strong></p>
+    <table>
+      <tr><th>Case</th><th>Result</th><th>Notes</th></tr>
+      <tr><td>TC-902002-001 Second open skips favorite screens</td><td class="pass">Pass</td><td>Landing → Let's do it → istfundlineupopenarc</td></tr>
+      <tr><td>TC-902002-002 Edits preserved (10 funds)</td><td class="pass">Pass</td><td>BlackRock LifePath series kept</td></tr>
+      <tr><td>TC-902002-003 First open favorite path</td><td class="pass">Pass</td><td>Favorite screens shown before edits</td></tr>
+      <tr><td>TC-902002-004 Use favorite with no changes (control)</td><td class="nr">Not run</td><td>Erik AC4 optional follow-up</td></tr>
+      <tr><td>TC-902002-005 Review; no Submit</td><td class="pass">Pass</td><td>Stopped on Review the plan</td></tr>
+    </table>
+    <p><strong>Evidence (story)</strong></p>
+    <p>Reopen → landing only:</p>
+    <p><img src="evidence/01-second-open-landing-only.png" alt="Second open landing"></p>
+    <p>Skip → fund lineup with 10 funds:</p>
+    <p><img src="evidence/01b-second-open-skips-to-fund-lineup.png" alt="Fund lineup after skip"></p>
+    <p>Review (Submit not clicked):</p>
+    <p><img src="evidence/04-review-stop-before-submit.png" alt="Review"></p>
+    <p><strong>Observations — not about 902002</strong></p>
+    <ul>
+      <li class="obs"><strong>Target date:</strong> Changing Year Increment (e.g. 3 → 5) shows <code>*Invalid Option*</code> in TARGET DATE DEFAULT FUNDS while tickers remain. Changing the dropdown / Back+forward can clear or rebuild the grid. Aligns with the stuck-until-dropdown-change note. Separate from favorites skip.</li>
+      <li><strong>Fund already deleted / tail data after Back:</strong> Reported during manual testing. <strong>Not reproduced</strong> on this retest (Back from target date returned to plan default cleanly).</li>
+    </ul>
+    <p>Non-story screenshot (Year Increment invalid option state):</p>
+    <p><img src="evidence/03-target-date-invalid-option-year-increment.png" alt="Target date Invalid Option"></p>
+    <p>Full HTML + Word report in the QA Hub story folder: <code>902002-Favorites-Second-Runthrough-QA-Report.html</code> / <code>.docx</code>.</p>
+  </article>
+  <script>
+    document.getElementById('copy').addEventListener('click', async () => {
+      const el = document.getElementById('comment');
+      const status = document.getElementById('status');
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+          'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+        })]);
+        status.textContent = 'Copied.';
+      } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        document.execCommand('copy');
+        status.textContent = 'Copied (fallback).';
+      }
+    });
+  </script>
+</body>
+</html>

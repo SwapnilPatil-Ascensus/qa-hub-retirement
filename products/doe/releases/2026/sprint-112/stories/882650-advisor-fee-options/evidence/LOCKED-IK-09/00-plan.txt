@@ -1,0 +1,13 @@
+﻿Business QA SWP 1209 G22 Locked IK9
+ADDR-38 1160 Lock IK9 Way Harrisburg PA 17110
+Sponsor EIN 72-8891375
+Dealer EIN 72-8891376 / merge 728891376
+Acct 88001375
+Fee Opt2 0.50%
+Advisor CRD 6249274 / Dealer CRD 7310482
+Phone 4435644600
+Onboarding ba1e1464-7ef7-489d-b1d8-b280e9da4b88
+Submission 6b1998250422a96352e748c6
+Note Replaces blocked LOCKED-IK-08 plan 554698
+PlanId 554836
+Result FAIL Preparing docs ~98% then workflow error / 0 Docs

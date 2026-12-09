@@ -1,0 +1,50 @@
+﻿{
+    "id":  888043,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "IST Favorites - only displaying \"part\" of the fund lineup on the \"how would you like to use saved favorite\" page",
+    "sprint":  "Sprint 110",
+    "assigned":  "Matheus Pimentel",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/888043",
+    "parent":  {
+                   "id":  873254,
+                   "title":  "Maintenance/ Enhancements"
+               },
+    "children":  [
+                     {
+                         "id":  889065,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Matheus Pimentel",
+                         "title":  "Researching issue with faovries fund counts on pagination "
+                     },
+                     {
+                         "id":  890086,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Matheus Pimentel",
+                         "title":  "Dev testing"
+                     },
+                     {
+                         "id":  890088,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "QA Promotion"
+                     },
+                     {
+                         "id":  890089,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing"
+                     },
+                     {
+                         "id":  890468,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Code Review"
+                     }
+                 ]
+}

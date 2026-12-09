@@ -1,0 +1,147 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Mail+Log | id 7733427 | title: Mail Log | version 6 | modified 2015-05-04T15:37:42.657-04:00 by Franklin Zabala | created 2015-05-04T09:36:11.977-04:00 by Franklin Zabala -->
+<h1>Mail Log</h1>
+<h2 id="MailLog-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=33933" class="external-link" rel="nofollow">33933</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="MailLog-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td colspan="1" class="confluenceTd">Valid Plan</td><td colspan="1" class="confluenceTd">380224</td></tr><tr><td colspan="1" class="confluenceTd">Valid Participant</td><td colspan="1" class="confluenceTd">531-13-0241</td></tr><tr><td colspan="1" class="confluenceTd"><p>What are the following hard coded TxnType values?</p><ul><li>330</li><li>340</li><li>320</li></ul></td><td colspan="1" class="confluenceTd"> KEW:  - these TXNcodes aren't on my list. Here's a query to get a description of the type codes<p>select * from RULES..PRRKT</p><span> </span></td></tr></tbody></table></div><h2 id="MailLog-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p><strong>Stored Procedure:</strong></p><ul><li><strong>IVR..CreateMailLog</strong><ul><li><p>Called by <strong>IVR..SubmitInvChange</strong></p></li><li><p>Code and Comments</p><ul><li><p>This proc creates a MailLog..MailMaster record, a MailLog..TxnForms record, a ProcessTrack..ProcessLink record</p></li><li><p>Modified to retrieve SiteCode for the Client from Investments..ClientSite</p></li><li><p>Removed call to IvrGetLoadStepNum for Deferrals and Investment Elections</p></li><li><p>Change transactions. Also removed insert statement to insert record into ProcessTrack..ProcessLink and TRADE..PROCESS for the above transactions</p></li><li><p>Changed procedure to send value of 99 to source for insertion into TRADE..PROCESS so an error does not get kicked for the source not being defined</p></li><li>Added input parameter @OrigLoadStepNum</li><li>Moved call to IvrGetLoadStepNum from begin tran block</li><li><p>Restored version with @OrigLoadStepNum without optimization changes</p></li><li><p>Added check for user id (IVR or web), and change MediaTypeCode, DlvryTypeCode accordingly to place correct information into MailLog..MailMaster</p></li><li><p>Removed exclusive lock table to avoid blocking</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; theme: Confluence" data-theme="Confluence">declare @NewPkgNo int ,
+        @LogDate smalldatetime ,
+        @NewBatchNo int ,
+        @SSN char(12),
+        @SiteCode char(1),
+        @MediaTypeCode char(5),
+        @DlvryTypeCode char(5),
+        @UserName char(12),
+        @StdFmtInd char(1),
+        @WebSiteFlag char(1),
+        @LogID char(12),
+        @ErrorNo int,
+        @RetryCount int
+ 
+select @LogDate = getdate(),@UserName = suser_name(),@ErrorNo = 0
+select @LoadStepNum = 0,@WebSiteFlag = null,@StdFmtInd = &#39;N&#39;,@LogID = suser_name()
+-- 05/01/03 zi
+-- added check for user id (IVR or web), and change MediaTypeCode, DlvryTypeCode
+-- accordingly to place correct information into MailLog..MailMaster
+if (@UserName = &#39;wystar_web&#39;) or (@UserName =  &#39;mdickey&#39;)
+    begin
+        select @MediaTypeCode  = &#39;WEB&#39;,@DlvryTypeCode = &#39;WEB&#39;,@WebSiteFlag = &#39;P&#39;,
+               @StdFmtInd = &#39;B&#39;,@LogID = &#39;WebTxn&#39;
+    end
+else if (@UserName like &#39;voice%&#39;)
+    begin
+       select @MediaTypeCode  = &#39;IVR&#39;,@DlvryTypeCode = &#39;IVR&#39;
+    end
+else
+    begin
+       select @MediaTypeCode  = &#39;OTH&#39;,@DlvryTypeCode = &#39;OTH&#39; -- Other Delivery
+    end
+select @SSN = SSN 
+  from EE..EE_MASTER 
+ where IID = @IID
+ 
+if exists (select 1 from Investments..ClientSite
+            where GenPlanIDSys = @GenPlanIDSys
+              and SiteCode = &#39;A&#39;)
+    select @SiteCode = &#39;A&#39;
+else
+    select @SiteCode = SiteCode
+      from Investments..ClientSite
+     where GenPlanIDSys = @GenPlanIDSys
+if (@@error != 0)
+    return 9
+--02/26/03 zi
+-- moved call to IvrGetLoadStepNum from begin tran block
+if (@TxnType = 330) or (@TxnType = 340) or (@TxnType = 320)
+    begin
+        if (@OrigLoadStepNum = 0)
+            -- Get LoadStepNum only for transfers
+            exec IVR..IvrGetLoadStepNum @GenPlanIDSys, 99, @Comment, @LoadStepNum output
+        else
+            select @LoadStepNum = @OrigLoadStepNum
+    end
+    
+select @RetryCount = 1,@ErrorNo = 2601
+begin tran
+    while (@ErrorNo = 2601 and @RetryCount &lt; 10)
+        begin
+                -- Get the next highest package number
+                update MailLog..MailMaster
+                   set UpdtDateTime = UpdtDateTime
+                  from MailLog..MailMaster
+                 where PkgNo = (select MAX(PkgNo)
+                                  from MailLog..MailMaster
+                                 where PkgNo &lt;= 2147483647)
+        
+                select @NewPkgNo = isnull(Max(PkgNo),0) + 1
+                  from MailLog..MailMaster
+    
+                insert MailLog..MailMaster(PkgNo,MailID,TrackNo,MailTypeCode,MediaTypeCode,DlvryTypeCode,
+                                   LogDate,LogID,SiteCode,StdFmtInd,ErrorInd,PrintInd,ActvStatCode,WebSiteFlag)
+                values (@NewPkgNo,@GenPlanIDSys,null,&#39;TXN&#39;,@MediaTypeCode,@DlvryTypeCode,
+                                   @LogDate,@LogID,@SiteCode,@StdFmtInd,&#39;N&#39;,&#39;N&#39;,&#39;A&#39;,@WebSiteFlag)
+                
+                select @RetryCount = @RetryCount + 1
+                
+                select @ErrorNo = @@error
+                if (@ErrorNo = 2601)
+                    waitfor delay &quot;00:00:01&quot;
+        end -- while loop
+    if (@ErrorNo != 0)
+        rollback
+        
+    -- Get the next highest batch number
+    update MailLog..TxnForms
+       set UpdtDateTime = UpdtDateTime
+      from MailLog..TxnForms
+     where BatchNo = (select max(BatchNo)
+                        from MailLog..TxnForms
+                       where BatchNo &lt;= 2147483647)
+    select @ErrorNo = @@error
+    if (@ErrorNo != 0)
+        begin
+            delete MailLog..MailMaster 
+             where PkgNo = @NewPkgNo
+            rollback
+            return 9
+        end
+    
+    select @NewBatchNo = isnull(Max(BatchNo),0) + 1
+      from MailLog..TxnForms
+    insert MailLog..TxnForms(PkgNo,TxnTypeCode,BatchNo,TxnCnt)
+    values (@NewPkgNo,@TxnTypeCode,@NewBatchNo,1)
+    select @ErrorNo = @@error
+    if (@ErrorNo != 0)
+        begin
+            rollback
+            return 9
+        end
+    --Insert Record into ProcessTrack tables
+    insert ProcessTrack..TxnEntry(BatchNo,TxnTypeCode,EntryDate,EntryUserID,EntryNo,ErrorNo)
+    values (@NewBatchNo,@TxnTypeCode,@LogDate,suser_name(),1,0)
+    select @ErrorNo = @@error
+    if (@ErrorNo != 0)
+        begin
+            rollback
+            return 9
+        end
+    insert ProcessTrack..TxnEntryDtl(BatchNo,TxnTypeCode,EntryDate,SSN,EntryUserID,ResolveUserID,ResolveDate,OverrideDupError)
+    values (@NewBatchNo,@TxnTypeCode,@LogDate,@SSN,suser_name(),suser_name(),@LogDate,&#39;N&#39;)
+    select @ErrorNo = @@error
+    if (@ErrorNo != 0)
+        begin
+            rollback
+            return 9
+        end
+    if ((@TxnType = 330) or (@TxnType = 340) or (@TxnType = 320))
+        begin
+             -- Only transfer transactions are inserted into ProcessLink
+            insert ProcessTrack..ProcessLink(BatchNo,LoadStepNum,MailTypeCode,FunctionCode,TxnTypeCode)
+            values (@NewBatchNo,@LoadStepNum,&#39;TXN&#39;,&#39;K&#39;,@TxnTypeCode)
+            select @ErrorNo = @@error
+            if (@ErrorNo != 0)
+                begin
+                    rollback
+                    return 9
+                end
+        end
+   commit tran
+End</pre>
+</div></div></li></ul></li><li><p>Parameters</p><ul><li>GenPlanIDSys</li><li>TxnTypeCode</li><li>IID</li><li>Comment</li><li>LoadStepNum</li><li>TxnType</li><li>OrigLoadStepNum</li></ul></li><li>Output<ul><li>LoadStepNum</li></ul></li></ul></li></ul><p><strong>Database..Tables Updated:</strong></p><ul><li><strong>MailLog..Master</strong></li><li><strong>MailLog..TxnForms</strong></li><li><strong>ProcessTrack..TxnEntry</strong></li><li><strong>ProcessTrack..TxnEntryDtl</strong></li><li><strong>ProcessTrack..ProcessLink</strong><strong><br/></strong></li></ul><h2 id="MailLog-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="7733427"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p>

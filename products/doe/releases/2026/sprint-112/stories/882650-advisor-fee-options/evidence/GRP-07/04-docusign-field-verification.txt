@@ -1,0 +1,20 @@
+GRP-07 advisor DocuSign Combined PDF field verification (plan 554532)
+Source: Downloads Your_documents_are_ready_for_signature grp esse 14.pdf ? evidence/GRP-07/docusign-advisor-presign.pdf
+Size 424013 B; SHA256 081A7284EC33FC7C8E7E2FB2C07B1F44977EAD662BE9DA4FAA03A7AAB10E2B92; PdfPig pages=7 (fee form = first 3 UFE pages)
+Envelope ID: 73312B9A-DBD8-8EEB-81E5-D3C217C509E7
+Template: UFE Advisor Fee Options and Elections iTags (Rev. 9/2026) — inferred from form title + layout matching GRP-05/06
+
+PASS:
+- Plan Name QA SWP 1209 G22 FeeForm GRP7 401k / Plan ID 554532
+- Option 2 checkbox glyph `n` at X=54.8 Y=393.0 + rate `0.5` at Y˜381.9
+- Firm Name QA River Dealer
+- Firm EIN numeric `728891361` at X=266.0 Y=218.6 (closes GRP-06 blank Firm EIN FAIL)
+- Advisor Name A. Reiley Crosby
+- CRD 6249274
+- Account 88001360
+- Address path from RIA same-as-dealer (1 Test Drive / Harrisburg PA 17110 on review)
+
+OBS:
+- Review Fee Collection showed Dealer EIN 72-8891361 / Same as dealer / acct 88001360 before Continue
+- DocuSign viewer still shows "This page cannot be displayed" for p1–p3; Combined PDF download still works
+- onboardingId fde662e8-1a78-44af-ab75-bc343c0b3717 / submission 6b19683604a2a1493d345851

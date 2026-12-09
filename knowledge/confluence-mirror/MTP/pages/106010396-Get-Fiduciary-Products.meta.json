@@ -1,0 +1,19 @@
+{
+    "id":  "106010396",
+    "title":  "Get Fiduciary Products",
+    "url":  "https://confluence.ascensus.com/display/MTP/Get+Fiduciary+Products",
+    "version":  10,
+    "modified":  "2020-09-21T14:12:21.317-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2020-09-15T11:03:28.567-04:00",
+    "createdBy":  "Franklin Zabala",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub",
+                      "Design for Third Party Fiduciary Services Management",
+                      "Fiduciary Product Management",
+                      "Associating a Fiduciary Product to a Group"
+                  ]
+}

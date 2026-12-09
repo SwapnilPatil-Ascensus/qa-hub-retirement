@@ -1,0 +1,16 @@
+{
+    "id":  "305959616",
+    "title":  "Fortify site and  correlated teamcity settings  for fortify scan  -DRAFT",
+    "url":  "https://confluence.ascensus.com/display/MTP/Fortify+site+and++correlated+teamcity+settings++for+fortify+scan++-DRAFT",
+    "version":  8,
+    "modified":  "2025-02-05T18:29:38.150-05:00",
+    "modifiedBy":  "Unknown User (istensky)",
+    "created":  "2025-02-05T16:59:19.180-05:00",
+    "createdBy":  "Unknown User (istensky)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "DevOps information for Onboarding"
+                  ]
+}

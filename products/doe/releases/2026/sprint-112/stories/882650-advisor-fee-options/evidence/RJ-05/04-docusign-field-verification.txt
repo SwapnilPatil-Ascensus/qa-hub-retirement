@@ -1,0 +1,27 @@
+﻿RJ-05 DocuSign pre-sign verification (plan 553435) — Combined PDF text+glyph inspect
+Envelope: 43D824D0-970F-813F-817B-F0B541CF08B5
+SHA256: 919cdb0001f0226385a270dead731a8881d982cc556a3b04eda6229063fb6fab
+Size: 412387 B
+
+Template: UFE Advisor Fee Options and Elections h.PAi Raymond James iTags (Rev. 9/2026) — PASS
+
+Section B Option 2:
+- Rate 0.5 at Y≈557 next to Option 2 — PASS
+- Checkbox glyph "n" at X=37.8 Y=568.3 immediately left of "Option" Y=568.1 — PASS (checked; same Wingdings-class extraction as prior Opt2 PASS crops)
+
+Section A:
+- Firm Name QA River Dealer — PASS
+- Firm EIN 728891355 — PASS (numeric)
+- Advisor Name Swapnil Patil — PASS
+- CRD No. 6249274 — PASS (RJ-04 was BLANK; closed)
+- Account Number 88001354 — PASS (RJ-04 was BLANK; closed)
+- Address 1 Test Drive / Harrisburg PA 17110 — PASS
+- Firm Phone 4435644600 — OBS (advisor CRD phone; unchanged)
+
+Plan header:
+- Plan ID 553435 — PASS
+- Plan Name QA SWP 1208 G22 FeeForm RJ5 401k — PASS
+
+Page 2 signatures:
+- Employer Name Swapnil Patil — PASS (maps; Aashay Employer Name fix verification)
+- Advisor Name Swapnil Patil — PASS

@@ -1,0 +1,135 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Development+Standards | id 184237651 | title: Development Standards | version 1 | modified 2022-11-25T12:35:50.863-05:00 by Federico Pizzaro | created 2022-11-25T12:35:50.863-05:00 by Federico Pizzaro -->
+<h1>Development Standards</h1>
+<h2 id="DevelopmentStandards-***WIP***">***WIP***</h2><h2 id="DevelopmentStandards-RESTfulAPIDesignPrinciples">RESTful API Design Principles</h2><ul><li>REST APIs are designed around  _resources_, which are any kind of object, data, or service that can be accessed by the client.</li><li>A resource has an  _identifier_, which is a URI that uniquely identifies that resource. For example, the URI for a particular participant might be:</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">    https://adventure-works.com/participants/1</pre>
+</div></div><ul><li>Clients interact with a service by exchanging  _representations_  of resources. Many web APIs use JSON as the exchange format. </li><li>REST APIs use a uniform interface, which helps to decouple the client and service implementations. For REST APIs built on HTTP, the uniform interface includes using standard HTTP verbs to perform operations on resources. The most common operations are GET, POST, PUT, PATCH, and DELETE.</li><li>REST APIs use a stateless request model. HTTP requests should be independent and may occur in any order, so keeping transient state information between requests is not feasible. The only place where information is stored is in the resources themselves, and each request should be an atomic operation. </li><li>A stateless model enables web services to be highly scalable, because there is no need to retain any affinity between clients and specific servers. Any server can handle any request from any client.</li><li>Avoid introducing dependencies between the web API and the underlying data sources. For example, if your data is stored in a relational database, the web API doesn't need to expose each table as a collection of resources. In fact, that's probably a poor design.</li><li>Think of the web API as an abstraction of the database. If necessary, introduce a mapping layer between the database and the web API. That way, client applications are isolated from changes to the underlying database scheme.</li></ul><h2 id="DevelopmentStandards-OrganizetheAPIdesignaroundresources">Organize the API design around resources</h2><ul><li>Identify resources by focusing on the business entities that the web API exposes. </li><li>Resource URIs should be based on nouns (the resource) and not verbs (the operations on the resource).       </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">	https://adventure-works.com/orders          // Good 
+	https://adventure-works.com/create-order    // Avoid</pre>
+</div></div><ul><li>A resource doesn't have to be based on a single physical data item or map one-to-one to an entity.  </li><li>Avoid creating APIs that simply mirror the internal structure of a database.</li><li>Resources must be designed thinking on data client applications need and operations that client applications can perform on them.</li><li>A client should not be exposed to the internal implementation.</li></ul><h2 id="DevelopmentStandards-CollectionofResources">Collection of Resources</h2><ul><li>Resources are often grouped together into collections. A collection is a separate resource from the item within the collection and should have its own URI.</li><li>Use plural nouns for URIs that reference collections</li></ul><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    https://adventure-works.com/orders</pre>
+</div></div><p style="margin-left: 40.0px;"><br/></p><p><br/></p><ul><li>Sending an HTTP GET request to the collection URI must return a list of items</li><li>Each item in the collection also has its own unique URI</li><li>Organize URIs for collections and items into a hierarchy       </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"> 	/customers                 // List of customers
+    /customers/5               // Customer item with Id 5
+    /customers/5/orders        // Orders belonging to the customer with Id 5 </pre>
+</div></div><p>       <span style="letter-spacing: 0.0px;">Avoid extending this model too far. More than 3 levels in the hierarchy can become cumbersome to implement and difficult to maintain.</span></p><h2 id="DevelopmentStandards-DefineAPIoperationsintermsofHTTPmethods">Define API operations in terms of HTTP methods</h2><p><strong>General Rules</strong>:</p><ul class="inline-task-list" data-inline-tasks-content-id="184237651"><li class="checked" data-inline-task-id="142">Use nouns to identify the resource being retrieved instead of verbs indicating what to retrieve.</li><li class="checked" data-inline-task-id="143">Use nouns to identify the resource being updated instead of verbs indicating what to update.</li><li class="checked" data-inline-task-id="144">Always include in the request url the Id of the resource being updated even when the Id is also in the body.</li></ul><p><br/></p><p><strong>    GET</strong></p><p>    Retrieves a representation of the resource at the specified URI. <br/>    The body of the response message contains the details of the requested resource.     </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    GET /orders                           // Ok
+    GET /orders/getPending                // Avoid
+    GET /orders/pending                   // Ok</pre>
+</div></div><p><br/></p><p><strong>POST<br/><br/></strong>Creates a new resource at the specified URI. <br/>The body of the request message provides the details of the new resource. <br/>POST can also be used to trigger operations that don't actually create resources.       </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    POST /orders/createNew                 // Avoid
+    POST /orders                           // Ok
+    POST /orders/5/additem                 // Avoid
+    POST /orders/5/items                   // Ok </pre>
+</div></div><p><br/>            <br/><strong>PUT<br/></strong><br/>Replaces the resource at the specified URI. <br/>The body of the request message specifies the resource to be created or updated.    </p><div role="region" aria-label="Info" class="confluence-information-macro  confluence-information-macro-information" ><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon" ></span><div class="confluence-information-macro-body">As the definition states, the PUT operation completely replaces a resource. This means that even when a single property is updated the full resource must be sent. In practice, the PUT operation also used to perform partial updated, like a PATCH operation does.</div></div><p>        </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    PUT /orders                           // Avoid (Order Id is only in the request body)
+    PUT /orders/5                         // Ok (Include Id in request url)
+    PUT /orders/5/updateitem              // Avoid
+    PUT /orders/5/updateitem/1            // Avoid
+    PUT /orders/5/items/1                 // Ok</pre>
+</div></div><p><br/></p><p><strong>PATCH<br/></strong><br/>Performs a partial update of a resource. <br/>The request body specifies the set of changes to apply to the resource.       </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    PATCH /orders                        // Avoid (Order Id is only in the request body)
+    PATCH /orders/5                      // Ok (Include Id in request url)
+    PATCH /orders/5/updateitem           // Avoid
+    PATCH /orders/5/updateitem/1         // Avoid
+    PATCH /orders/5/items/1              // Ok</pre>
+</div></div><p><br/></p><p><strong>DELETE</strong><br/>Removes the resource at the specified URI.       </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    DELETE /orders/5                     // Ok (Include Id in request url) 
+    DELETE /orders/5/deleteitem          // Avoid 
+    DELETE /orders/5/deleteitem/1        // Avoid 
+    DELETE /orders/5/items/1             // Ok</pre>
+</div></div><p><br/></p><h1 id="DevelopmentStandards-ImplementationDesignRules">Implementation Design Rules</h1><h2 id="DevelopmentStandards-Controllers">Controllers</h2><ul><li>Create a controller class for each resource type.</li><li>Controller name should match the resource name in plural + Controller keyword.            </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">    OrdersController.cs
+    ParticipantsController.cs</pre>
+</div></div><ul><li>API Controllers should inherit from ControllerBase class.</li><li>MVC Controllers should inherit from Controller class.</li></ul><h2 id="DevelopmentStandards-ControllerActions">Controller Actions</h2><ul><li>Ideally, each controller should have only one action for each HTTP verb except for GET verb which usually has 2 overloads.</li><li>Actions methods should be named using the HTTP verb they handle.</li><li>Action methods should not include domain logic.</li><li>Action methods should not include error handling logic.</li><li>If the action method performs an async call then the it must be defined as async.</li><li>Action methods should return an IActionResult when possible.</li><li>Action methods should specify verb and route using the HttpX attribute:</li></ul><p><strong>Examples:</strong></p><ul><li>Action method to get a list of participant resources</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">        // GET /participants
+
+        [HttpGet(&quot;/api/participants&quot;)]
+        public async Task&lt;IActionResult&gt; Get()
+        {
+        } </pre>
+</div></div><p><br/></p><ul><li>Action method to get a single participant resource by its Id</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">    // GET /participants/547
+            
+    [HttpGet(&quot;/api/participants/{id}&quot;)]
+    public async Task&lt;IActionResult&gt; Get(string id)
+    {
+    }</pre>
+</div></div><p><br/></p><ul><li>Action method to create a participant resource   </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence"> 	// POST /participants
+
+    [HttpPost(&quot;/api/participants/&quot;)]
+    public async Task&lt;IActionResult&gt; Post(PostParticipantResource resource)
+    {
+    } </pre>
+</div></div><p><br/></p><ul><li>Action method to update an existing participant resource   </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">    // PUT /participants/547
+
+    [HttpPut(&quot;/api/participants/&quot;)]
+    public async Task&lt;IActionResult&gt; Put(PutParticipantResource resource)
+    {
+    }</pre>
+</div></div><ul><li><p>Action method to delete an existing participant resource by its id</p></li></ul><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">    // DELETE /participants/547
+
+   [HttpDelete(&quot;/api/participants/{id}&quot;)]
+   public async Task&lt;IActionResult&gt; Delete(string id)
+   { 
+   }</pre>
+</div></div><p><br/></p><p><br/></p><p><br/></p><p><br/></p><p><span style="font-size: 20.0px;letter-spacing: -0.008em;">Resources</span></p><p><br/></p><ul><li>Create a different class for each resource type</li><li>Append the 'Resource' suffix to the name</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">        PackageResource.cs
+        ParticipantResource.cs</pre>
+</div></div><ul><li>Since a controller allows multiple operations on the same resource and most of the time the set of data used for each operation is different, then, create a separate resource for each operation when needed. Use the operation as prefix.</li></ul><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence">        ParticipantResource.cs                        // GET operation by default 
+        PostParticipantResource.cs
+        PutParticipantResource.cs</pre>
+</div></div><ul><li>Don't put logic inside a resource class. Design them as pure DTOs.</li></ul><h2 id="DevelopmentStandards-Managers">Managers</h2><p>Managers are useful to orchestrate calls to databases or external services/APIs and to<br/>transform external data or database data into local domain models.</p><ul><li>Wrap code into a try/catch block</li><li>Use ManagerExceptionHandler to process caught exceptions</li><li>Return local domain models instead of database or external models.</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence" data-theme="Confluence"> 	public async Task&lt;Participant[]&gt; GetParticpantsByPlanId(string planId)         
+    {
+    	var participants = new List&lt;Participant&gt;();
+
+        try
+        {
+        	IEnumerable&lt;DBPArticpant&gt; dbParticipants = participantsManager.GetByPlanId(planId);
+            participants = dbParticipants.Select(p =&gt; {}).ToArray();
+        }
+        catch (Exception ex)
+        {
+            ManagerExceptionHandler.HandleException(ex);
+        }
+
+        return participants;
+    } </pre>
+</div></div><h2 id="DevelopmentStandards-ResourceAccessComponents">Resource Access Components</h2><p>Resource Access components are designed to access a database to pull data or to create/update/delete data.</p><ul><li>Wrap code into a try/catch block</li><li>Return DB models when data does not match Domain Models.</li><li>Use ResourceAccessExceptionHandler to process caught exceptions</li><li>Provide executed query input parameters info to the exception handler</li><li>To prevent SQL Injection always use AseCommandParameters to provide input parameters to the query.     </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">    public async Task&lt;List&lt;Plan&gt;&gt; GetPlanInfo(string planId = null)
+    {
+        string query = string.Empty;
+
+        List&lt;Plan&gt; plans = null;
+
+        try
+        {
+            query = &quot;...&quot;;
+
+            AseCommandParameters parameters = new AseCommandParameters
+            {
+                  new AseParameter(&quot;@PlanId&quot;, !string.IsNullOrEmpty(planId) ? planId.Trim() : string.Empty)
+            };
+
+            plans = await _connection.QueryAsync&lt;Plan&gt;(query, parameters);
+       }
+       catch (Exception ex)
+       {
+          ResourceAccessExceptionHandler.HandleException(ex, new Dictionary&lt;string, object&gt;
+          {
+              { &quot;SQL&quot;, query },
+              { &quot;@PlanId&quot;, !string.IsNullOrEmpty(planId) ? planId : &quot;NULL&quot; }
+         });
+       }
+
+       return plans;
+    }</pre>
+</div></div><h2 id="DevelopmentStandards-WebAPIStructure"> <br/>Web API Structure</h2><p><br/></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="250" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Development%20Standards/img5.PNG?api=v2"></span></p><h1 id="DevelopmentStandards-CodingStandards">Coding Standards</h1><h2 id="DevelopmentStandards-Classes">Classes</h2><ul><li>Use Pascal case for class names.</li><li>Name the file using the same name as the class.</li><li>Don't put multiple classes into a single file.</li><li>Inside a class organize the code using the following order:<br/>    <br/>        #Members<br/>        #Constructors<br/>        #Properties<br/>        #Public Methods<br/>        #Protected/Overridden Methods<br/>        #Private Methods</li></ul><h2 id="DevelopmentStandards-Members">Members</h2><ul><li>Declare members as private</li><li>Declare members as readonly when possible</li><li>Use camel case for names</li></ul><h2 id="DevelopmentStandards-Constructors">Constructors</h2><ul><li>Constructors should be used to inject all the component dependencies (if any)</li><li>Use the same name for parameters and properties if the parameters are used to simply set the property.</li><li>Do minimal work on constructors. Don't put logic on them. Any processing logic should be delayed until required.</li><li>Throw ArgumentException or ArgumentNullException when appropriate</li></ul><h2 id="DevelopmentStandards-Properties">Properties</h2><ul><li>Use PascalCase for property names</li><li>If the caller should not be able to change the value of the property but the declaring class can update its value then create it as private setter</li></ul><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">public int Price { get; private set; } </pre>
+</div></div><ul><li>If the neither the caller and the declaring class should be able to change the value of the property then create it as only getter and initialize it in the constructor.</li></ul><p>        </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">public int Age { get; } </pre>
+</div></div><p><br/></p><ul><li>Avoid throwing exceptions from property getters. If needed implement it as a method.</li></ul><h2 id="DevelopmentStandards-Methods">Methods</h2><ul><li>Validate input parameters if needed</li><li>Keep main logic in the calling method and place auxiliary logic in private methods.</li><li>Keep the method body simple</li></ul><p><br/></p><p><br/></p>

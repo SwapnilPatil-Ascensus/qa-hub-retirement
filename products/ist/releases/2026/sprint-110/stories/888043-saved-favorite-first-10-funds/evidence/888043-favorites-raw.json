@@ -1,0 +1,14 @@
+{
+    "favorites":  [
+                      {
+                          "id":  240,
+                          "name":  "invt12",
+                          "containsDeletedFunds":  false
+                      },
+                      {
+                          "id":  239,
+                          "name":  "invt123",
+                          "containsDeletedFunds":  false
+                      }
+                  ]
+}

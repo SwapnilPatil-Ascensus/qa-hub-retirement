@@ -1,0 +1,20 @@
+{
+    "id":  "78760401",
+    "title":  "Requirements Elicitation | Plan Lineups",
+    "url":  "https://confluence.ascensus.com/display/MTP/Requirements+Elicitation+%7C+Plan+Lineups",
+    "version":  1,
+    "modified":  "2019-07-19T09:56:19.773-04:00",
+    "modifiedBy":  "Unknown User (bwilliam)",
+    "created":  "2019-07-19T09:56:19.773-04:00",
+    "createdBy":  "Unknown User (bwilliam)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "3(38) Parking Lot",
+                      "UBS Parking Lot",
+                      "API Specs | File Exchange Workflows",
+                      "Individual Endpoints and Requirements Elicitation",
+                      "GET | plan-lineups.xml (possible retirement?)"
+                  ]
+}

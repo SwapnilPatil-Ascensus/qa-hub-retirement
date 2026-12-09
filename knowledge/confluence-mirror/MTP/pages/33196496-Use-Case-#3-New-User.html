@@ -1,0 +1,10 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=33196496 | id 33196496 | title: Use Case #3: New User | version 4 | modified 2017-03-17T14:08:27.217-04:00 by Unknown User (kwidmar) | created 2017-03-03T13:21:53.517-05:00 by Unknown User (dcassar) -->
+<h1>Use Case #3: New User</h1>
+<p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> MFA - New Web User never registered Copy</li>
+                            </ul>
+</div>
+</p><ol><li>User arrives at a registration page. Site calls <strong>ValidateCreateUserProfile</strong> to retrieve the required profile information and password complexity rules.</li><li>Site prompts the user to select a username. Site calls <strong>GetUserProfile</strong> to ensure that the username is unique.</li><li>Site displays the Create Profile page that prompts for the required fields (e.g. phone 1, phone 2, email 1, email 2, etc)</li><li>Site calls <strong>SendVerificationCodeForPhone</strong> and <strong>VerifyEvidence</strong> to validate phone number via PIN</li><li>Site calls <strong>SendVerificationCodeForEmail</strong> and <strong>VerifyEvidence</strong> to validate email address via PIN.</li><li>Site also asks for new password, calling <strong>ValidateUpdateUserProfileRequest</strong> to check new password vs. complexity rules</li><li>After all validation is completed, site calls <strong>CreateUserProfile</strong> to store the data</li><li>Site allows user to continue to their dashboard</li></ol><p><br/></p>

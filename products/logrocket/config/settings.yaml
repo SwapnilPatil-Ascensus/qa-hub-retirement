@@ -1,0 +1,15 @@
+# Default framework settings (override with .env — see src/logpocket/config.py)
+
+timeouts_ms:
+  default: 30000
+  navigation: 60000
+  session_list: 45000
+
+logrocket:
+  # Base app URL patterns used for sanity checks
+  app_host: app.logrocket.com
+
+reporting:
+  output_dir: reports
+  json_subdir: json
+  html_subdir: html

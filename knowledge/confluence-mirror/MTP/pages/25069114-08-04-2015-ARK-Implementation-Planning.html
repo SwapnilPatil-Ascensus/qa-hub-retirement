@@ -1,0 +1,256 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=25069114 | id 25069114 | title: 08/04/2015 ARK Implementation Planning | version 2 | modified 2016-08-02T10:10:35.810-04:00 by Unknown User (kwidmar) | created 2016-07-29T14:54:17.487-04:00 by Unknown User (kwidmar) -->
+<h1>08/04/2015 ARK Implementation Planning</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:2pt; margin-bottom:2pt; text-align:center">
+<span>Sprint 31 #9884– Middle Tier / ARK implementation 08/04</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is available</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Shubham</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to bps_rep for queries</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif; color:#ff0000">
+<span style="font-family:Calibri; color:#000000">Kyle – has gotten new temporary access</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif; color:#ff0000">
+<span style="font-family:Calibri; color:#000000">Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to ARK PRO for view only</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Shubham</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to IMPACT PRO (CLIFF story)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle/Dmitrii - check to see if they has access</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle – Has access</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii – does not</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is validating the workbook #9884 (does it include everything we want?)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Daniel – Validated 8/3</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif; color:#ff0000">
+<span style="font-family:Calibri">Zina</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is in the workbook #9884</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">9799 ControlM-FundDescriptionLoader.sql (Script to create Control-M job definition in BMCBatch database)</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPlanInvestmentFunds.sql</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">BRS.Batch.FundDescriptionLoader - version 1.0.0.245.</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>When are we testing</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">*Runs on Friday 4:00 AM = Control M </span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Thursday night = CLIFF inservice</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Friday day = verify Control M results look good, GetPlanInvestments</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who (dev/qe) is creating the production test plan #9884 </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Data setup – TBD</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Shubham – create test plan - Done</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is new #9884</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Control M – fund descriptions</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPlanInvestments</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is changing #9884</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">CLIFF – warranty #3 Inservice PDF generation</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is consumed #9884</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">ControlM</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">CLIFF</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who needs to be informed – Karen to publish. DONE</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Team Green – CLIFF warranty #3 Inservice PDF generation</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Team Black – ControlM Fund Descriptions &amp; GetPlanInvestments</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">ControlM – Jason Ellis – needs to test after deployment and turn off confirm flag</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Michelle Pellot Trade group (fund descriptions) FYI – no change in work flow. Won’t see it for one night (control runs) for Mobile site only</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>PRO deployment:</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>QA Approval (100% tests pass, TrakIT form) </span>
+<span style="color:#ff0000">Tuesday 08/02 4:00 </span>
+<span>eastern for #9855 </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">assignment – Kyle </span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">PRO Approval – Christy (TrakIT form) </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Implementation begins </span>
+<span style="color:#ff0000">Thursday 08/04 8:00PM </span>
+<span>eastern for it2.MT &amp; #9884, </span>
+<span style="color:#ff0000">ControlM 9:30AM</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>RCA – Rimma - if any </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span>7/29/2016</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<img src="/plugins/servlet/benryanconversion?pageId=25069114&amp;attachment=Implementation+questions+804.docx&amp;name=25069263&amp;val=/image-1.png" width="624" height="310" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

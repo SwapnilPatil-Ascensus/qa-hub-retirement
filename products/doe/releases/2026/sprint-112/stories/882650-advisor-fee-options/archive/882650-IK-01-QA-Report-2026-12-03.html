@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QA Report — Story 882650 / Task 900867 — IK-01 Individual(k) Advisor Fee Options</title>
+<style>
+  :root {
+    --navy: #142e4a;
+    --blue: #005a9e;
+    --green: #107c10;
+    --green-bg: #eef7ee;
+    --red: #c42b1c;
+    --red-bg: #fdf1f0;
+    --amber: #b45309;
+    --amber-bg: #fff8eb;
+    --gray-bg: #f5f7fa;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #59636e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; background: var(--gray-bg); color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 60px; }
+  .hero {
+    background: linear-gradient(135deg, #102a43 0%, #1d4e89 100%);
+    color: #fff; border-radius: 12px; padding: 26px 30px; margin-bottom: 22px;
+    box-shadow: 0 6px 20px rgba(16,42,67,0.18);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+  .hero p { margin: 0 0 14px; color: #dbeafe; font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.2px;
+  }
+  .b-red { background: #dc2626; color: #fff; }
+  .b-green { background: #15803d; color: #fff; }
+  .b-blue { background: #0284c7; color: #fff; }
+  .b-amber { background: #d97706; color: #fff; }
+  .b-slate { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  h2 {
+    margin: 0 0 14px; font-size: 18px; color: var(--navy);
+    border-bottom: 2px solid #e5e7eb; padding-bottom: 7px;
+  }
+  h3 { margin: 16px 0 8px; font-size: 15px; color: var(--navy); }
+  p { margin: 0 0 10px; font-size: 14px; }
+  ul, ol { margin: 6px 0 12px 20px; padding: 0; font-size: 14px; }
+  li { margin-bottom: 5px; }
+  code {
+    background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px;
+    padding: 1px 5px; font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  }
+  a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .callout {
+    border-left: 5px solid; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .c-red { background: var(--red-bg); border-color: var(--red); }
+  .c-green { background: var(--green-bg); border-color: var(--green); }
+  .c-amber { background: var(--amber-bg); border-color: var(--amber); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 700; }
+  tr:nth-child(even) td { background: #fafbfc; }
+
+  .st-pass { color: var(--green); font-weight: 700; }
+  .st-fail { color: var(--red); font-weight: 700; }
+  .st-obs  { color: var(--amber); font-weight: 700; }
+  .st-nr   { color: var(--muted); font-weight: 700; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-top: 12px; }
+  .shot {
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff;
+  }
+  .shot-cap {
+    padding: 8px 12px; background: #f8fafc; border-bottom: 1px solid var(--border);
+    font-size: 12.5px; font-weight: 700; color: var(--navy);
+  }
+  .shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .full-img { width: 100%; border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; cursor: zoom-in; }
+
+  .tfs-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px;
+  }
+  .copy-btn {
+    background: var(--blue); color: #fff; border: none; border-radius: 6px;
+    padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
+  }
+  .copy-btn:hover { background: #004578; }
+  .copy-chip {
+    display: inline-block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    border-radius: 4px; padding: 2px 7px; font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px; cursor: pointer; transition: background 0.15s;
+  }
+  .copy-chip:hover { background: #dbeafe; border-color: #60a5fa; }
+  .copy-chip.copied { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+  .callout-blue { background: #eff6ff; border-color: #0284c7; }
+
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+    z-index: 9999; align-items: center; justify-content: center; padding: 20px;
+  }
+  #lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.6); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Story 882650 / Task 900867 — Group 2.2 Advisor Fee Options Form (Individual(k) Pass)</h1>
+    <p>Plan ID: <strong>550158</strong> (<code>da1ba645-709e-4704-95a3-a5366cfd852a</code>) &bull; QA Only &bull; Run Date: <strong>2026-12-03</strong> &bull; Verified Across DocuSign, Completed Email &amp; Cliff QA (<code>EDMS_QA</code>)</p>
+    <div class="badges">
+      <span class="badge b-red">IK-01 VERDICT: FAIL (Option 2 Checkbox Unchecked Defect)</span>
+      <span class="badge b-green">REV. 9/2026 TEMPLATE &amp; 3-CHANNEL DELIVERY: PASS</span>
+      <span class="badge b-blue">EMAIL == CLIFF CONTENT: 100% IDENTICAL</span>
+      <span class="badge b-slate">GRP-01 &amp; RJ-01: NOT RUN (Later Pass)</span>
+    </div>
+  </div>
+
+  <!-- Quick Links & Run Metadata -->
+  <div class="card">
+    <h2>1. QA Environment Links &amp; Traceability (QA Only — Zero PRO Links)</h2>
+    <div class="grid-2">
+      <div>
+        <table>
+          <tr><th>Artifact / Environment</th><th>QA Reference Link</th></tr>
+          <tr><td>TFS Story 882650 (Read-Only)</td><td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/882650" target="_blank">Story 882650 — Revised Advisor Fee options form</a></td></tr>
+          <tr><td>TFS QA Task 900867 (Read-Only)</td><td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/900867" target="_blank">Task 900867 — QA Testing (Swapnil Patil)</a></td></tr>
+          <tr><td>TFS QA Deployment Task 900866</td><td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/900866" target="_blank">Task 900866 — QA Deployment (To Do as of 12/03)</a></td></tr>
+          <tr><td>QA Sales Portal (Group 2.2)</td><td><a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74" target="_blank">retsupport-qax Sales Portal</a></td></tr>
+          <tr><td>Cliff QA Document Repository</td><td><a href="http://cliff.qa.internal.ascensus.com/edms/Main.aspx?DataSource=EDMS_QA" target="_blank">Cliff QA (EDMS_QA)</a> — Plan <code>550158</code>, Doc ID <code>36570232</code></td></tr>
+          <tr><td>DocuSign Demo (QA)</td><td><a href="https://apps-d.docusign.com" target="_blank">apps-d.docusign.com</a> — Envelope <code>9A412B2D-846E-8AC3-8160-ADD0C4C2036B</code></td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr><th>Run Field</th><th>Plan 550158 Value</th></tr>
+          <tr><td>Product / Offering</td><td>Group 2.2 Individual(k) Daily Startup (<code>Dynamic:Ascensus</code>, Advisor Sold, Fee Based)</td></tr>
+          <tr><td>Sponsor Business &amp; Address</td><td><code>QA SWP 1203 G22 FeeForm IK</code> &bull; <code>305 River Street, Harrisburg, PA 17110</code> &bull; EIN <code>72-8891204</code></td></tr>
+          <tr><td>Advisor &amp; Dealer CRDs</td><td>Advisor CRD <code>6249274</code> (<code>GREENSPRING ADVISORS, LLC</code>) &bull; Dealer CRD <code>7310482</code> (<code>QA River Dealer</code>, EIN <code>72-8891203</code>, Acct <code>88001203</code>)</td></tr>
+          <tr><td>Fee Election Selected</td><td>Hybrid Lineup &bull; Option 2 Asset-Based Fee = <code>0.50%</code> &bull; RIA Payment Contact = Same as Dealer</td></tr>
+          <tr><td>SQL Completion State</td><td><code>Complete</code> (<code>(blank)</code> Group 2.2 state, <strong>6</strong> <code>dbo.Document</code> rows, <code>InitiatePlanInstallationCmdState = Final</code> at <code>1:16:08 PM</code>)</td></tr>
+          <tr><td>Emails &amp; Cliff State</td><td>Welcome <code>1:16 PM</code> (Template A) &bull; Completed Docs <code>1:18 PM</code> (7 PDFs) &bull; Cliff <code>6/6 COMPLETE</code> (<code>ADVISOR FEE OPTIONS</code>, 2 pgs)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Summary & Answer to "What's the Difference?" -->
+  <div class="card">
+    <h2>2. Executive Verdict &amp; "What's the Difference Here?" (Before vs After vs DocuSign vs Email vs Cliff)</h2>
+
+    <div class="callout c-green">
+      <strong>Template &amp; End-to-End Delivery PASS:</strong> Even though child deployment task <code>900866</code> still shows <em>To Do</em>, QA already generates the updated <code>Individual(k) Advisor Fee Options and Elections CP iTags (Rev. 9/2026)</code> (<code>Copyright ©2026 Ascensus, LLC</code>) form consistently across <strong>DocuSign</strong>, the <strong>Completed-Documents Email</strong> (<code>1:18 PM</code>), and <strong>Cliff QA</strong> (Doc <code>36570232</code>). All three match <code>reference/after/AdvisorFeeOptionsCoPilotIK 1.pdf</code> verbatim, and Email vs Cliff PDFs are <strong>100% content-identical</strong>.
+    </div>
+
+    <div class="callout c-red">
+      <strong>DEFECT 1 (High — Functional Mapping): Section B Option 2 Checkbox Remains UNCHECKED Across DocuSign, Email, and Cliff!</strong><br/>
+      Selecting <em>"Collect an asset-based amount from the plan assets"</em> (<code>0.50%</code>) populated <code>0.5 %</code> on the Option 2 annual fee line, <strong>but the Option 2 checkbox <code>☐</code> is still UNCHECKED</strong> on Pre-sign DocuSign, the Completed Email PDF (<code>email-fee-form.pdf</code>), and Cliff Doc <code>36570232</code> (<code>cliff-fee-form.pdf</code>). Section A warns Ascensus will not initiate fee processing if no option is selected in Section B.
+    </div>
+
+    <div class="callout c-amber">
+      <strong>Observations to Confirm with Dev (Aashay Bhargava):</strong>
+      <ul>
+        <li><strong>Section A Firm Phone:</strong> Firm Name (<code>QA River Dealer</code>), EIN (<code>728891203</code>), Account (<code>88001203</code>), Address (<code>1 Test Drive, Harrisburg PA 17110</code>), Advisor Name, and CRD (<code>6249274</code>) map cleanly, whereas <em>Advisor's Firm Phone Number</em> pulls Advisor CRD phone (<code>4435644600</code>, unformatted) instead of Dealer phone (<code>7143074266</code>), because the RIA Payment Contact screen has no phone input.</li>
+        <li><strong>Page 2 Yellow Arrows &amp; Blank Date/Title Lines:</strong> Static yellow <code>ADVISOR SIGN HERE</code> and <code>EMPLOYER SIGN HERE</code> arrows remain visible on the signed PDF (baked into the base template, same as Before/After PDFs), and DocuSign stamps <code>12/3/2026</code> below each signature box while leaving the right-hand <code>Date</code> and <code>Title</code> lines blank.</li>
+        <li><strong>Initial 64-Min Delay Before Completion:</strong> Plan <code>550158</code> initially lingered at <code>98% Preparing the documents</code> (<code>EstablishPlanSubmitted</code>, <code>12:02:19 PM</code>) until <code>1:06:01 PM</code> when <code>InitializePlanEstablishmentCmdState</code> &amp; <code>InitializePlanDocumentsCmdState</code> finished (<code>Final</code>), allowing Sponsor DocuSign (<code>1:15 PM</code>), Emails (<code>1:16–1:18 PM</code>), and Cliff indexing (<code>6/6 COMPLETE</code>) to succeed.</li>
+      </ul>
+    </div>
+
+    <h3>A. Template Differences: Reference Before (Rev. 8/2023) vs Reference After &amp; Live QA (Rev. 9/2026)</h3>
+    <table>
+      <tr><th>Section / Element</th><th>BEFORE Reference (<code>AdvisorFeeOptionsCoPilotIK.pdf</code>)</th><th>AFTER Reference (<code>AdvisorFeeOptionsCoPilotIK 1.pdf</code>) &amp; Live QA Plan 550158</th></tr>
+      <tr><td><strong>Option 2 Calculation Wording</strong></td><td>Balance Forward: <em>"...based upon the <strong>total market value of the Plan as of the last business day of the quarter (excluding any frozen assets)</strong>."</em></td><td class="st-pass">Daily: <em>"...based upon the <strong>average daily balance of the Plan</strong>."</em> (Matched verbatim across DocuSign, Email &amp; Cliff)</td></tr>
+      <tr><td><strong>Pro Rata Clarification</strong></td><td>Option 1 has no pro rata parenthetical; Option 2 omits heading parenthetical.</td><td class="st-pass">Option 1 adds <code>(pro rata based on account balance)</code>; Option 2 adds <code>(pro rata based upon account balance)</code>.</td></tr>
+      <tr><td><strong>Payment Phrasing (Opt 1 &amp; 2)</strong></td><td><em>"(Generally, <strong>a check is issued</strong> approximately 15 calendar days...)"</em></td><td class="st-pass"><em>"(Generally, <strong>payment is issued</strong> approximately 15 calendar days...)"</em></td></tr>
+      <tr><td><strong>Section A Payment Info</strong></td><td>Has <code>*</code> required asterisks on labels, extra checkbox <em>"*Check this box if the Advisor information in the Contact Information section should be used here."</em>, and duplicate bottom EIN &amp; Account Number lines.</td><td class="st-pass">All <code>*</code> markers, extra checkbox line, and duplicate EIN/Account lines removed cleanly.</td></tr>
+      <tr><td><strong>Page 1 &amp; Page 2 Footers</strong></td><td><code>CP IPDU (Rev. 8/2023)</code> &bull; <code>Copyright ©2023 Ascensus, LLC.</code> &bull; Page 2 includes <em>"Individual(k)™ is a trademark of Ascensus, LLC."</em></td><td class="st-pass"><code>CP iTags (Rev. 9/2026)</code> &bull; <code>Copyright ©2026 Ascensus, LLC.</code> &bull; Trademark sentence removed on Page 2.</td></tr>
+    </table>
+
+    <h3>B. Output Channel Comparison: Pre-Sign DocuSign vs Completed Email vs Cliff QA (<code>EDMS_QA</code>)</h3>
+    <table>
+      <tr><th>Property</th><th>Pre-Sign DocuSign (<code>docusign-fee-form-advisor.pdf</code>, 11:51 AM)</th><th>Completed Email PDF (<code>email-fee-form.pdf</code>, 1:18 PM)</th><th>Cliff QA Doc 36570232 (<code>cliff-fee-form.pdf</code>, 1:15 PM)</th></tr>
+      <tr><td><strong>File Size &amp; SHA-256</strong></td><td><code>238,821 B</code><br/><code>99CABC81...434990BB59</code></td><td><code>316,185 B</code><br/><code>5B077AAC...8C56320C5D8</code></td><td><code>316,186 B</code><br/><code>AB4235E2...9F10D7A3E3A7</code></td></tr>
+      <tr><td><strong>Template &amp; Section A</strong></td><td class="st-pass"><code>CP iTags (Rev. 9/2026)</code>; Dealer/Advisor data populated; Firm Phone <code>4435644600</code></td><td class="st-pass">Identical to Pre-Sign &amp; Cliff</td><td class="st-pass">Identical to Email (bit-for-bit bytes <code>0..239,325</code>)</td></tr>
+      <tr><td><strong>Option 2 Checkbox &amp; Rate</strong></td><td class="st-fail"><code>0.5 %</code> populated, checkbox <code>☐</code> UNCHECKED</td><td class="st-fail"><code>0.5 %</code> populated, checkbox <code>☐</code> STILL UNCHECKED</td><td class="st-fail"><code>0.5 %</code> populated, checkbox <code>☐</code> STILL UNCHECKED</td></tr>
+      <tr><td><strong>Watermark &amp; Signatures</strong></td><td class="st-obs">Diagonal <code>"In Process"</code> watermark; 0 signatures</td><td class="st-pass">Watermark removed; Advisor &amp; Employer <code>Swapnil Patil</code> signed <code>12/3/2026</code></td><td class="st-pass">Watermark removed; Advisor &amp; Employer <code>Swapnil Patil</code> signed <code>12/3/2026</code></td></tr>
+      <tr><td><strong>Binary Forensic Delta</strong></td><td>Pre-completion snapshot</td><td>XMP <code>ModifyDate</code>: <code>2026-12-03T18:15:10Z</code></td><td>XMP <code>ModifyDate</code>: <code>2026-12-03T18:15:38Z</code> (+28s archival export timestamp &amp; PKCS#7 signature only)</td></tr>
+    </table>
+
+    <img class="full-img" src="evidence/IK-FeeBased/pdf-compare-all-sources-p1.png" alt="4-Way Comparison Page 1" />
+    <img class="full-img" src="evidence/IK-FeeBased/pdf-compare-all-sources-p2.png" alt="4-Way Comparison Page 2" />
+    <img class="full-img" src="evidence/IK-FeeBased/pdf-compare-presign-vs-completed-p2.png" alt="Pre-Sign DocuSign vs Completed Email and Cliff Page 2" />
+
+    <h3>C. Full Story 882650 Scope &amp; Remaining 2 PDFs (Before vs. After Reference Diff)</h3>
+    <div class="callout callout-blue">
+      <strong>Scope Confirmation — Nothing Else Changed in Story 882650:</strong> Checked <code>source/882650/story.md</code> &amp; <code>story.json</code>. Acceptance Criteria and TFS attachments cover <strong>strictly these 3 PDF forms only</strong>: (1) <em>Ascensus Essentials Individual(k)</em> (verified live in <code>IK-01</code>), (2) <em>Ascensus Essentials Group</em> (<code>GRP-01</code>), and (3) <em>Raymond James Group</em> (<code>RJ-01</code>). No other templates changed under Story <code>882650</code>.
+    </div>
+
+    <table>
+      <tr><th>Form / Case</th><th>Reference BEFORE &rarr; AFTER Files</th><th>Pages</th><th>Common Updates Across All 3 Forms</th><th>Form-Specific Highlights</th></tr>
+      <tr><td><strong>1. Ascensus Essentials Individual(k) (<code>IK-01</code>)</strong></td><td><code>AdvisorFeeOptionsCoPilotIK.pdf</code> &rarr;<br/><code>AdvisorFeeOptionsCoPilotIK 1.pdf</code></td><td><code>2</code> &rarr; <code>2</code></td><td rowspan="3">
+        &bull; Opt 2: <em>average daily balance of the Plan</em> (replaces last-business-day market value)<br/>
+        &bull; Headings add <code>(pro rata based on/upon account balance)</code><br/>
+        &bull; <code>payment is issued</code> replaces <code>a check is issued</code><br/>
+        &bull; Sec A drops <code>*</code> markers &amp; <em>*Check this box...</em><br/>
+        &bull; All pages move to <code>iTags (Rev. 9/2026)</code> &amp; <code>Copyright &copy;2026</code>
+      </td><td>Balance Forward &rarr; Daily wording; drops duplicate bottom EIN/Acct lines &amp; Page 2 trademark line. <strong>Live QA PASS on template; FAIL on Opt 2 checkbox unchecked.</strong></td></tr>
+      <tr><td><strong>2. Ascensus Essentials Group (<code>GRP-01</code>)</strong></td><td><code>AdvisorFeeOptionsElectionsAscensus.pdf</code> &rarr;<br/><code>AdvisorFeeOptionsElectionsAscensus 1.pdf</code></td><td><strong><code>4</code> &rarr; <code>3</code></strong></td><td>Deletes all AFCA options (<strong>Opt 3 &amp; 4</strong>), <strong>Sec C &amp; D</strong> (AFCA shortfall/forfeiture), &amp; Per Capita/Pro Rata sub-boxes; moves Sec A to P1; keeps <code>3(38)</code> &amp; <code>Display of Advisor Fees</code> on P2.</td></tr>
+      <tr><td><strong>3. Raymond James Group (<code>RJ-01</code>)</strong></td><td><code>AdvisorFeeOptionsElectionsRaymondJames 1.pdf</code> &rarr;<br/><code>AdvisorFeeOptionsElectionsRaymondJames 2.pdf</code></td><td><code>2</code> &rarr; <code>2</code></td><td>Drops AFCA clauses &amp; Per Capita/Pro Rata sub-boxes; keeps Sec B <strong><code>3(38) Investment Manager</code> pre-checked <code>&#9746;</code></strong>; no Sec A Opt-Out &amp; no <code>Display of Advisor Fees</code>.</td></tr>
+    </table>
+
+    <h4>2C-1. Form 2 — Ascensus Essentials Group (<code>GRP-01</code>): BEFORE (Rev. 1/2020) vs AFTER (Rev. 9/2026)</h4>
+    <table>
+      <tr><th>Area</th><th>BEFORE (<code>AdvisorFeeOptionsElectionsAscensus.pdf</code>, 4 Pgs, Rev. 1/2020)</th><th>AFTER (<code>AdvisorFeeOptionsElectionsAscensus 1.pdf</code>, 3 Pgs, Rev. 9/2026)</th></tr>
+      <tr><td><strong>Page Count &amp; Layout</strong></td><td><strong>4 pages:</strong> P1 = Employer Sec A &amp; Opt 1–4; P2 = Sec C &amp; D + Advisor Sec A &amp; B; P3 = Sec C Display of Fees; P4 = Signatures.</td><td class="st-pass"><strong>3 pages:</strong> P1 = Employer Sec A, Opt 1–2 &amp; Advisor Sec A; P2 = Advisor Sec B <code>3(38)</code> &amp; Sec C <code>Display of Advisor Fees</code>; P3 = Signatures.</td></tr>
+      <tr><td><strong>AFCA Options &amp; Sections Removed</strong></td><td>Includes AFCA throughout Sec A (<em>"Administrative Fee Credit Account ('AFCA')..."</em>, <em>"four options"</em>), <strong>Opt 3</strong> (AFCA flat $), <strong>Opt 4</strong> (AFCA %), <strong>Sec C</strong> (AFCA shortfall), &amp; <strong>Sec D</strong> (Forfeiture account). Header: <em>"If none of A, B, C, or D..."</em></td><td class="st-pass"><strong>All AFCA deleted:</strong> Sec A drops AFCA clauses (<em>"two options"</em>); <strong>Opt 3 &amp; 4 deleted</strong>; <strong>Sec C &amp; D deleted</strong>; Opt 1 &amp; 2 drop <em>(not including the Plan's AFCA)</em>. Header: <em>"If neither A or B..."</em>; Opt-Out: <em>"do not complete B"</em>.</td></tr>
+      <tr><td><strong>Per Capita / Pro Rata &amp; Opt 2 Formula</strong></td><td>Opt 1 &amp; 2 have sub-checkboxes (<code>&#9744; Per Capita / &#9744; Pro Rata based on account balance</code>). Opt 2 uses <em>"total market value of the Plan as of the last business day of the quarter (excluding any frozen assets)"</em>.</td><td class="st-pass"><strong>Sub-checkboxes removed.</strong> Headings add <code>(pro rata based on account balance)</code> (Opt 1) &amp; <code>(pro rata based upon account balance)</code> (Opt 2). Opt 2 uses <strong><em>"average daily balance of the Plan"</em></strong>.</td></tr>
+      <tr><td><strong>Payment Phrasing (Opt 1 &amp; 2)</strong></td><td><em>"(Generally, a check is issued approximately 15 calendar days...)"</em></td><td class="st-pass"><em>"(Generally, payment is issued approximately 15 calendar days...)"</em></td></tr>
+      <tr><td><strong>Advisor Sec A, Sec B &amp; Sec C</strong></td><td>Sec A on P2 with <code>*</code> required markers and <em>"&#9744; *Check this box if the Advisor information..."</em>. Sec B <code>3(38)</code> unchecked; Sec C <code>Display of Advisor Fees</code> on P3.</td><td class="st-pass">Sec A moved to <strong>P1</strong> with all <code>*</code> markers &amp; extra checkbox removed. Sec B <code>3(38)</code> &amp; Sec C <code>Display of Advisor Fees</code> consolidated cleanly onto <strong>P2</strong>.</td></tr>
+      <tr><td><strong>Signatures &amp; Bullet 1</strong></td><td>On P4; Bullet 1 includes <em>"(whether from the AFCA, the Employer, or otherwise)"</em>; Employer label = <code>Name</code>.</td><td class="st-pass">Moved to <strong>P3</strong>; Bullet 1 drops <code>(whether from the AFCA, the Employer, or otherwise)</code>; yellow <code>SIGN HERE</code> arrows &amp; <code>Name</code> line preserved.</td></tr>
+      <tr><td><strong>Footers (All Pages)</strong></td><td><code>Advisor Fee Options and Elections IPDU (Rev. 1/2020)</code> &bull; <code>Copyright &copy;2020 Ascensus, LLC.</code></td><td class="st-pass"><code>UFE Advisor Fee Options and Elections iTags (Rev. 9/2026)</code> &bull; <code>Copyright &copy;2026 Ascensus, LLC.</code> (all 3 pages).</td></tr>
+    </table>
+
+    <h4>2C-2. Form 3 — Raymond James Group (<code>RJ-01</code>): BEFORE (Rev. 7/2023) vs AFTER (Rev. 9/2026)</h4>
+    <table>
+      <tr><th>Area</th><th>BEFORE (<code>AdvisorFeeOptionsElectionsRaymondJames 1.pdf</code>, 2 Pgs, Rev. 7/2023)</th><th>AFTER (<code>AdvisorFeeOptionsElectionsRaymondJames 2.pdf</code>, 2 Pgs, Rev. 9/2026)</th></tr>
+      <tr><td><strong>Structure &amp; Page Count</strong></td><td><strong>2 pages:</strong> No Sec A Opt-Out box, no AFCA Opt 3/4, no Sec C/D, and no <code>Display of Advisor Fees</code>.</td><td class="st-pass">Remains <strong>2 pages</strong> with same Raymond James layout preserved.</td></tr>
+      <tr><td><strong>AFCA &amp; Per Capita / Pro Rata</strong></td><td>Opt 1 &amp; 2 include <em>(not including the Plan's AFCA)</em> &amp; <code>&#9744; Per Capita / &#9744; Pro Rata based on account balance</code> sub-checkboxes.</td><td class="st-pass"><strong>AFCA phrases &amp; Per Capita / Pro Rata sub-checkboxes removed</strong>; headings add <code>(pro rata based on/upon account balance)</code>.</td></tr>
+      <tr><td><strong>Opt 2 Formula &amp; Payment Text</strong></td><td><em>"total market value of the Plan as of the last business day of the quarter (excluding any frozen assets)"</em> &bull; <em>"a check is issued"</em>.</td><td class="st-pass"><strong><em>"average daily balance of the Plan"</em></strong> &bull; <strong><em>"payment is issued"</em></strong>.</td></tr>
+      <tr><td><strong>Sec A &amp; Sec B <code>3(38)</code></strong></td><td>Sec A has <code>*</code> markers &amp; <em>"&#9744; *Check this box..."</em>. Sec B <code>3(38)</code> pre-checked <code>&#9746;</code>.</td><td class="st-pass">Sec A removes all <code>*</code> markers &amp; extra checkbox line. Sec B <strong><code>3(38)</code> stays pre-checked <code>&#9746;</code></strong> for Raymond James.</td></tr>
+      <tr><td><strong>Page 2 &amp; Footers</strong></td><td>Bullet 1 has <em>"(whether from the AFCA, the Employer, or otherwise)"</em>; Employer label = <code>Employer Name</code>; footer <code>h.PAI Raymond James IPDU (Rev. 7/2023)</code> &bull; <code>Copyright &copy;2023</code>.</td><td class="st-pass">Bullet 1 drops <code>(whether from the AFCA...)</code>; keeps <code>Employer Name</code> &amp; yellow arrows; footer <code>UFE Advisor Fee Options and Elections h.PAI Raymond James iTags (Rev. 9/2026)</code> &bull; <code>Copyright &copy;2026</code> (P1 &amp; P2).</td></tr>
+    </table>
+
+    <div class="callout c-amber">
+      <strong>QA Watch-Outs When Running <code>GRP-01</code> and <code>RJ-01</code>:</strong> Because Individual(k) (<code>Plan 550158</code>) failed <code>TC-882650-005</code> (<strong>Option 2 checkbox left unchecked</strong> despite <code>0.5 %</code> populated) and showed <code>Advisor's Firm Phone Number</code> pulling Advisor CRD phone (<code>TC-882650-006</code>), check those exact same two areas first on <strong>Group</strong> and <strong>Raymond James</strong>, plus confirm <code>3(38)</code> stays pre-checked <code>&#9746;</code> on Raymond James!
+    </div>
+
+    <img class="full-img" src="evidence/Reference-Diffs/pdf-compare-grp-before-vs-after.png" alt="Ascensus Group Before vs After Comparison" />
+    <img class="full-img" src="evidence/Reference-Diffs/pdf-compare-rj-before-vs-after.png" alt="Raymond James Group Before vs After Comparison" />
+  </div>
+
+  <!-- Test Cases Table -->
+  <div class="card">
+    <h2>3. Test Case Summary &amp; Execution Matrix</h2>
+    <table>
+      <tr><th>Case ID</th><th>Scenario</th><th>Expected</th><th>Actual</th><th>Status</th></tr>
+      <tr><td><code>IK-01</code> (Suite)</td><td>Group 2.2 Individual(k) Fee-Based Advisor Fee Options E2E (<code>Plan 550158</code>)</td><td>DocuSign, Completed Email, and Cliff match <code>Rev. 9/2026</code> After PDF with all elections, fields, and signatures accurate.</td><td>All 3 channels match <code>Rev. 9/2026</code> template and deliver cleanly; Email == Cliff. Option 2 checkbox remains unchecked across all 3 channels.</td><td class="st-fail">Fail (Option 2 Checkbox)</td></tr>
+      <tr><td><code>GRP-01</code> (Suite)</td><td>Ascensus Essentials Group Advisor Fee Options PDF</td><td>Matches <code>AdvisorFeeOptionsElectionsAscensus 1.pdf</code> across DocuSign, Email, Cliff.</td><td>Deferred to later pass per story scope.</td><td class="st-nr">Not run</td></tr>
+      <tr><td><code>RJ-01</code> (Suite)</td><td>Raymond James Group Advisor Fee Options PDF</td><td>Matches <code>AdvisorFeeOptionsElectionsRaymondJames 2.pdf</code> across DocuSign, Email, Cliff.</td><td>Deferred to later pass per story scope.</td><td class="st-nr">Not run</td></tr>
+      <tr><td><code>TC-882650-001</code></td><td>Reference Before vs After PDF inspection</td><td>Identify all differences before QA run.</td><td>Verified Before (Balance Fwd <code>Rev. 8/2023</code>) vs After (Daily <code>Rev. 9/2026</code>).</td><td class="st-pass">Pass</td></tr>
+      <tr><td><code>TC-882650-002</code></td><td>Sales Portal CRD lookup &amp; Advisor email check</td><td>CRD lookup resolves firm; manual email re-entry launches Advisor flow.</td><td><code>6249274</code> resolved <code>GREENSPRING ADVISORS, LLC</code>; start link opened Plan <code>550158</code>.</td><td class="st-pass">Pass</td></tr>
+      <tr><td><code>TC-882650-003</code></td><td>Distinct Dealer CRD negative validation</td><td>Same Dealer CRD blocked; distinct CRD accepted.</td><td><code>6249274</code> blocked; <code>7310482</code> (<code>QA River Dealer</code>) accepted.</td><td class="st-pass">Pass</td></tr>
+      <tr><td><code>TC-882650-004</code></td><td>Revised <code>Rev. 9/2026</code> template parity across DocuSign, Email &amp; Cliff</td><td>All 3 channels render <code>CP iTags Rev. 9/2026</code> verbatim.</td><td>Verified identical text, Daily wording, cleaned Section A, and footers across all 3 channels.</td><td class="st-pass">Pass</td></tr>
+      <tr><td><code>TC-882650-005</code></td><td>Section B Option 2 checkbox &amp; <code>0.5%</code> fee mapping</td><td>Option 2 checkbox checked (<code>☑</code>) and <code>0.5 %</code> populated.</td><td><code>0.5 %</code> populated, <strong>Option 2 checkbox <code>☐</code> UNCHECKED</strong> in DocuSign, Email &amp; Cliff.</td><td class="st-fail">Fail</td></tr>
+      <tr><td><code>TC-882650-006</code></td><td>Section A Payment Information &amp; Firm Phone mapping</td><td>All Firm payment fields match selected Dealer/RIA contact.</td><td>Dealer Name/EIN/Acct/Addr mapped; Firm Phone pulled Advisor phone <code>4435644600</code>.</td><td class="st-obs">Fail (Minor/Obs)</td></tr>
+      <tr><td><code>TC-882650-007</code></td><td>Section C DocuSign tags, dual signatures &amp; Date/Title lines</td><td>Both parties sign cleanly; watermark removed post-completion.</td><td>Both <code>Swapnil Patil</code> stamps + <code>12/3/2026</code> applied; static yellow arrows &amp; blank Date/Title lines observed.</td><td class="st-pass">Pass w/ Obs</td></tr>
+      <tr><td><code>TC-882650-008</code></td><td>Sponsor completion, DocuSign countersign &amp; SQL Final state</td><td>Sponsor signs; SQL reaches Complete with Document rows.</td><td>Completed cleanly after initial 64-min <code>98%</code> delay (<code>6</code> docs, <code>InitiatePlanInstallationCmdState = Final</code>).</td><td class="st-pass">Pass (w/ Delay Obs)</td></tr>
+      <tr><td><code>TC-882650-009</code></td><td>Completed Docs &amp; Welcome emails</td><td>Both emails arrive with attached Fee Form matching DocuSign.</td><td>Welcome (<code>1:16 PM</code>) &amp; Completed Docs (<code>1:18 PM</code>, <code>email-fee-form.pdf</code>) verified.</td><td class="st-pass">Pass (Delivery)</td></tr>
+      <tr><td><code>TC-882650-010</code></td><td>Cliff QA (<code>EDMS_QA</code>) indexing &amp; content parity</td><td><code>ADVISOR FEE OPTIONS</code> indexed <code>COMPLETE</code> and identical to Email PDF.</td><td><code>6/6 COMPLETE</code>; Doc <code>36570232</code> (<code>cliff-fee-form.pdf</code>) 100% content-identical to Email PDF.</td><td class="st-pass">Pass (Parity)</td></tr>
+    </table>
+  </div>
+
+  <!-- Step-by-Step Manual Reproduction Guide -->
+  <div class="card">
+    <h2>4. Step-by-Step Manual QA Execution Guide (Individual(k) Group 2.2)</h2>
+    <ol>
+      <li><strong>Open QA Sales Portal:</strong> Launch <a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74" target="_blank">QA Sales Portal</a>. Select Partner <code>Ascensus</code>, Plan Type <code>Individual(k)</code>, Valuation <code>Daily</code> (matches <code>reference/after</code> Rev. 9/2026 Daily wording), Distribution <code>Advisor Sold</code>, Compensation <code>Fee Based</code>, Plan Status <code>Startup</code>.</li>
+      <li><strong>Enter Advisor &amp; Generate Start Mail:</strong> Enter Advisor CRD <code>6249274</code> (<code>GREENSPRING ADVISORS, LLC</code>), retype email to <code>swapnil.patil@ascensus.com</code> after CRD lookup overwrites it, enter unique Sponsor Business Name (e.g. next name from <code>qa-tester-profile.md</code> — do not reuse <code>QA SWP 1203 G22 FeeForm IK</code> or EIN <code>72-8891204</code>), and click <em>Generate welcome email</em> once.</li>
+      <li><strong>Complete Advisor Flow:</strong> Open the start email (<code>[EXTERNAL] Set up your client's Individual(k) plan</code>) &rarr; click <em>Get started</em> &rarr; confirm Advisor info &rarr; enter a <em>different</em> Dealer CRD (<code>7310482</code>, <code>QA River Dealer</code>) &rarr; select <code>Hybrid</code> lineup &rarr; select <em>Collect an asset-based amount from the plan assets</em> &rarr; enter <code>0.50%</code> &rarr; set RIA Payment Contact = <em>Same as dealer</em> (EIN <code>72-8891203</code>, Acct <code>88001203</code>) &rarr; click <em>Let’s do it</em>.</li>
+      <li><strong>Verify Pre-Sign DocuSign:</strong> In DocuSign Demo, navigate to <code>Advisor Fee Option Form.pdf</code>, download the pre-sign copy, verify Page 1 (Section B Option 2 checkbox &amp; rate, Section A fields, Rev. 9/2026 footer) and Page 2 (<code>ADVISOR SIGN HERE</code> &amp; <code>EMPLOYER SIGN HERE</code> tags), sign, and click <em>Finish</em> (<code>You're all set!</code>).</li>
+      <li><strong>Complete Sponsor Flow &amp; Countersign:</strong> Open Sponsor start email (<code>[EXTERNAL] Set up your Individual(k) plan</code>), enter Email OTP &amp; Phone OTP, complete Business Info (new street address), Owner/Plan Details (synthetic area-900 SSN &amp; unused EIN), Banking (<code>011000138</code> / <code>333555222</code>), Review, Employer Acknowledgement &rarr; sign Sponsor DocuSign packet.</li>
+      <li><strong>Verify Email &amp; Cliff QA (<code>EDMS_QA</code>):</strong> Verify Welcome email and <em>Completed: Your documents are ready for download</em> email (download <code>Advisor Fee Option Form.pdf</code>). Open <a href="http://cliff.qa.internal.ascensus.com/edms/Main.aspx?DataSource=EDMS_QA" target="_blank">Cliff QA</a>, search <code>PLAN ID</code>, verify <code>6/6 COMPLETE</code>, open <code>ADVISOR FEE OPTIONS</code>, and confirm identical template, signatures, and Option 2 checkbox state.</li>
+    </ol>
+
+    <h3>4B. Production (PRO) &amp; QA Execution Guide + Copy-Paste Test Data (All 3 Forms)</h3>
+    <div class="callout c-red">
+      <strong>PRO Pre-Flight Guardrails (Read Before Opening Production):</strong>
+      <ul>
+        <li><strong>Wait for QA Fix &amp; Task 900869:</strong> Do NOT test Story 882650 in PRO until Dev fixes the Option 2 checkbox defect (<code>TC-882650-005</code>), QA verifies all 3 forms, and Task <code>900869</code> (<em>PRO deployment</em>) completes.</li>
+        <li><strong>PRO Link (Swapnil Only):</strong> <span class="copy-chip" title="Click to copy">https://retsupport.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74</span> (QA: <span class="copy-chip" title="Click to copy">https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74</span>).</li>
+        <li><strong>CRD Lookup Overwrites Email:</strong> Always retype <span class="copy-chip" title="Click to copy">swapnil.patil@ascensus.com</span> immediately after CRD lookup so PRO never emails an outside advisor!</li>
+        <li><strong>PRO Banking Safety &amp; Cleanup:</strong> Never enter a real personal checking account in PRO — confirm approved test/bypass banking details with Erik Youdal / Aashay before PRO Funding. After PRO runs finish, email Operations (<code>Rebecca.Wichner@retsupport.com</code>) with every 6-digit PRO Plan ID (`3xxxxx`), Offering, and `IK` / `Group` per `08-cleanup-email.md`.</li>
+      </ul>
+    </div>
+
+    <h4>Sales Portal Selections for Each of the 3 PDFs (Click any blue chip to copy)</h4>
+    <table>
+      <tr><th>Form Case</th><th>Plan Type</th><th>Partner</th><th>Valuation</th><th>Distribution</th><th>Compensation</th><th>Fiduciary Provider</th><th>Plan Status</th></tr>
+      <tr><td><strong>Plan 1 (<code>IK-01</code>)</strong></td><td><code>Individual(k) Plan</code></td><td><code>Ascensus</code></td><td><code>Daily</code></td><td><code>Advisor Sold</code></td><td><code>Fee Based</code></td><td><em>N/A</em></td><td><code>Startup</code></td></tr>
+      <tr><td><strong>Plan 2 (<code>GRP-01</code>)</strong></td><td><code>Group Plan</code></td><td><code>Ascensus</code></td><td><code>Daily</code></td><td><code>Advisor Sold</code></td><td><code>Fee Based</code></td><td><strong>Ascensus / Non-RJ</strong> (NOT Raymond James)</td><td><code>Startup</code></td></tr>
+      <tr><td><strong>Plan 3 (<code>RJ-01</code>)</strong></td><td><code>Group Plan</code></td><td><code>Ascensus</code></td><td><code>Daily</code></td><td><code>Advisor Sold</code></td><td><code>Fee Based</code></td><td><strong>Raymond James</strong></td><td><code>Startup</code></td></tr>
+    </table>
+
+    <h4>CRD Rules &amp; Fallback Steps (If CRD Fails or Collides in PRO)</h4>
+    <table>
+      <tr><th>Field</th><th>Try First</th><th>If Lookup Fails, Strips Zeros, or Collides</th></tr>
+      <tr><td><strong>Advisor CRD</strong></td><td><span class="copy-chip">009211</span> (or <span class="copy-chip">9211</span>)</td><td>Try QA-verified <span class="copy-chip">6249274</span> (resolves <code>GREENSPRING ADVISORS, LLC</code> — <strong>retype</strong> <span class="copy-chip">swapnil.patil@ascensus.com</span> immediately!). If manual firm entry is allowed, use <span class="copy-chip">QA SWP 1204 Ascensus Advisors</span> at <span class="copy-chip">1 Test Drive</span>, <span class="copy-chip">Harrisburg</span>, <code>PA</code>, <span class="copy-chip">17110</span>.</td></tr>
+      <tr><td><strong>Dealer CRD</strong> (must differ from Advisor CRD!)</td><td><span class="copy-chip">7310482</span> (or <span class="copy-chip">009211</span> if Advisor used <code>6249274</code>)</td><td>Group 2.2 blocks identical Advisor &amp; Dealer CRDs. If manual dealer entry is allowed, enter <span class="copy-chip">QA SWP 1204 Dealer</span> at <span class="copy-chip">1 Test Drive</span>; if PRO lookup blocks without a second registered CRD, stop after 2 tries and ask Erik/Aashay for a second PRO test CRD.</td></tr>
+    </table>
+
+    <h4>Copy-Paste Unique Test Data Sheet (Replace <code>1204</code> with Run <code>MMDD</code>; Follows <code>PROD-TEST-DATA-STANDARD.md</code>)</h4>
+    <table>
+      <tr><th>Field</th><th>Plan 1 (<code>IK-01</code>)</th><th>Plan 2 (<code>GRP-01</code> Ascensus Group)</th><th>Plan 3 (<code>RJ-01</code> Raymond James Group)</th><th>Universal / Spare Rules</th></tr>
+      <tr><td><strong>Business Name</strong></td><td><span class="copy-chip">QA SWP 1204 Ascensus G22 IK</span></td><td><span class="copy-chip">QA SWP 1204 Ascensus G22 Group</span></td><td><span class="copy-chip">QA SWP 1204 RJ G22 Group</span></td><td>Spares: <span class="copy-chip">QA SWP 1204 Spare One</span>, <span class="copy-chip">QA SWP 1204 Spare Two</span></td></tr>
+      <tr><td><strong>Street / City / State / Zip</strong></td><td><span class="copy-chip">1 Fake Drive</span><br/><span class="copy-chip">Raleigh</span>, <code>NC</code> <span class="copy-chip">27601</span></td><td><span class="copy-chip">2 Fake Drive</span><br/><span class="copy-chip">Portland</span>, <code>OR</code> <span class="copy-chip">97201</span></td><td><span class="copy-chip">3 Fake Drive</span><br/><span class="copy-chip">Charlotte</span>, <code>NC</code> <span class="copy-chip">28202</span></td><td>Spare: <span class="copy-chip">5 Fake Drive</span>, <span class="copy-chip">Boise</span>, <code>ID</code> <span class="copy-chip">83702</span> (No P.O. Box!)</td></tr>
+      <tr><td><strong>Sponsor EIN (Never Reuse!)</strong></td><td><span class="copy-chip">27-9991204</span></td><td><span class="copy-chip">36-9991204</span></td><td><span class="copy-chip">45-9991204</span></td><td>If <em>"Is this the right EIN?"</em> pops up, click <strong>Go Back</strong> &amp; use spares: <span class="copy-chip">38-9991204</span>, <span class="copy-chip">62-9991204</span>, <span class="copy-chip">71-9991204</span>, <span class="copy-chip">58-9991204</span></td></tr>
+      <tr><td><strong>Synthetic SSN</strong></td><td>PRO: <span class="copy-chip">999-01-1204</span></td><td>PRO: <span class="copy-chip">999-02-1204</span></td><td>PRO: <span class="copy-chip">999-03-1204</span></td><td>PRO spares: <span class="copy-chip">999-05-1204</span>, <span class="copy-chip">999-06-1204</span> (In QA, type area <code>900</code> on screen only!)</td></tr>
+      <tr><td><strong>Dealer EIN &amp; Account #</strong></td><td>EIN <span class="copy-chip">72-9991204</span><br/>Acct <span class="copy-chip">88001204</span></td><td>EIN <span class="copy-chip">74-9991204</span><br/>Acct <span class="copy-chip">88011204</span></td><td>EIN <span class="copy-chip">76-9991204</span><br/>Acct <span class="copy-chip">88021204</span></td><td>Plan Acct (if asked): <span class="copy-chip">99912041</span>, <span class="copy-chip">99912042</span>, <span class="copy-chip">99912043</span></td></tr>
+      <tr><td><strong>NAICS / Est / Tax End / DOB</strong></td><td><span class="copy-chip">541511</span></td><td><span class="copy-chip">541810</span></td><td><span class="copy-chip">512110</span></td><td>Est <span class="copy-chip">01/01/2018</span> &bull; Tax <span class="copy-chip">12/31</span> &bull; DOB <span class="copy-chip">01/01/1980</span> &bull; <code>LLC</code> &bull; Fee <span class="copy-chip">0.50</span></td></tr>
+      <tr><td><strong>Person / Email / Phone</strong></td><td colspan="4">First <span class="copy-chip">Swapnil</span> &bull; Last <span class="copy-chip">Patil</span> &bull; Email <span class="copy-chip">swapnil.patil@ascensus.com</span> &bull; Phone <span class="copy-chip">(714) 307-4266</span> / <span class="copy-chip">7143074266</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Full Evidence Gallery -->
+  <div class="card">
+    <h2>5. Annotated QA Evidence Gallery (Click Any Image to Zoom)</h2>
+    <div class="gallery">
+      <div class="shot"><div class="shot-cap">1. Completed Docs Email (1:18 PM) — Advisor Fee Option Form.pdf Attached</div><img src="evidence/IK-FeeBased/16-email-completed-docs-cropped.png" alt="Completed Docs Email"></div>
+      <div class="shot"><div class="shot-cap">2. Sponsor Welcome Email (1:16 PM) — Plan 550158 Template A</div><img src="evidence/IK-FeeBased/17-email-welcome-550158-cropped.png" alt="Welcome Email"></div>
+      <div class="shot"><div class="shot-cap">3. Completed Email PDF Page 1 — Rev. 9/2026 PASS | Option 2 Checkbox STILL UNCHECKED</div><img src="evidence/IK-FeeBased/pdf-email-completed-p1-highlighted.png" alt="Completed Email PDF P1"></div>
+      <div class="shot"><div class="shot-cap">4. Completed Email PDF Page 2 — Dual Swapnil Patil Signatures (12/3/2026)</div><img src="evidence/IK-FeeBased/pdf-email-completed-p2-highlighted.png" alt="Completed Email PDF P2"></div>
+      <div class="shot"><div class="shot-cap">5. Cliff QA (EDMS_QA) — Plan 550158 Query Results (6/6 COMPLETE, Doc 36570232)</div><img src="evidence/IK-FeeBased/18-cliff-550158-6docs-highlighted.png" alt="Cliff 6 of 6"></div>
+      <div class="shot"><div class="shot-cap">6. Cliff QA DocView Page 1 — Option 2 Checkbox STILL UNCHECKED</div><img src="evidence/IK-FeeBased/19-cliff-docview-550158-p1-highlighted.png" alt="Cliff DocView P1"></div>
+      <div class="shot"><div class="shot-cap">7. Cliff QA DocView Page 2 — Both Signatures Stamped + Yellow Arrows &amp; Blank Date Line</div><img src="evidence/IK-FeeBased/20-cliff-docview-550158-p2-highlighted.png" alt="Cliff DocView P2"></div>
+      <div class="shot"><div class="shot-cap">8. Advisor Fee Election Screen (0.50% Asset-Based Selected)</div><img src="evidence/IK-FeeBased/05-advisor-fee-election-highlighted.png" alt="Fee Election UI"></div>
+      <div class="shot"><div class="shot-cap">9. RIA Payment Contact Screen (Same as Dealer, No Phone Field)</div><img src="evidence/IK-FeeBased/06-ria-payment-contact-highlighted.png" alt="RIA Payment Contact"></div>
+      <div class="shot"><div class="shot-cap">10. Live DocuSign Page 1 (Pre-Sign Defect Confirmation)</div><img src="evidence/IK-FeeBased/08-docusign-advisor-page1-highlighted.png" alt="DocuSign Live P1"></div>
+      <div class="shot"><div class="shot-cap">11. Live DocuSign Advisor Signed Page 2</div><img src="evidence/IK-FeeBased/09-docusign-advisor-signed-highlighted.png" alt="DocuSign Live P2"></div>
+      <div class="shot"><div class="shot-cap">12. Historical Timeline Note: Sponsor 98% Pause (12:02–12:25 PM Before 1:06 PM Completion)</div><img src="evidence/IK-FeeBased/13-sponsor-98pct-blocker-highlighted.png" alt="98% Delay Note"></div>
+    </div>
+  </div>
+
+  <!-- Paste-Ready TFS Comment -->
+  <div class="card">
+    <h2>6. Paste-Ready TFS / ADO Comment (For Task 900867 / Story 882650)</h2>
+    <button class="copy-btn" onclick="copyTfsComment()">Copy HTML Comment Text</button>
+    <div id="tfs-comment" class="tfs-box">
+<p><strong>QA Testing Update — Story 882650 / Task 900867 (Individual(k) Advisor Fee Options Form Only)</strong></p>
+
+<p><strong>Environment and Scope:</strong></p>
+<ul>
+  <li>Environment: QA only (<code>retsupport-qax.unqork.io</code>, DocuSign Demo <code>apps-d.docusign.com</code>, Cliff QA <code>EDMS_QA</code>)</li>
+  <li>Scope tested: Group 2.2 Individual(k) — Ascensus, Daily, Advisor Sold, Fee Based, Startup (Plan ID: <strong>550158</strong>, Onboarding ID: <code>da1ba645-709e-4704-95a3-a5366cfd852a</code>, Advisor Submission: <code>6b119b5804a2a1493d307908</code>, Sponsor Submission: <code>6b119e64edf0c0f7e50cbf78</code>, DocuSign Envelope: <code>9A412B2D-846E-8AC3-8160-ADD0C4C2036B</code>, Cliff Doc ID: <code>36570232</code>)</li>
+  <li>Out of scope for this pass: Ascensus Essentials Group and Raymond James Group (remain Not run for later passes)</li>
+</ul>
+
+<p><strong>Overall Verdict:</strong> Fail on Option 2 Checkbox Mapping Defect (New Rev. 9/2026 Template &amp; End-to-End Delivery Pass across DocuSign, Email, and Cliff)</p>
+
+<p><strong>Steps Executed:</strong></p>
+<ol>
+  <li>Compared Aashay's reference PDFs: Before (<code>CP IPDU Rev. 8/2023</code>, Balance Forward wording) vs After (<code>CP iTags Rev. 9/2026</code>, Daily wording).</li>
+  <li>Completed the QA Sales Portal Advisor workflow for <code>QA SWP 1203 G22 FeeForm IK</code> (Advisor CRD <code>6249274</code>, email retyped to <code>swapnil.patil@ascensus.com</code> after lookup; distinct Dealer CRD <code>7310482</code> / <code>QA River Dealer</code>; Hybrid lineup; Asset-based fee Option 2 = <code>0.50%</code>; RIA payment contact same as dealer <code>88001203</code>).</li>
+  <li>Opened DocuSign Demo, downloaded the pre-sign <code>Advisor Fee Option Form.pdf</code>, signed <code>ADVISOR SIGN HERE</code>, and completed Advisor signing (<code>You're all set!</code>).</li>
+  <li>Completed Sponsor onboarding (Business Info, Owner/Plan Details, Banking, Review, Employer Acknowledgement) and Sponsor countersignature in DocuSign Demo (<code>event=signing_complete</code>).</li>
+  <li>Verified database completion in <code>Msvc_Onboarding</code> (<code>PlanId 550158</code>, 6 <code>Document</code> rows, <code>InitiatePlanInstallationCmdState = Final</code>), checked Outlook Web Welcome (<code>1:16 PM</code>) and Completed-Documents (<code>1:18 PM</code>) emails, downloaded <code>Advisor Fee Option Form.pdf</code> from the Completed email, and verified &amp; exported <code>ADVISOR FEE OPTIONS</code> (Doc ID <code>36570232</code>) from Cliff QA (<code>EDMS_QA</code>).</li>
+</ol>
+
+<p><strong>Results and Findings:</strong></p>
+<ul>
+  <li><strong>Template Text and Revision Across All 3 Channels (Pass — Already in QA):</strong> Even though deployment task 900866 is still To Do, QA generates the updated <code>Individual(k) Advisor Fee Options and Elections CP iTags (Rev. 9/2026)</code> (<code>Copyright ©2026 Ascensus, LLC</code>) form consistently across DocuSign, the Completed-Documents email attachment, and Cliff QA (<code>EDMS_QA</code>). All template changes match the After reference PDF verbatim: Daily wording (<em>average daily balance of the Plan</em>), <em>(pro rata based on/upon account balance)</em>, <em>payment is issued</em>, cleaned Section A (asterisks, <em>Check this box...</em>, and duplicate EIN/Account lines removed), and removed Page 2 trademark line.</li>
+  <li><strong>Pre-Sign DocuSign vs Completed Email vs Cliff Parity (Pass):</strong> Pre-sign DocuSign showed the <code>In Process</code> watermark with 0 signatures. Both the <code>1:18 PM</code> Completed Email PDF (<code>316,185 bytes</code>) and Cliff Doc <code>36570232</code> (<code>316,186 bytes</code>) remove the watermark, stamp both Advisor and Employer signatures (<code>Swapnil Patil</code>, <code>12/3/2026</code>), and are 100% content-identical (differing only by a 28-second DocuSign export timestamp in PDF metadata/signature).</li>
+  <li><strong>Defect 1 — Section B Option 2 Checkbox Unchecked (Fail):</strong> Selecting Asset-based fee (<code>0.50%</code>) populated <code>0.5 %</code> on the Option 2 annual fee line, <strong>but the Option 2 checkbox remained UNCHECKED across Pre-sign DocuSign, the Completed Email PDF, and Cliff Doc 36570232</strong>. Because Section A states Ascensus will not initiate automated fee processing if no option is checked in Section B, please fix the Option 2 checkbox mapping (and confirm Option 1 and Direct Invoice checkboxes as well).</li>
+  <li><strong>Observation 1 — Section A Phone Mapping:</strong> Firm Name (<code>QA River Dealer</code>), EIN (<code>728891203</code>), Account (<code>88001203</code>), Address (<code>1 Test Drive, Harrisburg PA 17110</code>), Advisor Name, and CRD (<code>6249274</code>) populated cleanly, while <em>Advisor's Firm Phone Number</em> pulled Advisor CRD phone (<code>4435644600</code>, unformatted) instead of Dealer phone (<code>7143074266</code>), as the RIA payment contact screen has no phone field.</li>
+  <li><strong>Observation 2 — Page 2 Static Yellow Arrows and Blank Date/Title Lines:</strong> On the completed Email and Cliff PDFs, the yellow <code>ADVISOR SIGN HERE</code> and <code>EMPLOYER SIGN HERE</code> arrow images remain printed on the form (matching the base template), and DocuSign places <code>12/3/2026</code> under each signature box while leaving the right-hand <code>Date</code> and <code>Title</code> lines blank.</li>
+  <li><strong>Observation 3 — Initial 64-Minute Sponsor Delay:</strong> After Employer Acknowledgement Continue at <code>12:02 PM</code>, Sponsor initially paused at <code>98% Preparing the documents</code> (<code>EstablishPlanSubmitted</code>) until <code>1:06 PM</code>, when <code>InitializePlanEstablishmentCmdState</code> and <code>InitializePlanDocumentsCmdState</code> transitioned to <code>Final</code> and allowed Sponsor signing, Emails (<code>1:16 PM</code> Welcome, <code>1:18 PM</code> Completed), and Cliff indexing (<code>6/6 COMPLETE</code>) to finish.</li>
+</ul>
+
+<p><strong>Next Steps:</strong></p>
+<ul>
+  <li>Dev to fix the Section B Option 2 checkbox PDF field mapping and confirm expected behavior for Section A Firm Phone mapping, Page 2 Date/Title/yellow arrow placement, and QA deployment status of the Group and Raymond James PDFs under task 900866.</li>
+  <li>Once Option 2 checkbox is fixed in QA, retest Individual(k) end-to-end (including Option 1 and Direct Invoice paths), then run Ascensus Essentials Group and Raymond James Group passes.</li>
+</ul>
+    </div>
+  </div>
+
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src="" alt="Zoomed Evidence"></div>
+<script>
+  document.querySelectorAll('.shot img, .full-img').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+  });
+  function copyTfsComment() {
+    const html = document.getElementById('tfs-comment').innerHTML.trim();
+    navigator.clipboard.writeText(html).then(() => {
+      alert('Copied TFS HTML comment! Paste into TFS/ADO Discussion.');
+    });
+  }
+  document.querySelectorAll('.copy-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const val = chip.textContent.trim();
+      navigator.clipboard.writeText(val).then(() => {
+        chip.classList.add('copied');
+        const orig = chip.textContent;
+        chip.title = 'Copied!';
+        setTimeout(() => chip.classList.remove('copied'), 1200);
+      });
+    });
+  });
+</script>
+</body>
+</html>

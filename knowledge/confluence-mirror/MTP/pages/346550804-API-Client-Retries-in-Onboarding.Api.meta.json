@@ -1,0 +1,16 @@
+{
+    "id":  "346550804",
+    "title":  "API Client Retries in Onboarding.Api",
+    "url":  "https://confluence.ascensus.com/display/MTP/API+Client+Retries+in+Onboarding.Api",
+    "version":  1,
+    "modified":  "2025-10-29T16:49:12.993-04:00",
+    "modifiedBy":  "Chris Reynolds",
+    "created":  "2025-10-29T16:30:08.130-04:00",
+    "createdBy":  "Chris Reynolds",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Dev information for Onboarding"
+                  ]
+}

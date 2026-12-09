@@ -1,0 +1,248 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=25069111 | id 25069111 | title: 07/21/2016 ARK Implementation Planning | version 3 | modified 2016-07-29T14:55:54.393-04:00 by Unknown User (kwidmar) | created 2016-07-29T14:53:30.567-04:00 by Unknown User (kwidmar) -->
+<h1>07/21/2016 ARK Implementation Planning</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:2pt; margin-bottom:2pt; text-align:center">
+<span>Sprint 30 #9855– Middle Tier / ARK implementation 07/21</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is available</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii, Shubham, Zina for data setup assistance</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii has ½ a day off on Friday 7/22</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to bps_rep for queries</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii, Shubham, </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to ARK PRO for view only</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Dmitrii, Shubham, </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is validating the workbook #9855 (does it include everything we want?)</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Zina did</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Trigger for funds descriptions</span>
+<span style="font-family:Calibri">   </span>
+<span style="font-family:Calibri">- keep in workbook.</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif; color:#ff0000">
+<span style="font-family:Calibri; color:#000000">Fund descriptions - In the workbook has highlight to impl control M to QA only – remove from workbook</span>
+<span style="font-family:Calibri">. </span>
+<span style="font-family:Calibri; color:#000000">DONE Dmitrii</span>
+<ul type="circle" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:29.6pt; margin-bottom:2pt; padding-left:6.4pt">
+<span style="font-family:Calibri">This will be put into new workbook / trakit for a non-ARK implementation for the full control m work. OR ark 08/04? tbd</span>
+</li>
+</ul>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is in the workbook #9855 – update this listing – kew DONE</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">3 DB objects</span>
+<ul type="circle" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:29.6pt; padding-left:6.4pt">
+<span style="font-family:Calibri">GetPlanDefaultFundInfo.sql</span>
+</li>
+<li style="margin-left:29pt; padding-left:7pt; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Trigger for Investments..FundDescriptions table: </span>
+<span style="font-family:Arial">trg_iu_FundDescriptions.sql</span>
+</li>
+<li style="margin-left:29.6pt; margin-bottom:2pt; padding-left:6.4pt">
+<span style="font-family:Calibri">GetPlanDefaultServiceHours.sql</span>
+</li>
+</ul>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>When are we testing</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Friday 7/22 AM</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who (dev/qe) is creating the production test plan #9855– </span>
+<span style="color:#ff0000">team needs to review too</span>
+<span>. </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif; color:#ff0000">
+<span style="font-family:Calibri">Data set up for default invest. 211774,211775,211776</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Shubham – test cases sent via email – </span>
+<span style="font-family:Calibri; color:#ff0000">team should review</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Need to add tests for trigger - DONE Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is new #9855</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Investment Manager – Validate</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Investment Manager – Submit</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPlanSupportInformation (by plan)</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPlanSponsorInfobyPlan</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetDefaultInvesment (ppt only)</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Trigger for Investments..FundDescriptions table </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is changing #9855</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">N/A</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is consumed #9855</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPlanSupportInformation (by plan) – by Team Black</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPlanSponsorInfobyPlan – by Team Black</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetDefaultInvesment (ppt only) – by Team Black</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who needs to be informed – Karen to publish. Sent heads up email 07/18/2016.</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Team Black</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>PRO deployment:</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>QA Approval (100% tests pass, TrakIT form) Tuesday 07/19 4:00 eastern for #9855 </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">assignment – Kyle DONE </span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">PRO Approval – Christy and/or Karen (TrakIT form) DONE</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Implementation begins </span>
+<span style="color:#ff0000">Thursday 07/21 8:00PM </span>
+<span>eastern for it2.MT &amp; #9855</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">No one needs to be online – we are testing </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>RCA – Rimma - if any </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span>7/18/2016</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span>The committed stories have been moved to Sprint 31 HIP</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<img src="/plugins/servlet/benryanconversion?pageId=25069111&amp;attachment=Implementation+questions+721+v2.docx&amp;name=25069116&amp;val=/image-1.png" width="624" height="249" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt">
+<span> </span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

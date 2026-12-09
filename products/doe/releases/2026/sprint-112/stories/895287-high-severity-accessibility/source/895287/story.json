@@ -1,0 +1,96 @@
+{
+    "id":  895287,
+    "rev":  10,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Matheus Pimentel \u003cRSD\\mapiment\u003e",
+                   "System.CreatedDate":  "2026-11-20T11:26:58.063Z",
+                   "System.CreatedBy":  "Nish Arya \u003cRSD\\narya\u003e",
+                   "System.ChangedDate":  "2026-12-02T14:15:29.55Z",
+                   "System.ChangedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Fix 2 High Severity Accessibility Issues",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1380267030.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eThe group 2 DOE application was recently audited by our accessibility partner UsableNet. \u003c/div\u003e\u003cdiv\u003eThe audit has flagged issues based on severity (High-2 Medium-112 Low-404). \u003c/div\u003e\u003cdiv\u003eAddress the 2 high severity issues as part of this story. \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e2 high severity issue links: \u003c/div\u003e\u003cdiv\u003e\u003cdiv\u003e\u003ca href=\"https://aqa.usablenet.com/audit/ascensus-secure/suites/TS37781/audits/A219418/T273619/step/1/details/view/AI85/info\"\u003ehttps://aqa.usablenet.com/audit/ascensus-secure/suites/TS37781/audits/A219418/T273619/step/1/details/view/AI85/info\u003c/a\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003ca href=\"https://aqa.usablenet.com/audit/ascensus-secure/suites/TS37781/audits/A219418/T273619/step/1/details/view/AI87/info\"\u003ehttps://aqa.usablenet.com/audit/ascensus-secure/suites/TS37781/audits/A219418/T273619/step/1/details/view/AI87/info\u003c/a\u003e\u003cbr\u003e \u003c/div\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eOverall results: \u003c/div\u003e\u003cdiv\u003e\u003ca href=\"https://url.us.m.mimecastprotect.com/s/2RVtC2kE79IpZQxm9fnf38t5eg-E?domain=usablenet.sharefile.com\"\u003ehttps://usablenet.sharefile.com/public/share/web-s5f72e42342c54290b2708a85962da0e4\u003c/a\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Tags":  "Group 2; Group 2.2; Team Ravens",
+                   "System.Parent":  809070
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/809070",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/903207",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901680",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901682",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901676",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/895287"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287"
+}

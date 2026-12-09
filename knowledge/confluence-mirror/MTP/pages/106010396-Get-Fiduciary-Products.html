@@ -1,0 +1,32 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Get+Fiduciary+Products | id 106010396 | title: Get Fiduciary Products | version 10 | modified 2020-09-21T14:12:21.317-04:00 by Unknown User (zilchenk) | created 2020-09-15T11:03:28.567-04:00 by Franklin Zabala -->
+<h1>Get Fiduciary Products</h1>
+<p>Purpose is to get all available Fiduciary Products in the Recordkeeping system</p><p><br/></p><ul style="list-style-type: square;"><li>Request<ul style="list-style-type: square;"><li>Empty</li></ul></li><li>Response<ul style="list-style-type: square;"><li>List of Fiduciary Products<ul style="list-style-type: square;"><li>Fiduciary Product<ul style="list-style-type: square;"><li>ProductId</li><li>ProductName</li><li>Platform</li><li>ProductType <ul style="list-style-type: square;"><li>Id</li><li>Name</li><li>Type</li></ul></li><li>Vendor<ul style="list-style-type: square;"><li>Id</li><li>Name</li></ul></li><li>OwnerOrganization</li><li>Status<ul style="list-style-type: square;"><li>Id</li><li>Name</li><li>Description</li></ul></li></ul></li></ul></li></ul></li></ul><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">&quot;Products&quot;: [
+	{
+		&quot;ProductId&quot;: 1005,
+		&quot;ProductName&quot;: &quot;ASDF&quot;,
+		&quot;Platform&quot;: &quot;PlatformTest&quot;,
+		&quot;ProductType&quot;: {
+			&quot;Id&quot;: 3,
+			&quot;Name&quot;: &quot;Standard&quot;,
+			&quot;Type&quot;: 3382
+		},		
+		&quot;Vendor&quot;: {
+			&quot;Id&quot;: 1234,
+			&quot;Name&quot;: &quot;ABC&quot;
+		},
+		&quot;OwnwerOrganization&quot;: &quot;SomeOrganization&quot;,
+		&quot;Status&quot;: {
+			&quot;Id&quot;: 1,
+			&quot;Name&quot;: &quot;Active&quot;
+			&quot;Description&quot;: &quot;Status Description&quot;
+		}
+	},..]</pre>
+</div></div><p><br/></p><h2 id="GetFiduciaryProducts-Endpoint">Endpoint</h2><p>GET /fiduciary/services/v1/products</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> products</li>
+                            </ul>
+</div>
+</p><p><br/></p><p><br/></p>

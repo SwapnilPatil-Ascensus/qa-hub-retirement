@@ -1,0 +1,99 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plus+File | id 221028831 | title: Plus File | version 9 | modified 2023-09-13T15:43:49.633-04:00 by Chris Reynolds | created 2023-09-05T08:08:31.693-04:00 by Enes Ulukaya -->
+<h1>Plus File</h1>
+<div role="region" aria-label="Info" class="confluence-information-macro  confluence-information-macro-information" ><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon" ></span><div class="confluence-information-macro-body"><p>WIP</p></div></div><p><br/></p><h2 id="PlusFile-Workflow">Workflow</h2><ol><li>Unix_0906_130_FRONTIER_PLU<br/>a. This job executes the following command<br/><ol><li style="list-style-type: none;"><ol><li>LogonRunCmd.ksh basuser bps_dev &quot;cd /bps_dev/project/distributions/exe;run_Frontier \$1 \$2 A \$4 \$5;&quot; FRONTIER_PLU</li><li>Here is the sqr for the run_Frontier sqr<ol><li><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F3.%20Prod%2FUNIX%2Fproject%2Fdistribution%2Frun_Frontier&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">run_Frontier.sqr</a></li></ol></li><li>run_Frontier sqr script executes another sqr script called <em>pmt_frt.sqr</em><ol><li>sqr pmt_frt.sqr -XP $1/$sybase_password -V$2  &quot;/$2/data/frontier/distribs&quot; &quot;/$2/data/merrill/wmsi&quot; &quot;$5&quot;   -F&quot;/$2/print/distributions/FRONTIER&quot;</li><li>Here is the sqr for the pmt_frt sqr</li><li><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FUNIX%2Fproject%2Fdistribution%2Fpmt_frt.sqr&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">pmt_frt.sqr</a></li></ol></li><li>pmt_frt.sqr calls a stored procedure named BISYS..UpdateTax<ol><li>Here is the source code of the sp</li><li><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FDatabase%2FSybase%2FBISYS%2FSP%2FUpdateTax.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">UpdateTax.sql</a></li><li>The UpdateTax sp calls <span style="color: rgb(23,43,77);">a nested sp to state tax updates:</span></li><li><span style="color: rgb(23,43,77);"><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FDatabase%2FSybase%2FBISYS%2FSP%2FUpdateStateTax.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">UpdateStateTax.sql</a></span></li></ol></li></ol></li></ol></li></ol><p><br/></p><h2 id="PlusFile-pmt_frt.sqrScriptAnalysis"><span style="color: rgb(23,43,77);">pmt_frt.sqr Script Analysis</span></h2><p><br/></p><ol><li>First, the begin and end dates are calculated<br/>The end_date is set to Today:</li></ol><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">var end_date = GetDate()</pre>
+</div></div><p><br/></p><p style="margin-left: 40.0px;">2. The begin_date is set to the the last execution datetime that is different from today:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">var begin_date = select max(FinalRunDate) 
+from  BISYS..PlusRuns
+where (BISYS..PlusRuns.TrustName  = &#39;ALL_FRT&#39; &amp;&amp; FinalRunDate != end_date )</pre>
+</div></div><p><br/></p><p style="margin-left: 40.0px;">3. Then all the records created earlier today (if any) are deleted</p><p style="margin-left: 80.0px;">Note extracted from code: <br/><br/>!<em>This process is run several times throughout the day with the only good run being the last run of the day</em><br/><em>!This will only leave those records from the final run of the day</em></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">var check_date = GetDateAtMidnight(); 
+
+delete BISYS..PlusFileExtractedRecords
+where Selection = $in_GenPlanIDSys
+and UpdtDateTime &gt; check_date</pre>
+</div></div><p><br/></p><p style="margin-left: 40.0px;">4. Next, the new loans are pulled from the DB and loaded into the #NEWLOANS temp table</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+        PLOANGEN.IID,
+        PLOANGEN.LoanNum,
+        PLOANGEN.AmtDistributed,
+        PLOANGEN.OriginalAmt,
+        PLOANGEN.IssueFee,
+        PLOANGEN.ResidencePurch,
+        PLOANGEN.Comment,
+        PLOANGEN.ProcStepNum,
+        prloan.LoanNewFeeAmt,
+        EE_MASTER.GenPlanIDSys,
+        EE_MASTER.ExtPID,
+        CLIENT.LoanFeeTypeCode,
+        prloan.LoanNewFeeCheckInd,
+        CLIENT.LoanCheckFeeTypeCode,
+        CLIENT.LoanCheckFeeAmt,
+        PLOANGEN.PostStepNum,
+        prgen.GroupID
+From  EE..EE_MASTER          EE_MASTER,
+      PLANS..PLOANGEN        PLOANGEN,
+      RULES..PRGEN           prgen,
+      RULES..PRLOAN          prloan,
+      Trust..PlanGroupTrustAcct  plangrouptrust,
+      Trust..TrustAcct       trustacct,
+      TRADE..PROCESS         PROCESS,
+      Client..PlanInfo         CLIENT
+ Where (  ($in_GenPlanIDSys                      = prgen.GenPlanIDSys)
+       or ($in_GenPlanIDSys                      = &#39;ALL_FRT&#39;))
+       and (EE_MASTER.IID                             = PLOANGEN.IID)
+       and (plangrouptrust.GroupID                    = prgen.GroupID)
+       and (plangrouptrust.AcctID                     = trustacct.AcctID)
+       and (trustacct.FrontierInd                     = &#39;Y&#39;)
+       and (AcctTypeCode                              = &#39;D&#39;)
+       and (prgen.GenPlanIDSys                        = EE_MASTER.GenPlanIDSys)
+       and (prloan.GenPlanIDSys                       = EE_MASTER.GenPlanIDSys)
+       and (CLIENT.GenPlanIDSys                         = EE_MASTER.GenPlanIDSys)
+       and (PLOANGEN.PostStepNum                      = PROCESS.ProcessNum)
+       and (PROCESS.ProcessDate                      &gt;= begin_date)
+       and (PROCESS.ProcessDate                       &lt; end_date)</pre>
+</div></div><p><br/></p><p>5. Delete the 'Zero' loans from the previous result (conversions)</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">delete from #NEWLOANS
+where (AmtDistributed = 0) or
+         (Comment = &#39;EBAS converted loan&#39;) or
+         (Comment = &#39;EBAS Converted Loan&#39;) or
+         (Comment = &#39;TAKEOVER&#39;)</pre>
+</div></div><p><br/></p><p>6.  Update Taxes: here, the <strong>UpdateTax </strong>stored procedure is invoked     </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">execute -C1 -XC BISYS..UpdateTax @TrustName=&#39;ALL_FRT&#39;</pre>
+</div></div><p>Note: BISYS..UpdateTax has specific code embedded into the stored procedure to handle each TrustName separately.  It currently only supports TrusteeName = &quot;ALL_FTR&quot; or &quot;MATRIX&quot;, and would need to be modified to support anything else</p><p><br/></p><p>7. Select the Non Loan records and store them into a temp table</p><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into
+        ##EEPTAX
+        Select
+        ep.*,
+        er.TaxRollAmt,
+        isnull(eu.TaxComment1,&#39; &#39;),
+        prgen.GroupID
+        from
+         EE..PTAX               ep,
+         EE..PTAXR              er,
+         EE..PTAXU              eu,
+         RULES..PRGEN           prgen,
+         Trust..PlanGroupTrustAcct  plangrouptrust,
+         Trust..TrustAcct       trustacct,
+         TRADE..PROCESS         PROCESS
+
+Where (   ($in_GenPlanIDSys                      = prgen.GenPlanIDSys)
+    	or ($in_GenPlanIDSys                      = &#39;ALL_FRT&#39;))
+	  	and (plangrouptrust.GroupID                    = prgen.GroupID)
+  		and (plangrouptrust.AcctID                     = trustacct.AcctID)
+		and (trustacct.FrontierInd                     = &#39;Y&#39;)
+		and (trustacct.AcctTypeCode                    = &#39;D&#39;)
+		and (prgen.GenPlanIDSys                        = PROCESS.GenPlanIDSys)
+		and (ep.PostStepNum                            = PROCESS.ProcessNum)
+		and ((ep.PostStepNum = #in_ProcessStepNum) or (#in_ProcessStepNum = 0))
+		and (PROCESS.ProcessDate                      &gt;= $glob_begin_date)
+		and (PROCESS.ProcessDate                      &lt;  $glob_end_date)
+		and (ep.IID                                    = er.IID)
+		and (ep.DistNum                                = er.DistNum)
+		and (eu.IID                                    =* ep.IID)
+		and (eu.DistNum                                =* ep.DistNum)</pre>
+</div></div><p><br/></p><p><br/></p><p>8. Delete the 'zero' records</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">delete ##EEPTAX
+where (((TaxPartCash + TaxRollAmt) = 0) and TaxPmtOpt not in (70,71))
+or (TaxComment1 = &#39;RECORDKEEPING ONLY&#39;)</pre>
+</div></div><p><br/></p><p>9. Generate the Loan Payment Audit Error Report</p><p><br/></p><p><br/></p><p><br/></p>

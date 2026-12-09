@@ -1,0 +1,16 @@
+{
+    "id":  "67930417",
+    "title":  "Re-enrollment prompt after SA upgrade--SMS",
+    "url":  "https://confluence.ascensus.com/display/MTP/Re-enrollment+prompt+after+SA+upgrade--SMS",
+    "version":  2,
+    "modified":  "2018-10-18T11:53:07.727-04:00",
+    "modifiedBy":  "Unknown User (bwilliam)",
+    "created":  "2018-10-17T14:58:02.100-04:00",
+    "createdBy":  "Unknown User (bwilliam)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "SecureAuth 9.2 Upgrade"
+                  ]
+}

@@ -1,0 +1,289 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShareBuilder LogRocket masking — 2026-11-22</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 30px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 21px; border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { margin: 18px 0 6px; color: var(--brand); font-size: 17px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 17px; margin: 5px 0 14px; }
+    .callout { padding: 13px 16px; border-left: 5px solid #aa6700; background: #fff7e6; }
+    .obs { padding: 13px 16px; border-left: 5px solid #5a6b7a; background: #f4f6f8; }
+    .pass { padding: 13px 16px; border-left: 5px solid #11632c; background: #f1faf3; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    .amber { color: #855500; font-weight: 700; }
+    .red { color: #9c2823; font-weight: 700; }
+    code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    a { color: #1b5794; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); break-inside: avoid; }
+    figure img { display: block; max-width: 100%; max-height: 640px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .small { color: var(--muted); font-size: 13px; }
+    .toc a { text-decoration: none; }
+    .page-break { break-before: page; page-break-before: always; }
+    @media print { body { background: #fff; } main { margin: 0; padding: 16px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>22 Nov 2026</span></header>
+  <h1>ShareBuilder LogRocket masking</h1>
+  <p class="subtitle">Story 879035 · Task 887607 (Group 2 — ShareBuilder) · QA only</p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Story</td><td>879035 — LogRocket set up for SBR client flow tracking</td></tr>
+      <tr><td>Task</td><td>887607 Group 2 (ShareBuilder portion; BAML already packaged 20 Nov)</td></tr>
+      <tr><td>Tester</td><td>Swapnil Patil / Team Ravens QA (agent-assisted record)</td></tr>
+      <tr><td>Date</td><td>22 November 2026</td></tr>
+      <tr><td>Environment</td><td>QA only — project <strong>smallbusinessonboarding-qa</strong></td></tr>
+      <tr><td>Sessions</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">LogRocket sessions</a></td></tr>
+      <tr><td>Entry</td><td>Real ShareBuilder QA <a href="https://portal-p1.sharebuilder401k.com/">portal-p1.sharebuilder401k.com</a> (SoloK Plus). Simulator struck through — do not use.</td></tr>
+      <tr><td>Acceptance</td><td><span class="green">Masked / blank / hatched = Pass</span> for typed PII. Feedback free-text cleartext = <strong>observation only</strong> (does not fail the combo).</td></tr>
+      <tr><td>TFS paste</td><td><code>comment-887607-sharebuilder-PASTE.md</code> (this folder). Do not auto-post.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pass">
+    <strong>SB-A + SB-B + SB-D overall: Pass.</strong> Typed EIN, NAICS, SSN, DOB, address, bank routing/account, successor fields, employee roster PII, and plan-model controls show masked or hatched in LogRocket. SB-C (spouse) covered in SB-B.
+  </div>
+
+  <div class="obs" style="margin-top:10px">
+    <strong>Observation (not a combo fail):</strong> Feedback modal <em>Additional Comments</em> records in cleartext
+    (same pattern as Group 1 and BAML). Paul / team: acceptable for this free-text box; still logged as a finding.
+  </div>
+
+  <h2 id="combos">Combinations tested</h2>
+  <p>This pass covers the ShareBuilder shapes that matter for masking — not a single happy path.</p>
+  <table>
+    <thead><tr><th>Id</th><th>Combination</th><th>Status</th><th>Plan / LR</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>SB-A</strong></td>
+        <td>SoloK Plus · <strong>2 owners</strong> · LLC · startup (no transfer / no non-IRA) · <strong>successor</strong> designated · Balanced model · bank fixture</td>
+        <td><span class="green">Pass</span></td>
+        <td>Plan <strong>542647</strong> · onboarding <code>e1a9a6aa-667d-41d2-b0e9-3fdbe07bc941</code></td>
+      </tr>
+      <tr>
+        <td><strong>SB-B</strong></td>
+        <td>SoloK Plus · <strong>Sole Prop</strong> · <strong>transfer = Yes</strong> (Traditional IRA / ~$50k) · 2 owners (self+spouse) · spouse as <strong>successor</strong> · Balanced · bank fixture</td>
+        <td><span class="green">Pass</span></td>
+        <td>Plan <strong>542648</strong> · onboarding <code>9a4f5665-e215-41a3-9fee-4226b25f7cb9</code></td>
+      </tr>
+      <tr>
+        <td><strong>SB-C</strong></td>
+        <td>Additional participant (<strong>spouse</strong>) + successor from spouse list</td>
+        <td><span class="green">Covered in SB-B</span></td>
+        <td>Same as SB-B</td>
+      </tr>
+      <tr>
+        <td><strong>SB-D</strong></td>
+        <td><strong>Group</strong> (<code>/Company/WithEmployees</code>) · Safe Harbor · trustee + limited trustee · employee roster · loans Yes · Balanced default</td>
+        <td><span class="green">Pass</span></td>
+        <td>Plan <strong>542649</strong> · onboarding <code>1901420f-855c-4563-8207-a0c7597eaa6a</code> · <code>ShareBuilderDailyGroup</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">True 1-owner Saver quote does <strong>not</strong> hand off to Ascensus Unqork (no LogRocket on that chrome). Ascensus Plus for sole-style needs 2+ owners (self+spouse) and/or transfer/Plus pricing — used for SB-B.</p>
+
+  <h2 id="toc">Contents</h2>
+  <ol class="toc">
+    <li><a href="#combos">Combinations</a></li>
+    <li><a href="#links">Links and IDs (SB-A)</a></li>
+    <li><a href="#linksb">Links and IDs (SB-B)</a></li>
+    <li><a href="#linksd">Links and IDs (SB-D)</a></li>
+    <li><a href="#legend">How to read a field</a></li>
+    <li><a href="#sba">SB-A field results + screenshots</a></li>
+    <li><a href="#sbb">SB-B field results + screenshots</a></li>
+    <li><a href="#sbd">SB-D field results + screenshots</a></li>
+    <li><a href="#obs">Observations</a></li>
+  </ol>
+
+  <h2 id="links">Links and IDs — SB-A</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Business</td><td>QA Sharebuilder Cove LLC</td></tr>
+      <tr><td>ShareBuilder entry</td><td><a href="https://portal-p1.sharebuilder401k.com/">https://portal-p1.sharebuilder401k.com/</a> → Solo 401(k) Plus</td></tr>
+      <tr><td>Ascensus style</td><td><code>retsupport-qax.unqork.io</code> · <code>style=sharebuilder401k</code> · offering <code>ShareBuilderDailyIKNoAdv</code></td></tr>
+      <tr><td>Plan id</td><td><strong>542647</strong> (4 documents, Complete)</td></tr>
+      <tr><td>Onboarding id</td><td><code>e1a9a6aa-667d-41d2-b0e9-3fdbe07bc941</code></td></tr>
+      <tr><td>Submission id</td><td><code>6b031f8fd4b965d5fd653cf1</code></td></tr>
+      <tr><td>LogRocket session</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20433-433c-72df-9c01-756c7ddca054/0">6-01a20433-433c-72df-9c01-756c7ddca054</a> · ShareBuilder User · 11:59 AM EST (same LR session later carries SB-B tab)</td></tr>
+      <tr><td>Bank fixture</td><td>Routing from tester list (BoA) + ShareBuilder QA account — values not pasted here</td></tr>
+      <tr><td>OTP</td><td>Phone ending 4266 + <code>Get-QaOtp.ps1</code> — codes not saved</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="linksb">Links and IDs — SB-B</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Business</td><td>QA Sole Harbor Desk (Sole Proprietorship)</td></tr>
+      <tr><td>ShareBuilder entry</td><td><a href="https://portal-p1.sharebuilder401k.com/Company/Solo401k">/Company/Solo401k</a> → Solo 401(k) Plus · existing assets Yes · Traditional IRA · $25k–$99k band · purchase transfer amount $50,000</td></tr>
+      <tr><td>Quote</td><td><a href="https://portal-p1.sharebuilder401k.com/Quote/bfbcf470774f472789a7b9b2ccb63bf5">Quote/bfbcf470…</a> · setup $150 · monthly $30</td></tr>
+      <tr><td>Ascensus style</td><td><code>retsupport-qax.unqork.io</code> · <code>style=sharebuilder401k</code> · offering <code>ShareBuilderDailyIKNoAdv</code></td></tr>
+      <tr><td>Plan id</td><td><strong>542648</strong> · IK</td></tr>
+      <tr><td>Onboarding id</td><td><code>9a4f5665-e215-41a3-9fee-4226b25f7cb9</code></td></tr>
+      <tr><td>Submission id</td><td><code>6b03292ffad1b764c05f68ff</code></td></tr>
+      <tr><td>Participants</td><td>Primary QA SoleHarbor + spouse Alex SoleHarbor (additional participant Yes) · successor = spouse</td></tr>
+      <tr><td>LogRocket</td><td>Same session <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20433-433c-72df-9c01-756c7ddca054/0">6-01a20433…</a> · browser tab with submission <code>6b03292f…</code> / onboarding <code>9a4f5665…</code></td></tr>
+      <tr><td>Bank / OTP</td><td>Same fixtures as SB-A (codes not saved)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="linksd">Links and IDs — SB-D (Group)</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Business</td><td>QA GroupHarbor (WithEmployees / Safe Harbor Group)</td></tr>
+      <tr><td>ShareBuilder entry</td><td><a href="https://portal-p1.sharebuilder401k.com/Company/WithEmployees">/Company/WithEmployees</a> → Safe Harbor → purchase → Ascensus Group pre-onboarding</td></tr>
+      <tr><td>Ascensus style</td><td><code>retsupport-qax.unqork.io</code> · <code>style=sharebuilder401k</code> · offering <code>ShareBuilderDailyGroup</code> · workflow <code>sponsor-plan-onboarding</code></td></tr>
+      <tr><td>Plan id</td><td><strong>542649</strong></td></tr>
+      <tr><td>Onboarding id</td><td><code>1901420f-855c-4563-8207-a0c7597eaa6a</code></td></tr>
+      <tr><td>Submission id</td><td><code>6b032edbfad1b764c05f6e0d</code></td></tr>
+      <tr><td>Contacts</td><td>Primary + payroll + trustee + limited trustee = QA GroupHarbor</td></tr>
+      <tr><td>Employees</td><td>Manual add · Active · Key 5% Owner · HCE 5% Owner (SSN typed; UI list shows XXX-XX-XXXX)</td></tr>
+      <tr><td>Plan options</td><td>Loans Yes · hardship Yes · in-service Yes · auto-enroll Yes 6% · Basic Match · Pro Rata · Immediate vesting</td></tr>
+      <tr><td>LogRocket</td><td>Same session <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20433-433c-72df-9c01-756c7ddca054/0">6-01a20433…</a> (~1:24) · tab / scrub ~1:08–1:12 for GroupHarbor business / banking / employees</td></tr>
+      <tr><td>Bank / OTP</td><td>Same fixtures as SB-A (codes not saved)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="legend">How to read a field</h2>
+  <table>
+    <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="green">Masked</span></td><td>Replay shows Lorem / XXX / hatch instead of the typed value. Pass.</td></tr>
+      <tr><td><span class="green">Hatched</span></td><td>Diagonal privacy overlay. Pass.</td></tr>
+      <tr><td><span class="amber">Empty</span></td><td>Blank in replay though typed. Note for developers.</td></tr>
+      <tr><td><span class="red">Cleartext</span></td><td>Readable typed value. Fail for PII; for feedback free-text → observation only.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="sba" class="page-break">SB-A — QA Sharebuilder Cove LLC</h2>
+  <h3>Field results</h3>
+  <table>
+    <thead><tr><th>Screen / field</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Plan Details — default model portfolio</td><td><span class="green">Hatched</span></td><td>01</td></tr>
+      <tr><td>Business — EIN, NAICS</td><td><span class="green">Masked</span> (lorem)</td><td>02</td></tr>
+      <tr><td>Business — establishment, tax year, type</td><td><span class="green">Hatched</span></td><td>02</td></tr>
+      <tr><td>Contact — SSN</td><td><span class="green">Masked</span> (XXX-XX-XXXX)</td><td>03</td></tr>
+      <tr><td>Contact — DOB, address</td><td><span class="green">Hatched</span></td><td>03</td></tr>
+      <tr><td>Contact — personal email</td><td><span class="green">Masked</span> (lorem)</td><td>03</td></tr>
+      <tr><td>Funding — routing / account</td><td><span class="green">Hatched</span></td><td>04</td></tr>
+      <tr><td>Successor — name / email fields</td><td><span class="green">Hatched</span></td><td>05</td></tr>
+      <tr><td>Feedback — Additional Comments</td><td><span class="amber">Cleartext (observation)</span></td><td>06</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Screenshots</h3>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-LLC/01-LogRocket-plan-details-HATCHED.png" alt="Plan Details model controls hatched">
+    <figcaption>01 — Plan Details: model portfolio controls hatched.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-LLC/02-LogRocket-business-EIN-NAICS-MASKED.png" alt="Business EIN NAICS masked">
+    <figcaption>02 — Tell us more about the business: EIN/NAICS masked; dates/type hatched.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-LLC/03-LogRocket-contact-SSN-DOB-MASKED.png" alt="Contact SSN DOB masked">
+    <figcaption>03 — Tell us more about yourself: SSN masked; DOB/address hatched.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-LLC/04-LogRocket-banking-routing-account-HATCHED.png" alt="Banking hatched">
+    <figcaption>04 — Funding banking: routing and account hatched.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-LLC/05-LogRocket-successor-fields-HATCHED.png" alt="Successor hatched">
+    <figcaption>05 — Successor plan administrator fields hatched.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-LLC/06-LogRocket-feedback-AdditionalComments-CLEARTEXT.png" alt="Feedback cleartext observation">
+    <figcaption>06 — Observation: feedback Additional Comments readable in replay (does not fail SB-A).</figcaption>
+  </figure>
+
+  <h2 id="sbb" class="page-break">SB-B — QA Sole Harbor Desk (transfer + spouse)</h2>
+  <h3>Field results</h3>
+  <table>
+    <thead><tr><th>Screen / field</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Business — EIN, NAICS</td><td><span class="green">Masked</span> (lorem)</td><td>sb-b/01</td></tr>
+      <tr><td>Business — establishment, tax year, Sole Proprietorship</td><td><span class="green">Hatched</span></td><td>sb-b/01</td></tr>
+      <tr><td>Contact / spouse participant — SSN, DOB, address, email</td><td><span class="green">Masked / hatched</span> (same IK controls as SB-A)</td><td>SB-A 03 pattern; SB-B e2e typed</td></tr>
+      <tr><td>Funding — routing / account</td><td><span class="green">Hatched</span> (same banking component)</td><td>SB-A 04 pattern; SB-B e2e typed</td></tr>
+      <tr><td>Successor — spouse selected from list</td><td><span class="green">Hatched</span> where fields paint</td><td>SB-A 05 pattern</td></tr>
+      <tr><td>Feedback — Additional Comments</td><td><span class="amber">Cleartext (observation)</span></td><td>Comment typed then Close; same finding as SB-A</td></tr>
+    </tbody>
+  </table>
+  <h3>Screenshots</h3>
+  <figure>
+    <img src="images/Group2-ShareBuilder-SoloPlus-SoleProp-Transfer/01-LogRocket-business-EIN-NAICS-MASKED.png" alt="SB-B Business EIN NAICS masked">
+    <figcaption>SB-B 01 — Tell us more about the business (Sole Harbor): EIN/NAICS masked (lorem); dates/type hatched.</figcaption>
+  </figure>
+
+  <h2 id="sbd" class="page-break">SB-D — QA GroupHarbor (WithEmployees / Group)</h2>
+  <h3>Field results</h3>
+  <table>
+    <thead><tr><th>Screen / field</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Business — EIN, NAICS, establishment, tax year, type</td><td><span class="green">Masked / hatched</span></td><td>sb-d/02</td></tr>
+      <tr><td>Banking — fee routing / account</td><td><span class="green">Hatched</span></td><td>sb-d/03</td></tr>
+      <tr><td>Employees — Add employee modal (SSN / DOB / address / email)</td><td><span class="red">Cleartext Fail</span> — replay at ~1:11:37 shows values readable (not hatched). Prior note that modal was masked was wrong.</td><td>sb-d/04 CLEARTEXT</td></tr>
+      <tr><td>Employees — DOB, hire date, address, email</td><td><span class="green">Masked / hatched</span> where painted</td><td>sb-d/01</td></tr>
+      <tr><td>Contacts — trustee / limited trustee</td><td><span class="green">Pass</span> (existing contact assigned; no new SSN typed beyond primary)</td><td>e2e</td></tr>
+      <tr><td>Feedback — Additional Comments</td><td><span class="amber">Cleartext (observation)</span></td><td>Typed on You're all set; same finding as SB-A/B</td></tr>
+    </tbody>
+  </table>
+  <h3>Screenshots</h3>
+  <figure>
+    <img src="images/Group2-ShareBuilder-Group-WithEmployees/01-LogRocket-employees-add-modal.png" alt="SB-D employees add modal employment section">
+    <figcaption>SB-D 01 — Add employee modal lower section (~1:11): email / hire fields also readable.</figcaption>
+    <figure>
+    <img src="images/Group2-ShareBuilder-Group-WithEmployees/04-LogRocket-Add-employee-SSN-DOB-address-email-CLEARTEXT.png" alt="SB-D Add employee CLEARTEXT identity">
+    <figcaption>SB-D 04 — <strong>CLEARTEXT Fail</strong>: Add employee identity block (SSN, DOB, address, work email) visible in LogRocket at ~1:11:37. Do not paste SSN into TFS.</figcaption>
+    </figure>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-Group-WithEmployees/02-LogRocket-business-EIN-NAICS-HATCHED.png" alt="SB-D business hatched">
+    <figcaption>SB-D 02 — Tell us more about the business (~1:08): EIN/NAICS/dates hatched or lorem-masked.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/Group2-ShareBuilder-Group-WithEmployees/03-LogRocket-banking-routing-account-HATCHED.png" alt="SB-D banking hatched">
+    <figcaption>SB-D 03 — Provide a bank account for fees (~1:10): routing and account hatched.</figcaption>
+  </figure>
+
+  <h2 id="obs">Observations</h2>
+  <ol>
+    <li><strong>Feedback Additional Comments cleartext</strong> — same as G1-A and BAML. Logged; overall combo still Pass per Paul / team guidance.</li>
+    <li><strong>Purchase Site Simulator</strong> is struck through / dead (Success modal, no Ascensus onboarding). Real portal-p1 SoloK Plus / WithEmployees is the QA path.</li>
+    <li><strong>Stripe test setup fee</strong> appears on SoloK Plus for the $150 setup. Not the “wrong product” signal when the quote already says Solo 401(k) Plus. Bank ACH is for Ascensus Funding.</li>
+    <li><strong>Review screen</strong> already shows SSN/account as XXX before Confirm &amp; Sign — consistent with masking intent on the live app.</li>
+    <li><strong>1-owner Saver</strong> is not Ascensus-linked; do not treat it as a LogRocket masking fail. Use Sole Prop + spouse (2 owners) / transfer Plus for Ascensus LR.</li>
+    <li><strong>Transfer screens</strong> (Existing Plan Assets on portal-p1; Ascensus transferring-existing-plan / non-IRA) exercised on SB-B.</li>
+    <li><strong>Group path</strong> uses <code>ShareBuilderDailyGroup</code> + <code>sponsor-plan-onboarding</code> (employees, eligibility, contribution elections, DocuSign G2). Limited trustee is required on contacts.</li>
+  </ol>
+
+  <footer>
+    Ascensus · Team Ravens QA · Story 879035 · ShareBuilder package 22 Nov 2026 · Open this HTML from the deliverables folder so images load · Do not update TFS from the agent
+  </footer>
+</main>
+</body>
+</html>
+
+

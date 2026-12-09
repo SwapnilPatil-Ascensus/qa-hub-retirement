@@ -1,0 +1,18 @@
+{
+    "id":  "12484903",
+    "title":  "SetDeferral Sample",
+    "url":  "https://confluence.ascensus.com/display/MTP/SetDeferral+Sample",
+    "version":  2,
+    "modified":  "2015-06-19T11:29:28.883-04:00",
+    "modifiedBy":  "Rimma Guberman",
+    "created":  "2015-06-19T11:28:49.650-04:00",
+    "createdBy":  "Rimma Guberman",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Documentation",
+                      "Services Inventory - business details",
+                      "Deferral Manager - business details",
+                      "Technical Architecture - deferrals"
+                  ]
+}

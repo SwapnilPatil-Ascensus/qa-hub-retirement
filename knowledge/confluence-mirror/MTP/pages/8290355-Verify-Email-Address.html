@@ -1,0 +1,165 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Verify+Email+Address | id 8290355 | title: Verify Email Address | version 5 | modified 2015-05-06T17:19:05.017-04:00 by Franklin Zabala | created 2015-05-06T16:57:08.677-04:00 by Franklin Zabala -->
+<h1>Verify Email Address</h1>
+<h2 id="VerifyEmailAddress-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=32538" class="external-link" rel="nofollow">32538</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd">Franklin Zabala</td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd">Profile Page</td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="VerifyEmailAddress-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td class="confluenceTd">Valid Plan</td><td class="confluenceTd">380224</td></tr><tr><td colspan="1" class="confluenceTd">Valid Participant</td><td colspan="1" class="confluenceTd">531-13-0241</td></tr></tbody></table></div><h2 id="VerifyEmailAddress-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p><strong>Database Tables / Stored Procedures:</strong></p><ul><li><strong>Web..EStmtEmailStatus</strong></li><li><strong><strong>Web..GetEStmtStatus</strong></strong></li><li><strong><strong><span style="color: rgb(0,51,102);">Web..EStmtStatusUpdt</span></strong></strong></li></ul><p> </p><p><strong style="line-height: 1.4285715;">Cold Fusion Source Files:</strong></p><ul><li><strong>\\ntdevweb\wwwroot\SharedServices\BRS\PPT\Email.cfc</strong><ul><li><p>Called by <strong>EStmtVerifyAddr.cfm </strong>to get the Delivery Status (GetEStmtEnrollStatus function)</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence" data-theme="Confluence">	&lt;cffunction name=&quot;GetEStmtEnrollStatus&quot; access=&quot;public&quot; returntype=&quot;query&quot; output=&quot;no&quot; hint=&quot;Retrieves a PPTs EStatement Enrollment Status&quot;&gt;
+		&lt;cfargument name=&quot;datasource&quot; type=&quot;string&quot; required=&quot;yes&quot;&gt;
+		&lt;cfargument name=&quot;IID&quot; type=&quot;numeric&quot; required=&quot;yes&quot;&gt;
+		&lt;cfscript&gt;
+			// set up local vars
+			var qryEmailStatus = &quot;&quot;;
+		&lt;/cfscript&gt;
+		&lt;CFSTOREDPROC DATASOURCE=&quot;#arguments.datasource#&quot; PROCEDURE=&quot;Web..GetEStmtStatus&quot; &gt;
+			&lt;CFPROCPARAM TYPE=&quot;IN&quot; DBVARNAME=&quot;@IID&quot; CFSQLTYPE=&quot;CF_SQL_INTEGER&quot; VALUE=&quot;#arguments.IID#&quot;&gt;
+			&lt;CFPROCRESULT NAME=&quot;qryEmailStatus&quot;&gt;
+		&lt;/CFSTOREDPROC&gt;
+		&lt;cfreturn qryEmailStatus&gt;
+	&lt;/cffunction&gt;</pre>
+</div></div></li></ul></li><li><strong>\\ntdevweb\wwwroot\VirtPart\cfcs\PaperlessStatementsTransaction.cfc</strong><br/><ul><li><p>Called by <strong>EStmtVerifyAddr.cfm </strong>to update the Delivery Status (UpdateStatus function)</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence" data-theme="Confluence">	&lt;cffunction name=&quot;UpdateStatus&quot; access=&quot;public&quot; returntype=&quot;void&quot; output=&quot;no&quot; hint=&quot;Update/inserts  EStmtEmailStatus table&quot;&gt;
+		&lt;cfargument name=&quot;updateData&quot; type=&quot;struct&quot; required=&quot;yes&quot;&gt;
+		&lt;cfstoredproc dataSource=&quot;#arguments.updateData.data#&quot; procedure = &quot;Web..EStmtStatusUpdt&quot;&gt;
+			&lt;cfprocparam CFSQLType=&quot;CF_SQL_INTEGER&quot; type=&quot;in&quot; variable=&quot;IID&quot; value=&quot;#arguments.updateData.IID#&quot;&gt;
+			&lt;cfprocparam CFSQLType=&quot;CF_SQL_TINYINT&quot; type=&quot;in&quot; variable=&quot;EmailStatus&quot; value=&quot;#arguments.updateData.EmailStatus#&quot;&gt;
+			&lt;cfprocparam CFSQLType=&quot;CF_SQL_TINYINT&quot; type=&quot;in&quot; variable=&quot;EStmtDeliveryStatus&quot; value=&quot;#arguments.updateData.DeliveryStatus#&quot;&gt;
+			&lt;cfprocparam CFSQLType=&quot;CF_SQL_TINYINT&quot; type=&quot;in&quot; variable=&quot;VerifyOnly&quot; value=&quot;#arguments.updateData.VerifyOnly#&quot;&gt;	
+		&lt;/cfstoredproc&gt;
+	&lt;/cffunction&gt;	</pre>
+</div></div></li></ul></li><li><strong>\\ntdevweb\wwwroot\VirtPart\cfcs\GUIDEmailer.cfc</strong><ul><li><p>Mailer logic called by <strong><strong>EStmtVerifyAddr.cfm</strong></strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">&lt;cfcomponent name="GUIDEMailer"&gt;
+	&lt;cffunction name="init" access="public" returntype="any" output="no" hint=""&gt;		
+		&lt;cfargument name="DataPoint" type="struct" required="yes" /&gt;	
+		&lt;cfscript&gt;
+	       	var localVars = StructNew();
+			
+			localVars.ComposeEmail = createEmailInfo(arguments.DataPoint); 
+			localVars.GetGUID = generateGUID(arguments.DataPoint, localVars.ComposeEmail);
+			localVars.CompleteEmailProcess = sendEmail(arguments.DataPoint, localVars.ComposeEmail, localVars.GetGUID);			    
+        &lt;/cfscript&gt;
+	&lt;/cffunction&gt;	
+	
+	&lt;cffunction name="createEmailInfo" access="public" returntype="struct" output="no" hint=""&gt;
+		&lt;cfargument name="DataPoint" type="struct" required="true" /&gt;
+		
+		&lt;cfset var localVars = StructNew()&gt;
+				
+		&lt;!--- Display plan name in the Subject line of email. ---&gt;
+		&lt;cfstoredproc datasource="#arguments.DataPoint.data#" procedure="Web..GetGenPlanName"&gt;
+			&lt;cfprocparam cfsqltype="cf_sql_char" type="in" variable="GenPlanIDSys" value="#arguments.DataPoint.PlanID#"&gt;
+			&lt;cfprocresult name="GetGenPlanName"&gt;
+		&lt;/cfstoredproc&gt;
+		
+		&lt;cfscript&gt;				
+			localVars.EmailInfo.EmailFile = "";	
+			localVars.EmailInfo.EmailKey = "EStmtVerify";
+			localVars.EmailInfo.EmailType = 3;
+			localVars.EmailInfo.EmailValidationGUID = CreateUUID();
+			localVars.EmailInfo.Msg = "";
+			localVars.EmailInfo.OriginApp = "StmtsEmail";
+			localVars.EmailInfo.subject = trim(GetGenPlanName.GenPlanName) &amp; " Email Address Verification";
+			localVars.EmailInfo.SendTo = trim(arguments.DataPoint.txtEmailAddr);			
+			if(arguments.DataPoint.HTTPS eq "on")
+				localVars.EmailInfo.SSL = "https://#arguments.DataPoint.HTTP_HOST#";
+			else
+				localVars.EmailInfo.SSL = "http://#arguments.DataPoint.HTTP_HOST#";
+			localVars.EmailInfo.ValidationLink = "#localVars.EmailInfo.SSL#/#arguments.DataPoint.basehref#/EmailValidator.cfm?VGUID=#localVars.EmailInfo.EmailValidationGUID#";
+	
+			return localVars.EmailInfo;			
+		&lt;/cfscript&gt;
+	&lt;/cffunction&gt;
+	
+	&lt;cffunction name="generateGUID" access="public" returntype="struct" output="no" hint=""&gt;
+			&lt;cfargument name="DataPoint" type="struct" required="true" /&gt;
+			&lt;cfargument name="EmailInfo" type="struct" required="true" /&gt;
+			
+			&lt;cfscript&gt;	
+				var localVars = StructNew();			 
+				localVars.PPTEmail = createObject("component", "SharedServices.BRS.PPT.Email");
+				
+				//write GUID to table
+				localVars.PPTEmail.CreateEmailGUID(datasource = arguments.DataPoint.Data, 
+										 IID = arguments.DataPoint.IID, 
+		                                 EmailValidationGUID = arguments.EmailInfo.EmailValidationGUID,
+		                                 EmailType = arguments.EmailInfo.EmailType);
+		        return localVars.PPTEmail;            
+			&lt;/cfscript&gt;							
+	&lt;/cffunction&gt;
+	
+	&lt;cffunction name="sendEmail" access="public" returntype="void" output="no" hint=""&gt;
+		&lt;cfargument name="DataPoint" type="struct" required="true" /&gt;
+		&lt;cfargument name="EmailInfo" type="struct" required="true" /&gt;
+		&lt;cfargument name="PPTEmail" type="struct" required="true" /&gt;
+				 
+			&lt;cfscript&gt;
+				var localVars = StructNew();                            
+				localVars.SendEmail.ConfigData = createObject("component", "SharedServices.BRS.DatabaseConfig").Init();
+				//initalize CFC
+				localVars.SendEmail.MsgBody = localVars.SendEmail.ConfigData.GetConfig(arguments.EmailInfo.EmailKey);
+				localVars.SendEmail.BodyText = replace(localVars.SendEmail.MsgBody, "*", "#arguments.EmailInfo.ValidationLink#");
+				localVars.SendEmail.EmailFile = 'e_' &amp; arguments.DataPoint.IID &amp; '_' &amp; DateFormat(now(), "yyyymmdd") &amp; '_' &amp; TimeFormat(now(), "HHmmss") &amp; ".htm";
+				//variables to get folder for mail barrel
+				localVars.SendEmail.ProcessName = "BRS.Engine.Ecom.Email";
+				localVars.SendEmail.ProcessSection = "thread";
+				localVars.SendEmail.ProcessKey = "EmailAttachmentFolder";
+				//read path from ProcessKey table for mailbarrel folder where file is to go
+				localVars.SendEmail.MailbarrelFolder = arguments.PPTEmail.GetProcessKey(datasource = arguments.DataPoint.Data, 
+				                                                              			ProcessName = localVars.SendEmail.ProcessName,
+				                                                              			ProcessSection = localVars.SendEmail.ProcessSection,
+				                                                              			ProcessKey = localVars.SendEmail.ProcessKey);
+				localVars.SendEmail.FileName = localVars.SendEmail.MailbarrelFolder.ProcessValue &amp; "\" &amp; localVars.SendEmail.EmailFile;
+			&lt;/cfscript&gt;
+		
+			&lt;cffile action="WRITE" file="#localVars.SendEmail.FileName#" output="#localVars.SendEmail.BodyText#"&gt;
+			
+			&lt;!--- 
+			Shared proc that will create MailBarrel record. 
+			Message must be blank in order for file created to be used for body of email. 
+			SendFrom will be plugged by MailBarrel processing from BISYS..AppNotify table, looked up by OriginApp. 
+			HoldUntilDate will be plugged by qryMailBarrel, CopyTo not used. 
+			 ---&gt;			
+			&lt;cfmodule template="/SharedQueries/qryMailBarrel.cfm" referid="#arguments.DataPoint.IID#" outtype="E" 
+			          sendto="#arguments.EmailInfo.SendTo#" subject="#arguments.EmailInfo.subject#" filename="#localVars.SendEmail.EmailFile#" 
+			          message="" originapp="#arguments.EmailInfo.OriginApp#" genplanidsys="#arguments.DataPoint.PlanID#"&gt;
+	&lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre>
+ </div>
+</div></li></ul></li><li><strong>\\ntdevweb\wwwroot\VirtPart\EStmtVerifyAddr.cfm</strong><br/><ul><li><p>Group &amp; plan default are set to paperless</p></li><li><p>When no delivery method has been previously selected, there will not be a record in <strong>Web..EStmtEmailStatus</strong></p></li><li><p>To verify email address, a record needs to be created </p></li><li><p>Stored proc <strong>Web..GetEStmtStatus</strong> defaults 2 for EStmtDeliveryStatus/DeliveryStatus</p></li><li><p>Instead of DeliveryStatus=2, change the DeliveryStatus=1 for PaperlessStatementAsPlanDefault Groups &amp; Plans</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence" data-theme="Confluence">&lt;cfscript&gt;
+	variables.CancelURL = &quot;Profile.cfm&quot;;
+	
+	if (IsDefined(&quot;URL.SendTo&quot;))
+		variables.SendTo = URL.SendTo;
+		
+	variables.setEmailStatus = StructNew();
+	variables.setEmailStatus.data = trim(session.data);	
+	variables.setEmailStatus.DeliveryStatus = createObject(&quot;component&quot;,&quot;SharedServices.BRS.PPT.Email&quot;).GetEStmtEnrollStatus(datasource=Session.Data, IID=session.IID).EStmtDeliveryStatus;
+	variables.setEmailStatus.EmailStatus = 1; //Not Verified
+	variables.setEmailStatus.IID = trim(IID);
+	variables.setEmailStatus.VerifyOnly = 1; //Turn on Verify address only
+	/*
+	session.AppFeatureSettings.isFeatureEnabled(FeatureID=&#39;PaperlessStatementAsPlanDefault&#39;,GroupID=session.GroupID,PlanID=session.PlanID) returns true when Group AND Plan are ON	
+	Group &amp; plan default are set to paperless.  When no delivery method has been previously selected, there will not be a record in Web..EStmtEmailStatus. 
+	To verify email address, a record needs to be created. Stored proc Web..GetEStmtStatus defaults 2 for EStmtDeliveryStatus/DeliveryStatus.
+	Instead of DeliveryStatus=2, change the DeliveryStatus=1 for PaperlessStatementAsPlanDefault Groups &amp; Plans.
+	*/
+	if ((session.AppFeatureSettings.isFeatureEnabled(FeatureID=&#39;PaperlessStatementAsPlanDefault&#39;,GroupID=session.GroupID,PlanID=session.PlanID)
+		 AND (variables.setEmailStatus.DeliveryStatus EQ 2)))		
+		variables.setEmailStatus.DeliveryStatus = 1;	//set to paperless, the DeliveryStatus cf var name used in the included qry for EStmtDeliveryStatus db column. 		
+	variables.EmailStatus= createObject(&quot;component&quot;,&quot;virtpart.cfcs.PaperlessStatementsTransaction&quot;).UpdateStatus(updateData = variables.setEmailStatus);
+    //Send Email	
+	variables.sendEmail = StructNew();			
+	variables.sendEmail.basehref = trim(session.basehref);
+	variables.sendEmail.data = trim(session.data);
+	variables.sendEmail.HTTP_HOST = trim(cgi.HTTP_HOST);
+	variables.sendEmail.HTTPS = trim(cgi.HTTPS);
+	variables.sendEmail.IID = trim(session.IID);
+	variables.sendEmail.PlanID = trim(session.PlanID);
+	variables.sendEmail.txtEmailAddr = trim(variables.SendTo);	
+				
+	variables.EmailExecute = createObject(&quot;component&quot;,&quot;virtpart.cfcs.GUIDEmailer&quot;).init(DataPoint = variables.sendEmail);	            
+&lt;/cfscript&gt;
+&lt;CFLOCATION URL=&quot;Profile.cfm&quot; ADDTOKEN=&quot;NO&quot;&gt;</pre>
+</div></div></li></ul></li></ul><h2 id="VerifyEmailAddress-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="8290355"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p>

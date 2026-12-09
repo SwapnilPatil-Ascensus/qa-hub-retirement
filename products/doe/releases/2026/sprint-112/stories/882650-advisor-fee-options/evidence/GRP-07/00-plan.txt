@@ -1,0 +1,10 @@
+﻿GRP-07 Firm EIN retest (Essentials Group Opt2)
+ADDR-34 1120 GRP Fee Court, Harrisburg PA 17110
+Business: QA SWP 1209 G22 FeeForm GRP7
+Sponsor EIN: 72-8891360
+RIA/Dealer EIN: 72-8891361
+Acct: 88001360
+Fee: Opt2 asset 0.50%
+Phone: 4435644600
+Advisor CRD 6249274 / Dealer CRD 7310482
+Goal: confirm Firm EIN blank FAIL vs numeric merge PASS

@@ -1,0 +1,16 @@
+﻿{
+    "id":  894170,
+    "type":  "Task",
+    "state":  "In Progress",
+    "title":  "QA Review - IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue",
+    "sprint":  "Sprint 111",
+    "assigned":  "Swapnil Patil",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/894170",
+    "parent":  {
+                   "id":  893804,
+                   "title":  "IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue"
+               },
+    "children":  [
+
+                 ]
+}

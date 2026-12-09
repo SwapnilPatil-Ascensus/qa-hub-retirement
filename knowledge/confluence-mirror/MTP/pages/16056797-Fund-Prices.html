@@ -1,0 +1,94 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Fund+Prices | id 16056797 | title: Fund Prices | version 17 | modified 2015-08-11T11:24:15.807-04:00 by Unknown User (rsandova) | created 2015-08-10T11:10:00.973-04:00 by Franklin Zabala -->
+<h1>Fund Prices</h1>
+<pre>URL:     <a href="http://ntdevweb/IntPartSite/FundPrices.cfm" class="external-link" rel="nofollow">http://ntdevweb/IntPartSite/FundPrices.cfm</a>  </pre><p>                          includes: custFundPrices.cfm</p><p> </p><pre>SP:      custFundPrices.cfm calls: </pre><p>                          Web..GetPriorDayPlanFunds( @GenPlanIDSys char(12) )</p><p> </p><p><strong>SP code functional description:</strong></p><p>        #tmpPlanFunds                  FundID, FundLongName</p><p> </p><p>        #tmpMaxFundPrice            <span style="color: rgb(0,0,0);">GlobFundID</span>, MaxFundDate = max(GlobFundDate), <span style="color: rgb(0,0,0);">MaxFundPrice = null </span></p><p><span style="color: rgb(0,0,0);">                                                   MaxFundPrice(update) </span></p><p><span style="color: rgb(0,0,0);"><br/></span></p><p>        #tmpPriorFundPrice            GlobFundID, PriorFundDate, PriorFundPrice = null</p><p>                                                    PriorFundPrice(update)</p><p> </p><p><strong>       Step 1: </strong> SELECT  FundID, FundLongName into <strong>#tempPlanFunds</strong> for param <strong>@GenPlanIDSys</strong></p><p>       <strong>Step 2: </strong>SELECT   <span style="color: rgb(0,0,0);">GlobFundID</span>, max(GlobFundDate) as MaxFundDate, null as <span style="color: rgb(0,0,0);">MaxFundPrice </span>into<strong> #tmpMaxFundPrice</strong> </p><p>                                     for each FundID in <strong>#tempPlanFunds</strong></p><p>       <strong>Step 3: </strong>UPDATE   <strong>#tmpMaxFundPrice </strong>getting the MaxFundPrice for each MaxFundDate and GlobFundID</p><p>                                     in <strong>#tmpMaxFundPrice</strong></p><p>       <strong>Step 4: </strong>SELECT<strong>   </strong>GlobFundID, PriorFundDate, null as PriorFundPrice into<strong> #tmpPriorFundPrice</strong></p><p>                                     for each GlobFundID in<strong> #tmpMaxFundPrice</strong></p><p>       <strong>Step 5: </strong>UPDATE   <strong>#tmpPriorFundPrice</strong> find the PriorFundPrice for each GlobFundID</p><p>                                     in<strong> #tmpPriorFundPrice</strong></p><p><strong>       Step 6: </strong>SELECT   FundID, FundLongName, MaxFundDate, MaxFundPrice, PriorFundDate, PriorFundPrice, GlobFundDecimalPosition</p><p>                                    from <strong>GLOBAL..GFUND</strong>, <strong>#tmpPlanFunds</strong>, <strong>#tmpMaxFundPrice</strong>, <strong>#tmpPriorFundPrice</strong></p><p><strong><br/></strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title"> GetPriorDayPlanFunds</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 1; theme: Confluence; collapse: true" data-theme="Confluence">Create Proc GetPriorDayPlanFunds( 
+     @GenPlanIDSys char(12)
+    ) 
+As
+  Begin
+  
+/**********************************************************
+*Procedure  Name: GetPriorDayPlanFunds
+*Database: Web
+*Server: bps_dev
+*
+*Business Function : Get Fund Pricing info for the last trade date
+* and the previous trade date.
+*
+*Author: ddisimon
+*Date: 03/16/2008
+*
+*********************************************************/
+/*
+**$Modtime:   May 22 2008 12:06:38  $ 
+**$Log:   //BISYS/Archives/Database/archives/Sybase/Web/SP/GetPriorDayPlanFunds.sql-arc  $
+-- 
+--    Rev 1.4   May 22 2008 12:07:24   ddisimon
+-- Added history comments.
+-- 
+--    Rev 1.3   May 21 2008 10:55:26   ddisimon
+-- Added Mirror Fund restriction.
+--
+--    Rev 1.2   Apr 23 2008 22:24:32   ddisimon
+-- Outer join to get funds w/out price history.
+-- 
+--    Rev 1.1   Mar 20 2008 11:09:22   ddisimon
+-- DB code review
+-- 
+--    Rev 1.0   Mar 16 2008 09:44:42   ddisimon
+-- Initial revision.
+*/  &nbsp;
+    --##  STEP 1
+    -- Get Plan Funds
+   	select R.FundID, R.FundLongName
+    into #tmpPlanFunds
+    from RULES..PRFUND R
+    where R.GenPlanIDSys = @GenPlanIDSys 
+    and R.FundID != 'HSADDA'
+    and R.ModelOnlyInd = 0
+       &nbsp;
+    --##  STEP 2
+    -- HSA Fund (HSADDA) is to be excluded.  Fund is not going to reflect performance.
+    select T.GlobFundID, max(T.GlobFundDate) as MaxFundDate, convert(numeric(26,10), null) as MaxFundPrice
+    into #tmpMaxFundPrice
+    from TRADE..GPRICE T, #tmpPlanFunds PF
+    where PF.FundID = T.GlobFundID
+    group by GlobFundID
+   &nbsp;
+    --##  STEP 3
+    update #tmpMaxFundPrice
+    set MaxFundPrice = T.GlobFundPrice
+    from TRADE..GPRICE T
+    where T.GlobFundID = #tmpMaxFundPrice.GlobFundID
+    and T.GlobFundDate = #tmpMaxFundPrice.MaxFundDate
+   &nbsp;
+    --##  STEP 4
+   	select T.GlobFundID, max(T.GlobFundDate) as PriorFundDate, convert(numeric(26,10), null) as PriorFundPrice
+    into #tmpPriorFundPrice
+    from TRADE..GPRICE T, #tmpMaxFundPrice M
+    where M.GlobFundID = T.GlobFundID
+    and T.GlobFundDate &lt; M.MaxFundDate
+    group by T.GlobFundID
+   &nbsp;
+    --##  STEP 5
+    update #tmpPriorFundPrice
+    set PriorFundPrice = T.GlobFundPrice
+    from TRADE..GPRICE T
+    where T.GlobFundID = #tmpPriorFundPrice.GlobFundID
+    and T.GlobFundDate = #tmpPriorFundPrice.PriorFundDate
+   &nbsp;
+    --##  STEP 6
+	select PF.FundID, PF.FundLongName, PM.MaxFundDate, PM.MaxFundPrice, PP.PriorFundDate, PP.PriorFundPrice, G.GlobFundDecimalPosition
+    from GLOBAL..GFUND G, #tmpPlanFunds PF, #tmpMaxFundPrice PM, #tmpPriorFundPrice PP
+    where PM.GlobFundID =* PF.FundID
+    and PP.GlobFundID =* PF.FundID
+    and G.GlobFundID = PF.FundID
+    order by lower(PF.FundLongName)
+
+end</pre>
+ </div>
+</div>

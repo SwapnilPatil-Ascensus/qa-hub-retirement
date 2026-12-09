@@ -1,0 +1,59 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Transaction+Auditing | id 7733368 | title: Transaction Auditing | version 7 | modified 2015-05-04T13:35:07.643-04:00 by Unknown User (kwidmar) | created 2015-05-01T11:14:26.080-04:00 by Franklin Zabala -->
+<h1>Transaction Auditing</h1>
+<h2 id="TransactionAuditing-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=33930" class="external-link" rel="nofollow">33930</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="TransactionAuditing-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td colspan="1" class="confluenceTd">Valid Plan</td><td colspan="1" class="confluenceTd">380224</td></tr><tr><td colspan="1" class="confluenceTd">Valid Participant</td><td colspan="1" class="confluenceTd">531-13-0241</td></tr><tr><td colspan="1" class="confluenceTd"><span>What database server is CensusInfoSQL?</span></td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd"><span>Is AUDIT..TxnAudit different from TXNAudit used in </span><strong>qryInsertTXNAudit.cfm</strong><strong> </strong><span>file?</span></td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Need to confirm: Are there two different transaction audit tables? Why?</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd"><p>What is transaction type 805?</p><p>KEW: It represents FinAdj Invest Election. FinAdj (Financial Adjustment) is used to represent a fix processed by an internal super user (fopr almost all of the transaction types). I linked in the listing for all of our RKtypes (Record Keeping transaction types)</p></td><td colspan="1" class="confluenceTd"> <a href="https://confluence.ascensus.com/download/attachments/7733368/RK%20Type%20listing.xlsx?version=1&amp;modificationDate=1430760543407&amp;api=v2" data-linked-resource-id="7733436" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="RK Type listing.xlsx" data-nice-type="Excel Spreadsheet" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-linked-resource-container-id="7733368" data-linked-resource-container-version="7">RK Type listing.xlsx</a></td></tr></tbody></table></div><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Possible Issues</th></tr><tr><td class="confluenceTd">Transaction Date (TransDate) in AUDIT.TxnAudit table is not populated accurately. It is only storing the date and not the time.</td></tr></tbody></table></div><p> </p><h2 id="TransactionAuditing-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p><strong style="line-height: 1.4285;">Existing Internal Middle Tier endpoint:</strong></p><ul><li><a class="external-link" href="http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc?wsdl" rel="nofollow">http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc?wsdl</a></li><li><a class="external-link" href="http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc?wsdl" rel="nofollow">http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc?wsdl</a></li></ul><p><strong>ColdFusion Source Files:</strong></p><ul><li><strong>\\ntdevweb\wwwroot\VirtPart\Confirm_AllocationAll.cfm</strong></li><li><strong>\\ntdevweb\wwwroot\PartSharedCode\elections\custConfirm_AllocationAll.cfm</strong></li><li><strong style="line-height: 1.4285;">\\ntdevweb\wwwroot\PartSharedCode\Queries\qryUpdateInvElec.cfm</strong><br/><ul><li><p>Calls<strong> IVR..SubmitInvChange </strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; theme: Confluence" data-theme="Confluence">... -- *** CODE FOR SETTING SINGLE SOURCE / ALL SOURCES AND FUND PERCENTAGES ***
+... -- *** CONFIRMATION LOGIC ***
+... -- *** CLEAN UP LOGIC (REMOVE FROM IVR..PartMTGF) ***
+... -- *** MAIL LOGIC ***
+-- 07/25/05, zi, Added variable @Platform to insert correct value for a Platform field.  
+-- Was always setting to the &#39;IVR&#39; in the past. 
+select @Platform = case
+                when @UserName like &#39;inconapi%&#39;  -- IVR                                  
+                    then 2
+                else
+                    1  -- web
+                end
+insert AUDIT..TxnAudit(ConfirmNum,GenPlanIDSys,SSN,TransType,TranPassed,TransDate,HoldDate,TxnText1,Comment,UserRole,UserID,Platform)
+values(@ConfirmNumber,@GenPlanIDSys,@SSN,805,@TranPassed,@Today,null,@TxnText1,@AuditComment,&#39;Participant&#39;,@UserName,@Platform)</pre>
+</div></div></li></ul></li><li><strong>\\ntdevweb\wwwroot\PartSharedCode\Queries\qryInsertTXNAudit.cfm</strong><ul><li><p>After calling IVR..SubmitInvChange, this cfm file is executing another cfquery that inserts the transaction into different table </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence" data-theme="Confluence">&lt;cfquery NAME=&quot;Audit&quot; DATASOURCE=&quot;CensusInfoSQL&quot;&gt;
+	INSERT INTO TXNAudit
+	(
+		SSN, 
+		TranPassed, 
+		ConfirmNum, 
+		TransDate, 
+		TransType, 
+		IID, 
+		GenPlanIDSys, 
+		TXNText1, 
+		TXNText2,
+		TXNText3,
+		TXNText4,
+		Comment, 
+		ServerName, 
+		URLPath, 
+		UserRole, 
+		UserID
+	) 
+	VALUES 
+	(
+		&#39;#variables.SSN#&#39;, 
+		#variables.TranPassed#, 
+		&#39;#variables.ConfNum#&#39;, 
+		#CreateODBCDateTime(Now())#, 
+		#variables.TransType#, 
+		#variables.IID#, 
+		&#39;#variables.GenPlanIDSys#&#39;, 
+		&#39;#variables.TxnText1#&#39;, 
+		&#39;#variables.TxnText2#&#39;,
+		&#39;#variables.TxnText3#&#39;, 
+		&#39;#variables.TxnText4#&#39;,  
+		&#39;#variables.Comment#&#39;,
+		&#39;#CGI.HTTP_HOST#&#39;,
+		&#39;#CGI.PATH_INFO#&#39;,
+		&#39;#variables.UserRole#&#39;,
+		&#39;#variables.UserID#&#39;
+	)
+&lt;/cfquery&gt;</pre>
+</div></div></li><li><p><span style="color: rgb(255,0,0);">Which database is TXNAudit table located??? What is CensusInfoSQL? is this another server?</span></p></li></ul></li></ul><h2 id="TransactionAuditing-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="7733368"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p>

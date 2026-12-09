@@ -1,0 +1,99 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/AccountOpen_Use_Cases | id 174883540 | title: AccountOpen_Use_Cases | version 2 | modified 2022-08-29T15:30:02.223-04:00 by Matthew Cox | created 2022-08-29T15:09:40.457-04:00 by Anitha Moturi -->
+<h1>AccountOpen_Use_Cases</h1>
+<p><strong><span style="text-decoration: underline;">Create</span></strong> <strong><span style="text-decoration: underline;">Account Open File</span></strong> <br/>
+<strong><span style="text-decoration: underline;">262530/28208786</span></strong><br/>
+<strong>Header Record detail file spec: &quot;HD&quot;, &quot;&lt;Date File is Transmitted&gt;&quot;,&quot;&lt;TPA ID&gt;&quot;,&quot;&lt;File Generation Num&gt;&quot;,&quot;&lt;Time of File Creation HHMM&gt;&quot;</strong><br/>
+<strong>Participant detail file spec: &quot;AS&quot;,&quot;&lt;SchwabPlanNo&gt;&quot;,&quot;&lt;ActionCode&gt;&quot;,&quot;&lt;AccountType&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;PPTSSN&gt;&quot;,&quot;&lt;PPT Last Name&gt;&quot;,&quot;&lt;PPT First Name&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;PPT Address Ln 1&gt;&quot;,&quot;&lt;PPT Address Ln 2&gt;&quot;,&quot;&lt;PPT Address Ln 3&gt;&quot;,&quot;&lt;PPT City&gt;&quot;,&quot;&lt;PPT State&gt;&quot;,&quot;&lt;PPT Zip Code&gt;&quot;,&quot;&lt;PPT Country&gt;&quot;,&quot;&lt;PPT Citizenship Country&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;,&quot;&lt;Null&gt;&quot;</strong><br/>
+<strong>Trailer Record detail file spec: &quot;FO&quot;, &quot;&lt;Count of Detail Records&gt;&quot;</strong><br/>
+<strong>Sample File</strong><br/>
+<span class="confluence-anchor-link" id="AccountOpen_Use_Cases-_Hlk108785376"></span><strong>&quot;HD&quot;,&quot;20220714&quot;,&quot;0853&quot;,&quot;01&quot;,&quot;2000&quot;</strong><br/>
+<strong>&quot;AS&quot;,&quot;5358&quot;,&quot;A&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;579170901&quot;,&quot;NCMS&quot;,&quot;TEST&quot;,&quot;&quot;,&quot;&quot;,&quot;19801129&quot;,&quot;200 DRYDEN ROAD&quot;,&quot;&quot;,&quot;&quot;,&quot;DRESHER&quot;,&quot;PA&quot;,&quot;19025&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;</strong><br/>
+<strong>&quot;AS&quot;,&quot;5358&quot;,&quot;A&quot;,&quot;Roth&quot;,&quot;&quot;,&quot;&quot;,&quot;579170901&quot;,&quot;NCMS&quot;,&quot;TEST&quot;,&quot;&quot;,&quot;&quot;,&quot;19801129&quot;,&quot;200 DRYDEN ROAD&quot;,&quot;&quot;,&quot;&quot;,&quot;DRESHER&quot;,&quot;PA&quot;,&quot;19025&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;</strong><br/>
+<strong>&quot;FO&quot;,&quot;0000002&quot;</strong>
+<br class="atl-forced-newline"/>
+<strong>Test Case 1</strong><br/>
+Given that there are active eligible participants selected in ARK to be part of a Schwab PCRA Plan<br/>
+When Account Open File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And Account Open File is generated and sent to the location: /users/twschwab/Inbound/Custody/ with file name as  AOaaaavv.jjj, where: AO = Account Open; aaaa = TPA ID; vv = Zero filled version number; .jjj = Zero filled Julian date<br/>
+And the file contains data like below:
+<br class="atl-forced-newline"/>
+&quot;HD&quot;,&quot;20220714&quot;,&quot;0853&quot;,&quot;01&quot;,&quot;2000&quot;<br/>
+&quot;AS&quot;,&quot;5358&quot;,&quot;A&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;579170901&quot;,&quot;NCMS&quot;,&quot;TEST&quot;,&quot;&quot;,&quot;&quot;,&quot;19801129&quot;,&quot;200 DRYDEN ROAD&quot;,&quot;&quot;,&quot;&quot;,&quot;DRESHER&quot;,&quot;PA&quot;,&quot;19025&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;<br/>
+&quot;AS&quot;,&quot;5358&quot;,&quot;A&quot;,&quot;Roth&quot;,&quot;&quot;,&quot;&quot;,&quot;579170901&quot;,&quot;NCMS&quot;,&quot;TEST&quot;,&quot;&quot;,&quot;&quot;,&quot;19801129&quot;,&quot;200 DRYDEN ROAD&quot;,&quot;&quot;,&quot;&quot;,&quot;DRESHER&quot;,&quot;PA&quot;,&quot;19025&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;<br/>
+&quot;FO&quot;,&quot;0000002&quot;
+<br class="atl-forced-newline"/>
+And the participant is added to the BISYS..SDBAccountSetup table with the correct account type(s) and the request date is equal to the Batch Job run date<br/>
+And e-mail is sent to the correct recipients
+<br class="atl-forced-newline"/>
+<strong>Test Case 2</strong><br/>
+Given that there is a participant that currently has a Schwab PCRA account (record for IID exists in PLANS..SMAINFO under SchwabPCRA brokerage) <br/>
+And there are no new participants selected in ARK<br/>
+When Account Open File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And Account Open File is generated and sent to the location: /users/twschwab/Inbound/Custody/ with file name as  AOaaaavv.jjj, where: AO = Account Open; aaaa = TPA ID; vv = Zero filled version number; .jjj = Zero filled Julian date<br/>
+And the file contains data like below:
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+&quot;HD&quot;,&quot;20220714&quot;,&quot;0853&quot;,&quot;01&quot;,&quot;2000&quot;<br/>
+&quot;FO&quot;,&quot;0000000&quot;
+<br class="atl-forced-newline"/>
+And this participant is not added/updated in the BISYS..SDBAccountSetup table<br/>
+And this participant is not included in the file<br/>
+And e-mail is sent to the correct recipients
+<br class="atl-forced-newline"/>
+<strong>Test Case 3</strong><br/>
+Given that there is a participant whose status is not ACTV, ELND, or INEL selected in ARK to be part of a Schwab PCRA Plan<br/>
+And no other new participants are selected in ARK to be part of a Schwab PCRA Plan<br/>
+When Account Open File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And Account Open File is generated and sent to the location: /users/twschwab/Inbound/Custody/ with file name as  AOaaaavv.jjj, where: AO = Account Open; aaaa = TPA ID; vv = Zero filled version number; .jjj = Zero filled Julian date<br/>
+And the file contains data like below:
+<br class="atl-forced-newline"/>
+&quot;HD&quot;,&quot;20220714&quot;,&quot;0853&quot;,&quot;01&quot;,&quot;2000&quot;<br/>
+&quot;FO&quot;,&quot;0000000&quot;
+<br class="atl-forced-newline"/>
+And this participant is not added/updated in the BISYS..SDBAccountSetup table<br/>
+And this participant is not included in the file<br/>
+And e-mail is sent to the correct recipients
+<br class="atl-forced-newline"/>
+<strong>Test Case 4</strong><br/>
+Given that a participant that exists in BISYS..SSNExclude (non human account) is selected in ARK to be part of a Schwab PCRA Plan<br/>
+And no other new participants are selected in ARK to be part of a Schwab PCRA Plan<br/>
+When Account Open File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And Account Open File is generated and sent to the location: /users/twschwab/Inbound/Custody/ with file name as  AOaaaavv.jjj, where: AO = Account Open; aaaa = TPA ID; vv = Zero filled version number; .jjj = Zero filled Julian date<br/>
+And the file contains data like below:
+<br class="atl-forced-newline"/>
+&quot;HD&quot;,&quot;20220714&quot;,&quot;0853&quot;,&quot;01&quot;,&quot;2000&quot;<br/>
+&quot;FO&quot;,&quot;0000000&quot;
+<br class="atl-forced-newline"/>
+And this participant is not added/updated in the BISYS..SDBAccountSetup table<br/>
+And this participant is not included in the file<br/>
+And e-mail is sent to the correct recipients
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Test Case 5</strong><br/>
+Given that no new participants are selected in ARK to be part of a Schwab PCRA Plan<br/>
+When Account Open File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And Account Open File is generated and sent to the location: /users/twschwab/Inbound/Custody/ with file name as  AOaaaavv.jjj, where: AO = Account Open; aaaa = TPA ID; vv = Zero filled version number; .jjj = Zero filled Julian date<br/>
+And the file contains data like below:
+<br class="atl-forced-newline"/>
+&quot;HD&quot;,&quot;20220714&quot;,&quot;0853&quot;,&quot;01&quot;,&quot;2000&quot;<br/>
+&quot;FO&quot;,&quot;0000000&quot;
+<br class="atl-forced-newline"/>
+And e-mail is sent to the correct recipients</p>

@@ -1,0 +1,18 @@
+{
+    "id":  "200787308",
+    "title":  "Money Transfer Acknowledgement File",
+    "url":  "https://confluence.ascensus.com/display/MTP/Money+Transfer+Acknowledgement+File",
+    "version":  4,
+    "modified":  "2023-04-19T10:03:04.510-04:00",
+    "modifiedBy":  "Enes Ulukaya",
+    "created":  "2023-04-19T09:26:05.943-04:00",
+    "createdBy":  "Enes Ulukaya",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab/Matrix PCRA",
+                      "Schwab/Matrix Documentation",
+                      "Matrix Files in Scope"
+                  ]
+}

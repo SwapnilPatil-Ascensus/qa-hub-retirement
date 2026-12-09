@@ -1,0 +1,19 @@
+{
+    "id":  "216831047",
+    "title":  "Money Transfer Acknowledgment File - Jobs Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/Money+Transfer+Acknowledgment+File+-+Jobs+Diagram",
+    "version":  3,
+    "modified":  "2023-08-03T11:45:21.073-04:00",
+    "modifiedBy":  "Federico Pizzaro",
+    "created":  "2023-08-03T10:08:47.797-04:00",
+    "createdBy":  "Federico Pizzaro",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab/Matrix PCRA",
+                      "Schwab/Matrix Documentation",
+                      "Matrix Files in Scope",
+                      "Money Transfer Acknowledgement File"
+                  ]
+}

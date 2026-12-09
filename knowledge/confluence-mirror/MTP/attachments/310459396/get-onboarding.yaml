@@ -1,0 +1,10 @@
+execution:
+- concurrency: 1
+  ramp-up: 1s
+  hold-for: 15s
+  scenario: quick-test
+
+scenarios:
+  quick-test:
+    requests:
+    - https://internal-api-dev.ascensus.com/onboarding/api/onboardings/5B6A6061-33E0-4ED3-B583-F1B5AFF2EE31

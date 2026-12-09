@@ -1,0 +1,349 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Get+Existing+Contribution+Elelctions | id 7176620 | title: Get Existing Contribution Elelctions | version 19 | modified 2015-05-07T11:34:39.600-04:00 by Unknown User (mreddy) | created 2015-04-27T10:55:18.210-04:00 by Unknown User (mreddy) -->
+<h1>Get Existing Contribution Elelctions</h1>
+<h2 id="GetExistingContributionElelctions-ItemProperties">Item Properties</h2><div class='plugin-tabmeta-details'><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Item Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Item</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/31778" class="external-link" rel="nofollow">31778</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Feature</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Impacted System</td><td colspan="1" class="confluenceTd"> </td></tr><tr><td colspan="1" class="confluenceTd">Estimated Size</td><td colspan="1" class="confluenceTd"> </td></tr></tbody></table></div></div><h2 id="GetExistingContributionElelctions-OutstandingQuestions">Outstanding Questions</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Question</th><th class="confluenceTh">Result</th></tr><tr><td class="confluenceTd"> Valid Participant</td><td class="confluenceTd">764-50-1096</td></tr></tbody></table></div><h2 id="GetExistingContributionElelctions-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p> </p><p>       <strong>   1.Existing Middle Tier Endpoint :</strong>               </p><ul><li style="list-style-type: none;background-image: none;"><ul><li><a class="external-link" href="http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc?wsdl" rel="nofollow">http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc?wsdl</a></li><li><a class="external-link" href="http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc?wsdl" rel="nofollow">http://int.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc?wsdl</a></li></ul></li></ul><p><strong>         2. Where is the existing logic found? CF  .NET  Stored Procedure </strong></p><ul><li><span style="color: rgb(0,0,0);">\\virtpart\Modify_AllocationAll.cfm</span></li><li><p><span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);"><a href="file://ntdevweb/wwwroot/PartSharedCode/elections/custModify_AllocationAllRedesign.cfm" class="external-link" rel="nofollow"><span style="color: rgb(0,0,0);">\\ntdevweb\wwwroot\PartSharedCode\elections\custModify_AllocationAllRedesign.cfm</span></a></span></span></p><p><span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);"> The below CF code calls the query participantBalance (part of qryWebParticipantBalance.cfm) and populates(displays) the values on the page.</span></span></span></p></li><li><p><span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);"><span style="color: rgb(0,0,0);">Checks for if the GroupID belongs to &quot;STATEFARM&quot; ? (Not sure what's the purpose of this check)</span></span></span></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">custModify_AllocationAllRedesign.cfm</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; first-line: 526; theme: Confluence; collapse: true" data-theme="Confluence">&nbsp;&nbsp;&nbsp;&lt;table id="electionsTable" class="DefaultPortletTable" width="100%"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&lt;!--- Elections column header ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th width="55"&nbsp; class="DefaultPortletHeader" &gt;Action&lt;/th&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th width="335" class="DefaultPortletHeader"&gt;Fund/Security name&lt;/th&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th width="65"&nbsp; class="DefaultPortletHeader"&gt;Current Election %&lt;/th&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;th width="65"&nbsp; class="DefaultPortletHeader"&gt;New Election %&lt;/th&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/tr&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr&gt;&lt;td colspan="100%" class="dashSepHeader"&gt;&lt;img src="images/spacer.gif" width="1" height="1" border="0"&gt;&lt;/td&gt;&lt;/tr&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--- JNus 09-05-03&nbsp; Make sure SMA Var exists before checking it. If it doesn't, set it. ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif NOT IsDefined("session.SMAReadOnly")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfinclude TEMPLATE="/SharedCode/CheckForClosedSMA.cfm"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--- 08-08-2003 - JNus - Added SMAReadOnly Check ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--- Addee by Dave Schreiner - 6/24/2005 - Eliminate HSA DDA fund from elections ---&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset Variables.TableRowId = 0&gt;&lt;!--- initialize table row id ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset Variables.boolAlternateRow = TRUE&gt;&lt;!--- if row uses alternate color ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfloop QUERY="participantBalance"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset participantBalance.FundID = trim(participantBalance.FundID)&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif (participantBalance.FundStatus EQ 0)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AND (participantBalance.NoNewMoneyInd EQ 0)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AND (participantBalance.OnLineTxnsInd EQ 1)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AND (participantBalance.MTGroupNumber EQ ListGetAt(variables.GroupList,variables.ListPos + 1))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AND (session.SMAReadOnly EQ 0 OR participantBalance.FundType NEQ "S")
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; AND (participantBalance.FundID NEQ "HSADDA")
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif not isNumeric(participantBalance.ParticCurrInvPctAmt)&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset participantBalance.ParticCurrInvPctAmt = 0&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif participantBalance.ParticCurrInvPctAmt GT 0&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;cfset Variables.ShowRow = ""&gt;&lt;!--- display row ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset Variables.boolAlternateRow = NOT Variables.boolAlternateRow&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset Variables.ShowRow = "none"&gt;&lt;!--- hide row ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--- display valid ticker rules: 5 chars and ending with X ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif (len(participantBalance.FundID) eq 5) and (Compare(Right(participantBalance.FundID,1),"X") eq 0)&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset participantBalance.ValidTickerFundID = "(" &amp; participantBalance.FundID &amp; ")"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;tr id="tableRow_#Variables.TableRowId#" style="display:#Variables.ShowRow#" class="&lt;CFIF (Variables.boolAlternateRow)&gt;DefaultPortletContentAlt&lt;CFELSE&gt;DefaultPortletContent&lt;/CFIF&gt;"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;td nowrap align="center" style="vertical-align: text-bottom;" &gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="button" class="SmallerButton" value="Remove" style="width:48px;" onClick="javascript:hideRow('#Variables.TableRowId#');changeToSelect('selectRow_#Variables.TableRowId#','electedRow_#Variables.TableRowId#');repaintAlternateRows();setPercentZero(document.frmModAlloc#variables.ListPos#.newalloc#trim(participantBalance.FundCode)#);calculateTotal(document.frmModAlloc#variables.ListPos#);"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/td&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;td align="left" nowrap height="21px"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif NOT FileExists("#variables.gcAbsolutePath#\#variables.gcStringDescriptionDir#\#participantBalance.FundID#.txt")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#participantBalance.FundLongName# #participantBalance.ValidTickerFundID#
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!---original line of code between &lt;td&gt; tags
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="javascript:GetDescription(this.GetDesc, '#Trim(participantBalance.FundID)#', '#Trim(participantBalance.FundType)#')"&gt;#participantBalance.FundLongName#&lt;/a&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!---added for StateFarm Robin Ashmore for 2004-9358---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif SESSION.AllowFundLinkInd EQ 1&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif Left(Trim(SESSION.GroupID), 9) EQ "STATEFARM"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="Funds.cfm"&gt;#participantBalance.FundLongName# #participantBalance.ValidTickerFundID#&lt;/a&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="javascript:GetDescription(document.getElementById('GetDesc'), '#participantBalance.FundID#', '#Trim(participantBalance.FundType)#')"&gt;#trim(participantBalance.FundLongName)# #participantBalance.ValidTickerFundID#&lt;/a&gt;&lt;!--- IT346 replaced this.GetDesc with document.getElementById('GetDesc') for Firefox compatibility ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="javascript:GetDescription(document.getElementById('GetDesc'), '#participantBalance.FundID#', '#Trim(participantBalance.FundType)#')"&gt;#trim(participantBalance.FundLongName)# #participantBalance.ValidTickerFundID#&lt;/a&gt;&lt;!--- IT346 replaced this.GetDesc with document.getElementById('GetDesc') for Firefox compatibility ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!---end addition for StateFarm ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--- If Fund is subject to Blocking or Redmption Fee rules output a superscript indicator ---&gt;
+&lt;!--- &nbsp;&nbsp;add another param to DisplayFundBlockMsg.cfm to create unique ids in addition to fund code
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;CFIF NOT IsDefined("Session.FundBlockRuleList")
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR ListFind(Session.FundBlockRuleList, participantBalance.FundCode)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR NOT IsDefined("Session.RFeeFundList")
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR ListFind(Session.RFeeFundList, participantBalance.FundCode)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--- DisplayType 1 = Fund Blocking Rules/Redemption Fee Rules (B/R SuperScript) ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfmodule TEMPLATE="/SharedCode/DisplayFundBlockMsg.cfm"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DisplayType="1"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FundCode="#participantBalance.FundCode#"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FundName="#participantBalance.FundLongName#"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;---&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/TD&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;td nowrap align="right"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#NumberFormat((participantBalance.ParticCurrInvPctAmt * 100),"_99")#%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfset variables.iTotalPct = variables.iTotalPct + participantBalance.ParticCurrInvPctAmt&gt;&nbsp;</pre>
+ </div>
+</div><p><strong>3. Tables/Stored Procedures used in the CF Code:</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">qryWebParticipantBalance.cfm</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 97; theme: Confluence; collapse: true" data-theme="Confluence">&lt;cfif ListFindNoCase("MODIFY_ALLOCATIONALL.CFM,CONFIRM_ALLOCATIONALL.CFM,MODIFY_CONFIRMATIONALL.CFM,ACCOUNTMODS.CFM", UCase(GetFileFromPath(cgi.CF_TEMPLATE_PATH)), ",")
+&nbsp;OR (IsDefined("url.PRIVILEGEID") and FindNoCase(url.PRIVILEGEID, '605,606,216,222'))
+&nbsp;OR (IsDefined("variables.ForceWebPPTBalTxnBlock") AND variables.ForceWebPPTBalTxnBlock)&gt;
+&nbsp;&lt;!--- Check for investment elections by MT group ---&gt;
+&nbsp;&lt;!--- REVIEWED BY SMAREK FOR RSDB_2005-1237 "IN #variables.ExcludedFundTypes#" IS CONSIDERED DYNAMIC ---&gt;
+&nbsp;&lt;!--- REPLACED WITH QUERY OF QUERY
+&nbsp;&lt;CFQUERY dbtype="query" DATASOURCE="#session.data#" name="CheckparticipantElections"&gt;
+&nbsp;&nbsp;SELECT count(*) [count]
+&nbsp;&nbsp;FROM BISYS..FundListByPlanWeb
+&nbsp;&nbsp;WHERE IID&nbsp;&nbsp;&nbsp;&nbsp; = &lt;cfqueryparam value="#Session.IID#"&nbsp;&nbsp;&nbsp; null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp; AND CFID&nbsp;&nbsp;&nbsp; = &lt;cfqueryparam value="#client.CFID#"&nbsp;&nbsp;&nbsp; null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp; AND CFTOKEN = &lt;cfqueryparam value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp; AND FundType NOT IN (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp; AND ParticCurrInvPctAmt is null
+&nbsp;&lt;/CFQUERY&gt;&nbsp; ---&gt;
+&nbsp;&lt;cfquery dbtype="query" name="CheckparticipantElections"&gt;
+&nbsp;&nbsp;SELECT count(*) [count]
+&nbsp;&nbsp;FROM Session.qryPPTBalances
+&nbsp;&nbsp;WHERE IID&nbsp;&nbsp;&nbsp;&nbsp; = &lt;cfqueryparam value="#Session.IID#"&nbsp;&nbsp;&nbsp; null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp; AND CFID&nbsp;&nbsp;&nbsp; = &lt;cfqueryparam value="#client.CFID#"&nbsp;&nbsp;&nbsp; null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp; AND CFTOKEN = &lt;cfqueryparam value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp; AND FundType NOT IN (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp; AND ParticCurrInvPctAmt IS NULL
+&nbsp;&lt;/cfquery&gt;
+&nbsp;&lt;!--- Ensure ResultSet contains a row for MX Compatibility ---&gt;
+&nbsp;&lt;cfmodule NAME="ValidateResultsetCount" ResultSetName="CheckparticipantElections"&gt;
+&nbsp;&lt;!--- Check for restricted money type groups ---&gt;
+&nbsp;&lt;!--- Changed to stored proc by smarek for RSDB_2005-1237
+&nbsp;&lt;CFQUERY DATASOURCE="#session.data#" name="CheckforRestrictedMTG"&gt;
+&nbsp;&nbsp;SELECT MTGroupName
+&nbsp;&nbsp;FROM RULES..PRMTG
+&nbsp;&nbsp;WHERE GenPlanIDSys = "#Session.PlanID#"
+&nbsp;&nbsp;&nbsp;AND MTGroupInvElectOption = 2
+&nbsp;&lt;/CFQUERY&gt; ---&gt;
+&nbsp;&lt;cfstoredproc DATASOURCE="#Session.Data#" PROCEDURE="Web..CheckForRestrictedMTG"&gt;
+&nbsp;&nbsp; &lt;cfprocparam TYPE="IN" DBVARNAME="@GenPlanIDSys" CFSQLTYPE="CF_SQL_CHAR"&nbsp;&nbsp;&nbsp; VALUE="#Session.PlanID#"&gt;
+&nbsp;&nbsp; &lt;cfprocresult NAME="CheckForRestrictedMTG"&gt;
+&nbsp;&lt;/cfstoredproc&gt;
+&nbsp;&lt;!---&nbsp;&nbsp;&nbsp;&nbsp; Get MT group name(s) for the individual source elections ---&gt;
+&nbsp;&lt;cfquery DATASOURCE="#session.data#" name="getMTGroupName"&gt;
+&nbsp;&nbsp;SELECT DISTINCT flbp.MTGroupName, flbp.MTGroupNumber
+&nbsp;&nbsp;&nbsp; &nbsp;FROM BISYS..FundListByPlanWeb flbp, RULES..PRMTG prmtg
+&nbsp;&nbsp;WHERE flbp.IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND flbp.CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND flbp.CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND flbp.FundType NOT IN (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp;AND prmtg.GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#Session.PlanID#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;AND flbp.MTGroupNumber = prmtg.MTGroupNumber
+&nbsp;&nbsp;&nbsp;AND prmtg.MTGroupInvElectOption &lt;&gt; 2
+&nbsp;&nbsp;&nbsp;&lt;cfif isdefined("form.MTGnum")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND flbp.MTGroupNumber = &lt;cfqueryparam&nbsp; value="#form.MTGnum#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&lt;/cfquery&gt;
+&lt;!--- &nbsp;Part one does not get model portfolios-- fund type P (because of the join to RULES..PRFUND for
+&nbsp;&nbsp;FundLimitPct) -- part two does. FundLimitPct is defaulted to 100 for Models---&gt;
+&nbsp;&nbsp;
+&nbsp;&lt;cfquery DATASOURCE="#session.data#" NAME="ParticipantBalance"&gt;
+&nbsp;&nbsp;SELECT&nbsp; B.FundType, B.FundCode, B.FundID, B.FundShortName, B.FundLongName, B.FundClass, 
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;B.Dscrptn, B.Units, B.GlobFundPrice, B.MktValueAmt, B.FundStatus, B.XfrDirection,
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;B.ParticCurrModel, B.ParticCurrInvPctAmt, B.FundPerfInd, B.OnLineTxnsInd, 
+&nbsp;&nbsp;&nbsp;&nbsp;B.EnrollFormsInd, B.AvailFundsInd, B.GlobFundDecimalPosition, B.DisplayOrder,
+&nbsp;&nbsp;&nbsp;&nbsp;B.NoNewMoneyInd, B.MTGroupNumber, B.MTGroupName, B.UpdtUserID, B.UpdtDateTime,
+&nbsp;&nbsp;&nbsp;&nbsp;P.FundLimitPct
+&nbsp;&nbsp;FROM&nbsp; &nbsp;BISYS..FundListByPlanWeb B, RULES..PRFUND P, EE..EE_MASTER E &lt;cfif session.R3EligibleInd eq 1&gt;, BISYS..StateFarmShareClassList SF&lt;/cfif&gt;
+&nbsp;&nbsp;WHERE&nbsp; B.IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND B.CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND B.CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND B.IID = E.IID 
+&nbsp;&nbsp;&nbsp;AND E.GenPlanIDSys = P.GenPlanIDSys
+&nbsp;&nbsp;&nbsp;AND B.FundCode = P.FundCode
+&nbsp;&nbsp;&nbsp;AND FundType not in (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp;&lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+&nbsp;&nbsp;&nbsp;and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&lt;!--- RSDB_2004-9360.&nbsp; Added by ddisimon. ---&gt;
+&nbsp;&nbsp;&nbsp;&lt;!--- PPT with a balance of zero.&nbsp; Surpress any R3 funds. ---&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif (not session.NoBalanceRecordCount) and (session.R3EligibleInd eq 1)&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt; AND SC.FundID = B.FundID AND SC.ShareClassCode in (1,2))
+&nbsp;&nbsp;&nbsp;&lt;cfelseif (not session.NoBalanceRecordCount) or (not session.R3EligibleInd)&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt; AND SC.FundID = B.FundID AND SC.ShareClassCode = 3)
+&nbsp;&nbsp;&nbsp;&lt;cfelseif (not session.NoBalanceR1R2) and (session.R3EligibleInd eq 1)&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt; AND SC.FundID = B.FundID AND SC.ShareClassCode in (1,2)) 
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;!--- Display only State Farm R3 Plans.&nbsp; ---&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif session.R3EligibleInd eq 1&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND SF.ShareClassCode = 3
+&nbsp;&nbsp;&nbsp;&nbsp;AND SF.GenPlanIDSys = P.GenPlanIDSys
+&nbsp;&nbsp;&nbsp;&nbsp;AND SF.FundID = B.FundID 
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt; 
+&nbsp;&nbsp;&nbsp;&lt;!--- END RSDB_2004-9360 ---&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;cfif PPTModels.recordcount GT 0 and Session.ModelwFunds GT 0&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;and exists (select FundCode from BISYS..PlanFund
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where GenPlanIDSys = P.GenPlanIDSys
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and FundAvailWithModelInd = 0
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and FundCode = P.FundCode)
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif isdefined("form.MTGnum")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = &lt;cfqueryparam&nbsp; value="#form.MTGnum#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;UNION&nbsp;&nbsp;
+&nbsp;&nbsp;SELECT&nbsp;&nbsp; B.FundType, B.FundCode, B.FundID, B.FundShortName, B.FundLongName, B.FundClass, 
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;B.Dscrptn, B.Units, B.GlobFundPrice, B.MktValueAmt, B.FundStatus, B.XfrDirection,
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;B.ParticCurrModel, B.ParticCurrInvPctAmt, B.FundPerfInd, B.OnLineTxnsInd, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B.EnrollFormsInd, B.AvailFundsInd, B.GlobFundDecimalPosition, B.DisplayOrder,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B.NoNewMoneyInd, B.MTGroupNumber, B.MTGroupName, B.UpdtUserID, B.UpdtDateTime,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.0
+&nbsp;&nbsp;FROM&nbsp; &nbsp;BISYS..FundListByPlanWeb B
+&nbsp;&nbsp;WHERE &nbsp;B.IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND B.CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND B.CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND FundType not in (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;) 
+&nbsp;&nbsp;&nbsp;&lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+&nbsp;&nbsp;&nbsp;and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&lt;cfif IsDefined("Session.ModelOption") AND Session.ModelOption NEQ 3&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND (FundType = 'P' AND ParticCurrModel = 1)
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif isdefined("form.MTGnum")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = &lt;cfqueryparam&nbsp; value="#form.MTGnum#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;!--- modified code to prevent dups from appearing on the ppt site to fix the bug that was introduced by the 12/09/2002 change - Mike Walsh (03/10/2003) ---&gt;
+&nbsp;&nbsp;&nbsp;and not exists (select 1 from RULES..PRFUND where FundID = B.FundID)
+&nbsp; &lt;/cfquery&gt;
+&lt;cfelseif Session.ModelwFunds GT 0 and PPTModels.recordcount GT 0&gt;
+&nbsp;&lt;cfquery DATASOURCE="#session.data#" NAME="ParticipantBalance"&gt;
+&nbsp;&nbsp;&nbsp; SELECT&nbsp;&nbsp; FundType, FundCode, FundID, FundShortName, FundLongName, FundClass, 
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;Dscrptn, Units, GlobFundPrice, MktValueAmt, FundStatus, XfrDirection,
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;ParticCurrModel, ParticCurrInvPctAmt, FundPerfInd, OnLineTxnsInd,
+&nbsp;&nbsp;&nbsp;&nbsp;EnrollFormsInd, AvailFundsInd, GlobFundDecimalPosition, DisplayOrder,
+&nbsp;&nbsp;&nbsp;&nbsp;NoNewMoneyInd, UpdtUserID, UpdtDateTime
+&nbsp;&nbsp;&nbsp; FROM&nbsp; &nbsp;BISYS..FundListByPlanWeb B
+&nbsp;&nbsp;&nbsp; WHERE &nbsp;IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND FundType NOT IN (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp;and exists (select FundCode from BISYS..PlanFund P
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where P.GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#Session.PlanID#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and FundAvailWithModelInd = 0
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and FundCode = B.FundCode)
+&nbsp;&nbsp;&nbsp;and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&lt;cfif NOT IsDefined("FORM.MTG")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = 0
+&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = &lt;cfqueryparam value="#FORM.MTG#" null="no" cfsqltype="cf_sql_integer"&gt;&nbsp; &lt;!--- JMCPH code added to handle txn by MTG ---&gt;
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;UNION&nbsp;&nbsp;
+&nbsp;&nbsp;SELECT&nbsp;&nbsp; FundType, FundCode, FundID, FundShortName, FundLongName, FundClass, 
+&nbsp;&nbsp;&nbsp;Dscrptn, Units, GlobFundPrice, 
+&nbsp;&nbsp;&nbsp;MktValueAmt = (select sum(MktValueAmt) from BISYS..FundListByPlanWeb 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and MTGroupNumber = 0 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and exists (select distinct GlobFundID from GLOBAL..GMODELDEF 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where GlobFundID = BISYS..FundListByPlanWeb.FundID 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and ModelFundID in (select distinct FundID from BISYS..FundListByPlanWeb
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and FundType = 'P' and ParticCurrModel = 1))), 
+&nbsp;&nbsp;&nbsp;FundStatus, XfrDirection, ParticCurrModel, ParticCurrInvPctAmt, FundPerfInd, OnLineTxnsInd,
+&nbsp;&nbsp;&nbsp;EnrollFormsInd, AvailFundsInd, GlobFundDecimalPosition, DisplayOrder,
+&nbsp;&nbsp;&nbsp;NoNewMoneyInd, UpdtUserID, UpdtDateTime
+&nbsp;&nbsp;FROM&nbsp; &nbsp;BISYS..FundListByPlanWeb B
+&nbsp;&nbsp;WHERE &nbsp;IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;&lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+&nbsp;&nbsp;&nbsp;and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&lt;cfif IsDefined("Session.ModelOption") AND Session.ModelOption NEQ 3&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND (FundType = 'P' AND ParticCurrModel = 1)
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif NOT IsDefined("FORM.MTG")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = 0
+&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = &lt;cfqueryparam&nbsp; value="#FORM.MTG#" null="no" cfsqltype="cf_sql_integer"&gt;&nbsp; &lt;!--- JMCPH code added to handle txn by MTG ---&gt;
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;!--- 
+&nbsp;&nbsp;&nbsp;Now we check to see if one or more of the funds they selected to take money out of
+&nbsp;&nbsp;&nbsp;is an SMA or Company Stock Fund. We dont want to display these funds if the participant
+&nbsp;&nbsp;&nbsp;has already transfered money out of the funds.
+&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;The "KeepSMAandCompanyStockList" is so that this page knows to get the SMA or Company Stock Fund
+&nbsp;&nbsp;&nbsp;this time so that the user can input what percent to transfer out of the fund.
+&nbsp;&nbsp;---&gt;
+&nbsp;&nbsp;&lt;cfif IsDefined("session.SMAandCompanyStockList") and len(session.SMAandCompanyStockList) and 
+&nbsp;&nbsp;&nbsp;&nbsp;NOT IsDefined("KeepSMAandCompanyStockList")&gt;
+&nbsp;&nbsp;&nbsp;AND FundID NOT IN(&lt;cfqueryparam value="#PreserveSingleQuotes(session.SMAandCompanyStockList)#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&lt;cfif UCase(GetFileFromPath(cgi.CF_TEMPLATE_PATH)) EQ "TRANSFER_STEP3.CFM"&gt;
+&nbsp;&nbsp;&nbsp;AND NOT EXISTS
+&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;SELECT 1 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM RULES..PRFUNDRESTRICT R 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE EXISTS
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(SELECT 1 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM RULES..PRFUND 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE FundID = &lt;cfqueryparam&nbsp; value="#form.fundid#" null="no" cfsqltype="cf_sql_integer"&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND FundCode=R.FromFundCode)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND R.GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND R.RestrictWebInd = 1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND R.ToFundCode = B.FundCode)
+&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp; &lt;/cfquery&gt;
+&nbsp;
+&lt;cfelse&gt;
+&nbsp;&lt;cfquery DATASOURCE="#session.data#" NAME="ParticipantBalance"&gt;
+&nbsp;&nbsp;&nbsp; SELECT&nbsp;&nbsp; FundType, FundCode, FundID, FundShortName, FundLongName, FundClass, 
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;Dscrptn, Units, GlobFundPrice, MktValueAmt, FundStatus, XfrDirection,
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;ParticCurrModel, ParticCurrInvPctAmt, FundPerfInd, OnLineTxnsInd,
+&nbsp;&nbsp;&nbsp;&nbsp;EnrollFormsInd, AvailFundsInd, GlobFundDecimalPosition, DisplayOrder,
+&nbsp;&nbsp;&nbsp;&nbsp;NoNewMoneyInd, UpdtUserID, UpdtDateTime
+&nbsp;&nbsp;&nbsp; FROM&nbsp; &nbsp;BISYS..FundListByPlanWeb B
+&nbsp;&nbsp;&nbsp; WHERE &nbsp;IID = &lt;cfqueryparam&nbsp; value="#Session.IID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND CFID = &lt;cfqueryparam&nbsp; value="#client.CFID#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND CFTOKEN = &lt;cfqueryparam&nbsp; value="#client.CFTOKEN#" null="no" cfsqltype="cf_sql_integer"&gt;
+&nbsp;&nbsp;&nbsp;AND FundType NOT IN (&lt;cfqueryparam value="#variables.ExcludedFundTypes#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp;&lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+&nbsp;&nbsp;&nbsp;and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&lt;cfif IsDefined("Session.ModelOption") AND Session.ModelOption NEQ 3&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND (FundType &lt;&gt; 'P' OR ParticCurrModel = 1)
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif NOT IsDefined("FORM.MTG")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = 0
+&nbsp;&nbsp;&nbsp;&lt;cfelse&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND MTGroupNumber = &lt;cfqueryparam&nbsp; value="#FORM.MTG#" null="no" cfsqltype="cf_sql_integer"&gt;&nbsp; &lt;!--- JMCPH code added to handle txn by MTG ---&gt;
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp; &nbsp;&nbsp;&lt;!--- 
+&nbsp;&nbsp;&nbsp;&nbsp;Now we check to see if one or more of the funds they selected to take money out of
+&nbsp;&nbsp;&nbsp;&nbsp;is an SMA or Company Stock Fund. We dont want to display these funds if the participant
+&nbsp;&nbsp;&nbsp;&nbsp;has already transfered money out of the funds.
+&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;The "KeepSMAandCompanyStockList" is so that this page knows to get the SMA or Company Stock Fund
+&nbsp;&nbsp;&nbsp;&nbsp;this time so that the user can input what percent to transfer out of the fund.
+&nbsp;&nbsp;&nbsp;---&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif IsDefined("session.SMAandCompanyStockList") and Len(session.SMAandCompanyStockList) and 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NOT IsDefined("KeepSMAandCompanyStockList")&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND FundID NOT IN(&lt;cfqueryparam value="#session.SMAandCompanyStockList#" list="yes" null="no" cfsqltype="cf_sql_varchar"&gt;)
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp;&nbsp;&nbsp;&lt;cfif UCase(GetFileFromPath(cgi.CF_TEMPLATE_PATH)) EQ "TRANSFER_STEP3.CFM"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;AND NOT EXISTS
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;SELECT 1 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM RULES..PRFUNDRESTRICT R 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE EXISTS
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(SELECT 1 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM RULES..PRFUND 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE FundID = &lt;cfqueryparam&nbsp; value="#form.fundid#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND FundCode=R.FromFundCode)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND R.GenPlanIDSys = &lt;cfqueryparam&nbsp; value="#client.GenPlanIDSys#" null="no" cfsqltype="cf_sql_varchar"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND R.RestrictWebInd = 1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND R.ToFundCode = B.FundCode)
+&nbsp;&nbsp;&nbsp;&lt;/cfif&gt;
+&nbsp; &lt;/cfquery&gt;
+&lt;/cfif&gt; 
+&nbsp;</pre>
+ </div>
+</div><p><strong>4.Stored Procedure used: </strong></p><p>      Web..GetFundListByPlanData --&gt; Gets data from <strong>BISYS..FundListByPlanWeb</strong> --For Retrieving Participant's balances</p><p>             Input: IID,CFID,CFTOKEN</p><p>             Output : More of Fund details such as ,FundType,FundCode,FundID etc. </p><p>      Web..CheckForRestrictedMTG --&gt;Checks for restricted Money Type Group in <strong>RULES..PRMTG </strong>table</p><p>             Input: GenPlanIDSys</p><p><strong>5.Tables Used:</strong></p></li></ul><p><strong>             </strong>BISYS..FundListByPlanWeb --&gt; This is the table which lists out all the funds for the given plan for making elections.</p><p>             RULES..PRFUND --&gt;Table gives the details on Fund such as,FundID,FundClass,FundLimitPct etc.</p><p>             EE..EE_MASTER --&gt;This table is a repository for details about Participant(Employee) based on IID. It has details such as IID,SSN,EENum,Address,Birthdate,Zip etc.</p><p>             BISYS..StateFarmShareClassList --&gt; Table has ShareClassCode based on PlanID and FundID</p><p>             Profiles..GFundAddl --&gt; This table uses  SatelliteInd  info based on given FundID (why is this for?)</p><p>             BISYS..PlanFund --&gt; Table gives the details on Funds based on PlanID</p><p>             GLOBAL..GMODELDEF --&gt; This table gives the details on Global Funds and its allocation percentage on Model level</p><p>             RULES..PRFUNDRESTRICT  --&gt; This table has restricted Fund indicators(3 Indicators -&gt;VRU,WEB,Wystar)</p><p>        <strong>  6.Other Details :</strong></p><p>                 ExcludedFundTypes = 'Q,T,L,F'</p><p><strong>          7</strong>. <strong>Does this logic need to have a service created?</strong>  Engine could be leveraged but a better service needs to be created. </p><h2 id="GetExistingContributionElelctions-RelatedItems">Related Items</h2><hr/><p></p><p><div class="table-wrap"><table class="aui metadata-summary-macro prefix-associated_feature_title" data-cql="label = &quot;prefix-associated_feature_title&quot; and space = currentSpace()" data-details-space-key="MTP"  data-details-content-id="7176620"  data-headings="TFS Item, Author(s),Item Status" data-first-column-heading="Title" data-count-comments="true" data-count-likes="false" data-total-pages="0" data-page-size="30" data-sort-by="title" data-reverse-sort="false" data-blueprint-present="false"><thead><tr><th class="sorter-text">Title</th></tr></thead><tbody><tr><td colspan="1">No content found.</td></tr></tbody></table></div></p><p> </p><p></p><p> </p><p> </p><p> </p><p> </p>

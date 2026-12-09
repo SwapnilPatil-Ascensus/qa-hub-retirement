@@ -1,0 +1,2 @@
+RecordType,PlanID,EmployeeName,EmployeeSSN,EffectiveDate,EndAllDeferrals,ContributionCode,DeferralPercent,DeferralAmt,PlanEntryDate,LoanNumber,LoanPaymentAmount,LoanGoal
+D,211393,"TEST XYZ",211393016,09012024,,401K,3,0,09012024,,0,0

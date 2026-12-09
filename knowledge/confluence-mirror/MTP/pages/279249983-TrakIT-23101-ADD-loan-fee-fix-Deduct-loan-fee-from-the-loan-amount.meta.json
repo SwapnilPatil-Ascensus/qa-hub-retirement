@@ -1,0 +1,15 @@
+{
+    "id":  "279249983",
+    "title":  "TrakIT 23101: ADD loan fee fix - Deduct loan fee from the loan amount",
+    "url":  "https://confluence.ascensus.com/display/MTP/TrakIT+23101%3A+ADD+loan+fee+fix+-+Deduct+loan+fee+from+the+loan+amount",
+    "version":  8,
+    "modified":  "2024-09-05T10:35:57.833-04:00",
+    "modifiedBy":  "Chris Reynolds",
+    "created":  "2024-09-03T08:45:41.907-04:00",
+    "createdBy":  "Chris Reynolds",
+    "ancestors":  [
+                      "Team White",
+                      "Implementation Schedule",
+                      "2024 - Implementation"
+                  ]
+}

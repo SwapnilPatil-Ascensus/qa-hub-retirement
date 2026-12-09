@@ -1,0 +1,18 @@
+{
+    "id":  "149043883",
+    "title":  "Data Flow Diagram - PBAL File",
+    "url":  "https://confluence.ascensus.com/display/MTP/Data+Flow+Diagram+-+PBAL+File",
+    "version":  3,
+    "modified":  "2022-02-22T10:21:10.140-05:00",
+    "modifiedBy":  "Unknown User (hethapu)",
+    "created":  "2022-02-22T10:05:08.307-05:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "RAIN - Alternate Assets Daily File Exchange",
+                      "Rain - Alternative Fund Window",
+                      "3 - Account Balances / Positions File"
+                  ]
+}

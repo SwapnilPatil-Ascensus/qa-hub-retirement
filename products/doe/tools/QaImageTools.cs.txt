@@ -1,0 +1,195 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.Drawing.Text;
+
+// Small image helpers for QA report builds. Used by tools/Build-PdfCompareImages.ps1.
+public static class QaImg
+{
+    // Replace the values filled into a populated PDF page (compare against the blank page with the same layout)
+    // with a light-blue block. Checkbox-only changes (cluster ends left of keepLeftOfX) are kept visible.
+    public static void MaskFilled(string filledPath, string blankPath, string outPath, int keepLeftOfX, int topBlankY)
+    {
+        using (var filled = new Bitmap(filledPath))
+        using (var blank0 = new Bitmap(blankPath))
+        using (var blank = new Bitmap(blank0, filled.Width, filled.Height))
+        {
+            int W = filled.Width, H = filled.Height;
+            var diffRow = new bool[H];
+            var colHit = new bool[H, 1];
+            var mark = new bool[W * H];
+            for (int y = topBlankY; y < H; y++)
+            {
+                for (int x = 0; x < W; x++)
+                {
+                    Color a = filled.GetPixel(x, y), b = blank.GetPixel(x, y);
+                    int la = (a.R * 299 + a.G * 587 + a.B * 114) / 1000;
+                    int lb = (b.R * 299 + b.G * 587 + b.B * 114) / 1000;
+                    if (Math.Abs(la - lb) > 70) { mark[y * W + x] = true; diffRow[y] = true; }
+                }
+            }
+            var bands = new List<int[]>();
+            int start = -1, gap = 0;
+            for (int y = 0; y < H; y++)
+            {
+                if (diffRow[y]) { if (start < 0) start = y; gap = 0; }
+                else if (start >= 0) { gap++; if (gap > 4) { bands.Add(new int[] { start, y - gap }); start = -1; gap = 0; } }
+            }
+            if (start >= 0) bands.Add(new int[] { start, H - 1 });
+            var outBmp = new Bitmap(filled);
+            using (var g = Graphics.FromImage(outBmp))
+            {
+                g.FillRectangle(Brushes.White, 0, 0, W, topBlankY);
+                foreach (var band in bands)
+                {
+                    int y0 = band[0], y1 = band[1];
+                    // x clusters
+                    var xs = new List<int>();
+                    for (int x = 0; x < W; x++)
+                    {
+                        bool any = false;
+                        for (int y = y0; y <= y1; y++) { if (mark[y * W + x]) { any = true; break; } }
+                        if (any) xs.Add(x);
+                    }
+                    if (xs.Count == 0) continue;
+                    var clusters = new List<int[]>();
+                    int cs = xs[0], prev = xs[0];
+                    for (int i = 1; i < xs.Count; i++)
+                    {
+                        if (xs[i] - prev > 45) { clusters.Add(new int[] { cs, prev }); cs = xs[i]; }
+                        prev = xs[i];
+                    }
+                    clusters.Add(new int[] { cs, prev });
+                    foreach (var c in clusters)
+                    {
+                        if (c[1] < keepLeftOfX) continue; // checkbox-only change: keep visible
+                        int bx = Math.Max(0, c[0] - 4), by = Math.Max(0, y0 - 3);
+                        int bw = Math.Min(W - 1, c[1] + 4) - bx, bh = Math.Min(H - 1, y1 + 3) - by;
+                        using (var br = new SolidBrush(Color.FromArgb(255, 191, 219, 254)))
+                        using (var pen = new Pen(Color.FromArgb(255, 59, 130, 246), 2))
+                        {
+                            g.FillRectangle(br, bx, by, bw, bh);
+                            g.DrawRectangle(pen, bx, by, bw, bh);
+                        }
+                    }
+                }
+            }
+            outBmp.Save(outPath, ImageFormat.Png);
+            outBmp.Dispose();
+        }
+    }
+
+    public class Row
+    {
+        public string Label; public string ImagePath; public int[][] Regions; // regions = {y1,y2} in 800px-wide page coordinates
+        public Color Bar; public Color Frame;
+    }
+
+    static Color Hex(string h) { return ColorTranslator.FromHtml(h); }
+
+    // Stack cropped regions from several sources, each with a coloured label bar above it.
+    public static void Strip(string outPath, string title, List<Row> rows, int outWidth)
+    {
+        double k = 1375.0 / 800.0;
+        int x1 = (int)(38 * k), x2 = (int)(768 * k);
+        int cropW = x2 - x1;
+        double scale = (double)outWidth / cropW;
+        int barH = 30, titleH = title == null ? 0 : 34, gapH = 8, pad = 6;
+        var heights = new List<int>();
+        var crops = new List<List<Bitmap>>();
+        int total = titleH;
+        foreach (var r in rows)
+        {
+            var list = new List<Bitmap>();
+            using (var src = new Bitmap(r.ImagePath))
+            {
+                foreach (var rg in r.Regions)
+                {
+                    int y1 = Math.Max(0, (int)(rg[0] * k)), y2 = Math.Min(src.Height, (int)(rg[1] * k));
+                    var cr = new Bitmap(cropW, y2 - y1);
+                    using (var g = Graphics.FromImage(cr)) { g.DrawImage(src, new Rectangle(0, 0, cropW, y2 - y1), new Rectangle(x1, y1, cropW, y2 - y1), GraphicsUnit.Pixel); }
+                    list.Add(cr);
+                }
+            }
+            int h = 0; foreach (var c in list) h += (int)(c.Height * scale) + 3;
+            crops.Add(list); heights.Add(h);
+            total += barH + h + pad * 2 + gapH;
+        }
+        using (var bmp = new Bitmap(outWidth + 16, total + 8))
+        using (var g = Graphics.FromImage(bmp))
+        {
+            g.Clear(Color.White);
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            int y = 4;
+            using (var f = new Font("Segoe UI", 13, FontStyle.Bold))
+            {
+                if (title != null) { g.DrawString(title, f, new SolidBrush(Hex("#0f2942")), 8, y + 4); y += titleH; }
+            }
+            using (var f = new Font("Segoe UI", 11, FontStyle.Bold))
+            {
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var r = rows[i];
+                    int blockH = barH + heights[i] + pad * 2;
+                    using (var br = new SolidBrush(r.Bar)) g.FillRectangle(br, 8, y, outWidth, barH);
+                    g.DrawString(r.Label, f, Brushes.White, 14, y + 5);
+                    using (var pen = new Pen(r.Frame, 4)) g.DrawRectangle(pen, 8, y, outWidth, blockH);
+                    int cy = y + barH + pad;
+                    foreach (var c in crops[i])
+                    {
+                        int ch = (int)(c.Height * scale);
+                        g.DrawImage(c, new Rectangle(8, cy, outWidth, ch));
+                        cy += ch + 3;
+                    }
+                    y += blockH + gapH;
+                }
+            }
+            bmp.Save(outPath, ImageFormat.Png);
+        }
+        foreach (var l in crops) foreach (var c in l) c.Dispose();
+    }
+
+    // Side by side full pages with a label bar above each. Missing page = grey placeholder.
+    public static void Pair(string outPath, string title, string[] labels, string[] images, Color[] bars, int colWidth)
+    {
+        var bmps = new List<Bitmap>();
+        foreach (var p in images) bmps.Add(string.IsNullOrEmpty(p) ? null : new Bitmap(p));
+        int baseH = 0;
+        foreach (var b in bmps) if (b != null) { int h = (int)(b.Height * ((double)colWidth / b.Width)); if (h > baseH) baseH = h; }
+        int n = images.Length, barH = 30, titleH = title == null ? 0 : 34, gap = 10;
+        using (var bmp = new Bitmap(n * colWidth + (n + 1) * gap, titleH + barH + baseH + gap * 2))
+        using (var g = Graphics.FromImage(bmp))
+        {
+            g.Clear(Color.White);
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+            using (var ft = new Font("Segoe UI", 13, FontStyle.Bold)) if (title != null) g.DrawString(title, ft, new SolidBrush(Hex("#0f2942")), gap, 6);
+            using (var f = new Font("Segoe UI", 11, FontStyle.Bold))
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    int x = gap + i * (colWidth + gap), y = titleH + 4;
+                    using (var br = new SolidBrush(bars[i])) g.FillRectangle(br, x, y, colWidth, barH);
+                    g.DrawString(labels[i], f, Brushes.White, x + 6, y + 5);
+                    if (bmps[i] != null)
+                    {
+                        int h = (int)(bmps[i].Height * ((double)colWidth / bmps[i].Width));
+                        g.DrawImage(bmps[i], new Rectangle(x, y + barH, colWidth, h));
+                        using (var pen = new Pen(Color.FromArgb(180, 180, 180), 1)) g.DrawRectangle(pen, x, y + barH, colWidth, h);
+                    }
+                    else
+                    {
+                        g.FillRectangle(new SolidBrush(Color.FromArgb(235, 235, 235)), x, y + barH, colWidth, baseH);
+                        using (var f2 = new Font("Segoe UI", 14, FontStyle.Italic)) g.DrawString("(page does not exist\nin this version)", f2, Brushes.Gray, x + 20, y + barH + 40);
+                    }
+                }
+            }
+            bmp.Save(outPath, ImageFormat.Png);
+        }
+        foreach (var b in bmps) if (b != null) b.Dispose();
+    }
+}
+

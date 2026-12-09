@@ -1,0 +1,17 @@
+{
+    "id":  "144043521",
+    "title":  "Get Daily Activity Acknowledgement File",
+    "url":  "https://confluence.ascensus.com/display/MTP/Get+Daily+Activity+Acknowledgement+File",
+    "version":  2,
+    "modified":  "2022-02-07T16:33:30.047-05:00",
+    "modifiedBy":  "Unknown User (hethapu)",
+    "created":  "2022-01-21T13:48:03.197-05:00",
+    "createdBy":  "Enes Ulukaya",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "RAIN - Alternate Assets Daily File Exchange",
+                      "Features"
+                  ]
+}

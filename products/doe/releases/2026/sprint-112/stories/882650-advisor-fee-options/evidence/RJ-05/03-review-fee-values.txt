@@ -1,0 +1,9 @@
+﻿RJ-05 Review Fee Collection (verified via a11y before Continue):
+- Election: Asset Based Amount
+- Annual fee: 0.5%
+- Deduction: Pro rata
+- Dealer name: QA River Dealer
+- Dealer EIN: 728891355
+- RIA: Same as the dealer information
+- Advisor account number: 88001354
+- Address: 1 Test Drive / Harrisburg, PA 17110

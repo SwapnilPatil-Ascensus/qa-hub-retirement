@@ -1,0 +1,122 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/User+Registration | id 39163847 | title: User Registration | version 25 | modified 2017-08-24T15:30:34.583-04:00 by Unknown User (dcassar) | created 2017-06-21T16:01:17.687-04:00 by Unknown User (dcassar) -->
+<h1>User Registration</h1>
+<h1 id="UserRegistration-1.VerifyNewUserIdentity">1. <a href="https://confluence.ascensus.com/display/TO/Verify+New+User+Identity" rel="nofollow">Verify New User Identity</a></h1><p>The UI asks the user for 3 pieces of PII:</p><ol><li>Social Security Number</li><li>Date of Birth</li><li>Zip Code</li></ol><p>Using this information, it needs to confirm that the <span>PII maps to a contact that has one or more properly configured 401(k) account(s).</span></p><p>The application should call <strong>Biz.Contact.ValidateCreateContactRequest</strong> to perform a consistency check as an initial way to detect potential bad actors.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> ValidateCreateContactRequest</li>
+                            </ul>
+</div>
+</p><p>The consistency check examines all of the account records for the specified SSN and then checks the information for internal consistency and also checks that they match the information supplied by the user. There are three possible negative outcomes:</p><ol><li><span>SSN not found</span></li><li>SSN found, but records are not internally consistent</li><li>SSN found, records are internally consistent, but do not match user input</li></ol><p>Otherwise, if the SSN is found, all records are internally consistent and they match the user input, then the request is considered valid.</p><p>If <strong style="line-height: 1.42857;">Biz.Contact.ValidateCreateContactRequest</strong> returns one of the consistency check errors, the UI should stop the registration process. If it returns the error that a contact already exists that matches this set of PII, then it needs to then confirm that this individual does not already have a user with the participant UserType.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> QueryUser</li>
+                            </ul>
+</div>
+</p><p>If no contact exists, then the website should proceed to create a contact to represent that individual.</p><p>However, if there is a contact that already matches, the site would need to confirm that this individual does not already have an account for the participant website. It would do this by calling <strong>Biz.Security.QueryUser</strong>, passing the ContactId and the RequiredUserType of Participant, and checking that there is no user returned. If one is returned, the registration process should stop, because this person has already registered a different user account.</p><p>Once the application has determined that this person is valid to register, it calls <strong>Biz.Contacts.CreateContact</strong>, specifying the SSN.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> CreateContact</li>
+                            </ul>
+</div>
+</p><h2 id="UserRegistration-2.">2. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162888">New User Account Setup</a></h2><p>Once the contact is established, we can create a user account associated with that contact and begin a security session to begin the registration process. But to do that, we need to provide a device fingerprint so that Biz.Security knows what sort of user we're dealing with.</p><p>So when it begins loading the new page, the UI needs to download two scripts from the Biz.Security service:</p><ol><li>A script that captures a wide array of information about the user's computer that together is called the user's Device Fingerprint. This is used by the security system to detect potential threats.</li><li>A script that measures password strength.</li></ol><p>These scripts will be downloaded by calling methods on Biz.Security:</p><ol><li><strong>Biz.Security.GetDeviceFingerprintJs</strong></li><li><strong>Biz.Security.GetPasswordStrengthJs</strong></li></ol><p>They return general JavaScript functions that the consuming web page can then leverage to provide user feedback on whether the user has provided valid input.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Javascript Download Endpoints</li>
+                            </ul>
+</div>
+</p><p>With this done, it can render the page that prompts the user to set up a username and password.</p><p>Before actually trying to create the user, the system needs to check that this is a valid user creation request. It should do this by calling <strong>Biz.Security.ValidateCreateUserRequest</strong>. This method checks...</p><ol><li>That this ContactId is valid<ol><li>It does this by calling <strong>Biz.Contact.GetContact</strong> and making sure that it gets back a result, and then will use the SSN on that contact in the next check</li></ol></li><li>That this username is not reserved for a different legacy user<br/><ol><li>It does this by calling <strong>Biz.LegacyUser.GetUser</strong> and checking that either no record is returned, or the SSN associated with that username is the same as the one associated with this contact</li></ol></li><li><span style="line-height: 1.42857;">That this username does not collide with a different LDS user</span><br/><ol><li>It does this by checking LDS for any existing user with that name.</li></ol></li><li>That this person has not already registered<ol><li>It does this by querying the ContactUsers table for this ContactId. </li><li>If there are no records there, this check passes. </li><li>If there are one or more records, then it needs to check that none of the users have a matching UserType.</li></ol></li></ol><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> ValidateCreateUserRequest</li>
+                            </ul>
+</div>
+</p><p>Once satisfied that this is a valid request, the application should call <strong>Biz.Security.CreateUser</strong> to create the user. A user needs a unique username and the ContactId it is associated with. Users also need a context, which you can think of like a namespace that defines the scope of that user. The participant website will create this user with a UserContextId that indicates that it's a user of the participant experience applications.</p><p>A call to <strong>Biz.Security.CreateUser</strong> stores data in three different locations:</p><ol><li>It stores Username and UserContextId in LDS. This is the primary data store for users going forward and also serves as the primary data store behind SecureAuth.</li><li>It stores an LDS Guid and the associated ContactId in the ContactUsers Sybase table. This maintains the association between the user and the contact.</li><li>It calls <strong>Biz.LegacyUser.CreateUser</strong> to backfill the Web..wlogin table so that legacy applications can leverage wlogin for email addresses. Email will be updated at a later stage.</li></ol><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> wlogin integration</li>
+                            </ul>
+</div>
+</p><p>After successfully creating a user, the application needs to begin a security session to begin the registration process proper. The session allows Biz.Security to track all of the evidence provided during the registration process so that the user can authenticate automatically.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> BeginSession</li>
+                            </ul>
+</div>
+</p><p>Finally, the website should call <strong>Biz.Security.CreatePassword</strong> in order to set up the user's password.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> CreatePassword</li>
+                            </ul>
+</div>
+</p><h2 id="UserRegistration-3.">3. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162506">Add and Verify User Phone Number</a></h2><p>Once the user's registration session has begun, we can begin the device registration process, the first step of which is phone number verification.</p><p>The user will enter a phone number, select a delivery method, and then click &quot;Verify&quot;.</p><p>Once this happens, the website should first add the number to the user's account by calling <strong>Biz.Security.UpdateUser</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> UpdateUserPhone</li>
+                            </ul>
+</div>
+</p><p>Then, call <strong>Biz.Security.SendOtp</strong> to send a verification code to that device.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> SendOtp</li>
+                            </ul>
+</div>
+</p><h2 id="UserRegistration-4.">4. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162510">Verify Phone OTP</a></h2><p>After sending the OTP, the system should verify that the user has entered a value that matched the one sent to the device. This is done by calling <strong>Biz.Security.VerifyOtp</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> VerifyOtp</li>
+                            </ul>
+</div>
+</p><h2 id="UserRegistration-5.AddandVerifyUserEmailAddress">5. Add and Verify User Email Address</h2><p>In much the same way, the UI should then prompt for an email address. When the user submits this information, the site should call <strong>Biz.Security.UpdateUser</strong> to add it to the user account.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> UpdateUserEmail</li>
+                            </ul>
+</div>
+</p><p>Then, call <strong>Biz.Security.SendOtp</strong> to send a verification code to that email address.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> SendOtpEmail</li>
+                            </ul>
+</div>
+</p><h2 id="UserRegistration-6.VerifyEmailOTP">6. Verify Email OTP</h2><p>To confirm that this email belongs to the user in question, the user should enter the code they received into the web page, and then the website should verify it by calling <strong>Biz.Security.VerifyOtp</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> VerifyEmailOtp</li>
+                            </ul>
+</div>
+</p><h2 id="UserRegistration-7.">7. <a href="https://confluence.ascensus.com/pages/viewpage.action?pageId=39162528">Complete MFA Signup</a></h2><p>At this point, we have collected all of the necessary information to complete the user's registration.</p><p>The application should call <strong>Biz.Security.CommitUser</strong>. This will validate that all of the necessary information is in place, then copy the information from the session into LDS, and also call <strong>Biz.LegacyUsers.UpdateUserEmail</strong> so that the proper email address gets propagated into <strong>Web..wlogin</strong>.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> CommitUser</li>
+                            </ul>
+</div>
+</p><p>Then, the user also has the option to set their trusted device. It can do that by calling <strong>Biz.Security.SetTrustedDevice</strong> service. This informs the system that the Device Fingerprint associated with the current session should be treated as evidence of the user's identity.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> SetTrustedDevice</li>
+                            </ul>
+</div>
+</p><p>Then, in order to log in, the application needs to get a token that grants access to the user. This is accomplished by calling <strong>Biz.Security.GetSecurityToken</strong>. This method checks the evidence stored in the specified session and if it is sufficient to perform the operation that matches the session type, it returns a token that acts as a key to access our systems.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> GetSecurityToken</li>
+                            </ul>
+</div>
+</p>

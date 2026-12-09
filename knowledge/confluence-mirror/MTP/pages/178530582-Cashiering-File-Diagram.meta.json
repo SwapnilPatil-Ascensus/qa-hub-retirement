@@ -1,0 +1,19 @@
+{
+    "id":  "178530582",
+    "title":  "Cashiering File Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/Cashiering+File+Diagram",
+    "version":  3,
+    "modified":  "2023-05-15T10:25:27.297-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2022-10-11T13:23:36.783-04:00",
+    "createdBy":  "Unknown User (zilchenk)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Files In Scope",
+                      "Cashiering/Cashiering Return Files"
+                  ]
+}

@@ -1,0 +1,19 @@
+{
+    "id":  "174912658",
+    "title":  "Account Open File Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/Account+Open+File+Diagram",
+    "version":  5,
+    "modified":  "2022-11-08T08:37:46.023-05:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2022-09-29T08:23:09.470-04:00",
+    "createdBy":  "Unknown User (zilchenk)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Files In Scope",
+                      "Account Open/Account Open Return Files"
+                  ]
+}

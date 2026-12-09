@@ -1,0 +1,511 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>IST 891374 + 890148 - Model table headers and PDF</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;color:#1a1a1a;background:#f6f7f9;line-height:1.45}header.bar{position:sticky;top:0;background:#12324a;padding:0 14px;display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;z-index:5}header.bar .ttl{color:#fff;font-weight:600;font-size:13px;padding:10px 14px 10px 0;margin-right:6px;border-right:1px solid #3d5f7a}button.tb{background:#244a67;color:#dfeaf3;border:0;padding:9px 14px;font-size:14px;cursor:pointer;border-radius:6px 6px 0 0}button.tb:hover{background:#2f5d80}button.tb.on{background:#fff;color:#12324a;font-weight:600}main{max-width:1180px;margin:0 auto;padding:0 16px 80px}.tab{display:none;background:#fff;margin:16px 0;padding:6px 22px 22px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}.tab.on{display:block}h1{font-size:24px;border-bottom:3px solid #12324a;padding-bottom:6px}h2{font-size:19px;margin-top:26px;color:#12324a}h3{font-size:16px;margin-top:20px;color:#1f5f8b}.tw{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;width:100%;font-size:14px}th,td{border:1px solid #cfd6dd;padding:5px 8px;vertical-align:top;text-align:left}th{background:#e6edf3}code.c{background:#eef3f7;border:1px solid #cdd8e1;border-radius:3px;padding:0 4px;cursor:copy;font-family:Consolas,monospace;font-size:13px;word-break:break-word}code.c:hover{background:#d6ecff}code.c.done,.cp.done{background:#c8f0c8}pre{background:#f5f7f9;border:1px solid #d5dce2;padding:10px;overflow:auto;border-radius:6px}pre code{font-family:Consolas,monospace;font-size:13px}button.cp{float:right;font-size:12px;cursor:pointer;margin-left:8px}ul.chk{list-style:none;padding-left:4px}input[type=checkbox]{transform:scale(1.25);margin-right:6px}label:has(input:checked){color:#6a6a6a;text-decoration:line-through}.note{font-size:13px;color:#555}.shots{display:flex;flex-wrap:wrap;gap:12px}.shots figure{margin:0;width:calc(50% - 8px);min-width:300px}.shots img{width:100%;border:1px solid #cfd6dd;border-radius:4px}.shots figcaption{font-size:12px;color:#444;margin-top:3px}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:7px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:.95}@media print{header.bar,#toast{display:none}.tab{display:block;box-shadow:none}}</style></head><body>
+<header class="bar"><span class="ttl">IST 891374 + 890148 - Model table headers and PDF</span><button type="button" class="tb" data-tab="readme">Overview</button><button type="button" class="tb" data-tab="links">Links and criteria</button><button type="button" class="tb" data-tab="ques">Questions and concerns</button><button type="button" class="tb" data-tab="reg">Regression</button><button type="button" class="tb" data-tab="figma">Figma comparison</button><button type="button" class="tb" data-tab="lr">LogRocket</button><button type="button" class="tb" data-tab="evi">Evidence index</button><button type="button" class="tb" data-tab="x1">MODEL-TABLE-HEADERS-TEST</button><button type="button" class="tb" data-tab="pay">Payloads</button><button type="button" class="tb" data-tab="shots">Screenshots</button></header><main>
+<p class="note">Built 2026-11-20 13:17 from the files in this folder. Edit the markdown, then run scripts\Build-StoryHtml.ps1 again. No portal tokens are stored here.</p>
+<div class="tab" id="tab-readme"><h1>IST (CSS) - Confirm all Review tables have headers</h1>
+<div class="tw"><table><thead><tr><th></th><th></th></tr></thead><tbody>
+<tr><td>Story</td><td>[891374](<a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/891374" target="_blank" rel="noopener">https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/891374</a>)</td></tr>
+<tr><td>QA task</td><td>[893196 - QA Review](<a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/893196" target="_blank" rel="noopener">https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/893196</a>)</td></tr>
+<tr><td>Environment</td><td>QA evidence review only</td></tr>
+<tr><td>Status</td><td>Evidence reviewed; no independent retest performed</td></tr>
+<tr><td>Conclusion</td><td><strong>Post-fix screenshots indicate the requested headers are visible. Ready for QA comment review.</strong></td></tr>
+<tr><td>TFS task state when reviewed</td><td>In Progress; not changed</td></tr>
+</tbody></table></div>
+<h2>Scope and source</h2>
+<p>Reviewed the story description, its empty Acceptance Criteria field, all three discussion comments, and all seven attached images. The description identifies Fund Lineup tables on Favorite Selection, Favorite Update, and IST Review screens, plus target-date tables on Favorite Selection and Favorite Update. It notes that the target-date headers on IST Review had already been fixed.</p>
+<p>Matheus&#39;s comments say the required data was added for the front end, and explain that the Fund Lineup grid already had header cells but no heading text. The suggested fix was to provide labels such as Ticker and Fund Name; CSS alone could not add those labels.</p>
+<h2>Evidence review</h2>
+<div class="tw"><table><thead><tr><th>Screen / state</th><th>Headers shown in the work-item image</th><th>Assessment</th></tr></thead><tbody>
+<tr><td>Use Favorite - Fund Lineup</td><td>Ticker, Fund Name</td><td>Visible</td></tr>
+<tr><td>Replace Favorite - Fund Lineup</td><td>Ticker, Fund Name</td><td>Visible</td></tr>
+<tr><td>Review Favorite - Fund Lineup</td><td>Ticker, Fund Name</td><td>Visible</td></tr>
+<tr><td>Save Favorite - Fund Lineup</td><td>Ticker, Fund Name</td><td>Visible</td></tr>
+<tr><td>Save Favorite - Plan Default target-date table</td><td>Target date default funds, Start year, End year</td><td>Visible</td></tr>
+<tr><td>Use Favorite - Plan Default target-date table</td><td>Target date default funds, Start year, End year</td><td>Visible</td></tr>
+</tbody></table></div>
+<p><code class="c" title="Click to copy">evidence/891374-006-pre-fix-empty-header-cells.png</code> is historical pre-fix developer evidence, not a current failure. The later screenshots are the post-fix evidence.</p>
+<h2>Evidence files</h2>
+<ul>
+<li>[Use Favorite - Fund Lineup](evidence/891374-001-use-favorite-fund-lineup.png)</li>
+<li>[Replace Favorite - Fund Lineup](evidence/891374-002-replace-favorite-fund-lineup.png)</li>
+<li>[Review Favorite - Fund Lineup capture](evidence/891374-003-review-favorite-fund-lineup.png); [clean crop for the DOCX](evidence/891374-003-review-favorite-fund-lineup-crop.png)</li>
+<li>[Save Favorite - Fund Lineup](evidence/891374-004-save-favorite-fund-lineup.png)</li>
+<li>[Save Favorite - Plan Default](evidence/891374-005-save-favorite-plan-default.png)</li>
+<li>[Historical pre-fix empty header cells](evidence/891374-006-pre-fix-empty-header-cells.png)</li>
+<li>[Use Favorite - Plan Default](evidence/891374-007-use-favorite-plan-default.png)</li>
+</ul>
+<h2>Conclusion and limitation</h2>
+<p>The supplied post-fix screenshots show the requested Fund Lineup headers on all four relevant screens and show the applicable target-date headers. The evidence supports that the issue is resolved.</p>
+<p>This is a review of existing work-item evidence, not a fresh QA run. No investment was created, no Submit action was taken, and no TFS fields or comments were changed. The QA task can be closed after the tester reviews and posts the prepared comment.</p>
+<h2>Files</h2>
+<ul>
+<li>[893196-qa-review.html](893196-qa-review.html) - copy-ready comment draft; not posted</li>
+<li>[891374-qa-summary.docx](891374-qa-summary.docx) - concise sharing note with Review Favorite evidence</li>
+<li><code class="c" title="Click to copy">evidence/</code> - copies of the discussion screenshots, including the historical pre-fix image</li>
+</ul>
+</div>
+<div class="tab" id="tab-links"><h1>891374 and 890148: links and criteria (model tables on Review)</h1>
+<p>How to recreate this test. No portal token in this file. Stories: 891374 (task 893196) and 890148 (task 892392).</p>
+<h2>Scenarios used</h2>
+<p>Payloads are in <code class="c" title="Click to copy">payloads/</code> and in <code class="c" title="Click to copy">Docs/scenarios/payloads/</code>. Table is in <code class="c" title="Click to copy">Docs/SCENARIO-LIBRARY.md</code>.</p>
+<div class="tw"><table><thead><tr><th>Key</th><th>Command center row(s)</th><th>Why</th><th>Install</th><th>Assets</th><th>Investment id</th><th>Proposal id</th><th>Walked</th></tr></thead><tbody>
+<tr><td>first link (not a key)</td><td>23</td><td>Custom models, blank fund list</td><td>Startup</td><td>500,000</td><td>ed383640-b607-4ccc-aa25-f1ce3244d39e</td><td>261120121722</td><td>Yes, to Review, 2026-11-20 12:17 PM</td></tr>
+<tr><td>M1</td><td>23</td><td>Same as the first link, saved as a scenario</td><td>Startup</td><td>500,000</td><td>made 12:36 PM</td><td>261120123608</td><td>No</td></tr>
+<tr><td>M2</td><td>23</td><td>Transfer variant</td><td>Transfer</td><td>2,000,000</td><td>made 12:36 PM</td><td>261120123613</td><td>No</td></tr>
+<tr><td>M3</td><td>160</td><td>ML 3(21), models shown</td><td>Transfer</td><td>2,000,000</td><td>made 12:36 PM</td><td>261120123616</td><td>No</td></tr>
+<tr><td>M4</td><td>161-172</td><td>ML 3(38) pick-one fund list</td><td>Startup</td><td>500,000</td><td>made 12:36 PM</td><td>261120123619</td><td>No</td></tr>
+<tr><td>M5</td><td>63-68</td><td>Custom models, fixed fund list</td><td>Startup</td><td>500,000</td><td>made 12:36 PM</td><td>261120123621</td><td>No</td></tr>
+<tr><td>M6</td><td>41</td><td>Fixed models</td><td>Startup</td><td>500,000</td><td>made 12:36 PM</td><td>261120123623</td><td>No</td></tr>
+<tr><td>M7</td><td>42</td><td>Pick-one model</td><td>Startup</td><td>500,000</td><td>made 12:36 PM</td><td>261120123626</td><td>No</td></tr>
+<tr><td>M8</td><td>97-98</td><td>Fixed, single model as default</td><td>Startup</td><td>500,000</td><td>made 12:36 PM</td><td>261120123631</td><td>No</td></tr>
+</tbody></table></div>
+<h2>Command center criteria that drive this story</h2>
+<div class="tw"><table><thead><tr><th>Column</th><th>Value</th><th>Effect</th></tr></thead><tbody>
+<tr><td>modelExperience</td><td>Custom (99 rows)</td><td>Models question, Create model portfolios grid, one table per model on Review. The header test needs this.</td></tr>
+<tr><td>modelExperience</td><td>Fixed (37 rows), PickOne (4 rows)</td><td>Predefined models. Review not yet checked.</td></tr>
+<tr><td>modelExperience</td><td>NotAllowed (174 rows)</td><td>No Model Portfolios card. Negative case.</td></tr>
+<tr><td>fundListExperience</td><td>Fixed, PickOne, Custom</td><td>CC 23 is Custom: blank fund list, add funds</td></tr>
+</tbody></table></div>
+<p>Positive rows: 23 (baseline), 160, 161-172, 63-68. Rows with other model types: 41 (Fixed), 42 (PickOne), 97-98 (Fixed with single default). Negative row: any with modelExperience NotAllowed (not yet picked). Full list: <code class="c" title="Click to copy">model-command-center-rows.txt</code>.</p>
+<h2>How to make the links</h2>
+<ol>
+<li><code class="c" title="Click to copy">scripts\New-ScenarioLinks.ps1 -Keys M1 -ShowLinks</code></li>
+<li>Swagger: <a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html" target="_blank" rel="noopener">https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html</a></li>
+<li>Guide: <code class="c" title="Click to copy">Docs/COMMAND-CENTER-GUIDE.md</code></li>
+</ol>
+<h2>Walk steps (M1 / CC 23)</h2>
+<p>Full steps and the model value table are in <code class="c" title="Click to copy">MODEL-TABLE-HEADERS-TEST.md</code>. Short:</p>
+<ol>
+<li>Open the link. Continue.</li>
+<li>Choose &quot;Start with a blank fund list&quot;. Save and continue.</li>
+<li>Add <code class="c" title="Click to copy">02261T205</code>, <code class="c" title="Click to copy">02261T304</code>, <code class="c" title="Click to copy">02261T403</code>, <code class="c" title="Click to copy">02508D815</code>, <code class="c" title="Click to copy">02508D823</code>, <code class="c" title="Click to copy">02508D831</code>. Wait for each. Save and continue.</li>
+<li>Models question: Yes.</li>
+<li>Create model portfolios: fill all 7 columns so each totals 100%. Click another cell after the last entry. Pick Quarterly.</li>
+<li>Plan default: select individual fund. Plan election. Save favorite: No.</li>
+<li>Review. Expand every card. Do not Submit.</li>
+</ol>
+<h2>Figma frames used</h2>
+<p>None exported yet. See <code class="c" title="Click to copy">figma-comparison.md</code>.</p>
+<h2>LogRocket</h2>
+<p>See <code class="c" title="Click to copy">logrocket.md</code>.</p>
+</div>
+<div class="tab" id="tab-ques"><h1>891374 and 890148: questions and concerns</h1>
+<p>For the team to answer. Swapnil raises them. Nothing is posted from here.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Type</th><th>Screen</th><th>What was seen</th><th>Expected or unclear</th><th>Evidence</th><th>Ask whom</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Concern</td><td>Review, Model Portfolios</td><td>Swapnil&#39;s screenshots (Prod and earlier QA) show a header row with a dragging bar between header cells. Percentage can be moved and column sizes change.</td><td>Header row should look like the Fund Lineup header. The bar should not drag.</td><td><code class="c" title="Click to copy">evidence/model-table-retest-2026-11-20/10-...png</code>, <code class="c" title="Click to copy">13-...png</code></td><td>Matheus, Jodi</td><td>Open</td></tr>
+<tr><td>2</td><td>Defect</td><td>Review, Model Portfolios</td><td>Tickers cut off (<code class="c" title="Click to copy">02261T2(</code>). Percentage header cut off (<code class="c" title="Click to copy">Percer</code>).</td><td>Full ticker and full header.</td><td>10, 11, 13</td><td>Matheus</td><td>Open</td></tr>
+<tr><td>3</td><td>Defect</td><td>Download a copy PDF</td><td>Model tables have no header row in the PDF. Fund Lineup table has one.</td><td>Same header row as on screen. Extra column like Morningstar Category is fine.</td><td><code class="c" title="Click to copy">12-user-download-a-copy.pdf</code></td><td>Matheus</td><td>Open</td></tr>
+<tr><td>4</td><td>Question</td><td>Review, Model Portfolios</td><td>Models listed A to Z on Review (Aggressive first). Create screen starts with Conservative.</td><td>Same order, or A to Z by design?</td><td>03, 04</td><td>Matheus, designer</td><td>Open</td></tr>
+<tr><td>5</td><td>Question</td><td>QA build</td><td>In QA on 2026-11-20 12:20 PM the header row is hidden by CSS (display none). Swapnil says the code was reverted.</td><td>Which build and style carries the header fix? When will it be back in QA?</td><td>03, 04</td><td>Matheus</td><td>Open</td></tr>
+<tr><td>6</td><td>Concern</td><td>Figma</td><td>Erik Youdal does not see the header change in Figma either.</td><td>Figma should show the intended header and the PDF look.</td><td>none</td><td>Erik, designer</td><td>Open</td></tr>
+<tr><td>7</td><td>Question</td><td>Fixed and PickOne model flows</td><td>Not walked.</td><td>How do Review and the PDF show predefined models?</td><td>none</td><td>n/a</td><td>Not run</td></tr>
+</tbody></table></div>
+<h2>Design (Figma) concerns</h2>
+<ul>
+<li>The local Figma copy is partial (one page of 42). Frame images for the Custom, Fixed and Pick One flows still have to be exported (<code class="c" title="Click to copy">Docs/figma/MANIFEST.md</code>).</li>
+</ul>
+<h2>Build or environment concerns</h2>
+<ul>
+<li>The 2026-11-20 QA session had the header hidden, so the dragging bar and the exact header style could not be tested by me. Only Swapnil&#39;s screenshots show them.</li>
+</ul>
+</div>
+<div class="tab" id="tab-reg"><h1>891374 and 890148: regression checklist</h1>
+<p>Screens from <code class="c" title="Click to copy">Docs/REGRESSION-SCREENS.md</code>. Only M1 (CC 23) was walked on 2026-11-20, in a QA build where the header change was reverted. No Figma image is available yet.</p>
+<div class="tw"><table><thead><tr><th>Screen</th><th>Walked?</th><th>Result</th><th>Compared with baseline</th><th>Compared with Figma</th><th>Evidence</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Landing</td><td>Yes</td><td>Not checked in detail</td><td>No baseline yet</td><td>No</td><td>none</td><td>Passed through</td></tr>
+<tr><td>Investment lineup setup</td><td>Yes</td><td>Not checked in detail</td><td>No</td><td>No</td><td>none</td><td></td></tr>
+<tr><td>Fund lineup</td><td>Yes</td><td>Six funds added, 6 funds added message</td><td>No</td><td>No</td><td>none</td><td></td></tr>
+<tr><td>Models question</td><td>Yes</td><td>Not checked in detail</td><td>No</td><td>No</td><td>none</td><td></td></tr>
+<tr><td>Create model portfolios</td><td>Yes</td><td>Grid with 7 columns, totals check works (90% shows until last cell commits)</td><td>No</td><td>No</td><td><code class="c" title="Click to copy">01-create-model-portfolios-grid-qa.png</code></td><td></td></tr>
+<tr><td>Plan default</td><td>Yes</td><td>Passed through</td><td>No</td><td>No</td><td>none</td><td></td></tr>
+<tr><td>Plan election</td><td>Yes</td><td>Passed through</td><td>No</td><td>No</td><td>none</td><td></td></tr>
+<tr><td>Save favorite</td><td>Yes</td><td>Passed through</td><td>No</td><td>No</td><td>none</td><td></td></tr>
+<tr><td>Review the plan (all cards)</td><td>Yes</td><td>See observations and questions</td><td>No</td><td>No</td><td><code class="c" title="Click to copy">05-review-full-page-all-cards-expanded-qa-m1.png</code></td><td>Header row hidden in this build</td></tr>
+<tr><td>Download a copy (PDF)</td><td>Swapnil&#39;s PDF only</td><td>Model tables no header row</td><td>No</td><td>No</td><td><code class="c" title="Click to copy">12-user-download-a-copy.pdf</code></td><td>I did not download one from M1</td></tr>
+<tr><td>Favorites screens</td><td>No</td><td>Not run</td><td></td><td></td><td></td><td>Earlier 891374 work covered headers there</td></tr>
+</tbody></table></div>
+<p>Re-run this table when the header change is back in QA.</p>
+</div>
+<div class="tab" id="tab-figma"><h1>891374 and 890148: Figma comparison</h1>
+<p>Design is read only for us. Access verified 2026-11-20: opens, view and comment only. Local copy: <code class="c" title="Click to copy">Docs/figma/IST-FROM-SPARK-SmartStart-Standalone-partial-2026-11-20.fig</code> (one page of 42). See <code class="c" title="Click to copy">Docs/FIGMA-SOURCE-OF-TRUTH.md</code>.</p>
+<p>Design file edited: 1 day before 2026-11-20 (from the Onboarding project file list).</p>
+<div class="tw"><table><thead><tr><th>Screen</th><th>Figma frame</th><th>Local image</th><th>Build screenshot</th><th>Matches?</th><th>Differences</th></tr></thead><tbody>
+<tr><td>Review, Model Portfolios (Custom)</td><td>inside &quot;Custom&quot; (node 11235-16136)</td><td>Not exported yet</td><td><code class="c" title="Click to copy">03-...</code>, <code class="c" title="Click to copy">04-...</code></td><td>Not compared</td><td></td></tr>
+<tr><td>Review, Fixed models</td><td>&quot;Fixed&quot;</td><td>Not exported yet</td><td>Not walked</td><td>Not compared</td><td></td></tr>
+<tr><td>Review, Pick One</td><td>&quot;Limited / Pick One&quot;</td><td>Not exported yet</td><td>Not walked</td><td>Not compared</td><td></td></tr>
+</tbody></table></div>
+<h2>What the design does not show</h2>
+<ul>
+<li>Erik Youdal does not see the header change in Figma. If confirmed, our reference is the story rule plus Swapnil&#39;s Prod screenshot of the accepted look.</li>
+</ul>
+<h2>Headers, columns and PDF</h2>
+<div class="tw"><table><thead><tr><th>Item</th><th>Figma</th><th>Build screen</th><th>Download a copy PDF</th></tr></thead><tbody>
+<tr><td>Header row visible</td><td>Not compared</td><td>Hidden in QA 2026-11-20 (reverted); visible in Swapnil&#39;s screenshots</td><td>Missing on model tables</td></tr>
+<tr><td>Header style</td><td>Not compared</td><td>Bold, centred Fund Name (his screenshots)</td><td>n/a</td></tr>
+<tr><td>Columns and widths</td><td>Not compared</td><td>81 + 321 + 141 px in a 478 px grid (clipped)</td><td>Not measured</td></tr>
+<tr><td>Tickers and values not clipped</td><td>Not compared</td><td>Clipped</td><td>Not checked</td></tr>
+<tr><td>Resize bar present</td><td>Not compared</td><td>Present in his screenshots, not testable in mine</td><td>n/a</td></tr>
+</tbody></table></div>
+</div>
+<div class="tab" id="tab-lr"><h1>891374 and 890148: LogRocket</h1>
+<p>Project: zid8eq/smallbusinessonboarding-qa. Not looked up yet for the 12:17 PM walk.</p>
+<p>To find it: open LogRocket, search sessions today by the business name <code class="c" title="Click to copy">Swapnil Retest 891374 Model Headers 261120121722</code>, open the session around 12:17 to 12:30 PM, and record the session id here.</p>
+<div class="tw"><table><thead><tr><th>Date / time</th><th>Scenario</th><th>Business name</th><th>Session id</th><th>Matched how</th><th>What it shows</th></tr></thead><tbody>
+<tr><td>2026-11-20 about 12:17 PM</td><td>first link (CC 23)</td><td>Swapnil Retest 891374 Model Headers 261120121722</td><td>not looked up</td><td>n/a</td><td>Walk to Review, models grid, Review tables</td></tr>
+</tbody></table></div>
+</div>
+<div class="tab" id="tab-evi"><h1>891374 and 890148: evidence index</h1>
+<p>Folder <code class="c" title="Click to copy">evidence/model-table-retest-2026-11-20/</code>. Token is not visible in any of these.</p>
+<div class="tw"><table><thead><tr><th>File</th><th>Screen</th><th>Scenario</th><th>Kind</th><th>Proves</th></tr></thead><tbody>
+<tr><td>01-create-model-portfolios-grid-qa.png</td><td>Create model portfolios</td><td>first link (CC 23)</td><td>story</td><td>Grid, 6 funds, column headers</td></tr>
+<tr><td>03-review-models-no-header-clipped-ticker-qa-narrow.png</td><td>Review, Model Portfolios</td><td>first link (CC 23)</td><td>story</td><td>No header row, clipped tickers, narrow window</td></tr>
+<tr><td>04-review-models-no-header-clipped-ticker-qa-1400.png</td><td>Review, Model Portfolios</td><td>first link (CC 23)</td><td>story</td><td>Same at 1400 px emulation</td></tr>
+<tr><td>05-review-full-page-all-cards-expanded-qa-m1.png</td><td>Review, all cards</td><td>first link (CC 23)</td><td>full-page</td><td>Whole Review screen, 969 x 5852</td></tr>
+<tr><td>10-user-screenshot-review-model-portfolios-header-differs.png</td><td>Review, Model Portfolios</td><td>Swapnil&#39;s session</td><td>user-supplied</td><td>Header look, dragging bar</td></tr>
+<tr><td>11-user-screenshot-review-fund-lineup-and-models-top.png</td><td>Review, Fund Lineup</td><td>Swapnil&#39;s session</td><td>user-supplied</td><td>Fund Lineup header vs model header</td></tr>
+<tr><td>12-user-download-a-copy.pdf</td><td>Download a copy</td><td>Swapnil&#39;s session (CC 23, 893804 retest)</td><td>PDF</td><td>Model tables have no header row</td></tr>
+<tr><td>13-user-screenshot-prod-current-model-tables-with-header.png</td><td>Review, Model Portfolios</td><td>Prod, as supplied</td><td>user-supplied</td><td>Prod look: header, divider, clipped ticker and Percentage</td></tr>
+</tbody></table></div>
+</div>
+<div class="tab" id="tab-x1"><h1>Model Portfolios table: header, column resize and &quot;Download a copy&quot; test</h1>
+<p>Stories: 891374 (task 893196) and 890148 (task 892392). QA only. Do not Submit. Do not update TFS.</p>
+<p>Date written: 2026-11-20. Environment: QA (<code class="c" title="Click to copy">retsupport-qax.unqork.io</code>, style <code class="c" title="Click to copy">ist-ascensus</code>).</p>
+<h2>What Swapnil reported</h2>
+<ol>
+<li>On Review, the Model Portfolios table header looks very different from the Fund Lineup header.</li>
+<li>There is a vertical bar between header cells. It can be dragged, so column widths change (including Percentage).</li>
+<li>&quot;Download a copy&quot; gives a PDF whose tables look different from the screen.</li>
+</ol>
+<p>Wanted result: every model column shown with tickers, fund names and percentages. The PDF matches the screen. An extra PDF column (for example Morningstar Category) is fine. Nothing odd.</p>
+<h2>Step 1. Create the link (CC 23, no models skip)</h2>
+<p>Use Swagger <code class="c" title="Click to copy"><a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html" target="_blank" rel="noopener">https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html</a></code>, <code class="c" title="Click to copy">POST investments</code>. Then <code class="c" title="Click to copy">GET investments/{id}</code> and open <code class="c" title="Click to copy">data.portalLink</code>.</p>
+<p><code class="c" title="Click to copy">salesProposalId</code> must be a new unique 12 digits (<code class="c" title="Click to copy">yyMMddHHmmss</code>).</p>
+<pre><button type="button" class="cp">Copy</button><code>{
+  &quot;businessName&quot;: &quot;QA 891374 Model Headers 261120121722&quot;,
+  &quot;salesProposalId&quot;: &quot;261120121722&quot;,
+  &quot;productName&quot;: &quot;Ascensus&quot;,
+  &quot;planType&quot;: &quot;401(k)&quot;,
+  &quot;installationType&quot;: &quot;Startup&quot;,
+  &quot;estimatedAssets&quot;: 500000,
+  &quot;channel&quot;: &quot;Advisor Sold&quot;,
+  &quot;advisorCompensationModel&quot;: &quot;Fee Based&quot;,
+  &quot;fiduciaryServiceType&quot;: &quot;None&quot;,
+  &quot;fiduciaryServiceProvider&quot;: null,
+  &quot;managedAccountProvider&quot;: &quot;None&quot;,
+  &quot;advisorFirstName&quot;: &quot;Swapnil&quot;,
+  &quot;advisorLastName&quot;: &quot;Patil&quot;,
+  &quot;advisorEmailAddress&quot;: &quot;swapnil.patil@ascensus.com&quot;
+}</code></pre>
+<p>The response has <code class="c" title="Click to copy">commandCenterCode</code> 23. Do not use CC 160 for this test. CC 160 skips models for a Startup.</p>
+<h2>Step 2. Walk to Create model portfolios</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>Screen</th><th>Do</th></tr></thead><tbody>
+<tr><td>1</td><td>Landing</td><td>Continue.</td></tr>
+<tr><td>2</td><td>Investment lineup setup</td><td>Choose &quot;Start with a blank fund list&quot;. Save and continue.</td></tr>
+<tr><td>3</td><td>Fund lineup</td><td>Add these six, one at a time, waiting for each to appear: <code class="c" title="Click to copy">02261T205</code>, <code class="c" title="Click to copy">02261T304</code>, <code class="c" title="Click to copy">02261T403</code>, <code class="c" title="Click to copy">02508D815</code>, <code class="c" title="Click to copy">02508D823</code>, <code class="c" title="Click to copy">02508D831</code>. The page should say 6 funds added. Save and continue.</td></tr>
+<tr><td>4</td><td>Models question</td><td>Yes. Save and continue.</td></tr>
+<tr><td>5</td><td>Create model portfolios</td><td>See Step 3.</td></tr>
+<tr><td>6</td><td>Plan default</td><td>Select individual fund. Save and continue.</td></tr>
+<tr><td>7</td><td>Plan election</td><td>Forfeiture and AFCA. Save and continue.</td></tr>
+<tr><td>8</td><td>Save favorite</td><td>No. Save and continue.</td></tr>
+<tr><td>9</td><td>Review</td><td>Do not Submit.</td></tr>
+</tbody></table></div>
+<h2>Step 3. Fill every model column (7 columns, 6 funds)</h2>
+<p>CC 23 shows seven models. Scroll the grid right to reach them all. Each column must total 100%.</p>
+<p>Order on the Create screen: Conservative, Growth &amp; Income, Moderately-Conservative, Moderate, Moderately-Aggressive, Growth, Aggressive.</p>
+<p>Values used (rows top to bottom: 02508D831, 02508D823, 02508D815, 02261T403, 02261T304, 02261T205):</p>
+<div class="tw"><table><thead><tr><th>Model</th><th>831</th><th>823</th><th>815</th><th>T403</th><th>T304</th><th>T205</th><th>Total</th></tr></thead><tbody>
+<tr><td>Conservative</td><td>30</td><td>25</td><td>15</td><td>10</td><td>10</td><td>10</td><td>100</td></tr>
+<tr><td>Growth &amp; Income</td><td>25</td><td>15</td><td>10</td><td>10</td><td>10</td><td>30</td><td>100</td></tr>
+<tr><td>Moderately-Conservative</td><td>15</td><td>10</td><td>10</td><td>10</td><td>30</td><td>25</td><td>100</td></tr>
+<tr><td>Moderate</td><td>10</td><td>10</td><td>10</td><td>30</td><td>25</td><td>15</td><td>100</td></tr>
+<tr><td>Moderately-Aggressive</td><td>10</td><td>10</td><td>30</td><td>25</td><td>15</td><td>10</td><td>100</td></tr>
+<tr><td>Growth</td><td>10</td><td>30</td><td>25</td><td>15</td><td>10</td><td>10</td><td>100</td></tr>
+<tr><td>Aggressive</td><td>10</td><td>25</td><td>15</td><td>10</td><td>10</td><td>30</td><td>100</td></tr>
+</tbody></table></div>
+<p>Each percentage is different in each column, so a wrong value in the PDF shows up.</p>
+<p>Note: after typing the last cell, click another cell. Until then the total shows 90%.</p>
+<p>Pick Rebalance frequency (Quarterly) and continue.</p>
+<h2>Step 4. On Review: what to look at (recording shot list)</h2>
+<p>Record the screen. Go slow on each item.</p>
+<ol>
+<li>Review the plan. Expand Fund Lineup. Show headers (Ticker, Fund Name) and style.</li>
+<li>Expand Model Portfolios. For each of the 7 models, scroll so the model name, header row, all 6 rows and the Percentage column are on screen.</li>
+<li>Zoom on tickers. Each must show in full, 9 characters, no cut-off.</li>
+<li>Zoom on Percentage. Must show the full value and a full header word.</li>
+<li>Hover the header row and the line between header cells. Try dragging. Try dragging Percentage left and right.</li>
+<li>Compare header look (weight, colour, case, alignment) with Fund Lineup.</li>
+<li>Check the table fits inside its card. No sideways scroll.</li>
+<li>Click &quot;Download a copy&quot;. Open the PDF. Go to Fund Lineup, then each model table. Compare with the screen: same models, same funds, same percentages, same order.</li>
+</ol>
+<h2>Step 5. Expected result</h2>
+<div class="tw"><table><thead><tr><th>Check</th><th>Expected</th><th>Not acceptable</th></tr></thead><tbody>
+<tr><td>Header row on Model tables</td><td>Visible, with Ticker, Fund Name, Percentage</td><td>No header row</td></tr>
+<tr><td>Header style</td><td>Same as Fund Lineup</td><td>Different weight, colour or alignment</td></tr>
+<tr><td>Column bar</td><td>Cannot be dragged. Widths fixed</td><td>Draggable bar, widths change</td></tr>
+<tr><td>Ticker</td><td>Full ticker</td><td><code class="c" title="Click to copy">02261T2(</code> style cut-off</td></tr>
+<tr><td>Percentage</td><td>Full header and value</td><td><code class="c" title="Click to copy">Percenta</code>, <code class="c" title="Click to copy">Percer</code></td></tr>
+<tr><td>Table in card</td><td>Fits</td><td>Sticks out of the card</td></tr>
+<tr><td>PDF Model tables</td><td>Same header row as the screen</td><td>No header row</td></tr>
+<tr><td>PDF extra column</td><td>Allowed (Morningstar Category)</td><td>Missing, reordered or wrong columns</td></tr>
+<tr><td>PDF values</td><td>Same models, funds and percentages as the screen</td><td>Different</td></tr>
+</tbody></table></div>
+<h2>Step 6. What I saw (2026-11-20, QA, fresh CC 23 link)</h2>
+<p>On screen (screenshots 03 and 04):</p>
+<ul>
+<li>The Model Portfolios tables in my session show no header row. The header container is <code class="c" title="Click to copy">display: none</code> in the page (headers exist in the page only for screen readers: Ticker, Fund Name, Percentage).</li>
+<li>Tickers are cut off. Example: <code class="c" title="Click to copy">02508D8</code>, <code class="c" title="Click to copy">02261T4(</code>, <code class="c" title="Click to copy">02261T3(</code>, <code class="c" title="Click to copy">02261T2(</code>.</li>
+<li>Fixed column widths are 81 + 321 + 141 px = 543 px. The grid is 478 px wide in a 1400 px window. Row is 402 px. Percentage is pushed to the edge and is cut off in a narrow window.</li>
+<li>Model names are shown A to Z (Aggressive, Conservative, ...). The Create screen order is Conservative first. This is a difference, not necessarily a bug. Confirm with Matheus.</li>
+<li>Values match what I entered. Example: Aggressive 30, 25, 15, 10, 10, 10.</li>
+</ul>
+<p>Swapnil&#39;s screenshots (10 and 11) show something different from my session:</p>
+<ul>
+<li>The header row is visible on the Model tables, in a bold dark style that differs from the grey caps of Fund Lineup.</li>
+<li>&quot;Fund Name&quot; header text is centered.</li>
+<li>A vertical bar sits between header cells and drags.</li>
+<li>Tickers and Percentage are cut off.</li>
+</ul>
+<p>So the header row appears in his run and is hidden in mine. I do not know why yet. Possible reasons: a newer CSS build, a different style, or his browser width. Ask Matheus which build and style has the header fix before signing off.</p>
+<p>PDF (<code class="c" title="Click to copy">12-user-download-a-copy.pdf</code>, page 1 read): the Fund Lineup table has headers. The Model Portfolios tables have no header row. Page 2 not read.</p>
+<p>Other things I did not confirm:</p>
+<ul>
+<li>Whether the draggable bar exists in my session (header hidden, resizer 0 px wide).</li>
+<li>Whether the PDF from my new link looks the same as his PDF. I did not click Download a copy on the new link.</li>
+</ul>
+<h2>Questions for Matheus / Jodi</h2>
+<ol>
+<li>Which build and style should show the header row on the Model tables (890148 and 891374)?</li>
+<li>Should the resize bar be turned off on Review tables?</li>
+<li>Should the Model table use the same header style as Fund Lineup?</li>
+<li>Should the PDF Model tables have the same header row as the screen?</li>
+</ol>
+<h2>Evidence</h2>
+<p>Folder <code class="c" title="Click to copy">evidence\model-table-retest-2026-11-20\</code>:</p>
+<ul>
+<li><code class="c" title="Click to copy">01-create-model-portfolios-grid-qa.png</code></li>
+<li><code class="c" title="Click to copy">03-review-models-no-header-clipped-ticker-qa-narrow.png</code></li>
+<li><code class="c" title="Click to copy">04-review-models-no-header-clipped-ticker-qa-1400.png</code></li>
+<li><code class="c" title="Click to copy">10-user-screenshot-review-model-portfolios-header-differs.png</code></li>
+<li><code class="c" title="Click to copy">11-user-screenshot-review-fund-lineup-and-models-top.png</code></li>
+<li><code class="c" title="Click to copy">12-user-download-a-copy.pdf</code></li>
+<li><code class="c" title="Click to copy">13-user-screenshot-prod-current-model-tables-with-header.png</code></li>
+<li><code class="c" title="Click to copy">05-review-full-page-all-cards-expanded-qa-m1.png</code></li>
+</ul>
+<p>The portal link is not saved here because it carries a session token. Create a new one with Step 1.</p>
+<h2>Update 12:45 PM: code was reverted, Figma pending</h2>
+<ul>
+<li>Swapnil says the header change was reverted in QA. That is why my QA session shows no header row. When the change is back, Review should look like screenshot 13 (the Prod look he shared): a header row with a dividing bar, centred Fund Name, clipped ticker and clipped Percentage.</li>
+<li>Screenshot 13 is the Prod look. It still has the clipped ticker, the clipped &quot;Percer&quot; header and the bar. These are the &quot;weird things&quot; to get fixed or confirmed against Figma.</li>
+<li>Figma: not received yet. When it is here, compare header style, spacing, column widths and the PDF against it.</li>
+<li>Evidence rule for this test: keep a short recording and also a full-page screenshot of Review with every card expanded. Full page: <code class="c" title="Click to copy">05-review-full-page-all-cards-expanded-qa-m1.png</code> (969 x 5852). Retake it after the change is back.</li>
+</ul>
+<h2>Command Center: what decides the model screen</h2>
+<p>Source: <code class="c" title="Click to copy">IstStudio\App_Data\command-center.json</code> (314 rows). Column <code class="c" title="Click to copy">modelExperience</code>:</p>
+<div class="tw"><table><thead><tr><th>modelExperience</th><th>Rows</th><th>What the user sees</th></tr></thead><tbody>
+<tr><td>NotAllowed</td><td>174</td><td>No models question. No Model Portfolios card.</td></tr>
+<tr><td>Custom</td><td>99</td><td>Models question, then the Create model portfolios grid. Review shows one table per model. This is the case for the header test.</td></tr>
+<tr><td>Fixed</td><td>37</td><td>Models are predefined. Some rows have <code class="c" title="Click to copy">modelDefaultType</code> &quot;Single model as default&quot; or &quot;Vary default model based on age&quot;.</td></tr>
+<tr><td>PickOne</td><td>4</td><td>User picks from predefined models.</td></tr>
+</tbody></table></div>
+<p>Other columns that pick the row: product, channel, advisor compensation model, fiduciary type and provider, managed account provider, plan type, and in some cases estimated assets and installation type.</p>
+<p>Related column <code class="c" title="Click to copy">modelDefaultType</code>: blank, &quot;Single model as default&quot;, &quot;Vary default model based on age&quot;. It changes the Plan Default screen, not the model tables.</p>
+<p>CC 160 and 893804: models are skipped for a Startup at any size and for a Takeover under 1,000,000. Exactly 1,000,000 shows models.</p>
+<p>Custom rows with model tables (families):</p>
+<div class="tw"><table><thead><tr><th>CC ids</th><th>Product</th><th>Fiduciary</th><th>Fund list</th><th>Plan default</th></tr></thead><tbody>
+<tr><td>23, 24-26</td><td>Ascensus</td><td>None</td><td>Custom</td><td>Custom</td></tr>
+<tr><td>27-36</td><td>Ascensus</td><td>3(21) Mesirow, UBS, Wilshire</td><td>Custom</td><td>Custom</td></tr>
+<tr><td>38, 81-84</td><td>Ascensus</td><td>3(38) Cetera, Wilshire</td><td>Fixed</td><td>Fixed</td></tr>
+<tr><td>45-62</td><td>Ascensus, Level Comp</td><td>3(38) Mesirow</td><td>PickOne</td><td>Custom</td></tr>
+<tr><td>63-68</td><td>Ascensus</td><td>3(38) Mesirow</td><td>Fixed</td><td>Custom</td></tr>
+<tr><td>160</td><td>ML</td><td>3(21) Merrill Lynch</td><td>Custom</td><td>Custom</td></tr>
+<tr><td>161-172</td><td>ML</td><td>3(38) Merrill Lynch</td><td>PickOne</td><td>Fixed</td></tr>
+<tr><td>140-143, 295, 296</td><td>Goldman</td><td>None</td><td>Custom</td><td>Custom</td></tr>
+<tr><td>240-246, 298</td><td>Vanguard Institutional</td><td>various</td><td>various</td><td>Custom or Fixed</td></tr>
+<tr><td>257-268, 301-312</td><td>Vanguard</td><td>3(38) Mesirow</td><td>PickOne</td><td>Custom</td></tr>
+<tr><td>275, 238, 121, 287, 290, 291</td><td>others</td><td>various</td><td>various</td><td>various</td></tr>
+</tbody></table></div>
+<p>The full list is in <code class="c" title="Click to copy">model-command-center-rows.txt</code> (script <code class="c" title="Click to copy">Get-ModelCommandCenterRows.ps1</code>).</p>
+<h2>Scenarios (links created 12:36 PM, QA)</h2>
+<p>Payloads are in <code class="c" title="Click to copy">payloads\M1.json</code> to <code class="c" title="Click to copy">M8.json</code>. Same fields as Step 1. Only these change: <code class="c" title="Click to copy">productName</code>, <code class="c" title="Click to copy">planType</code>, <code class="c" title="Click to copy">installationType</code>, <code class="c" title="Click to copy">estimatedAssets</code>, <code class="c" title="Click to copy">fiduciaryServiceType</code>, <code class="c" title="Click to copy">fiduciaryServiceProvider</code>, <code class="c" title="Click to copy">managedAccountProvider</code>. <code class="c" title="Click to copy">channel</code> is Advisor Sold and compensation is Fee Based in all of them.</p>
+<div class="tw"><table><thead><tr><th>Key</th><th>CC</th><th>What it covers</th><th>Install</th><th>Assets</th><th>Product / fiduciary</th><th>Walk</th></tr></thead><tbody>
+<tr><td>M1</td><td>23</td><td>Custom models, 7 columns</td><td>Startup</td><td>500,000</td><td>Ascensus / None</td><td>Full walk, Steps 2-3</td></tr>
+<tr><td>M2</td><td>23</td><td>Same, Transfer</td><td>Transfer</td><td>2,000,000</td><td>Ascensus / None</td><td>Same, plus Transfer Plan Details on Review</td></tr>
+<tr><td>M3</td><td>160</td><td>ML 3(21), models shown under the 893804 rule</td><td>Transfer</td><td>2,000,000</td><td>ML / 3(21) Merrill Lynch</td><td>Answer Yes to models</td></tr>
+<tr><td>M4</td><td>161-172</td><td>ML 3(38), pick-one fund list</td><td>Startup</td><td>500,000</td><td>ML / 3(38) Merrill Lynch</td><td>Matches 12 rows. Final row depends on the answers</td></tr>
+<tr><td>M5</td><td>63-68</td><td>Custom models with a fixed fund list</td><td>Startup</td><td>500,000</td><td>Ascensus / 3(38) Mesirow</td><td>Matches 6 rows</td></tr>
+<tr><td>M6</td><td>41</td><td>Fixed (predefined) models</td><td>Startup</td><td>500,000</td><td>Ascensus / 3(38) Creative Planning</td><td>Check how Review shows predefined models</td></tr>
+<tr><td>M7</td><td>42</td><td>Pick-one model</td><td>Startup</td><td>500,000</td><td>Ascensus / 3(38) Focus Partners</td><td>Check how Review shows the picked model</td></tr>
+<tr><td>M8</td><td>97-98</td><td>Fixed model, single model as default</td><td>Startup</td><td>500,000</td><td>Cetera Retire / 3(38) Cetera</td><td>Matches 2 rows</td></tr>
+</tbody></table></div>
+<p>I have only walked M1&#39;s type (CC 23) so far. I have not walked M2 to M8, so I do not yet know what Review shows for Fixed and PickOne.</p>
+<p>For Prod: the same payloads work on the Prod API once the Prod host is known. Use a new <code class="c" title="Click to copy">salesProposalId</code> each time.</p>
+</div>
+<div class="tab" id="tab-pay"><h1>Payloads</h1><p>POST these to <code class="c">https://internal-api-qa.ascensus.com/onboarding/api/investments</code>. Use a new unique 12-digit <code class="c">salesProposalId</code> each time (yyMMddHHmmss).</p>
+<h3>M1</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M1 261120123608&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123608&quot;,
+    &quot;productName&quot;:  &quot;Ascensus&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Startup&quot;,
+    &quot;estimatedAssets&quot;:  500000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;None&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  null,
+    &quot;managedAccountProvider&quot;:  &quot;None&quot;,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M2</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M2 261120123613&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123613&quot;,
+    &quot;productName&quot;:  &quot;Ascensus&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Transfer&quot;,
+    &quot;estimatedAssets&quot;:  2000000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;None&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  null,
+    &quot;managedAccountProvider&quot;:  &quot;None&quot;,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M3</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M3 261120123616&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123616&quot;,
+    &quot;productName&quot;:  &quot;ML&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Transfer&quot;,
+    &quot;estimatedAssets&quot;:  2000000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;3(21)&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  &quot;Merrill Lynch&quot;,
+    &quot;managedAccountProvider&quot;:  null,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M4</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M4 261120123619&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123619&quot;,
+    &quot;productName&quot;:  &quot;ML&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Startup&quot;,
+    &quot;estimatedAssets&quot;:  500000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;3(38)&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  &quot;Merrill Lynch&quot;,
+    &quot;managedAccountProvider&quot;:  null,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M5</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M5 261120123621&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123621&quot;,
+    &quot;productName&quot;:  &quot;Ascensus&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Startup&quot;,
+    &quot;estimatedAssets&quot;:  500000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;3(38)&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  &quot;Mesirow&quot;,
+    &quot;managedAccountProvider&quot;:  null,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M6</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M6 261120123623&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123623&quot;,
+    &quot;productName&quot;:  &quot;Ascensus&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Startup&quot;,
+    &quot;estimatedAssets&quot;:  500000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;3(38)&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  &quot;Creative Planning, LLC&quot;,
+    &quot;managedAccountProvider&quot;:  null,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M7</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M7 261120123626&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123626&quot;,
+    &quot;productName&quot;:  &quot;Ascensus&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Startup&quot;,
+    &quot;estimatedAssets&quot;:  500000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;3(38)&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  &quot;Focus Partners&quot;,
+    &quot;managedAccountProvider&quot;:  null,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+<h3>M8</h3>
+<pre><button type="button" class="cp">Copy</button><code>{
+    &quot;businessName&quot;:  &quot;QA 891374 M8 261120123631&quot;,
+    &quot;salesProposalId&quot;:  &quot;261120123631&quot;,
+    &quot;productName&quot;:  &quot;Cetera Retire&quot;,
+    &quot;planType&quot;:  &quot;401(k)&quot;,
+    &quot;installationType&quot;:  &quot;Startup&quot;,
+    &quot;estimatedAssets&quot;:  500000,
+    &quot;channel&quot;:  &quot;Advisor Sold&quot;,
+    &quot;advisorCompensationModel&quot;:  &quot;Fee Based&quot;,
+    &quot;fiduciaryServiceType&quot;:  &quot;3(38)&quot;,
+    &quot;fiduciaryServiceProvider&quot;:  &quot;Cetera&quot;,
+    &quot;managedAccountProvider&quot;:  &quot;None&quot;,
+    &quot;advisorFirstName&quot;:  &quot;Swapnil&quot;,
+    &quot;advisorLastName&quot;:  &quot;Patil&quot;,
+    &quot;advisorEmailAddress&quot;:  &quot;swapnil.patil@ascensus.com&quot;
+}
+</code></pre>
+</div>
+<div class="tab" id="tab-shots"><h1>Evidence</h1><p class="note">Click an image to open it full size.</p>
+<h2>evidence</h2><div class="shots">
+<figure><a href="evidence/891374-001-use-favorite-fund-lineup.png" target="_blank"><img loading="lazy" src="evidence/891374-001-use-favorite-fund-lineup.png" alt=""></a><figcaption>891374-001-use-favorite-fund-lineup.png</figcaption></figure>
+<figure><a href="evidence/891374-002-replace-favorite-fund-lineup.png" target="_blank"><img loading="lazy" src="evidence/891374-002-replace-favorite-fund-lineup.png" alt=""></a><figcaption>891374-002-replace-favorite-fund-lineup.png</figcaption></figure>
+<figure><a href="evidence/891374-003-review-favorite-fund-lineup.png" target="_blank"><img loading="lazy" src="evidence/891374-003-review-favorite-fund-lineup.png" alt=""></a><figcaption>891374-003-review-favorite-fund-lineup.png</figcaption></figure>
+<figure><a href="evidence/891374-003-review-favorite-fund-lineup-crop.png" target="_blank"><img loading="lazy" src="evidence/891374-003-review-favorite-fund-lineup-crop.png" alt=""></a><figcaption>891374-003-review-favorite-fund-lineup-crop.png</figcaption></figure>
+<figure><a href="evidence/891374-004-save-favorite-fund-lineup.png" target="_blank"><img loading="lazy" src="evidence/891374-004-save-favorite-fund-lineup.png" alt=""></a><figcaption>891374-004-save-favorite-fund-lineup.png</figcaption></figure>
+<figure><a href="evidence/891374-005-save-favorite-plan-default.png" target="_blank"><img loading="lazy" src="evidence/891374-005-save-favorite-plan-default.png" alt=""></a><figcaption>891374-005-save-favorite-plan-default.png</figcaption></figure>
+<figure><a href="evidence/891374-006-pre-fix-empty-header-cells.png" target="_blank"><img loading="lazy" src="evidence/891374-006-pre-fix-empty-header-cells.png" alt=""></a><figcaption>891374-006-pre-fix-empty-header-cells.png</figcaption></figure>
+<figure><a href="evidence/891374-007-use-favorite-plan-default.png" target="_blank"><img loading="lazy" src="evidence/891374-007-use-favorite-plan-default.png" alt=""></a><figcaption>891374-007-use-favorite-plan-default.png</figcaption></figure>
+</div>
+<h2>evidence/model-table-retest-2026-11-20</h2><div class="shots">
+<figure><a href="evidence/model-table-retest-2026-11-20/01-create-model-portfolios-grid-qa.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/01-create-model-portfolios-grid-qa.png" alt=""></a><figcaption>01-create-model-portfolios-grid-qa.png</figcaption></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/03-review-models-no-header-clipped-ticker-qa-narrow.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/03-review-models-no-header-clipped-ticker-qa-narrow.png" alt=""></a><figcaption>03-review-models-no-header-clipped-ticker-qa-narrow.png</figcaption></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/04-review-models-no-header-clipped-ticker-qa-1400.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/04-review-models-no-header-clipped-ticker-qa-1400.png" alt=""></a><figcaption>04-review-models-no-header-clipped-ticker-qa-1400.png</figcaption></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/05-review-full-page-all-cards-expanded-qa-m1.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/05-review-full-page-all-cards-expanded-qa-m1.png" alt=""></a><figcaption>05-review-full-page-all-cards-expanded-qa-m1.png</figcaption></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/10-user-screenshot-review-model-portfolios-header-differs.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/10-user-screenshot-review-model-portfolios-header-differs.png" alt=""></a><figcaption>10-user-screenshot-review-model-portfolios-header-differs.png</figcaption></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/11-user-screenshot-review-fund-lineup-and-models-top.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/11-user-screenshot-review-fund-lineup-and-models-top.png" alt=""></a><figcaption>11-user-screenshot-review-fund-lineup-and-models-top.png</figcaption></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/12-user-download-a-copy.pdf" target="_blank">PDF: 12-user-download-a-copy.pdf</a></figure>
+<figure><a href="evidence/model-table-retest-2026-11-20/13-user-screenshot-prod-current-model-tables-with-header.png" target="_blank"><img loading="lazy" src="evidence/model-table-retest-2026-11-20/13-user-screenshot-prod-current-model-tables-with-header.png" alt=""></a><figcaption>13-user-screenshot-prod-current-model-tables-with-header.png</figcaption></figure>
+</div>
+</div>
+</main><div id="toast"></div><script>var tabs=document.querySelectorAll('.tab'),btns=document.querySelectorAll('button.tb');function show(id){tabs.forEach(function(t){t.classList.toggle('on',t.id==='tab-'+id)});btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===id)});history.replaceState(null,'','#'+id)}btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1100)}document.addEventListener('click',function(e){var c=e.target;if(c.classList.contains('c')){navigator.clipboard.writeText(c.textContent);c.classList.add('done');toast('Copied')}if(c.classList.contains('cp')){navigator.clipboard.writeText(c.parentElement.querySelector('code').innerText);c.classList.add('done');toast('Copied')}});show((location.hash||'#'+btns[0].dataset.tab).slice(1)||btns[0].dataset.tab);</script></body></html>
+

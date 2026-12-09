@@ -1,0 +1,37 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=7176502 | id 7176502 | title: Run SoapUI tests via command line (scripts) | version 6 | modified 2023-01-23T12:25:12.230-05:00 by Pamela Barone | created 2015-04-23T13:38:39.823-04:00 by Unknown User (rgregori) -->
+<h1>Run SoapUI tests via command line (scripts)</h1>
+<p>We'd like to be able to include SoapUI testing in our regular regression testing.</p><p>To do this we need to be able to launch SoapUI via a script (Robot/Python, Powershell, etc...).</p><p>SoapUI comes with a script to run tests via the command line: testrunner.bat</p><p>By default it's located in C:\Program Files\SmartBear\ReadyAPI-1.2.2\bin</p><p><br/></p><div role="region" aria-label="Info" class="confluence-information-macro  confluence-information-macro-information" ><p class="title conf-macro-render">To run the command and wait until it finishes to continue your script</p><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon" ></span><div class="confluence-information-macro-body"><p>Python </p><p><code>import subprocess</code></p><p><code>subprocess.call('C:/Program Files/SmartBear/ReadyAPI-1.2.2/bin/testrunner.bat your_test.xml')</code></p></div></div><div role="region" aria-label="Info" class="confluence-information-macro  confluence-information-macro-information" ><p class="title conf-macro-render">To run the command in the background and continue your script</p><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon" ></span><div class="confluence-information-macro-body"><p>Python</p><p><code>import subprocess</code></p><p><code>pid = subprocess.Popen('<span>C:/Program Files/SmartBear/ReadyAPI-1.2.2/bin/testrunner.bat your_test.xml</span>').pid</code></p></div></div><div role="region" aria-label="Info" class="confluence-information-macro  confluence-information-macro-information" ><p class="title conf-macro-render">Links</p><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon" ></span><div class="confluence-information-macro-body"><ul style="list-style-type: square;"><li>TestRunner documentation<ul style="list-style-type: square;"><li><a href="http://www.soapui.org/test-automation/running-from-command-line/functional-tests.html" class="external-link" rel="nofollow">http://www.soapui.org/test-automation/running-from-command-line/functional-tests.html</a></li></ul></li><li>Python subprocess documentation<ul style="list-style-type: square;"><li><a href="https://docs.python.org/2/library/subprocess.html" class="external-link" rel="nofollow">https://docs.python.org/2/library/subprocess.html</a></li></ul></li></ul><p><br/></p></div></div><h2 id="RunSoapUItestsviacommandline(scripts)-Relatedarticles">Related articles</h2><p></p><p>
+
+
+
+
+
+
+
+
+
+
+
+<ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                        <a href="$request.contextPath/display/MTP/Testing">Testing</a>
+                
+                        
+                    </div>
+    </li>
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                        <a href="$request.contextPath/pages/viewpage.action?pageId=7176502">Run SoapUI tests via command line (scripts)</a>
+                
+                        
+                    </div>
+    </li>
+    </ul>
+</p>

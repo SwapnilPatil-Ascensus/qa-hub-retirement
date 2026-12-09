@@ -1,0 +1,180 @@
+Docusign Envelope ID: 2CF9280D-90CC-84E2-81CC-1C913AC607C1     DEMONSTRATION DOCUMENT ONLY
+                                                               PROVIDED BY DOCUSIGN ONLINE SIGNING SERVICE
+   Advisor Fee Options and Elections
+                                                                                                                              551286
+                                                               999 3rd Ave, Suite 1700 · Seattle · Washington 98104 · (206) 219-0200
+                                                               www.docusign.com
+
+Plan Name QA SWP 1207 G22 FeeForm GRP3 401k                    Plan ID _______________________________5_5__1_2_8_6__
+
+Employer Authorized Elections
+
+If neither A or B below is elected, the Advisor will be responsible to invoice the Employer directly for the Advisor's services.
+
+A. Automated Advisor Fee Processing
+      Employer represents that it has entered into an agreement ("Advisor Agreement") with its investment advisor ("Advisor") which
+      requires, among other things, that Employer pay certain fees ("Advisor Fees") to the Advisor as compensation for the Advisor's
+      services. Employer has the option of electing to have the Advisor Fees automatically deducted from Plan assets and paid on a
+      quarterly basis. To direct Ascensus to automatically process the Advisor Fees, the Employer must select and complete one of the
+      two options in Section B. below that reflects how the Advisor is compensated pursuant to the Advisor Agreement. If no option is
+      selected in Section B. below Ascensus will not initiate the processing of the payment of the Advisor Fees and Employer will need to
+      pay the Advisor directly. The Employer acknowledges that if the Automated Advisor Fee Processing option is selected, the
+      Employer, as Plan fiduciary and/or plan administrator, is responsible for selecting the appropriate Advisor Payment Option for the
+      Plan. For plans other than 457 plans, if the Employer elects to process the Advisor's fees from Plan assets, the Employer is
+      responsible for participant disclosure and ensuring compliance with the fiduciary obligations of ERISA.
+
+            Check here if the automated advisor fee processing option will NOT be used and the Advisor will invoice the Employer directly
+            for the Advisor's services. If this box is checked, do not complete B in this section.
+
+In Process B. Advisor Payment Options
+            Option 1: Process a flat dollar amount from Plan's Assets (pro rata based on account balance) - The Employer directs
+            Ascensus to initiate the deduction of an annual fee in the amount of $____________ from the Plan's assets, and to deliver the
+            Employer's instruction for such amount to be paid directly to the Advisor's firm named in Section A. of Advisor Elections below
+            and that the fee should be paid quarterly in arrears. The amount payable each quarter will be 25% of the annual fee. If the
+            Plan is established or terminated during the quarter, the fee for that quarter will be prorated to cover only the period for which
+            the Plan was serviced by Ascensus. Payments will be made payable to the Advisor's firm; (Generally, payment is issued
+            approximately 15 calendar days after the applicable calendar quarter end.)
+
+            Option 2: Process an asset-based amount from the Plan's Assets (pro rata based upon account balance) - The
+            Employer directs Ascensus to deduct an annual fee in the amount of ______0_._5_% of Plan assets from the Plan's assets, and
+            to deliver the Employer's instruction: i) for such amount to be paid directly to the Advisor's firm named in Section A. of Advisor
+            Elections below, ii) that such fee should be paid quarterly in arrears, and iii) should be based upon the average daily balance
+            of the Plan. The amount payable each quarter will be 25% of the annual fee. If the Plan is established or terminated during the
+            quarter, the fee for that quarter will be prorated to cover only the period for which the Plan was serviced by Ascensus.
+            Payments will be made payable to the Advisor's firm; (Generally, payment is issued approximately 15 calendar days after the
+            applicable calendar quarter end.)
+
+Advisor Elections
+
+A. Payment Information
+      If any option under Advisor Payment Options is selected, please complete the following information for Ascensus to initiate the
+      processing of payments to the Advisor's firm.
+
+      Advisor's Firm Name (to be placed on check)__Q__A__R_iv_e_r_D__e_a_le_r_____________________________________________________
+      Advisor's Firm Employer Identification Number (EIN) _Q_A__R_i_v_e_r _D_e_a_le_r_________________________________________________
+      Advisor's Name ___A_._R_e__ile_y__C_r_o_s_b_y___________________________________________________________________________
+      CRD No. (if applicable) ___6_2_4_9_2_7_4____________________________________________________________________________
+      Advisor's Account Number to Include on Payment Check (optional; if assigned by Advisor's Firm) _8_8_0_0_1_3_4_4__________________
+      Advisor's Firm Address (for check mailing) ___1_T__e_st_D__ri_v_e__________________________________________________________
+      Advisor's Firm City, State and Zip ___H_a_r_r_is_b_u_r_g_P_A__1_7_1_1_0__________________________________________________________
+      Advisor's Firm Phone Number__7_1_4_3_0_7_4_2_6_6_____________________________________________________________________
+
+UFE Advisor Fee Options and Elections iTags (Rev. 9/2026)   1  Copyright ©2026 Ascensus, LLC. All Rights Reserved.
+Docusign Envelope ID: 2CF9280D-90CC-84E2-81CC-1C913AC607C1     DEMONSTRATION DOCUMENT ONLY
+      B. 3(38) Investment Manager (select if applicable)       PROVIDED BY DOCUSIGN ONLINE SIGNING SERVICE
+                                                               999 3rd Ave, Suite 1700 · Seattle · Washington 98104 · (206) 219-0200
+                                                               www.docusign.com
+
+By selecting this box, the advisor acting as the 3(38) Investment Manager will hereby acknowledge:
+
+(A) Is a fiduciary of the Plan who has the power to manage, acquire, or dispose of any asset of the Plan; and
+
+(B) (i) is registered as an investment advisor under the Investment Advisors Act of 1940 [15 U.S.C 80b-1 et seq.];
+
+      (ii) is not registered as an investment advisor under such Act by reason of paragraph (1) of section 203A(a) of such Act
+            [15 U.S.C 80b-3a (a)], is registered as an investment Advisor under the laws of the State (referred to in such
+            paragraph (1)) in which it maintains its principal office and place of business, and, at the time the fiduciary last filed
+            the registration form most recently filed by the fiduciary with such State in order to maintain the fiduciary's registration
+            under the laws of such State, also filed a copy of such form with the Secretary;
+
+      (iii) is a bank, as defined in that Act; or
+
+      (iv) is an insurance company qualified to perform services described in subparagraph (A) under the laws of more than
+            one State; and
+
+(C) has acknowledged in writing that they are fiduciary with respect to the Plan.
+
+C. Display of Advisor Fees Agreement
+      The Advisor can authorize the display of their fees in the participant and plan sponsor fee disclosures as long as that fee
+      information was provided in Section B under Employer Authorized Elections. This authorization can be done now by checking
+      the box below, or by authorizing on the Financial Professional Website after the Plan's recordkeeping effective date.
+
+I authorize the display of my fees in the fee disclosures for this specific retirement plan, and affirm the following:
+
+In Process I provide advisory services to the plan (the "Plan"). I have received consent from the plan administrator to include my fee
+
+information in the Ascensus prepared Annual Participant Fee Disclosure and the Annual Plan Sponsor Fee Disclosure
+documents (the "Display of Advisor Fees Service"). I understand that I am responsible to ensure compliance with any and all
+laws, regulations, and rules regarding my fee information and services, including but not limited to fee disclosure requirements
+under ERISA, the Conflict of Interest Rule found in Department of Labor Regulation 2510.3-21, or any other FINRA, SEC, or
+other regulatory body requirements and that Ascensus makes no representations as to the legal sufficiency of the Display of
+Advisor Fees Service.
+
+I understand that I am solely responsible for providing my fee information to Ascensus. I will review the applicable documents
+when available to ensure the display of my fee information is accurate and will reach out to Ascensus promptly to correct any
+inaccuracies.
+
+I understand that I am solely responsible for providing any changes to my fee information to Ascensus. If my relationship with
+the Plan terminates, I will notify Ascensus to terminate the Display of Advisor Fees Service. I understand that I may terminate
+this Display of Advisor Fees Service at any time. I understand that any updated information regarding my fees will be reflected
+at the next annual update of the documents. I also understand that Ascensus may terminate this service at any time with
+advance written notice to me.
+
+I understand in certain situations my fees will not be included in the Annual Participant Fee Disclosure or the Annual Plan
+Sponsor Fee Disclosure documents. Those situations may include but are not limited to: multiple fees for different entities;
+and/or the automated advisor fee payment process is not used. I acknowledge that I am responsible for disclosing my fees as
+required by applicable law, rules and regulations.
+
+I understand that Ascensus is not a "plan administrator" or "fiduciary" to the Plan and that Ascensus does not provide financial
+advice to any plan administrator by providing this Display of Advisor Fees Service. I will indemnify Ascensus from and against
+all losses, claims, damages, expenses (including reasonable attorneys' fees and expenses) and liabilities (collectively,
+"Damages") asserted against, imposed upon, or incurred by any Ascensus arising from or related to: (i) any mistake,
+negligence, or intentional misconduct of me in providing services or failing to provide services to any Plan or its sponsor or
+participants, or (ii) any claim from the Plan or its sponsor or participants regarding the accuracy or lawfulness of my fee
+information.
+
+UFE Advisor Fee Options and Elections iTags (Rev. 9/2026)   2  Copyright ©2026 Ascensus, LLC. All Rights Reserved.
+Docusign Envelope ID: 2CF9280D-90CC-84E2-81CC-1C913AC607C1                   DEMONSTRATION DOCUMENT ONLY
+                                                                             PROVIDED BY DOCUSIGN ONLINE SIGNING SERVICE
+   Advisor Authorization                                                     999 3rd Ave, Suite 1700 · Seattle · Washington 98104 · (206) 219-0200
+                                                                             www.docusign.com
+
+Advisor Representations and Signature
+
+· Advisor acknowledges the payment instructions selected in the Advisor Fee Options and Elections section are correct and Advisor
+      is entitled to receive payment with respect to the Plan under all applicable laws, rules and regulations.
+
+· If the Employer elects to have fees automatically paid to the Advisor, the Advisor is responsible to ensure payments are received
+      and proper. Should any fees not be paid or paid in an incorrect amount, the Advisor must notify Ascensus within six (6) months of
+      the date of the fee payment error to receive the corrected payment.
+
+· Advisor is responsible for (1) the offer and sale of the investment options to the Employer and the Plan; (2) the retail relationship
+      with the Employer and the Plan; all suitability determinations with respect to the Employer and the Plan; and (3) compliance with all
+      laws, rules and regulations applicable to its relationship with the Employer and the Plan, including laws, rules and regulations
+      relating to suitability, privacy and money laundering; and the training and supervision of its personnel.
+
+· If the 3(38) Investment Manager box is selected under the Advisor Fee Options and Elections section, the Advisor has read and
+      agrees to the terms set forth in the 3(38) Investment Manager subsection. The Advisor is authorized to initiate transactions and
+      make decisions on behalf of the Plan with respect to the Plan's investment options. Notwithstanding the foregoing, this
+      authorization is for the Plan-level transactions only and does not give the Advisor the authority to give instructions or directions with
+      respect to individual Plan participant accounts.
+
+· If the Display of Advisor Fees service box is selected under the Advisor Fee Options and Elections section, the Advisor has read
+
+ In Process and agrees to the terms set forth in the Display of Advisor Fees Agreement subsection. It will remain the Advisor's responsibility to
+
+      comply with any and all laws, regulations, and rules. Ascensus does not make any representations as to the legal sufficiency of the
+      Fee Service.
+
+The individual signing below represents that he or she is the Advisor of record for the Employer and is authorized to sign this Advisor
+Authorization.
+
+Advisor Name A. Reiley Crosby                                                Title
+
+           [[SertifiSStamp_8]]
+
+Signature                                                                    Date
+
+The individual signing below represents that he or she is authorized to sign, on Employer's behalf, this Plan Authorization and any other
+documents required to establish the Plan.
+
+Name       Swapnil Patil                                                     Title
+
+                  Print authorized individual's name (please print clearly)
+
+Signature  [[SertifiSStamp_1]]                                               Date
+
+             For the Employer (authorized individual)
+
+UFE Advisor Fee Options and Elections iTags (Rev. 9/2026)   3                       Copyright ©2026 Ascensus, LLC. All Rights Reserved.
+

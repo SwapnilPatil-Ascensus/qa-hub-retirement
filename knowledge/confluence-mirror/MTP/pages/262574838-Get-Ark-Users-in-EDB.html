@@ -1,0 +1,46 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Get+Ark+Users+in+EDB | id 262574838 | title: Get Ark Users in EDB | version 1 | modified 2024-06-07T08:39:38.877-04:00 by Diego Emanuel Travieso | created 2024-06-07T08:18:05.657-04:00 by Diego Emanuel Travieso -->
+<h1>Get Ark Users in EDB</h1>
+<p>In order to get users in DCA (EDB) that belong to ARK and are in the enrollment process the steps described below can be followed.</p><p><br/></p><p><strong>1 - Get plans that are migrated from ARK to EDB. </strong></p><p>      Since not every plan in ARK is currently replicated in EDB we need to get one or more of these plans from EDB database in order to search for ARK participants in sybase. To do this, run the following query in EDB:</p><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select distinct top 100 
+	   p.PlatformName ARKPlanID
+  from Person per  
+  join Participant ppt    
+    on per.personid_in = ppt.personid_in  
+  join Dcplan dcp    
+    on dcp.dcplanid_in = ppt.dcplanid_in   
+  join [Plan] p 
+    on p.EdbPlanId = dcp.DcPlanID_in
+  join useraccount uac    
+    on uac.personid_in = per.personid_in
+  join EnrollmentEvent ev
+    on ev.DcPlanId_in = dcp.DcPlanID_in
+where uac.lastlogin_dt is not null   
+   and dcp.PlanStatusId_in = 1
+   and p.RKPlatformId = 12
+   and ev.StatusId_in = 3</pre>
+</div></div><p><br/></p><p><strong>2 - Get Participants from ARK.</strong></p><p>  Grab one or more planIds from the results and plug them in the following query that should be run in sybase (ARK):</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence"> SELECT top 100 E.IID,
+        E.GenPlanIDSys,
+        G.GroupID,
+        PO.OnlineEnrollWizardInd as &#39;PlanOnlineEnrollWizardInd&#39;, 
+    GO.OnlineEnrollWizardInd as &#39;GroupOnlineEnrollWizardInd&#39;,
+    PO.HasRestrictedEnrollmentInd as &#39;PlanHasRestrictedEnrollmentInd&#39;, 
+    GO.HasRestrictedEnrollmentInd as &#39;GroupHasRestrictedEnrollmentInd&#39;,
+    I.HistoryID, I.StartDateTime, I.CompleteDateTime
+FROM EE..EE_MASTER E 
+ JOIN RULES..PRGEN G ON E.GenPlanIDSys = G.GenPlanIDSys
+ LEFT JOIN Web..WebGroupOptions GO ON GO.GroupID = G.GroupID
+ LEFT JOIN Web..WebPlanOptions PO ON PO.GenPlanIDSys = E.GenPlanIDSys   
+ INNER JOIN BPM..CurrentInstance c ON c.SSN = E.SSN AND c.GenPlanIDSys = E.GenPlanIDSys
+ INNER JOIN BPM..HistoryInstance I ON c.HistoryID = I.HistoryID 
+WHERE I.ProcessID = 85 
+AND PO.OnlineEnrollWizardInd = 1
+AND GO.OnlineEnrollWizardInd = 1
+AND (I.StartDateTime IS NOT NULL AND I.CompleteDateTime IS NULL OR I.StartDateTime IS NULL AND I.CompleteDateTime IS NULL) -- Enrollment in progress
+AND G.GenPlanIDSys IN (&#39;&lt;PlanID&gt;&#39;)</pre>
+</div></div><p><br/></p><p><strong>3 - Get the corresponding PersinIDs for EDB (DCA)</strong></p><p>   From the results of the previous query, take one or more IIDs to plug them into the next query in EDB to get the PersonID</p><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">SELECT ppt.PersonID_in PersonID, ppt.PlatformPartId_vc IID
+FROMParticipant ppt
+WHERE ppt.PlatformPartId_vc IN 
+(&#39;&lt;IID&gt;&#39;)			</pre>
+</div></div><p><br/></p><p>The final result will have participants from ARK that are still in the process of enrollment in DCA. Some of them could ask to set a password upon first login.</p><p>The conditions in the queries can be adjusted in order to get participants in some other state in the enrollment process.</p>

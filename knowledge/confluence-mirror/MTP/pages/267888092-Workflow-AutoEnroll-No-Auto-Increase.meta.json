@@ -1,0 +1,16 @@
+{
+    "id":  "267888092",
+    "title":  "Workflow AutoEnroll - No Auto Increase",
+    "url":  "https://confluence.ascensus.com/display/MTP/Workflow+AutoEnroll+-+No+Auto+Increase",
+    "version":  2,
+    "modified":  "2024-07-16T13:53:43.457-04:00",
+    "modifiedBy":  "Diego Emanuel Travieso",
+    "created":  "2024-07-16T13:44:05.263-04:00",
+    "createdBy":  "Diego Emanuel Travieso",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Use Cases - Auto Enroll Opt Out"
+                  ]
+}

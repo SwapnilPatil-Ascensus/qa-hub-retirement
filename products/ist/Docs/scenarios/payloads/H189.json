@@ -1,0 +1,17 @@
+{
+    "businessName":  "QA 890148 Hybrid QDIA CC189",
+    "salesProposalId":  "261120123608",
+    "productName":  "Prime Capital Retirement Pooled Employer Plan",
+    "planType":  "401(k)",
+    "installationType":  "Startup",
+    "estimatedAssets":  500000,
+    "channel":  "Pooled Plan",
+    "advisorCompensationModel":  "Fee Based",
+    "fiduciaryServiceType":  "3(38)",
+    "fiduciaryServiceProvider":  "Prime Capital Retirement",
+    "managedAccountProvider":  "Prime Managed Advice",
+    "advisorFirstName":  "Swapnil",
+    "advisorLastName":  "Patil",
+    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+}
+

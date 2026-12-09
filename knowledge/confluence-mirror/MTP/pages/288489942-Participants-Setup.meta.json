@@ -1,0 +1,16 @@
+{
+    "id":  "288489942",
+    "title":  "Participants Setup",
+    "url":  "https://confluence.ascensus.com/display/MTP/Participants+Setup",
+    "version":  2,
+    "modified":  "2024-10-28T14:59:08.487-04:00",
+    "modifiedBy":  "Federico Pizzaro",
+    "created":  "2024-10-28T14:01:34.887-04:00",
+    "createdBy":  "Federico Pizzaro",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Regression Tests"
+                  ]
+}

@@ -1,0 +1,17 @@
+{
+    "id":  "266339239",
+    "title":  "PARTMT_iu.sql",
+    "url":  "https://confluence.ascensus.com/display/MTP/PARTMT_iu.sql",
+    "version":  1,
+    "modified":  "2024-07-01T13:35:13.047-04:00",
+    "modifiedBy":  "Chris Reynolds",
+    "created":  "2024-07-01T13:12:04.457-04:00",
+    "createdBy":  "Chris Reynolds",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Enrollment Research",
+                      "Automatic Enrollment"
+                  ]
+}

@@ -1,0 +1,108 @@
+{
+  "groups": [
+    {
+      "id": "qa-apps",
+      "title": "QA Applications (Safe for Testing)",
+      "env": "QA",
+      "note": "Primary test targets. Agents and scripts only use QA or DEV hosts.",
+      "links": [
+        { "name": "DOE G1 — Ascensus Balance Forward", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&product=AscensusBalFwdIk", "auth": "Public", "note": "Group 1 IK Balance Forward" },
+        { "name": "DOE G1 — Ameriprise", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ameriprise&product=AmeripriseBalFwdIk", "auth": "Public", "note": "Group 1 IK Balance Forward ($375)" },
+        { "name": "DOE G1 — J.P. Morgan", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=jpm#/display/67cf10aae89cad5001b1cdac?partner=jpmorgan&product=JPMorganBalFwdIk", "auth": "Public", "note": "Group 1 IK Balance Forward ($345)" },
+        { "name": "DOE G1 — Pershing", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=bny-pershing#/display/67cf10aae89cad5001b1cdac?partner=pershing&product=PershingBalFwdIk", "auth": "Public", "note": "Group 1 requires Dealer CRD + acct#" },
+        { "name": "DOE G1 — Victory (Amundi)", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&product=AmundiDailyIk", "auth": "Public", "note": "Group 1 Daily" },
+        { "name": "DOE G1 — State Farm", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=statefarm#/display/67cf10aae89cad5001b1cdac?partner=statefarm&product=StateFarmDailyIk", "auth": "Public", "note": "Group 1 Daily (5 docs, no CRD)" },
+        { "name": "DOE G1 — Ascensus Daily LC", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&product=AscensusDailyLCIk", "auth": "Public", "note": "Group 1 Daily Level Comp" },
+        { "name": "DOE G1 — Ascensus Daily Fee Based", "url": "https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&product=AscensusDailyFBIk", "auth": "Public", "note": "Group 1 Daily Fee Based" },
+        { "name": "DOE G1 — Sales Flow (Preview)", "url": "https://retsupport-qax.unqork.io/?preview=true&style=ascensus#/display/67dadee2e7eb910c4bfe3c27", "auth": "Unqork SSO", "note": "Sales guide flow" },
+        { "name": "DOE G1 — Onboarding Dashboard QA", "url": "https://retsupport-qax.unqork.io/app/dashboard?style=ascensus#/display/67c088b3e3ea28649aee6d79", "auth": "Unqork SSO", "note": "Follow up / IK plans" },
+        { "name": "DOE G2 — BAML Individual(k)", "url": "https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik", "auth": "Public + OTP", "note": "Merrill Edge Solo(k)" },
+        { "name": "DOE G2 — BAML Group", "url": "https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group", "auth": "Public + OTP", "note": "Merrill Edge Group 401(k)" },
+        { "name": "DOE G2 — ShareBuilder Simulator (Unqork)", "url": "https://retsupport-qax.unqork.io/app/partner-site", "auth": "Public", "note": "Pick SoloK Plus" },
+        { "name": "DOE G2 — ShareBuilder Portal (3rd Party)", "url": "https://portal-p1.sharebuilder401k.com/", "auth": "Shared/Test", "note": "External ShareBuilder QA" },
+        { "name": "DOE G2.2 — Sales Portal QA", "url": "https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74", "auth": "Unqork Employee Login (Google)", "note": "Sends Template A email" },
+        { "name": "IST Studio (Local QA Link Maker)", "url": "http://localhost:5088", "auth": "None (Local)", "note": "Run Start-IstStudio.ps1" },
+        { "name": "Test BOSS (Newport)", "url": "https://testboss.newportgroup.com/BOSSCoreMVC/Home", "auth": "Ticket (BOSS Access)", "note": "Pick Test Env -> Test Sponsor Access -> Partner Dashboard" },
+        { "name": "Newport Partner Dashboard (QA)", "url": "https://qa.newportgroup.com/partner/dashboard", "auth": "Via Test BOSS", "note": "Digital IST Plans UI (Russ KT)" },
+        { "name": "DCA Sponsor Login (BAML QA)", "url": "https://secure-qa.ascensus.com/login/merrilledge/Sponsor", "auth": "Shared + TestWeb OTP", "note": "Find OTP on testweb.newportgroup.com" },
+        { "name": "DCA Sponsor Login (ShareBuilder QA)", "url": "https://secure-qa.ascensus.com/login/401ksharebuilder/Sponsor", "auth": "Shared + TestWeb OTP", "note": "Find OTP on testweb.newportgroup.com" },
+        { "name": "TestWeb UnifiedLogin OTP Finder", "url": "https://testweb.newportgroup.com/UnifiedLogin.CustomerService/FindUsersAndPlans/Search", "auth": "Windows/Ticket", "note": "Lookup DCA login OTP code" },
+        { "name": "Cliff EDMS (QA)", "url": "http://cliff.qa.internal.ascensus.com/edms/Main.aspx", "auth": "Ticket (CLIFF QA)", "note": "Verify signed PEK / Fee Option PDFs" },
+        { "name": "Chorus BPM BETA (QA)", "url": "https://bpcascncbeta.ssnc.direct/betaweb/awd/portal/login.html?appcontext=betaapp", "auth": "Ticket (Chorus BETA)", "note": "Verify installation & transfer work items" },
+        { "name": "ARK Web (QA)", "url": "https://ark-qa.ascensus.com", "auth": "Ticket (Sybase/ARK QA)", "note": "Verify created plan in ARK" },
+        { "name": "LogRocket QA Project", "url": "https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions", "auth": "SAML SSO", "note": "SmallBusinessOnboarding-QA replays & PII masking" },
+        { "name": "LogRocket PRO Project", "url": "https://app.logrocket.com/zid8eq/smallbusinessonboarding-pro/sessions", "auth": "SAML SSO", "note": "SmallBusinessOnboarding-PRO — 879035 ROLL TO PRO; pick first if duplicate" }
+      ]
+    },
+    {
+      "id": "qa-apis",
+      "title": "APIs, Swagger, Sagas & Monitoring (QA & DEV)",
+      "env": "QA",
+      "note": "Internal QA and DEV Swagger endpoints, Hangfire jobs, Plan Setup Dashboard, Kibana, Jaeger, RabbitMQ.",
+      "links": [
+        { "name": "Onboarding.Api Swagger (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html", "auth": "Internal Network", "note": "Main DOE + IST investments + OTP endpoints" },
+        { "name": "Onboarding.Api Swagger (DEV)", "url": "https://internal-api-dev.ascensus.com/onboarding/api/swagger/index.html", "auth": "Internal Network", "note": "DEV Onboarding.Api" },
+        { "name": "Onboarding.Workflow.Api Swagger (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/workflow/api/swagger/index.html", "auth": "Internal Network", "note": "Workflow endpoints" },
+        { "name": "Onboarding.Messaging.Api Swagger (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/messaging/api/swagger/index.html", "auth": "Internal Network", "note": "Saga retry & messaging" },
+        { "name": "Onboarding.Setup.Plan Swagger (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/setup/plan/swagger/index.html", "auth": "Internal Network", "note": "Plan setup -> ARK & PAS" },
+        { "name": "Plan Creation Status Dashboard (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/setup/plan/PlanSetup/PlanCreationStatus", "auth": "Internal Network", "note": "Track PAS & ARK plan establishment steps" },
+        { "name": "Sales.Api Swagger (QA)", "url": "https://internal-api-qa.ascensus.com/sales/api/swagger/index.html", "auth": "Internal Network", "note": "Group 2.2 Sales Portal backend" },
+        { "name": "Cliff Wrapper Swagger (QA)", "url": "https://internal-api-qa.ascensus.com/documentmanagement/cliff/swagger/index.html", "auth": "Internal Network", "note": "DocumentManagement.Cliff API" },
+        { "name": "Hangfire Jobs (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/api/hangfire", "auth": "Internal Network", "note": "Background jobs (reminders, DCA doc sync)" },
+        { "name": "Onboarding Tools / Dashboard (QA)", "url": "https://internal-api-qa.ascensus.com/onboarding/dashboard", "auth": "Internal Network", "note": "API-side dashboard" },
+        { "name": "Kibana / ELK Onboarding (QA)", "url": "https://logging.ascensus.com/s/onboarding/app/discover", "auth": "Windows", "note": "Service logs per app" },
+        { "name": "Jaeger Tracing (QA)", "url": "https://tracing-qa.ascensus.com", "auth": "Windows", "note": "Distributed trace across APIs & Sagas" },
+        { "name": "RabbitMQ (QA)", "url": "https://rabbitmq-qa2.ascensus.com", "auth": "Shared", "note": "MassTransit command/event queues" }
+      ]
+    },
+    {
+      "id": "dev-env",
+      "title": "DEV Environment Links",
+      "env": "DEV",
+      "note": "Use DEV only to verify before QA promotion or compare against QA.",
+      "links": [
+        { "name": "Unqork DEV SSO", "url": "https://mfadev.ascensus.com/secureauth21", "auth": "SSO", "note": "Unqork Designer / Portal DEV" },
+        { "name": "Unqork QA SSO", "url": "https://mfaqa.ascensus.com/secureauth21", "auth": "SSO", "note": "Unqork Designer / Portal QA" },
+        { "name": "DOE G2.2 Sales Portal (DEV2)", "url": "https://retsupport-dev2x.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74", "auth": "Unqork Login", "note": "Group 2.2 DEV2" },
+        { "name": "Plan Creation Status Dashboard (DEV)", "url": "https://internal-api-dev.ascensus.com/onboarding/setup/plan/PlanSetup/PlanCreationStatus", "auth": "Internal Network", "note": "DEV PAS & ARK plan creation" },
+        { "name": "ARK Web (DEV)", "url": "https://ark-dev.ascensus.com", "auth": "Ticket", "note": "ARK DEV" },
+        { "name": "Cliff UI (DEV)", "url": "http://cliff.dev.internal.ascensus.com/edms/login.aspx", "auth": "Shared/Ticket", "note": "Cliff DEV" }
+      ]
+    },
+    {
+      "id": "work-tools",
+      "title": "Work Tracking, Builds, Source, SharePoint & Design",
+      "env": "TOOLS",
+      "note": "Read-only TFS queries by agents; Swapnil posts comments manually.",
+      "links": [
+        { "name": "TFS PSG Portfolio (Boards & Work Items)", "url": "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/", "auth": "Windows Auth", "note": "Never modified by agents" },
+        { "name": "TFS Git — Onboarding Solution", "url": "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/Onboarding?version=GBmaster", "auth": "Windows Auth", "note": "APIs, Sagas, Group 2 E2E Playwright" },
+        { "name": "TFS Git — DCA Partner Dashboard", "url": "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/DCA?path=/MFE/DCA.Partner.Dashboard.UI", "auth": "Windows Auth", "note": "Partner Dashboard MFE + UI tests" },
+        { "name": "TeamCity — Onboarding Builds", "url": "https://teamcity.ascensus.com/project/Onboarding?mode=builds#all-projects", "auth": "Windows Auth", "note": "CI build status" },
+        { "name": "Octopus — Onboarding Deployments", "url": "https://octopus.ascensus.com/app#/Spaces-1?projectGroupId=ProjectGroups-541&projectName=Onboarding", "auth": "Windows Auth", "note": "DEV/QA/PRO release versions" },
+        { "name": "SharePoint — Team White Home", "url": "https://ascensus0.sharepoint.com/sites/TeamWhiteCF", "auth": "Microsoft SSO", "note": "Official Confluence MTP successor" },
+        { "name": "SharePoint — DOE Product Links", "url": "https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx", "auth": "Microsoft SSO", "note": "Source of truth for DOE URLs" },
+        { "name": "SharePoint — Useful Links", "url": "https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Useful-Links-294991068.aspx", "auth": "Microsoft SSO", "note": "Swagger, Miro, Data Dictionary, UNC shares" },
+        { "name": "SharePoint — Access & Testing References", "url": "https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Onboarding-Project-Access-and-Application-Testing-References-380127076.aspx", "auth": "Microsoft SSO", "note": "Access tickets & NuGet setup" },
+        { "name": "Figma — IST From Spark", "url": "https://www.figma.com/design/zm6zJ9ziHuHbXoF7hhnNx2/IST---FROM-SPARK", "auth": "Figma Account", "note": "IST wireframes" },
+        { "name": "Figma — Onboarding Project", "url": "https://www.figma.com/files/1161966669115309139/project/224698536", "auth": "Figma Account", "note": "All DOE & IST designs" },
+        { "name": "FreshService — Service Desk", "url": "https://servicedesk.ascensus.com/support/catalog/items/", "auth": "Microsoft SSO", "note": "Submit access tickets" },
+        { "name": "Outlook on the Web", "url": "https://outlook.cloud.microsoft/mail/inbox", "auth": "Microsoft SSO", "note": "Verify Welcome & DocuSign emails" }
+      ]
+    },
+    {
+      "id": "pro-swapnil",
+      "title": "PRODUCTION Links — SWAPNIL ONLY (Release Day Checkout)",
+      "env": "PRO",
+      "note": "STRICT GUARDRAIL: Agents NEVER open PRO URLs. Only Swapnil opens these on release day using PROD-TEST-DATA-STANDARD (CRD 009211, 999 SSN) and sends cleanup list to Rebecca Wichner afterward.",
+      "links": [
+        { "name": "PRO DOE G1 — Ameriprise", "url": "https://retsupport.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ameriprise&product=AmeripriseBalFwdIk", "auth": "Swapnil Only", "note": "Release checkout P1" },
+        { "name": "PRO DOE G2.2 — Sales Portal", "url": "https://retsupport.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74", "auth": "Swapnil Only", "note": "Release checkout P2" },
+        { "name": "PRO DOE G2 — BAML IK", "url": "https://secure.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik", "auth": "Swapnil Only", "note": "PRO BAML IK" },
+        { "name": "PRO DOE G2 — BAML Group", "url": "https://secure.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group", "auth": "Swapnil Only", "note": "PRO BAML Group" },
+        { "name": "PRO Cliff EDMS", "url": "https://cliff.internal.ascensus.com/EDMS/Main.aspx?DataSource=EDMS", "auth": "Swapnil Only", "note": "PRO Cliff" },
+        { "name": "PRO Hangfire", "url": "https://internal-api.ascensus.com/onboarding/api/hangfire", "auth": "Swapnil Only", "note": "PRO background jobs" }
+      ]
+    }
+  ]
+}

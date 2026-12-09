@@ -1,0 +1,2274 @@
+{
+    "source":  "Docs/Command Center - IST.xlsx",
+    "extractedOn":  "2026-12-04",
+    "note":  "Non-CommandCenter sheets. modelSets is summarised (ticker weights are not copied). The workbook says modelsAgeBased, modelSets and satelliteFunds instructions are still PENDING.",
+    "checklist":  [
+                      {
+                          "title":  "Adding a new fund lineup",
+                          "items":  [
+
+                                    ]
+                      },
+                      {
+                          "title":  "The record should be added to QA FIRST and tested before moving it to Production.",
+                          "items":  [
+
+                                    ]
+                      },
+                      {
+                          "title":  "Data as received from CRM",
+                          "items":  [
+
+                                    ]
+                      },
+                      {
+                          "title":  "The following columns are REQUIRED:",
+                          "items":  [
+                                        {
+                                            "column":  "",
+                                            "rule":  "productName"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "channel"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "advisorCompensationModel"
+                                        }
+                                    ]
+                      },
+                      {
+                          "title":  "The following columns should be updated WHEN:",
+                          "items":  [
+                                        {
+                                            "column":  "",
+                                            "rule":  "levelCompensationBPS"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "planType"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "fiduciaryServiceType"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "fiduciaryServiceProvider"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "fundListCRM"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "managedAccountProvider"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "managedAccountTypeQDIA"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "estimatedAssets"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "custodialStructure"
+                                        }
+                                    ]
+                      },
+                      {
+                          "title":  "Digital IST Experience",
+                          "items":  [
+                                        {
+                                            "column":  "",
+                                            "rule":  "fundListExperience"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "modelExperience"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "planDefaultExperience"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "managedAccountAllowedDefault"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "planElectionExperienceFFR"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "planElectionExperienceAFCA"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "satelliteFundExperience"
+                                        }
+                                    ]
+                      },
+                      {
+                          "title":  "Fund List Sources",
+                          "items":  [
+                                        {
+                                            "column":  "",
+                                            "rule":  "fundListName"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "eligibleFundListPath"
+                                        }
+                                    ]
+                      },
+                      {
+                          "title":  "Fixed Plan Details",
+                          "items":  [
+                                        {
+                                            "column":  "",
+                                            "rule":  "planDefaultType"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "modelDefaultType"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "planDefaultElection"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "planDefaultTargetDateAutoTransfer"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "forfeitureInvestment"
+                                        },
+                                        {
+                                            "column":  "",
+                                            "rule":  "afcaInvestment"
+                                        }
+                                    ]
+                      },
+                      {
+                          "title":  "Other TABS",
+                          "items":  [
+                                        {
+                                            "column":  "modelsAgeBased",
+                                            "rule":  "PENDING INSTRUCTIONS"
+                                        },
+                                        {
+                                            "column":  "modelSets",
+                                            "rule":  "PENDING INSTRUCTIONS"
+                                        },
+                                        {
+                                            "column":  "satelliteFunds",
+                                            "rule":  "PENDING INSTRUCTIONS"
+                                        }
+                                    ]
+                      }
+                  ],
+    "modelsAgeBased":  [
+                           {
+                               "fundListName":  "Summit Global PEP",
+                               "modelID":  "SUMRE20",
+                               "startYear":  "1900",
+                               "endYear":  "2003",
+                               "yearType":  "Retirement year"
+                           },
+                           {
+                               "fundListName":  "Summit Global PEP",
+                               "modelID":  "SUMRE40",
+                               "startYear":  "2004",
+                               "endYear":  "2013",
+                               "yearType":  "Retirement year"
+                           },
+                           {
+                               "fundListName":  "Summit Global PEP",
+                               "modelID":  "SUMRE60",
+                               "startYear":  "2014",
+                               "endYear":  "2033",
+                               "yearType":  "Retirement year"
+                           },
+                           {
+                               "fundListName":  "Summit Global PEP",
+                               "modelID":  "SUMRE80",
+                               "startYear":  "2034",
+                               "endYear":  "2043",
+                               "yearType":  "Retirement year"
+                           },
+                           {
+                               "fundListName":  "Summit Global PEP",
+                               "modelID":  "SUMRE100",
+                               "startYear":  "2044",
+                               "endYear":  "2099",
+                               "yearType":  "Retirement year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH3070",
+                               "startYear":  "1900",
+                               "endYear":  "1955",
+                               "yearType":  "Birth year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH4060",
+                               "startYear":  "1956",
+                               "endYear":  "1960",
+                               "yearType":  "Birth year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH5050",
+                               "startYear":  "1961",
+                               "endYear":  "1965",
+                               "yearType":  "Birth year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH6040",
+                               "startYear":  "1966",
+                               "endYear":  "1970",
+                               "yearType":  "Birth year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH7030",
+                               "startYear":  "1971",
+                               "endYear":  "1975",
+                               "yearType":  "Birth year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH8020",
+                               "startYear":  "1976",
+                               "endYear":  "1980",
+                               "yearType":  "Birth year"
+                           },
+                           {
+                               "fundListName":  "Fisher 338 Core  ",
+                               "modelID":  "FISH9010",
+                               "startYear":  "1981",
+                               "endYear":  "1985",
+                               "yearType":  "Birth year"
+                           }
+                       ],
+    "modelSets":  [
+                      {
+                          "fundListName":  "Focus Partners PEP",
+                          "modelSetName":  "Focus Partners PEP Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "FPPEPGT01",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "FPPEPGT02",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "FPPEPGT03",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "FPPEPGT04",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "FPPEPGT05",
+                                             "tickers":  8
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Marshall \u0026 Sterling PEP",
+                          "modelSetName":  "Marshall \u0026 Sterling PEP",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Capital Preservation",
+                                             "modelID":  "NG00002907",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Growth with Income",
+                                             "modelID":  "NG00002908",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Growth",
+                                             "modelID":  "NG00002909",
+                                             "tickers":  13
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "TFO Advantage PEP - MVAE",
+                          "modelSetName":  "TFO Advantage PEP",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "TDC 100% Equity Portfolio",
+                                             "modelID":  "NG00006327",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 80/20 Portfolio",
+                                             "modelID":  "NG00006328",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 60/40 Portfolio",
+                                             "modelID":  "NG00006329",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 40/60 Portfolio",
+                                             "modelID":  "NG00006330",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 20/80 Portfolio",
+                                             "modelID":  "NG00006331",
+                                             "tickers":  6
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "TFO Advantage PEP",
+                          "modelSetName":  "TFO Advantage PEP",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "TDC 100% Equity Portfolio",
+                                             "modelID":  "NG00006327",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 80/20 Portfolio",
+                                             "modelID":  "NG00006328",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 60/40 Portfolio",
+                                             "modelID":  "NG00006329",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 40/60 Portfolio",
+                                             "modelID":  "NG00006330",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "TDC 20/80 Portfolio",
+                                             "modelID":  "NG00006331",
+                                             "tickers":  6
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Unity PEP",
+                          "modelSetName":  "Unity PEP",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "NG40378802",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Moderately Conservative",
+                                             "modelID":  "NG40378804",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "NG40378805",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Moderately Aggressive",
+                                             "modelID":  "NG40378803",
+                                             "tickers":  10
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "NG40378801",
+                                             "tickers":  7
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Wealth Enhancement Group PEP",
+                          "modelSetName":  "WeG PEP",
+                          "rebalance":  "Semi-Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "20%/80%",
+                                             "modelID":  "NG00002915",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "40%/60%",
+                                             "modelID":  "NG00002916",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "60%/40%",
+                                             "modelID":  "NG00002917 ",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "80%/20%",
+                                             "modelID":  "NG00002918",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "100%/0%",
+                                             "modelID":  "NG00002919",
+                                             "tickers":  13
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ancora MEP",
+                          "modelSetName":  "Ancora MEP",
+                          "rebalance":  "Semi-Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "NG00006243",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "Balanced",
+                                             "modelID":  "NG00006244",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "NG00006245",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "NG00006246",
+                                             "tickers":  14
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Security First PEP",
+                          "modelSetName":  "Security First PEP",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "FMI Very Conservative Model",
+                                             "modelID":  "SEC1PEP01",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "FMI Conservative Model",
+                                             "modelID":  "SEC1PEP02",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "FMI Moderate Model",
+                                             "modelID":  "SEC1PEP03",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "FMI Aggressive Model",
+                                             "modelID":  "SEC1PEP04",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "FMI Very Aggressive Model",
+                                             "modelID":  "SEC1PEP05",
+                                             "tickers":  12
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Michigan Chamber MEP",
+                          "modelSetName":  "Michigan Chamber of Commerce MEP",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "NG40428001",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Balanced",
+                                             "modelID":  "NG40428002",
+                                             "tickers":  14
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "NG40428003",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "Growth",
+                                             "modelID":  "NG40428004",
+                                             "tickers":  14
+                                         },
+                                         {
+                                             "modelName":  "Income",
+                                             "modelID":  "NG40428005",
+                                             "tickers":  13
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "One DBRoot MEP",
+                          "modelSetName":  "MEP One DB Root",
+                          "rebalance":  "Semi-Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "1DBRT01",
+                                             "tickers":  16
+                                         },
+                                         {
+                                             "modelName":  "Moderate Aggressive  ",
+                                             "modelID":  "1DBRT02",
+                                             "tickers":  16
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "1DBRT03",
+                                             "tickers":  16
+                                         },
+                                         {
+                                             "modelName":  "Moderate Conservative  ",
+                                             "modelID":  "1DBRT04",
+                                             "tickers":  16
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "1DBRT05",
+                                             "tickers":  16
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Summit Global PEP",
+                          "modelSetName":  "Summit Global PEP",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Core Peak Growth",
+                                             "modelID":  "SUMRE100",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Core Growth",
+                                             "modelID":  "SUMRE80",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Core Prudent Growth",
+                                             "modelID":  "SUMRE60",
+                                             "tickers":  10
+                                         },
+                                         {
+                                             "modelName":  "Core Moderate Conservative",
+                                             "modelID":  "SUMRE40",
+                                             "tickers":  10
+                                         },
+                                         {
+                                             "modelName":  "Core Conservative",
+                                             "modelID":  "SUMRE20",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Builder Peak Growth",
+                                             "modelID":  "SUMBE100",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Builder Growth",
+                                             "modelID":  "SUMBE80",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "ETF Peak Growth",
+                                             "modelID":  "SUMME100",
+                                             "tickers":  5
+                                         },
+                                         {
+                                             "modelName":  "ETF Growth",
+                                             "modelID":  "SUMME80",
+                                             "tickers":  6
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Integrity PEP",
+                          "modelSetName":  "Integrity PEP Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Aggressive 90/10",
+                                             "modelID":  "INTEG01",
+                                             "tickers":  10
+                                         },
+                                         {
+                                             "modelName":  "Growth 70/30",
+                                             "modelID":  "INTEG02",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "Balanced 50/50",
+                                             "modelID":  "INTEG03 ",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "Stable 30/70",
+                                             "modelID":  "INTEG04",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "Conservative 10/90",
+                                             "modelID":  "INTEG05",
+                                             "tickers":  9
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Fisher 338 Core  ",
+                          "modelSetName":  "Fisher Models",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Fisher 100% Equity",
+                                             "modelID":  "FISH100EQN",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Fisher 90% Equity 10% Fixed Income",
+                                             "modelID":  "Fish9010",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 80% Equity 20% Fixed Income",
+                                             "modelID":  "FISH8020",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 70% Equity 30% Fixed Income",
+                                             "modelID":  "Fish7030",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 60% Equity 40% Fixed Income",
+                                             "modelID":  "Fish6040",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 50% Equity 50% Fixed Income",
+                                             "modelID":  "Fish5050",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 40% Equity 60% Fixed Income",
+                                             "modelID":  "Fish4060",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Fisher 30% Equity 70% Fixed Income",
+                                             "modelID":  "Fish3070",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Fisher 100% Fixed Income",
+                                             "modelID":  "Fish100",
+                                             "tickers":  3
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Fisher 338 Core - CashBal",
+                          "modelSetName":  "Fisher Models",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Fisher 100% Equity",
+                                             "modelID":  "FISH100EQN",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Fisher 90% Equity 10% Fixed Income",
+                                             "modelID":  "Fish9010",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 80% Equity 20% Fixed Income",
+                                             "modelID":  "FISH8020",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Fisher 70% Equity 30% Fixed Income",
+                                             "modelID":  "Fish7030",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 60% Equity 40% Fixed Income",
+                                             "modelID":  "Fish6040",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 50% Equity 50% Fixed Income",
+                                             "modelID":  "Fish5050",
+                                             "tickers":  7
+                                         },
+                                         {
+                                             "modelName":  "Fisher 40% Equity 60% Fixed Income",
+                                             "modelID":  "Fish4060 ",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Fisher 30% Equity 70% Fixed Income",
+                                             "modelID":  "Fish3070 ",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Fisher 100% Fixed Income",
+                                             "modelID":  "Fish100 ",
+                                             "tickers":  3
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Cetera Retire - Passive",
+                          "modelSetName":  "Passive Model Set",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Cetera Retire Passive Conservative ",
+                                             "modelID":  "CETRETPA01",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Passive Balanced ",
+                                             "modelID":  "CETRETPA02",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Passive Moderate",
+                                             "modelID":  "CETRETPA03",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Passive Growth ",
+                                             "modelID":  "CETRETPA04",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Passive Aggressive ",
+                                             "modelID":  "CETRETPA05",
+                                             "tickers":  8
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Cetera Retire - Active",
+                          "modelSetName":  "Active Model Set",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Cetera Retire Active Conservative",
+                                             "modelID":  "CETRETAC01",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Active Balanced",
+                                             "modelID":  "CETRETAC02",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Active Moderate",
+                                             "modelID":  "CETRETAC03",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Active Growth ",
+                                             "modelID":  "CETRETAC04",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Cetera Retire Active Aggressive ",
+                                             "modelID":  "CETRETAC05",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus - Creative Planning 3(38)",
+                          "modelSetName":  "Creative Planning Models",
+                          "rebalance":  "",
+                          "models":  [
+                                         {
+                                             "modelName":  "RISK 6 - C P AGGRESSIVE MODEL",
+                                             "modelID":  "NG40448601",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "RISK 5 - C P MODERATE-AGGRESSIVE",
+                                             "modelID":  "NG40448605",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "RISK 4 - C P MODERATE MODEL",
+                                             "modelID":  "NG40448606",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "RISK 3 - C P BALANCED MODEL",
+                                             "modelID":  "NG40448602",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "RISK 2 - C P CONSERVATIVE-MODERATE",
+                                             "modelID":  "NG40448604",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "RISK 1 - C P CONSERVATIVE MODEL",
+                                             "modelID":  "NG40448603",
+                                             "tickers":  11
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "BBB Southern Arizona MEP",
+                          "modelSetName":  "Matson Money Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Matson Money Aggressive (95/5)",
+                                             "modelID":  "BBBMAT08",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Long-Term (85/15)",
+                                             "modelID":  "BBBMAT07",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Long-Term (75/25)",
+                                             "modelID":  "BBBMAT06",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Balanced (60/40)",
+                                             "modelID":  "BBBMAT05",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Balanced (50/50)",
+                                             "modelID":  "BBBMAT04",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Balanced (40/60)",
+                                             "modelID":  "BBBMAT03",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Income \u0026 Growth (25/75)",
+                                             "modelID":  "BBBMAT02",
+                                             "tickers":  4
+                                         },
+                                         {
+                                             "modelName":  "Matson Money Income (100)",
+                                             "modelID":  "BBBMAT01",
+                                             "tickers":  4
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Retirement Solutions PEP - Blend",
+                          "modelSetName":  "Retirement Solutions Blend Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Aggressive Growth Portfolio",
+                                             "modelID":  "RSPEPBL05",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Growth Portfolio ",
+                                             "modelID":  "RSPEPBL04",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "Balanced Portfolio ",
+                                             "modelID":  "RSPEPBL03",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "Conservative Portfolio ",
+                                             "modelID":  "RSPEPBL02",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "Defensive Portfolio",
+                                             "modelID":  "RSPEPBL01",
+                                             "tickers":  12
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Retirement Solutions PEP - Passive",
+                          "modelSetName":  "Retirement Solutions Passive Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Aggressive Growth Portfolio",
+                                             "modelID":  "RSPEPPA05",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Growth Portfolio ",
+                                             "modelID":  "RSPEPPA04",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "Balanced Portfolio ",
+                                             "modelID":  "RSPEPPA03 ",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "Conservative Portfolio ",
+                                             "modelID":  "RSPEPPA02 ",
+                                             "tickers":  12
+                                         },
+                                         {
+                                             "modelName":  "Defensive Portfolio",
+                                             "modelID":  "RSPEPPA01",
+                                             "tickers":  12
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Spectrum Pathway PEP",
+                          "modelSetName":  "Spectrum Pathway 401(k) Models",
+                          "rebalance":  "Annually",
+                          "models":  [
+                                         {
+                                             "modelName":  "Conservative Est 25/75",
+                                             "modelID":  "SPCTPEP01",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Conservative Moderate Est 40/60",
+                                             "modelID":  "SPCTPEP02",
+                                             "tickers":  13
+                                         },
+                                         {
+                                             "modelName":  "Moderate Est 50/50",
+                                             "modelID":  "SPCTPEP03",
+                                             "tickers":  14
+                                         },
+                                         {
+                                             "modelName":  "Moderate Est 60/40",
+                                             "modelID":  "SPCTPEP04",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Moderately Aggressive Est 70/30",
+                                             "modelID":  "SPCTPEP05",
+                                             "tickers":  15
+                                         },
+                                         {
+                                             "modelName":  "Moderately Aggressive Est 80/20",
+                                             "modelID":  "SPCTPEP06",
+                                             "tickers":  14
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Est 95/5",
+                                             "modelID":  "SPCTPEP07",
+                                             "tickers":  12
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Focus Partners 338 CashBal",
+                          "modelSetName":  "3% ICR Portfolio",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "3% ICR Portfolio",
+                                             "modelID":  "FPCBICR3",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Focus Partners 338 CashBal",
+                          "modelSetName":  "4% ICR Portfolio",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "4% ICR Portfolio",
+                                             "modelID":  "FPCBICR4",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Focus Partners 338 CashBal",
+                          "modelSetName":  "5% ICR Portfolio",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "5% ICR Portfolio",
+                                             "modelID":  "FPCBICR5 ",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Focus Partners 3(38) CashBal",
+                          "modelSetName":  "3% ICR Portfolio",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "3% ICR Portfolio",
+                                             "modelID":  "FPCBICR3",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Focus Partners 3(38) CashBal",
+                          "modelSetName":  "4% ICR Portfolio",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "4% ICR Portfolio",
+                                             "modelID":  "FPCBICR4",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Focus Partners 3(38) CashBal",
+                          "modelSetName":  "5% ICR Portfolio",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "5% ICR Portfolio",
+                                             "modelID":  "FPCBICR5 ",
+                                             "tickers":  10
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Focus Partners 338",
+                          "modelSetName":  "Global Tilt",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "NG00002867",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "NG00002868",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "NG00002869",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "NG00002870",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "NG00002871",
+                                             "tickers":  5
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Focus Partners 338",
+                          "modelSetName":  "Global Tilt Plus",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "GTPLUS01",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "GTPLUS02",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "GTPLUS03",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "GTPLUS04",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "GTPLUS05",
+                                             "tickers":  5
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Focus Partners 338",
+                          "modelSetName":  "Global Market",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "FPMARK01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "FPMARK02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "FPMARK03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "FPMARK04",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "FPMARK05",
+                                             "tickers":  3
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Focus Partners 338",
+                          "modelSetName":  "Global Tilt",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "NG00002867",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "NG00002868",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "NG00002869",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "NG00002870",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "NG00002871",
+                                             "tickers":  5
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Focus Partners 338",
+                          "modelSetName":  "Global Tilt Plus",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "GTPLUS01",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "GTPLUS02",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "GTPLUS03",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "GTPLUS04",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "GTPLUS05",
+                                             "tickers":  5
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Focus Partners 338",
+                          "modelSetName":  "Global Market",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Defensive",
+                                             "modelID":  "FPMARK01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "FPMARK02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "FPMARK03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "FPMARK04",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Highly Aggressive",
+                                             "modelID":  "FPMARK05",
+                                             "tickers":  3
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ellis Island MEP",
+                          "modelSetName":  "Ellis Island Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Conservative Model (0-5 Years)",
+                                             "modelID":  "EIMEPCON01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Conservative Model (6-10 Years)",
+                                             "modelID":  "EIMEPCON02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Conservative Model (11-15 Years)",
+                                             "modelID":  "EIMEPCON03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Conservative Model (Over 16 Years)",
+                                             "modelID":  "EIMEPCON04",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate Model (0-5 Years)",
+                                             "modelID":  "EIMEPMOD01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate Model (6-10 Years)",
+                                             "modelID":  "EIMEPMOD02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate Model (11-15 Years)",
+                                             "modelID":  "EIMEPMOD03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate Model (Over 16 Years)",
+                                             "modelID":  "EIMEPMOD04",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Model (0-5 Years)",
+                                             "modelID":  "EIMEPAGG01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Model (6-10 Years)",
+                                             "modelID":  "EIMEPAGG02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Model (11-15 Years)",
+                                             "modelID":  "EIMEPAGG03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Model (Over 16 Years)",
+                                             "modelID":  "EIMEPAGG04",
+                                             "tickers":  6
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "American Investment \u0026 Trust PEP",
+                          "modelSetName":  "American Investment \u0026 Trust",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Equity",
+                                             "modelID":  "AMERINV01",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Growth",
+                                             "modelID":  "AMERINV02",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "AMERINV03",
+                                             "tickers":  10
+                                         },
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "AMERINV04",
+                                             "tickers":  11
+                                         },
+                                         {
+                                             "modelName":  "Fixed Portfolio",
+                                             "modelID":  "AMERINV05",
+                                             "tickers":  7
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Ascensus Mercer 3(38)",
+                          "modelSetName":  "Mercer Advisors Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "MERCER01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderately-Conservative",
+                                             "modelID":  "MERCER02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "MERCER03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Growth",
+                                             "modelID":  "MERCER04",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "MERCER05",
+                                             "tickers":  6
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Vanguard Mercer 3(38)",
+                          "modelSetName":  "Mercer Advisors Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Conservative",
+                                             "modelID":  "MERCER01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderately-Conservative",
+                                             "modelID":  "MERCER02",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Moderate",
+                                             "modelID":  "MERCER03",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Growth",
+                                             "modelID":  "MERCER04",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "Aggressive",
+                                             "modelID":  "MERCER05",
+                                             "tickers":  6
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "Sharebuilder",
+                          "modelSetName":  "Sharebuilder Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "Stable Portfolio",
+                                             "modelID":  "SHAREETF01",
+                                             "tickers":  3
+                                         },
+                                         {
+                                             "modelName":  "Conservative Portfolio",
+                                             "modelID":  "SHAREETF02",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Balanced Portfolio",
+                                             "modelID":  "SHAREETF03",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Moderate Portfolio",
+                                             "modelID":  "SHAREETF06",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Growth Portfolio",
+                                             "modelID":  "SHAREETF04",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "Aggressive Portfolio",
+                                             "modelID":  "SHAREETF05",
+                                             "tickers":  7
+                                         }
+                                     ]
+                      },
+                      {
+                          "fundListName":  "KFG PEP",
+                          "modelSetName":  "KFG PEP Models",
+                          "rebalance":  "Quarterly",
+                          "models":  [
+                                         {
+                                             "modelName":  "KFG Core Aggressive Growth",
+                                             "modelID":  "KFGPEP01",
+                                             "tickers":  6
+                                         },
+                                         {
+                                             "modelName":  "KFG Core Growth",
+                                             "modelID":  "KFGPEP02",
+                                             "tickers":  8
+                                         },
+                                         {
+                                             "modelName":  "KFG Core Growth \u0026 Income",
+                                             "modelID":  "KFGPEP03",
+                                             "tickers":  10
+                                         },
+                                         {
+                                             "modelName":  "KFG Core Balanced     ",
+                                             "modelID":  "KFGPEP04",
+                                             "tickers":  9
+                                         },
+                                         {
+                                             "modelName":  "KFG Core Moderate   ",
+                                             "modelID":  "KFGPEP05",
+                                             "tickers":  9
+                                         }
+                                     ]
+                      }
+                  ],
+    "satelliteFunds":  [
+                           {
+                               "fundListName":  "401k Collective PEP - MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "401k Collective PEP - Standard",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advantage PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - Trowe",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - JP Morgan SmartRetire",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - American Funds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - BlackRock Funds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - Fidelity",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - JP Morgan SmartRetire Blend",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Advisor Managed PEP - Vanguard",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Align Retirement Pathways PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "allWealth Journey PEP - MVA Buyout",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "allWealth Journey PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ancora MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "ANKR (HB) PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Aprio Advantage PEP - American Funds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Aprio Advantage PEP - Schwab",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "ARC PEP - ARC (VG TD Funds)",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "ARC PEP - ARC2 (Nuveen LifeCycle TD)",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "ARC PEP - ARC3 (VG TD Funds)",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ascensus Am Funds PEP - Managed Account as QDIA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ascensus Am Funds PEP - Target Date Series as QDIA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ascensus Secure PEP - Managed Account as QDIA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ascensus Secure PEP - Target Date as QDIA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Axcet HR Solutions MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "BBB Southern Arizona MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "BIE of NYS MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "BX of Central Ohio MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "CAC Group PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Cetera Retire - Active",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Cetera Retire - Passive",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Chernin Entertainment MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Construction Industry MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Cooperative Savings MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Fiducient Advisors PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Hatcher Capital PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Idilus MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Integrity PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Jacor MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Kismet MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Leisure Care MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Lineage Care MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "LP Capital PEP - Active/Passive",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "LP Capital PEP - All Passive",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Lutz Financial PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Marshall \u0026 Sterling PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Michigan Chamber MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Michigan Veterinary MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "MMHR PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Moneco Adv PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "myTrueHR MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "One DBRoot MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "PathFinder PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Pittsburgh Technology MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "PlanSimple PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Premier Ret Sol PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Retire(k) PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Retirement Group PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Retirement Solutions PEP - Blend",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Retirement Solutions PEP - Custom",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Retirement Solutions PEP - Passive",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRight PEP - Active Blend - MM \u0026 APEX A1",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRight PEP - Active Blend - MM + APEX AA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRight PEP - Active Blend w/MM",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Active Blend - APEX A1",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Active Blend - APEX AA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Passive - APEX A1",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Passive - APEX AA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Passive - MoneyMarket",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Passive MM \u0026 APEX A1",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RetireRightPEP - Passive MM \u0026 APEX AA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "RFG PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "SaveWise PEP - Fidelity",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "SaveWise PEP - Trowe",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Security First PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Simplify PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Spectrum Pathway PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Summit Global PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "TFO Advantage PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "TFO Advantage PEP - MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "The 401(k) Retirement PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "The Concierge PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Twelve Point PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Twelve Point PEP - MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Unity PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Valorous PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Vanguard 403b GCA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Vanguard 403b ICA",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Wealth Enhancement Group PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "YouThrive PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "YouThrive PEP - MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ascensus OneDigital 3(38)",
+                               "tickers":  [
+                                               "02261T106",
+                                               "76124K205",
+                                               "02261T205",
+                                               "02261T304",
+                                               "02261T403"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Bell Bank 321",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Bell Bank 338 - with VG Money Market",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Bell Bank 338 - with Fed Hermes Capital Pres",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "First Citizens 321",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "First Citizens 338",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Focus Partners PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Prime Capital PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ascensus - Creative Planning 3(38)",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "USI Consulting Group",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Path Forward 401k PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Path Forward 403b PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "People Process Purpose PEP - American Funds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "People Process Purpose PEP - Vanguard",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Southeastern PEP - American Funds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Southeastern PEP - Fidelity Freedom",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "The CONNECTME PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Great Lakes Employers PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "American Investment \u0026 Trust PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "National NonProfit PEP - American Funds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "National NonProfit PEP - Schwab",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Ellis Island MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Workplace Benefits PEP - ML 101 Core Balanced ",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Workplace Benefits PEP - ML 103 Core Target Date ",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Workplace Benefits PEP - ML 105 Core Plus Balanced ",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Workplace Benefits PEP - ML 107 Core Plus Target Date ",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Workplace Benefits PEP - ML 109 Expanded Balanced ",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Workplace Benefits PEP - ML 111 Expanded Target Date ",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Anchor Point MEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "KFG PEP",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Everence PEP AmFunds",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Everence PEP AmFunds MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Everence PEP Fidelity Fund",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Everence PEP Fidelity Fund MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Everence PEP Vanguard Fund",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           },
+                           {
+                               "fundListName":  "Everence PEP Vanguard Fund MVAE",
+                               "tickers":  [
+                                               "SYNCASH"
+                                           ]
+                           }
+                       ]
+}

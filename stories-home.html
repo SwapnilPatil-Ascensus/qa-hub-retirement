@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Hub — Bookmark Launchpad &amp; Stories</title>
+<style>
+  :root {
+    --bg:#fbf8ef; --surface:#fffdf7; --soft:#f3eedd; --ink:#1e2533; --muted:#4b5563; --line:#d9d1bc;
+    --navy:#16304b; --accent:#1d4ed8; --green:#1e7348; --green-bg:#dff3e8; --amber:#92400e; --amber-bg:#fef3c7;
+    --pass-bg:#dcfce7; --pass-fg:#166534; --fail-bg:#fee2e2; --fail-fg:#991b1b;
+    --obs-bg:#fef3c7; --obs-fg:#92400e; --prog-bg:#dbeafe; --prog-fg:#1e3a8a; --nr-bg:#e5e7eb; --nr-fg:#374151;
+  }
+  body.crisp { --bg:#f3f6fa; --surface:#ffffff; --soft:#e6ecf3; --line:#cfd8e3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Verdana,"Segoe UI",Tahoma,sans-serif; font-size:17px; line-height:1.7; letter-spacing:0.015em; }
+  header.hero { background:linear-gradient(135deg,#142b44 0%,#234d76 100%); color:#fff; padding:26px 28px; border-bottom:4px solid #38bdf8; }
+  .hero-in { max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:center; }
+  .hero h1 { margin:0 0 6px; font-size:27px; }
+  .hero p { margin:0; color:#d8e5f3; font-size:14.5px; max-width:62ch; }
+  main { max-width:1180px; margin:0 auto; padding:24px 22px 72px; }
+
+  .launch-panel { background:var(--surface); border:2px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:20px; box-shadow:0 4px 16px rgba(22,48,75,0.07); }
+  .status-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .pill { display:inline-flex; align-items:center; gap:7px; padding:5px 13px; border-radius:999px; font-size:13px; font-weight:700; border:1px solid var(--line); background:var(--soft); }
+  .pill.on { background:var(--green-bg); color:var(--green); border-color:#8fd4ae; }
+  .pill.off { background:var(--amber-bg); color:var(--amber); border-color:#f4c76b; }
+  .pill.info { background:#e7f0fa; color:#1e40af; border-color:#a5c7ee; }
+
+  .big-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
+  button, a.btn { font:inherit; font-size:15px; font-weight:700; padding:11px 20px; border-radius:11px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .12s, box-shadow .12s, background .12s; }
+  button:hover, a.btn:hover { background:#eff6ff; transform:translateY(-1px); box-shadow:0 3px 10px rgba(22,48,75,.14); }
+  a.btn.run, button.run { background:var(--green); border-color:var(--green); color:#fff; font-size:16px; padding:13px 24px; }
+  a.btn.run:hover { background:#165b38; }
+  a.btn.pri, button.pri { background:var(--navy); border-color:var(--navy); color:#fff; font-size:16px; padding:13px 24px; }
+  a.btn.pri:hover { background:#234d76; }
+  a.btn.sm, button.sm { font-size:13.5px; padding:7px 13px; border-width:1.5px; border-radius:9px; }
+
+  .jump-row { display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; border-top:1.5px dashed var(--line); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:16px 0 20px; }
+  .stat { background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:13px 16px; }
+  .stat .n { font-size:26px; font-weight:800; color:var(--navy); line-height:1.2; }
+  .stat .l { font-size:13px; color:var(--muted); margin-top:3px; }
+
+  /* Collapsible Stories Drawer (Closed by Default!) */
+  details.drawer { background:var(--surface); border:2px solid var(--line); border-radius:16px; margin-bottom:18px; overflow:hidden; box-shadow:0 2px 10px rgba(22,48,75,0.05); }
+  details.drawer > summary {
+    padding:16px 22px; font-size:18px; font-weight:700; color:var(--navy); cursor:pointer;
+    background:var(--soft); list-style:none; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+  }
+  details.drawer > summary::-webkit-details-marker { display:none; }
+  details.drawer > summary::after { content:"+ Expand Stories"; font-size:14px; color:var(--accent); }
+  details.drawer[open] > summary::after { content:"− Collapse Stories"; }
+  .drawer-body { padding:18px 22px 24px; border-top:1.5px solid var(--line); }
+
+  .bar { background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  .tabs { display:flex; gap:8px; }
+  .tabbtn { padding:8px 16px; border-radius:9px; border:2px solid var(--line); background:#fff; font-weight:700; cursor:pointer; font-size:14.5px; color:var(--ink); }
+  .tabbtn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input[type=search], select { font:inherit; font-size:14px; padding:8px 11px; border:1.5px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  .story-jump { background:var(--surface); border:2px solid var(--navy); border-radius:14px; padding:14px 16px; margin:4px 0 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; box-shadow:0 2px 10px rgba(22,48,75,0.06); }
+  .story-jump label { font-weight:700; color:var(--navy); font-size:14.5px; }
+  .story-jump input[type=search] { flex:1 1 260px; min-width:200px; font-size:15px; padding:10px 12px; border:2px solid var(--navy); }
+  .story-jump .hint { flex:1 1 100%; font-size:12.5px; color:var(--muted); margin:0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:16px; }
+  .card { background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+  .card-top { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .v-PASS { background:var(--pass-bg); color:var(--pass-fg); }
+  .v-FAIL { background:var(--fail-bg); color:var(--fail-fg); }
+  .v-OBS { background:var(--obs-bg); color:var(--obs-fg); }
+  .v-INPROGRESS { background:var(--prog-bg); color:var(--prog-fg); }
+  .v-NOTRUN { background:var(--nr-bg); color:var(--nr-fg); }
+  /* Distinct from PASS green / OBS amber / INFO blue — copper/rust for live PRO */
+  .v-INPRODUCTION { background:#ffedd5; color:#9a3412; border:1px solid #ea580c; }
+  .tabbtn.pro-tab.active { background:#9a3412; border-color:#9a3412; color:#fff; }
+  .card.pro-live { border-color:#fdba74; background:linear-gradient(180deg,#fff7ed 0%,#ffffff 42%); box-shadow:inset 4px 0 0 #ea580c; }
+  .card.pro-live h2 { font-size:15px; }
+  .card.pro-live p.sum { font-size:13px; color:#7c2d12; }
+  .card.compact .dates, .card.compact .note-line { display:none; }
+  .prod { background:#e0f2fe; color:#075985; }
+  .sp { background:#f3e8ff; color:#6b21a8; }
+  .card h2 { margin:0; font-size:16.5px; color:var(--navy); line-height:1.35; }
+  .card p.sum { margin:0; font-size:14px; color:#334155; }
+  .dates { font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:12px; background:#faf8f3; border-radius:8px; padding:6px 10px; }
+  .actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:4px; }
+  .note-banner { background:#fffbeb; border:1.5px solid #fcd34d; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:14px; }
+  code { background:var(--soft); border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-family:Consolas,monospace; font-size:0.88em; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>QA Hub — Bookmark Launchpad &amp; Stories</h1>
+      <p>Bookmark this page in Chrome or Edge. Start QA Hub in one click, jump straight to any tool, or expand Stories below when needed. QA only (Non-PROD) · Press <b>Ctrl+Shift+U</b> in Edge for Read Aloud.</p>
+    </div>
+    <div aria-hidden="true">
+      <button class="sm" onclick="document.body.classList.toggle('crisp')">Warm Cream / Crisp Theme</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article>
+    <section class="launch-panel">
+      <div class="status-row">
+        <div id="srv-status"><span class="pill info">Checking QA Hub server (qahub.localhost &amp; ports 5090–5095)...</span></div>
+        <div id="srv-urls" class="status-row" style="margin:0;gap:8px"></div>
+      </div>
+
+      <div class="big-actions" aria-hidden="true">
+        <a class="btn run" id="btn-start-app" href="qahub://start" onclick="handleStartClick()">&#9654; Run / Start QA Hub App</a>
+        <a class="btn pri" id="btn-open-hub" href="http://localhost:5090/" target="_blank" rel="noopener">Open QA Hub App</a>
+        <a class="btn sm" href="qahub://setup-domain" title="One-time Administrator setup so http://qahub.localhost/ works">Enable http://qahub.localhost/ (Admin Once)</a>
+        <a class="btn sm" href="qahub://stop" onclick="handleStopClick()">Stop App</a>
+      </div>
+
+      <div id="launch-msg" class="note-banner" style="display:none"></div>
+
+      <div class="jump-row" aria-hidden="true">
+        <strong style="font-size:14px;align-self:center;margin-right:4px">Quick Open:</strong>
+        <a class="btn sm jump-link" data-hash="#/home" href="http://localhost:5090/#/home" target="_blank">Home</a>
+        <a class="btn sm jump-link" data-hash="#/doe/overview" href="http://localhost:5090/#/doe/overview" target="_blank">DOE Hub</a>
+        <a class="btn sm jump-link" data-hash="#/ist/overview" href="http://localhost:5090/#/ist/overview" target="_blank">IST Hub</a>
+        <a class="btn sm jump-link" data-hash="#/ist/combos" href="http://localhost:5090/#/ist/combos" target="_blank">IST Make QA Link</a>
+        <a class="btn sm jump-link" data-hash="#/logrocket/overview" href="http://localhost:5090/#/logrocket/overview" target="_blank">LogRocket</a>
+        <a class="btn sm jump-link" data-hash="#/systems" href="http://localhost:5090/#/systems" target="_blank">Systems, APIs &amp; DBs</a>
+        <a class="btn sm jump-link" data-hash="#/recordings" href="http://localhost:5090/#/recordings" target="_blank">Recordings &amp; Gaps</a>
+        <a class="btn sm jump-link" data-hash="#/access" href="http://localhost:5090/#/access" target="_blank">Bookmarks &amp; Logins</a>
+        <a class="btn sm jump-link" data-hash="#/standards/blueprint" href="http://localhost:5090/#/standards/blueprint" target="_blank">Agents &amp; AI Rebuild</a>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="story-jump" aria-label="Find a story by ID">
+      <label for="jumpQ">Find story</label>
+      <input type="search" id="jumpQ" placeholder="Type story or task ID (e.g. 895865) or title words..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpToStory(true);}">
+      <button class="btn pri sm" type="button" onclick="jumpToStory(true)">Open report</button>
+      <button class="btn sm" type="button" onclick="jumpToStory(false)">Show in list</button>
+      <p class="hint">Always visible. Enter a story ID and press <b>Open report</b> (or Enter) to jump straight to the HTML report. <b>Show in list</b> expands Stories and filters.</p>
+    </section>
+
+    <!-- Collapsed by default so homepage stays calm and clean -->
+    <details class="drawer" id="stories-drawer">
+      <summary>
+        <span>Stories (<span id="sumCur">0</span> Current · <span id="sumPro">0</span> In Production · <span id="sumArc">0</span> Archived)</span>
+      </summary>
+      <div class="drawer-body">
+        <div class="bar">
+          <div class="tabs" role="tablist">
+            <button class="tabbtn active" id="tabCurrent" onclick="setTab('current')">Current (<span id="cntCur">0</span>)</button>
+            <button class="tabbtn pro-tab" id="tabPro" onclick="setTab('pro')">In Production (<span id="cntPro">0</span>)</button>
+            <button class="tabbtn" id="tabArchived" onclick="setTab('archived')">Archived (<span id="cntArc">0</span>)</button>
+          </div>
+          <div class="filters">
+            <input type="search" id="q" placeholder="Search ID, title..." oninput="renderStories()">
+            <select id="prodSel" onchange="renderStories()"><option value="">All Products</option></select>
+            <select id="verdictSel" onchange="renderStories()">
+              <option value="">All Verdicts</option>
+              <option value="PASS">PASS</option>
+              <option value="FAIL">FAIL</option>
+              <option value="OBS">OBS</option>
+              <option value="IN PROGRESS">IN PROGRESS</option>
+              <option value="IN PRODUCTION">IN PRODUCTION</option>
+              <option value="NOT RUN">NOT RUN</option>
+            </select>
+          </div>
+        </div>
+        <div id="syncNote" class="note-banner" style="display:none"></div>
+        <section class="cards" id="grid"></section>
+      </div>
+    </details>
+
+    <details class="drawer">
+      <summary><span>How One-Click Launch &amp; Custom Domain (qahub.localhost) Work</span></summary>
+      <div class="drawer-body">
+        <ul>
+          <li><strong>Run / Start QA Hub App:</strong> Uses the registered Windows URL handler (<code>qahub://start</code>) to start <code>Start-QaHub.ps1</code>, stop any stale QA Hub process cleanly, pick the next open port in <code>5090–5095</code>, and bind <code>http://qahub.localhost/</code>. First time in Chrome/Edge, tick <em>"Always allow..."</em> when prompted.</li>
+          <li><strong>Enable http://qahub.localhost/:</strong> Click <strong>Enable http://qahub.localhost/ (Admin Once)</strong> above (or run <code>.\Setup-QaHubDomain.ps1</code> once as Administrator). Once configured, QA Hub runs on <code>http://qahub.localhost/</code> without UAC prompts.</li>
+          <li><strong>Fallback Desktop / File Launcher:</strong> Double-click <code>QA Hub</code> on your Desktop or <code>C:\Development\workspace\qa-hub\Launch-QA-Hub.bat</code>.</li>
+          <li><strong>Updated:</strong> 2026-12-09 13:47</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+</main>
+
+<script id="storiesJson" type="application/json">[
+    {
+        "key":  "882650",
+        "taskId":  "900867",
+        "folder":  "882650-advisor-fee-options",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "Revised Advisor Fee Options forms (Group 2.2)",
+        "summary":  "ROLL TO PRO 2026-12-10. Day pack + portal + Dec 10 data in report. Drop Combined PDFs in evidence/PRO-checkout.",
+        "created":  "2026-12-03",
+        "lastTested":  "2026-12-10",
+        "verdict":  "PASS",
+        "verdictNote":  "PRO day 12/10 · advisor-only Opt2+EIN · checklist in ROLL TO PRO tab",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options",
+        "prodRelPath":  "releases/2026/sprint-112/stories/882650-advisor-fee-options",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/900867-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/README.md",
+        "evidence":  556,
+        "allHtmls":  [
+                         {
+                             "name":  "882650-Advisor-Fee-Options-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.html"
+                         },
+                         {
+                             "name":  "900867-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/900867-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "882650-Advisor-Fee-Options-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.docx"
+                         },
+                         {
+                             "name":  "882650-IK-01-QA-Report-2026-12-03.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/882650-IK-01-QA-Report-2026-12-03.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "902002",
+        "taskId":  "902307,902595",
+        "folder":  "902002-ist-feedback-favorites-issue-with-overwriting-ed",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "IST Feedback Favorites - Overwriting Editing Choices on Second Runthrough",
+        "summary":  "In PRO. Edit skip + no-changes + exception-fund skip.",
+        "created":  "2026-12-07",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed",
+        "prodRelPath":  "releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902002-Favorites-Second-Runthrough-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902002-Favorites-Second-Runthrough-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902595-tfs-comment.html",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/README.md",
+        "evidence":  10,
+        "allHtmls":  [
+                         {
+                             "name":  "902002-Favorites-Second-Runthrough-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902002-Favorites-Second-Runthrough-QA-Report.html"
+                         },
+                         {
+                             "name":  "902004-development.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902004-development.html"
+                         },
+                         {
+                             "name":  "902007-promotion-to-dev2-and-qa.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902007-promotion-to-dev2-and-qa.html"
+                         },
+                         {
+                             "name":  "902307-qa-review-issue-with-overwriting-editing-choices.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902307-qa-review-issue-with-overwriting-editing-choices.html"
+                         },
+                         {
+                             "name":  "902307-tfs-comment.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902307-tfs-comment.html"
+                         },
+                         {
+                             "name":  "902595-tfs-comment.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902595-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "902002-Favorites-Second-Runthrough-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902002-ist-feedback-favorites-issue-with-overwriting-ed/902002-Favorites-Second-Runthrough-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "901542",
+        "taskId":  "901617",
+        "folder":  "901542-bug-ist-production-issue-99-99999999",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "BUG: IST PRODUCTION ISSUE 99.99999999% (Model Total Rounding)",
+        "summary":  "In PRO. Mercer model total 100% + scroll fix.",
+        "created":  "2026-12-07",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999",
+        "prodRelPath":  "releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901542-Model-Total-Rounding-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901542-Model-Total-Rounding-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901542-Model-Total-Rounding-QA-Report.html",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/README.md",
+        "evidence":  8,
+        "allHtmls":  [
+                         {
+                             "name":  "901542-Model-Total-Rounding-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901542-Model-Total-Rounding-QA-Report.html"
+                         },
+                         {
+                             "name":  "901613-analysis-on-the-code-changes.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901613-analysis-on-the-code-changes.html"
+                         },
+                         {
+                             "name":  "901614-fixing-the-issue.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901614-fixing-the-issue.html"
+                         },
+                         {
+                             "name":  "901615-dev-testing.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901615-dev-testing.html"
+                         },
+                         {
+                             "name":  "901616-qa-promotion.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901616-qa-promotion.html"
+                         },
+                         {
+                             "name":  "901617-qa-testing-99-99999999.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901617-qa-testing-99-99999999.html"
+                         },
+                         {
+                             "name":  "901663-horizontal-scroll-issue-dev.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901663-horizontal-scroll-issue-dev.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "901542-Model-Total-Rounding-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/901542-bug-ist-production-issue-99-99999999/901542-Model-Total-Rounding-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "900906",
+        "taskId":  "900906",
+        "folder":  "900906",
+        "product":  "IST",
+        "prodId":  "",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "SLK Shared Modules for Favorites",
+        "summary":  "In PRO. Shared modules for Favorites (SLK).",
+        "created":  "2026-12-09",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "",
+        "prodRelPath":  "",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "",
+        "evidence":  0,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "895865",
+        "taskId":  "901235",
+        "folder":  "895865-doh-vs-establishment-date",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "Allow hire date equal to business establishment date (G2 / G2.2)",
+        "summary":  "ROLL TO PRO ready. G2.2 Essentials 551242 + G2 BAML 551283 PASS (H\u003cE error; H=E/H\u003eE allowed). How we tested + ROLL TO PRO tabs.",
+        "created":  "2026-12-07",
+        "lastTested":  "2026-12-09",
+        "verdict":  "PASS",
+        "verdictNote":  "ROLL TO PRO · G2.2+G2 PASS · RJ/OD optional",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date",
+        "prodRelPath":  "releases/2026/sprint-112/stories/895865-doh-vs-establishment-date",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/901235-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/README.md",
+        "evidence":  17,
+        "allHtmls":  [
+                         {
+                             "name":  "895865-DOH-Equals-Establishment-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html"
+                         },
+                         {
+                             "name":  "901235-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/901235-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895865-DOH-Equals-Establishment-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "895287",
+        "taskId":  "901682",
+        "folder":  "895287-high-severity-accessibility",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "Fix 2 High Severity Accessibility Issues (AI85 / AI87)",
+        "summary":  "ROLL TO PRO ready. AI85+AI87 PASS on BAML Your Business 553430. How we tested + ROLL TO PRO checklist (PRO task 903207).",
+        "created":  "2026-12-08",
+        "lastTested":  "2026-12-09",
+        "verdict":  "PASS",
+        "verdictNote":  "ROLL TO PRO · AI85/AI87 PASS",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility",
+        "prodRelPath":  "releases/2026/sprint-112/stories/895287-high-severity-accessibility",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/901682-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/README.md",
+        "evidence":  9,
+        "allHtmls":  [
+                         {
+                             "name":  "895287-High-Severity-Accessibility-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html"
+                         },
+                         {
+                             "name":  "901682-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/901682-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895287-High-Severity-Accessibility-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "888056",
+        "taskId":  "896063",
+        "folder":  "888056",
+        "product":  "IST",
+        "prodId":  "",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "IST Favorites - exception funds not allowed to be saved in favorites",
+        "summary":  "In PRO. Exception / non-eligible funds blocked from favorites.",
+        "created":  "2026-12-09",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "",
+        "prodRelPath":  "",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "",
+        "evidence":  0,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "888043",
+        "taskId":  "890089",
+        "folder":  "888043-saved-favorite-first-10-funds",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "IST Favorites - only displaying part of the fund lineup on Use Saved Favorite",
+        "summary":  "In PRO. Favorite fund-lineup pagination / count fix.",
+        "created":  "2026-11-13",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "products/ist/releases/2026/sprint-110/stories/888043-saved-favorite-first-10-funds",
+        "prodRelPath":  "releases/2026/sprint-110/stories/888043-saved-favorite-first-10-funds",
+        "reportHtml":  "products/ist/releases/2026/sprint-110/stories/888043-saved-favorite-first-10-funds/890089-qa-testing-saved-favorite-first-10-funds.html",
+        "reportDocx":  "",
+        "commentHtml":  "products/ist/releases/2026/sprint-110/stories/888043-saved-favorite-first-10-funds/890089-qa-testing-saved-favorite-first-10-funds.html",
+        "readme":  "products/ist/releases/2026/sprint-110/stories/888043-saved-favorite-first-10-funds/README.md",
+        "evidence":  6,
+        "allHtmls":  [
+                         {
+                             "name":  "890089-qa-testing-saved-favorite-first-10-funds.html",
+                             "path":  "products/ist/releases/2026/sprint-110/stories/888043-saved-favorite-first-10-funds/890089-qa-testing-saved-favorite-first-10-funds.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "888041",
+        "taskId":  "888041",
+        "folder":  "888041-favorite-target-date-deleted-fund",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "IST Favorite - Target Date series as default is not recognizing a deleted fund",
+        "summary":  "In PRO. Deleted-fund error on favorite target-date reopen.",
+        "created":  "2026-11-11",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "Rolled to PRO 2026-12-09 (Aashay list).",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "products/ist/releases/2026/sprint-110/stories/888041-favorite-target-date-deleted-fund",
+        "prodRelPath":  "releases/2026/sprint-110/stories/888041-favorite-target-date-deleted-fund",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/ist/releases/2026/sprint-110/stories/888041-favorite-target-date-deleted-fund/README.md",
+        "evidence":  0,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "879035",
+        "taskId":  "887606-889913",
+        "folder":  "879035-logrocket-sbr-masking",
+        "product":  "LogRocket",
+        "prodId":  "logrocket",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "LogRocket Set up for SBR Client flow tracking",
+        "summary":  "COMPLETE. QA+PRO Pass. Plan 313477 BAML Startup + live PRO LR scrub 2026-12-09. smallbusinessonboarding-pro live.",
+        "created":  "2026-11-06",
+        "lastTested":  "2026-12-09",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "COMPLETE · PRO Pass 2026-12-09 · plan 313477 + LR Replay Pass",
+        "archived":  true,
+        "archivedAt":  "2026-12-09",
+        "archiveNote":  "COMPLETE · In Production · PRO LR Pass 2026-12-09",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-09",
+        "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking",
+        "prodRelPath":  "releases/2026/sprint-110/stories/879035-logrocket-sbr-masking",
+        "reportHtml":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/879035-LogRocket-ROLL-TO-PRO-QA-Report.html",
+        "reportDocx":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/879035-LogRocket-ROLL-TO-PRO-QA-Report.docx",
+        "commentHtml":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/879035-tfs-comment.html",
+        "readme":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/README.md",
+        "evidence":  22,
+        "allHtmls":  [
+                         {
+                             "name":  "879035-LogRocket-ROLL-TO-PRO-QA-Report.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/879035-LogRocket-ROLL-TO-PRO-QA-Report.html"
+                         },
+                         {
+                             "name":  "879035-tfs-comment.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/879035-tfs-comment.html"
+                         },
+                         {
+                             "name":  "ascensus-bf-replay-for-paul-ian.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/ascensus-bf-replay-for-paul-ian.html"
+                         },
+                         {
+                             "name":  "Group-2-LogRocket-privacy-check.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/Group-2-LogRocket-privacy-check.html"
+                         },
+                         {
+                             "name":  "01-STANDUP-findings-to-confirm.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/01-STANDUP-findings-to-confirm.html"
+                         },
+                         {
+                             "name":  "02-QA-REVIEW-coverage-matrix.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/02-QA-REVIEW-coverage-matrix.html"
+                         },
+                         {
+                             "name":  "03-IST-findings-for-meeting.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/03-IST-findings-for-meeting.html"
+                         },
+                         {
+                             "name":  "Retest-2026-11-20-Group1-Group2-LogRocket.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-20/deliverables/Retest-2026-11-20-Group1-Group2-LogRocket.html"
+                         },
+                         {
+                             "name":  "Group22-LogRocket-2026-11-22.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-group22/deliverables/Group22-LogRocket-2026-11-22.html"
+                         },
+                         {
+                             "name":  "IST-LogRocket-2026-11-22.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-LogRocket-2026-11-22.html"
+                         },
+                         {
+                             "name":  "IST-STEPS-what-we-did.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-STEPS-what-we-did.html"
+                         },
+                         {
+                             "name":  "ShareBuilder-LogRocket-2026-11-22.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-sharebuilder/deliverables/ShareBuilder-LogRocket-2026-11-22.html"
+                         },
+                         {
+                             "name":  "Group1-AscensusBF-Transfer-LogRocket-2026-12-01.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/Group1-AscensusBF-Transfer-LogRocket-2026-12-01.html"
+                         },
+                         {
+                             "name":  "STEPS-what-we-did.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/STEPS-what-we-did.html"
+                         },
+                         {
+                             "name":  "Group2-BAML-IK-LogRocket-2026-12-01.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/Group2-BAML-IK-LogRocket-2026-12-01.html"
+                         },
+                         {
+                             "name":  "STEPS-what-we-did.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/STEPS-what-we-did.html"
+                         },
+                         {
+                             "name":  "Group22-SalesPortal-LogRocket-2026-12-01.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/Group22-SalesPortal-LogRocket-2026-12-01.html"
+                         },
+                         {
+                             "name":  "STEPS-what-we-did.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/STEPS-what-we-did.html"
+                         },
+                         {
+                             "name":  "IST-LogRocket-2026-12-01.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/deliverables/IST-LogRocket-2026-12-01.html"
+                         },
+                         {
+                             "name":  "IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-01-ist-r2-review-masking/deliverables/IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.html"
+                         },
+                         {
+                             "name":  "IST-Coverage-with-Links-r3-2026-12-02.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-02-ist-r3-coverage/deliverables/IST-Coverage-with-Links-r3-2026-12-02.html"
+                         },
+                         {
+                             "name":  "IST-Coverage-and-Results-r4-2026-12-03.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-03-ist-r4/deliverables/IST-Coverage-and-Results-r4-2026-12-03.html"
+                         },
+                         {
+                             "name":  "RESULT-887607-BAML-Group-AddEmployee-2026-12-03.html",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-03-addemployee/deliverables/RESULT-887607-BAML-Group-AddEmployee-2026-12-03.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "879035-LogRocket-ROLL-TO-PRO-QA-Report.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/879035-LogRocket-ROLL-TO-PRO-QA-Report.docx"
+                         },
+                         {
+                             "name":  "Group-1-LogRocket-privacy-check.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/Group-1-LogRocket-privacy-check.docx"
+                         },
+                         {
+                             "name":  "Group-2-LogRocket-privacy-check.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/Group-2-LogRocket-privacy-check.docx"
+                         },
+                         {
+                             "name":  "00-LEGEND-abbreviations.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/00-LEGEND-abbreviations.docx"
+                         },
+                         {
+                             "name":  "01-STANDUP-findings-to-confirm.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/01-STANDUP-findings-to-confirm.docx"
+                         },
+                         {
+                             "name":  "02-QA-REVIEW-coverage-matrix.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/02-QA-REVIEW-coverage-matrix.docx"
+                         },
+                         {
+                             "name":  "03-IST-findings-for-meeting.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/meeting-2026-11-23/03-IST-findings-for-meeting.docx"
+                         },
+                         {
+                             "name":  "Retest-2026-11-20-Group1-Group2-LogRocket.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-20/deliverables/Retest-2026-11-20-Group1-Group2-LogRocket.docx"
+                         },
+                         {
+                             "name":  "Group22-LogRocket-2026-11-22.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-group22/deliverables/Group22-LogRocket-2026-11-22.docx"
+                         },
+                         {
+                             "name":  "IST-LogRocket-2026-11-22.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-LogRocket-2026-11-22.docx"
+                         },
+                         {
+                             "name":  "IST-STEPS-what-we-did.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-ist/deliverables/IST-STEPS-what-we-did.docx"
+                         },
+                         {
+                             "name":  "ShareBuilder-LogRocket-2026-11-22.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-11-22-sharebuilder/deliverables/ShareBuilder-LogRocket-2026-11-22.docx"
+                         },
+                         {
+                             "name":  "Group1-AscensusBF-Transfer-LogRocket-2026-12-01.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/Group1-AscensusBF-Transfer-LogRocket-2026-12-01.docx"
+                         },
+                         {
+                             "name":  "STEPS-what-we-did.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group1/deliverables/STEPS-what-we-did.docx"
+                         },
+                         {
+                             "name":  "Group2-BAML-IK-LogRocket-2026-12-01.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/Group2-BAML-IK-LogRocket-2026-12-01.docx"
+                         },
+                         {
+                             "name":  "STEPS-what-we-did.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group2/deliverables/STEPS-what-we-did.docx"
+                         },
+                         {
+                             "name":  "Group22-SalesPortal-LogRocket-2026-12-01.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/Group22-SalesPortal-LogRocket-2026-12-01.docx"
+                         },
+                         {
+                             "name":  "STEPS-what-we-did.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-group22/deliverables/STEPS-what-we-did.docx"
+                         },
+                         {
+                             "name":  "IST-LogRocket-2026-12-01.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/deliverables/IST-LogRocket-2026-12-01.docx"
+                         },
+                         {
+                             "name":  "IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-01-ist-r2-review-masking/deliverables/IST-Review-Masking-LIVE-vs-LR-r2-2026-12-01.docx"
+                         },
+                         {
+                             "name":  "IST-Coverage-with-Links-r3-2026-12-02.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-02-ist-r3-coverage/deliverables/IST-Coverage-with-Links-r3-2026-12-02.docx"
+                         },
+                         {
+                             "name":  "IST-Coverage-and-Results-r4-2026-12-03.docx",
+                             "path":  "products/logrocket/releases/2026/sprint-110/stories/879035-logrocket-sbr-masking/retest-2026-12-01-ist/retest-2026-12-03-ist-r4/deliverables/IST-Coverage-and-Results-r4-2026-12-03.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "902978",
+        "taskId":  "",
+        "folder":  "902978-ist-create-model-portfolios-limit-percentage-ent",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "2026 sprint 112 / 902978 — Create model two decimal place limit",
+        "summary":  "Source of truth is TFS. Raw pull: `source/902978/`. Nothing in this folder updates TFS. Discovery already shows the defect: typing `20.12999999` is allowed; on blur it chops to `20.12%`. - OBS-1: Excess decimals accepted, then chopped.",
+        "created":  "2026-12-08",
+        "lastTested":  "2026-12-08",
+        "verdict":  "IN PROGRESS",
+        "verdictNote":  "",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent",
+        "prodRelPath":  "releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent/tfs-story-content.html",
+        "reportDocx":  "",
+        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent/902978-ist-create-model-portfolios-limit-percentage-ent.html",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent/README.md",
+        "evidence":  3,
+        "allHtmls":  [
+                         {
+                             "name":  "902978-ist-create-model-portfolios-limit-percentage-ent.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent/902978-ist-create-model-portfolios-limit-percentage-ent.html"
+                         },
+                         {
+                             "name":  "tfs-story-content.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent/tfs-story-content.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "893180",
+        "taskId":  "893180",
+        "folder":  "893180-ist-module-promotion-review",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "IST Module Promotion Review (Revalidated vs 11/11 Miss)",
+        "summary":  "Revalidated Emma\u0027s module promotion scan across DEV/QA/PRO Unqork definitions. 7 candidate modules identified; Word revalidation summary built for Emma.",
+        "created":  "2026-11-22",
+        "lastTested":  "2026-11-23",
+        "verdict":  "PASS",
+        "verdictNote":  "Revalidation complete (follow-up 895586)",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review",
+        "prodRelPath":  "releases/2026/sprint-110/stories/893180-ist-module-promotion-review",
+        "reportHtml":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/revalidation-report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/893180-module-promotion-revalidation.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/ado-comment-draft.html",
+        "readme":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/README.md",
+        "evidence":  9,
+        "allHtmls":  [
+                         {
+                             "name":  "ado-comment-draft.html",
+                             "path":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/ado-comment-draft.html"
+                         },
+                         {
+                             "name":  "revalidation-report.html",
+                             "path":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/revalidation-report.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "893180-module-promotion-revalidation.docx",
+                             "path":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/893180-module-promotion-revalidation.docx"
+                         },
+                         {
+                             "name":  "893180-notes-for-emma.docx",
+                             "path":  "products/ist/releases/2026/sprint-110/stories/893180-ist-module-promotion-review/893180-notes-for-emma.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "prod-checkout-trakit-29415",
+        "taskId":  "29415",
+        "folder":  "prod-checkout-trakit-29415",
+        "product":  "DOE Prod Checkout",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 111",
+        "title":  "Production Checkout Plan \u0026 Day-Of Deck — TrakIT 29415 (2026-11-20)",
+        "summary":  "Release-day production checkout plan for Group 1 (Ameriprise Transfer) and Group 2.2 (Sales Portal Startup), expected Template A/B Welcome mail comparisons, PROD test data standard (CRD 009211 / 999 SSN), and Operations cleanup draft.",
+        "created":  "2026-11-11",
+        "lastTested":  "2026-11-20",
+        "verdict":  "PASS",
+        "verdictNote":  "2026-11-20 release checkout package completed",
+        "archived":  true,
+        "archivedAt":  "2026-11-21",
+        "archiveNote":  "Nov 20 release complete; archived for audit history.",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-111/prod-checkout-trakit-29415",
+        "prodRelPath":  "releases/2026/sprint-111/prod-checkout-trakit-29415",
+        "reportHtml":  "products/doe/releases/2026/sprint-111/prod-checkout-trakit-29415/prod-checkout-day-of.html",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/doe/releases/2026/sprint-111/prod-checkout-trakit-29415/README.md",
+        "evidence":  0,
+        "allHtmls":  [
+                         {
+                             "name":  "prod-checkout-day-of.html",
+                             "path":  "products/doe/releases/2026/sprint-111/prod-checkout-trakit-29415/prod-checkout-day-of.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "893804",
+        "taskId":  "894170",
+        "folder":  "893804-ist-hide-models-portfolio-edit-on-review-screen",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 111",
+        "title":  "Hide Models / Portfolio Edit on Review Screen",
+        "summary":  "Review screen hides Edit on Model Portfolios when skipModelsCustomML=yes (CC 160 under $1M or Takeover with No) and preserves Edit on Takeover $1M+ / Yes and CC 23. Retested 2026-11-20 including Scenario 5.",
+        "created":  "2026-11-19",
+        "lastTested":  "2026-11-20",
+        "verdict":  "PASS",
+        "verdictNote":  "PASS on QA retest (2026-11-20)",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen",
+        "prodRelPath":  "releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen",
+        "reportHtml":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/894170-qa-review-ist-hide-models-portfolio-edit-on-revi.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/893804-qa-summary.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/894170-qa-review-ist-hide-models-portfolio-edit-on-revi.html",
+        "readme":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/README.md",
+        "evidence":  25,
+        "allHtmls":  [
+                         {
+                             "name":  "894170-qa-review-ist-hide-models-portfolio-edit-on-revi.html",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/894170-qa-review-ist-hide-models-portfolio-edit-on-revi.html"
+                         },
+                         {
+                             "name":  "PAYLOADS-AND-STEPS.html",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/PAYLOADS-AND-STEPS.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "893804-qa-summary.docx",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/893804-qa-summary.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "891374",
+        "taskId":  "893196",
+        "folder":  "891374-ist-css-confirm-review-table-headers",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 111",
+        "title":  "Confirm All Review Tables Have Column Headers (CSS)",
+        "summary":  "Verified Fund Lineup and Target Date headers on Favorite \u0026 Review tables. Discovered Model Portfolios AG Grid headers hidden in QA build (display:none, clipped tickers on CC 23 Custom); Fixed and PickOne walks tracked in Review Combos.",
+        "created":  "2026-11-18",
+        "lastTested":  "2026-11-20",
+        "verdict":  "OBS",
+        "verdictNote":  "OBS: Model grid headers reverted/hidden in QA",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers",
+        "prodRelPath":  "releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers",
+        "reportHtml":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/story-report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/891374-qa-summary.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/893196-qa-review.html",
+        "readme":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/README.md",
+        "evidence":  26,
+        "allHtmls":  [
+                         {
+                             "name":  "893196-qa-review.html",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/893196-qa-review.html"
+                         },
+                         {
+                             "name":  "story-report.html",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/story-report.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "891374-qa-summary.docx",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/891374-qa-summary.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "890148",
+        "taskId":  "892392",
+        "folder":  "890148-ist-css-column-headers-not-showing-for-hybrid-qd",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 111",
+        "title":  "Column Headers Not Showing for Hybrid QDIA",
+        "summary":  "Plan Default Review headers legible at expanded width; Ticker column absent (needs product confirmation). Exact Hybrid QDIA CC 189 scenario awaiting full walk.",
+        "created":  "2026-11-18",
+        "lastTested":  "2026-11-20",
+        "verdict":  "OBS",
+        "verdictNote":  "Expanded width OK · Exact CC 189 walk pending",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd",
+        "prodRelPath":  "releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd",
+        "reportHtml":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd/892392-test-in-qa.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd/890148-qa-note-for-eric.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd/892392-test-in-qa.html",
+        "readme":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd/README.md",
+        "evidence":  3,
+        "allHtmls":  [
+                         {
+                             "name":  "892392-test-in-qa.html",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd/892392-test-in-qa.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "890148-qa-note-for-eric.docx",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/890148-ist-css-column-headers-not-showing-for-hybrid-qd/890148-qa-note-for-eric.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "875477",
+        "taskId":  "890361",
+        "folder":  "875477-recordkeeping-effective-date",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 111",
+        "title":  "Blank recordkeepingEffectiveDate for Group 1 Balance Forward IK",
+        "summary":  "Investigating blank recordkeepingEffectiveDate on Group 1 Balance Forward Individual(k) plans (541168-541172, 541356-541358). Task 890361 populated dates in QA; plan 541168 stuck at OpportunityCreatedInSalesforce; Unqork submission read pending SSO.",
+        "created":  "2026-11-18",
+        "lastTested":  "2026-11-19",
+        "verdict":  "IN PROGRESS",
+        "verdictNote":  "Needs Unqork submission inspection",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-111/stories/875477-recordkeeping-effective-date",
+        "prodRelPath":  "releases/2026/sprint-111/stories/875477-recordkeeping-effective-date",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/doe/releases/2026/sprint-111/stories/875477-recordkeeping-effective-date/README.md",
+        "evidence":  20,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "889482",
+        "taskId":  "892383",
+        "folder":  "889482-ist-edit-button-from-review-page-is-erroring-out",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 111",
+        "title":  "IST Edit Button From Review Page Erroring Out",
+        "summary":  "Walked Edit from Review across Command Centers 196, 307, 107, 38, and 241. 6 cases PASS, 0 FAIL, 1 Blocked, 4 Not Run (reduced scope).",
+        "created":  "2026-11-18",
+        "lastTested":  "2026-11-18",
+        "verdict":  "OBS",
+        "verdictNote":  "PASS with observations (reduced scope)",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-111/stories/889482-ist-edit-button-from-review-page-is-erroring-out",
+        "prodRelPath":  "releases/2026/sprint-111/stories/889482-ist-edit-button-from-review-page-is-erroring-out",
+        "reportHtml":  "products/ist/releases/2026/sprint-111/stories/889482-ist-edit-button-from-review-page-is-erroring-out/892383-test-in-qa.html",
+        "reportDocx":  "",
+        "commentHtml":  "products/ist/releases/2026/sprint-111/stories/889482-ist-edit-button-from-review-page-is-erroring-out/892383-test-in-qa.html",
+        "readme":  "products/ist/releases/2026/sprint-111/stories/889482-ist-edit-button-from-review-page-is-erroring-out/README.md",
+        "evidence":  15,
+        "allHtmls":  [
+                         {
+                             "name":  "892383-test-in-qa.html",
+                             "path":  "products/ist/releases/2026/sprint-111/stories/889482-ist-edit-button-from-review-page-is-erroring-out/892383-test-in-qa.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "889111",
+        "taskId":  "889111",
+        "folder":  "889111-fund-lineup-upload-cancel",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "Fund Lineup Upload Cancel Behavior",
+        "summary":  "Sprint 110 story scaffolded and analysed for fund lineup CSV/upload cancellation cleanup.",
+        "created":  "2026-11-10",
+        "lastTested":  "2026-11-16",
+        "verdict":  "NOT RUN",
+        "verdictNote":  "Sprint 110 scaffolded record",
+        "archived":  true,
+        "archivedAt":  "2026-11-25",
+        "archiveNote":  "Archived Sprint 110 scaffold.",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-110/stories/889111-fund-lineup-upload-cancel",
+        "prodRelPath":  "releases/2026/sprint-110/stories/889111-fund-lineup-upload-cancel",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/ist/releases/2026/sprint-110/stories/889111-fund-lineup-upload-cancel/README.md",
+        "evidence":  0,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "867081",
+        "taskId":  "889305",
+        "folder":  "867081-sponsor-complete-email",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 110",
+        "title":  "Sponsor Complete Welcome Email (Template A vs Template B)",
+        "summary":  "Verifies Welcome emails after Sponsor DocuSign: Group 1 sends Template B (Ameriprise, JPM, Pershing, Ascensus BF) and Group 2.2 sends Template A. Verified plans 536668-536671, 536869, 536878; QR \u0026 guide link checks still open.",
+        "created":  "2026-11-11",
+        "lastTested":  "2026-11-16",
+        "verdict":  "OBS",
+        "verdictNote":  "Email templates PASS · QR/form link check open",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-110/stories/867081-sponsor-complete-email",
+        "prodRelPath":  "releases/2026/sprint-110/stories/867081-sponsor-complete-email",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/doe/releases/2026/sprint-110/stories/867081-sponsor-complete-email/README.md",
+        "evidence":  28,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    }
+]</script>
+<script>
+const ITEMS = JSON.parse(document.getElementById('storiesJson').textContent);
+const LS_KEY = 'qahub_story_archive_overrides_v1';
+const PORTS = [5090, 5091, 5092, 5093, 5094, 5095];
+let activeBaseUrl = 'http://localhost:5090';
+let tab = 'current';
+let overrides = {};
+try { overrides = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e){}
+
+function effArchived(x){ return overrides.hasOwnProperty(x.key) ? overrides[x.key] : !!x.archived; }
+function effInProd(x){ return !!x.inProduction || String(x.verdict||'').toUpperCase()==='IN PRODUCTION'; }
+function bucketOf(x){ if(effInProd(x)) return 'pro'; if(effArchived(x)) return 'archived'; return 'current'; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function vCls(v){ return 'v-' + String(v||'IN PROGRESS').replace(/\s+/g,'').toUpperCase(); }
+function shortSum(s){ s=String(s||''); return s.length>110 ? s.slice(0,107)+'…' : s; }
+
+function setActiveBase(cfg, urlUsed){
+  const primary = (cfg && cfg.domainBound) ? cfg.domainUrl : (cfg && cfg.localhostUrl ? cfg.localhostUrl : urlUsed);
+  activeBaseUrl = primary.replace(/\/$/, '');
+  const openBtn = document.getElementById('btn-open-hub');
+  openBtn.href = activeBaseUrl + '/';
+  document.querySelectorAll('.jump-link').forEach(a => {
+    a.href = activeBaseUrl + '/' + a.getAttribute('data-hash');
+  });
+
+  const st = document.getElementById('srv-status');
+  const urls = document.getElementById('srv-urls');
+  st.innerHTML = '<span class="pill on">QA Hub Online · Port ' + esc(cfg.port || '5090') + '</span>';
+  let badges = '<a class="btn sm" href="' + esc(cfg.localhostUrl || ('http://localhost:' + cfg.port)) + '/" target="_blank">http://localhost:' + esc(cfg.port) + '</a>';
+  if(cfg && cfg.domainBound){
+    badges = '<a class="btn sm" href="http://' + esc(cfg.domain) + '/" target="_blank">http://' + esc(cfg.domain) + '/</a> ' + badges;
+  }
+  urls.innerHTML = badges;
+}
+
+async function probeEndpoint(base){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 750);
+  try {
+    const r = await fetch(base + '/api/config', { signal: ctrl.signal });
+    clearTimeout(t);
+    if(!r.ok) return null;
+    const cfg = await r.json();
+    if(!cfg || typeof cfg.port !== 'number' || !cfg.hubRoot) return null;
+    return { base, cfg };
+  } catch(e){ clearTimeout(t); return null; }
+}
+
+async function detectServer(){
+  const candidates = ['http://qahub.localhost'].concat(PORTS.map(p => 'http://localhost:' + p));
+  const results = await Promise.all(candidates.map(probeEndpoint));
+  const hit = results.find(x => x && x.cfg && x.cfg.domainBound) || results.find(x => x !== null);
+  if(hit){
+    setActiveBase(hit.cfg, hit.base);
+    return true;
+  } else {
+    document.getElementById('srv-status').innerHTML = '<span class="pill off">QA Hub Offline — Click "Run / Start QA Hub App"</span>';
+    document.getElementById('srv-urls').innerHTML = '';
+    return false;
+  }
+}
+
+function handleStartClick(){
+  const msg = document.getElementById('launch-msg');
+  msg.style.display = 'block';
+  msg.innerHTML = 'Starting QA Hub server across ports <code>5090–5095</code> and binding <code>qahub.localhost</code>... waiting for response.';
+  let attempts = 0;
+  const iv = setInterval(async () => {
+    attempts++;
+    const ok = await detectServer();
+    if(ok){
+      clearInterval(iv);
+      msg.innerHTML = '<strong>QA Hub is Online!</strong> Click <strong>Open QA Hub App</strong> above (or use the auto-opened browser tab).';
+    } else if(attempts > 16){
+      clearInterval(iv);
+      msg.innerHTML = 'If Chrome did not run <code>qahub://start</code> automatically, double-click <code>Launch-QA-Hub.bat</code> inside <code>C:\\Development\\workspace\\qa-hub</code> or Desktop shortcut <strong>QA Hub</strong>.';
+    }
+  }, 1000);
+}
+
+function handleStopClick(){
+  setTimeout(() => {
+    detectServer();
+    const msg = document.getElementById('launch-msg');
+    msg.style.display = 'block';
+    msg.textContent = 'Sent stop signal to QA Hub server.';
+  }, 1200);
+}
+
+// Populate products
+const prods = [...new Set(ITEMS.map(x=>x.product))].sort();
+const ps = document.getElementById('prodSel');
+prods.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p; ps.appendChild(o); });
+
+function setTab(t){
+  tab = t;
+  document.getElementById('tabCurrent').classList.toggle('active', t==='current');
+  document.getElementById('tabPro').classList.toggle('active', t==='pro');
+  document.getElementById('tabArchived').classList.toggle('active', t==='archived');
+  renderStories();
+}
+
+function toggleArchive(key){
+  const cur = ITEMS.find(x=>x.key===key);
+  const next = !effArchived(cur);
+  overrides[key] = next;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(overrides)); } catch(e){}
+  const postBase = location.protocol.startsWith('http') ? '' : activeBaseUrl;
+  fetch(postBase + '/api/stories/status', {
+    method:'POST', headers:{'Content-Type':'application/json','X-QaHub':'1'},
+    body: JSON.stringify({ key: key, archived: next })
+  }).then(r=>r.json()).then(res=>{
+    if(res && res.ok){
+      const n=document.getElementById('syncNote');
+      n.style.display='block';
+      n.textContent = (next?'Archived ':'Restored ') + 'story ' + key + ' on disk (story-status.json updated).';
+    }
+  }).catch(()=>{
+    const n=document.getElementById('syncNote');
+    n.style.display='block';
+    n.innerHTML = 'Saved in browser. Start QA Hub to persist change directly to disk.';
+  });
+  renderStatsAndStories();
+}
+
+function renderStatsAndStories(){
+  const curList = ITEMS.filter(x=>bucketOf(x)==='current');
+  const proList = ITEMS.filter(x=>bucketOf(x)==='pro');
+  const arcList = ITEMS.filter(x=>bucketOf(x)==='archived');
+  document.getElementById('cntCur').textContent = curList.length;
+  document.getElementById('cntPro').textContent = proList.length;
+  document.getElementById('cntArc').textContent = arcList.length;
+  document.getElementById('sumCur').textContent = curList.length;
+  document.getElementById('sumPro').textContent = proList.length;
+  document.getElementById('sumArc').textContent = arcList.length;
+
+  document.getElementById('stats').innerHTML = [
+    ['Current', curList.length],
+    ['In Production', proList.length],
+    ['Archived', arcList.length],
+    ['HTML Reports', ITEMS.filter(x=>x.reportHtml).length]
+  ].map(s=>'<div class="stat"><div class="n">'+s[1]+'</div><div class="l">'+s[0]+'</div></div>').join('');
+  renderStories();
+}
+
+function findStoryMatches(raw){
+  const q = (raw||'').toLowerCase().trim();
+  if(!q) return [];
+  const exact = ITEMS.filter(x => String(x.key).toLowerCase()===q || String(x.taskId||'').toLowerCase()===q);
+  if(exact.length) return exact;
+  return ITEMS.filter(x => (x.key+' '+x.taskId+' '+x.title+' '+x.summary+' '+x.sprint+' '+x.product).toLowerCase().indexOf(q)>=0);
+}
+
+function jumpToStory(openReport){
+  const box = document.getElementById('jumpQ');
+  const raw = (box && box.value)||'';
+  const matches = findStoryMatches(raw);
+  const drawer = document.getElementById('stories-drawer');
+  const qBox = document.getElementById('q');
+  if(qBox) qBox.value = raw.trim();
+  if(drawer) drawer.open = true;
+  if(!matches.length){
+    // Prefer current tab unless only archived matches later
+    setTab('current');
+    renderStories();
+    return;
+  }
+  const hit = matches[0];
+  setTab(bucketOf(hit));
+  renderStories();
+  if(openReport){
+    const href = hit.reportHtml || hit.readme || hit.commentHtml;
+    if(href) window.open(href, '_blank');
+  }
+  try { document.getElementById('grid').scrollIntoView({behavior:'smooth', block:'start'}); } catch(e) {}
+}
+
+function renderStories(){
+  const q = (document.getElementById('q').value||'').toLowerCase().trim();
+  const pf = document.getElementById('prodSel').value;
+  const vf = document.getElementById('verdictSel').value;
+  const base = ITEMS.filter(x => bucketOf(x)===tab);
+  const list = base.filter(x => (!pf || x.product===pf) && (!vf || x.verdict===vf) && (!q || (x.key+' '+x.taskId+' '+x.title+' '+x.summary+' '+x.sprint+' '+x.product).toLowerCase().indexOf(q)>=0));
+  const compact = tab==='pro';
+
+  const grid = document.getElementById('grid');
+  if(!list.length){
+    grid.innerHTML = '<div class="card"><h2>No matching stories</h2><p class="sum">Try Current, In Production, or Archived.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(x => {
+    const isPro = bucketOf(x)==='pro';
+    const isArc = bucketOf(x)==='archived';
+    let links = '';
+    if(x.reportHtml) links += '<a class="btn pri sm" href="'+esc(x.reportHtml)+'" target="_blank">HTML</a>';
+    if(x.reportDocx) links += '<a class="btn sm" href="'+esc(x.reportDocx)+'" target="_blank">Word</a>';
+    if(!compact && x.commentHtml) links += '<a class="btn sm" href="'+esc(x.commentHtml)+'" target="_blank">TFS Draft</a>';
+    if(!compact && x.readme) links += '<a class="btn sm" href="'+esc(x.readme)+'" target="_blank">README</a>';
+    if(!isPro) links += '<button class="sm" onclick="toggleArchive(\''+esc(x.key)+'\')">'+(isArc?'Restore':'Archive')+'</button>';
+
+    let extra = '';
+    if(!compact && ((x.allHtmls && x.allHtmls.length > 1) || (x.allDocxs && x.allDocxs.length > 1))){
+      const subs = (x.allHtmls||[]).map(f=>'<li><a href="'+esc(f.path)+'" target="_blank">'+esc(f.name)+'</a></li>').join('') +
+                   (x.allDocxs||[]).map(f=>'<li><a href="'+esc(f.path)+'" target="_blank">'+esc(f.name)+'</a></li>').join('');
+      extra = '<details><summary>All files ('+((x.allHtmls||[]).length+(x.allDocxs||[]).length)+')</summary><ul>'+subs+'</ul></details>';
+    }
+    const sumTxt = esc(shortSum(x.summary || x.verdictNote || x.folder || ''));
+    const titleBits = compact
+      ? ('#'+esc(x.key)+' — '+esc(x.title))
+      : ('#'+esc(x.key)+(x.taskId && x.taskId!==x.key ? ' (Task '+esc(x.taskId)+')' : '')+' — '+esc(x.title));
+    return '<article class="card'+(isPro?' pro-live compact':'')+'">' +
+      '<div class="card-top"><div><span class="badge prod">'+esc(x.product)+'</span> <span class="badge sp">'+esc(x.sprint||x.year)+'</span></div>' +
+      '<span class="badge '+vCls(x.verdict)+'">'+esc(x.verdict)+'</span></div>' +
+      '<h2>'+titleBits+'</h2>' +
+      '<p class="sum">'+sumTxt+'</p>' +
+      (compact ? '' : '<div class="dates"><span><b>Created:</b> '+esc(x.created)+'</span><span><b>Last tested:</b> '+esc(x.lastTested)+'</span><span><b>Evidence:</b> '+x.evidence+' files</span></div>') +
+      (compact || !x.verdictNote ? '' : '<div class="note-line" style="font-size:12.5px;color:#334155"><b>Note:</b> '+esc(x.verdictNote)+'</div>') +
+      (isPro && x.inProductionAt ? '<div style="font-size:12px;color:#9a3412"><b>In PRO since:</b> '+esc(x.inProductionAt)+'</div>' : '') +
+      extra +
+      '<div class="actions" aria-hidden="true">'+links+'</div>' +
+    '</article>';
+  }).join('');
+}
+
+renderStatsAndStories();
+detectServer();
+</script>
+</body>
+</html>

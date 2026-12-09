@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>893196 - QA Review</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 760px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 760px; }
+    #comment p { margin: 0 0 12px; }
+    #comment ol, #comment ul { margin: 0 0 12px; padding-left: 22px; }
+    #comment li { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>QA Review comment draft.</strong> Click Copy comment, then paste into the Discussion box. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>QA Review</strong></p>
+    <p><strong>Evidence reviewed</strong></p>
+    <p>Reviewed the story description, three discussion comments, and the attached screenshots. No new QA run was performed.</p>
+    <ul>
+      <li>Post-fix screenshots show Fund Lineup headers (Ticker, Fund Name) on Use Favorite, Replace Favorite, Review Favorite, and Save Favorite.</li>
+      <li>The target-date tables shown include Target date default funds, Start year, and End year.</li>
+      <li>The developer notes explain that the grid header cells existed but had no heading text; CSS alone could not add the labels. Later screenshots show the labels rendered.</li>
+    </ul>
+    <p><strong>Conclusion</strong></p>
+    <p>The supplied post-fix evidence indicates the requested headers are visible across the documented screens. This is an evidence review, not an independent QA retest. No investment was created, and no Submit action was taken.</p>
+    <p><strong>Recommendation: </strong>Ready to close after QA reviews and posts this evidence-based result.</p>
+  </article>
+  <script>
+    document.getElementById("copy").addEventListener("click", function () {
+      var el = document.getElementById("comment");
+      var html = "<html><body>" + el.innerHTML + "</body></html>";
+      var text = el.innerText;
+      var done = function () {
+        document.getElementById("status").textContent = "Copied. Paste it into the work item.";
+      };
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          })
+        ]).then(done).catch(function () {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand("copy");
+          done();
+        });
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        done();
+      }
+    });
+  </script>
+</body>
+</html>

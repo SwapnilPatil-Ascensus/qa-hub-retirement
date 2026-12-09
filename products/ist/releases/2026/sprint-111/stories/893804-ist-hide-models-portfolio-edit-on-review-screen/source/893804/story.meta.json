@@ -1,0 +1,40 @@
+﻿{
+    "id":  893804,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue",
+    "sprint":  "Sprint 111",
+    "assigned":  "Erik Youdal",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/893804",
+    "parent":  null,
+    "children":  [
+                     {
+                         "id":  894087,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Development"
+                     },
+                     {
+                         "id":  894088,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Add Task to Promotion List"
+                     },
+                     {
+                         "id":  894168,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote to Dev2 and QA"
+                     },
+                     {
+                         "id":  894170,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Review - IST — Hide Models Portfolio Edit on Review Screen when ML skips Models-Prod Issue"
+                     }
+                 ]
+}

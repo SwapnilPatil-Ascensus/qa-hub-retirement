@@ -1,0 +1,26 @@
+# LogRocket UI — selectors drift; tune here without code changes.
+# Use role/name locators in code where possible; these are CSS/XPath fallbacks.
+
+login:
+  email_input: 'input[type="email"], input[name="email"], [name="Email"]'
+  password_input: 'input[type="password"]'
+  submit_button: 'button:has-text("Log In"), button[type="submit"]'
+
+navigation:
+  session_replay_link: 'a:has-text("Session Replay"), [data-testid*="session-replay"]'
+
+sessions_list:
+  # Table rows or list items for sessions (may need update)
+  session_row: '[data-testid*="session"], table tbody tr, [class*="session-row"], [class*="SessionRow"]'
+  search_box: 'input[placeholder*="Search"], input[type="search"]'
+  add_filter_button: 'button:has-text("Add Session Filter")'
+  time_range_button: 'button:has-text("Last Week"), button:has-text("Time")'
+
+replay:
+  # Player root / canvas area — LogRocket often nests an iframe for the app replay
+  root: '[class*="player"], [class*="Player"], [class*="replay"], main'
+  iframe: 'iframe[src*="replay"], iframe[src*="session"], iframe[title*="session" i]'
+
+# Heuristic: elements that commonly hold cleartext if masking failed
+maybe_sensitive:
+  inputs: 'input:not([type="hidden"]), textarea, [contenteditable="true"]'

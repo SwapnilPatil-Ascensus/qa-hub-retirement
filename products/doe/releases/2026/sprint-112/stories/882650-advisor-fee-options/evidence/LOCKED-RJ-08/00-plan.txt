@@ -1,0 +1,13 @@
+﻿onboarding 7d30f516-15e6-4d03-8734-f6cdd2d0b547
+PlanId 554835
+Business QA SWP 1209 G22 Locked RJ8
+ADDR-37 1150 Lock RJ Way Harrisburg PA 17110
+Sponsor EIN 72-8891373
+Dealer EIN 72-8891374 / numeric merge 728891374
+Acct 88001373
+Offering Raymond James Group Fee Based Startup (locked template)
+Advisor CRD 6249274
+Envelope 4AB9283C-844B-8F10-818B-7CBBCEC4094F
+Result Opt2 CHECKED + 0.5% + Firm EIN PASS
+DocuSign signing_complete → You're All Set (advisor-only)
+DB after sign: Not final / 0 Docs (advisor packet; docs may lag)

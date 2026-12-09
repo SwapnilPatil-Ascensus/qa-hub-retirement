@@ -1,0 +1,19 @@
+{
+    "id":  "106010466",
+    "title":  "Get Vendors",
+    "url":  "https://confluence.ascensus.com/display/MTP/Get+Vendors",
+    "version":  2,
+    "modified":  "2020-09-21T14:22:56.383-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2020-09-15T11:33:18.900-04:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub",
+                      "Design for Third Party Fiduciary Services Management",
+                      "Fiduciary Product Management",
+                      "Associating a Fiduciary Product to a Group"
+                  ]
+}

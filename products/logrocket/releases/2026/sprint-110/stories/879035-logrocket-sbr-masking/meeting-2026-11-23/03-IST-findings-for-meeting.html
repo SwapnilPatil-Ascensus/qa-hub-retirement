@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-up / review — IST LogRocket findings</title>
+<style>
+  :root {
+    --brand: #0f3d4c; --brand2: #1a7a6e; --ink: #1a1a1a; --muted: #4a5a63; --line: #c5ced3; --pale: #f4f7f8;
+    --pass: #11632c; --pass-bg: #e8f6ec; --obs: #855500; --obs-bg: #fff7e6; --fail: #9c2823; --fail-bg: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 14.5px/1.45 Calibri, "Segoe UI", Arial, sans-serif; background: #e8eef1; }
+  main { max-width: 980px; margin: 24px auto; background: #fff; box-shadow: 0 4px 24px #0f3d4c22; }
+  .banner { display: block; width: 100%; height: auto; }
+  .pad { padding: 28px 40px 40px; }
+  h1 { margin: 8px 0 4px; color: var(--brand); font-size: 26px; line-height: 1.2; }
+  h2 { margin: 26px 0 10px; color: var(--brand); font-size: 17px; border-bottom: 2px solid var(--brand); padding-bottom: 6px; }
+  h3 { margin: 16px 0 8px; color: var(--brand2); font-size: 15px; }
+  p { margin: 8px 0 12px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .meta strong { color: var(--brand); }
+  .pill { display: inline-block; padding: 4px 10px; margin: 0 6px 6px 0; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill-fail { background: var(--fail-bg); color: var(--fail); }
+  .pill-obs { background: var(--obs-bg); color: var(--obs); }
+  .pill-pass { background: var(--pass-bg); color: var(--pass); }
+  .ask { border-left: 6px solid var(--fail); background: var(--fail-bg); padding: 14px 16px; margin: 14px 0 18px; }
+  .good { border-left: 6px solid var(--pass); background: var(--pass-bg); padding: 14px 16px; margin: 14px 0 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 13px; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 8px 9px; }
+  td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--pale); }
+  a { color: #1b5794; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #f0f3f5; padding: 1px 4px; }
+  figure { margin: 12px 0 18px; padding: 10px; border: 1px solid var(--line); background: #fafbfc; break-inside: avoid; }
+  figure img { display: block; max-width: 100%; max-height: 400px; width: auto; height: auto; margin: 0 auto; }
+  figcaption { margin-top: 8px; color: var(--muted); font-size: 12.5px; text-align: center; }
+  .tag-fail { color: var(--fail); font-weight: 700; }
+  .tag-pass { color: var(--pass); font-weight: 700; }
+  ul { margin: 6px 0 12px 18px; }
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--brand); color: var(--muted); font-size: 12px; }
+  @media print { body { background: #fff; } main { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="banner" src="assets/header-banner.png" alt="LogRocket Masking QA banner">
+  <div class="pad">
+    <h1>IST findings — for stand-up / review</h1>
+    <p class="meta">
+      <strong>Story 879035</strong> · Task <strong>889913</strong> · Prepared 22 Nov 2026 for <strong>23 Nov</strong> ·
+      Tester: Swapnil Patil · QA <strong>smallbusinessonboarding-qa</strong> only
+    </p>
+
+    <div>
+      <span class="pill pill-fail">ASK — IST Network body cleartext</span>
+      <span class="pill pill-obs">Identify business name (Q6/Q10)</span>
+      <span class="pill pill-pass">12 shapes to Review</span>
+      <span class="pill pill-pass">Download a copy exercised</span>
+    </div>
+
+    <div class="ask">
+      <strong>Ask the team:</strong> Confirm IST workflow Network bodies must sanitize the same mask checklist as DOE —
+      advisor name, email, businessName must <em>not</em> remain cleartext in <code>nonPersistedData</code> / <code>investmentData</code>
+      (same Unqork Network ask as Group 1 / 2 / 2.2 <code>blobData</code>).
+    </div>
+
+    <h2>1. What we found (IST)</h2>
+    <table>
+      <thead><tr><th>Finding</th><th>Verdict</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Advisor first/last name, email, businessName in workflow POST Request Body</td>
+          <td class="tag-fail">Fail</td>
+          <td><code>nonPersistedData</code> / <code>investmentData</code> on <code>landingpage/…/next</code></td>
+        </tr>
+        <tr>
+          <td>Session list / identify shows business name</td>
+          <td>Note (Q6/Q10)</td>
+          <td>LR list titles e.g. QA 893804 B1 …</td>
+        </tr>
+        <tr>
+          <td>Download a copy on Review</td>
+          <td class="tag-pass">Exercised</td>
+          <td>M1, M2, M3, S4, B1 PDFs saved</td>
+        </tr>
+        <tr>
+          <td>M5 open</td>
+          <td>Blocked</td>
+          <td>Data mismatch modal — not masking</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Coverage (one glance)</h2>
+    <table>
+      <thead><tr><th>Walked (12)</th><th>Download PDF</th><th>Blocked</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>C23, M1, M2, M3, M4, M6, M7, M8, S1, S4, B1, H189</td>
+          <td>M1, M2, M3, S4, B1</td>
+          <td>M5 Data mismatch</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Monkey: Back on most; M7 Edit model set Global Market → Global Tilt. <strong>No Submit.</strong></p>
+
+    <h2>3. LogRocket sessions</h2>
+    <table>
+      <thead><tr><th>Session</th><th>Link</th><th>Covers</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>A ~5:24 PM</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a2055c-0454-7801-9af1-716b77058a5a/0">6-01a2055c-…</a></td>
+          <td>C23, M7, M8, H189</td>
+        </tr>
+        <tr>
+          <td>B ~6:08 PM</td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20584-fd84-7391-9a1b-10ebe22fa90e/0">6-01a20584-…</a></td>
+          <td>M1–M6, S1, M2, M3, S4, B1 (+17 identifies)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Evidence screenshots (meeting-sized)</h2>
+    <h3>Network Fail — nonPersistedData</h3>
+    <figure>
+      <img src="../retest-2026-11-22-ist/deliverables/images/LR-IST-Network-nonPersistedData-CLEARTEXT.png" alt="IST Network CLEARTEXT">
+      <figcaption>IST Network — advisor / business fields cleartext in Request Body (do not paste values)</figcaption>
+    </figure>
+    <h3>Evening session — M2 landingpage POST open</h3>
+    <figure>
+      <img src="../retest-2026-11-22-ist/deliverables/images/LR-IST-evening-Network-landingpage-M2.png" alt="IST evening Network">
+      <figcaption>Session B — Fail reconfirmed on Transfer walk</figcaption>
+    </figure>
+    <h3>Review + Download a copy (sample)</h3>
+    <figure>
+      <img src="../retest-2026-11-22-ist/deliverables/images/M2-Review-stop-before-Submit.png" alt="M2 Review">
+      <figcaption>M2 Transfer — Review the plan (Download a copy button)</figcaption>
+    </figure>
+    <figure>
+      <img src="../retest-2026-11-22-ist/deliverables/images/B1-Review-stop-before-Submit.png" alt="B1 Review">
+      <figcaption>B1 1M boundary — Review + Download exercised</figcaption>
+    </figure>
+
+    <div class="good">
+      <strong>Pointers for deep dive:</strong>
+      Detailed report + all screenshots —
+      <code>../retest-2026-11-22-ist/deliverables/IST-LogRocket-2026-11-22.docx</code> ·
+      Steps/tables —
+      <code>IST-STEPS-what-we-did.docx</code> ·
+      TFS paste —
+      <code>comment-889913-ist-PASTE.md</code>
+    </div>
+
+    <h2>5. Suggested outcome</h2>
+    <ul>
+      <li>Accept IST Network Fail as <strong>in scope</strong> with DOE Network sanitize (same checklist).</li>
+      <li>Confirm Q6/Q10 for identify business name.</li>
+      <li>M5 Data mismatch = separate env note, not a masking fail.</li>
+    </ul>
+
+    <footer>
+      Part of meeting pack <code>meeting-2026-11-23/</code> · Also open DOE stand-up <code>01-STANDUP-findings-to-confirm.docx</code> for Group 1/2/2.2 asks.
+    </footer>
+  </div>
+</main>
+</body>
+</html>

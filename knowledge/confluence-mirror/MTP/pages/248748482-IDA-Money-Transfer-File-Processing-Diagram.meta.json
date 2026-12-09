@@ -1,0 +1,19 @@
+{
+    "id":  "248748482",
+    "title":  "IDA Money Transfer File Processing Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/IDA+Money+Transfer+File+Processing+Diagram",
+    "version":  4,
+    "modified":  "2024-04-10T05:07:11.150-04:00",
+    "modifiedBy":  "Unknown User (smahagao)",
+    "created":  "2024-03-07T15:59:26.740-05:00",
+    "createdBy":  "George Michle Devadhas",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Matrix Outside Brokerage",
+                      "Matrix Outside Brokerage Documentation",
+                      "Matrix IDA Files in Scope",
+                      "IDA Money Transfer File"
+                  ]
+}

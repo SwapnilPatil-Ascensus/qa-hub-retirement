@@ -1,0 +1,1744 @@
+Pages=2
+===== PAGE 1 =====
+DEMONSTRATION | X=355.9 Y=783.7
+DOCUMENT | X=428.3 Y=783.7
+ONLY | X=476.8 Y=783.7
+Docusign | X=17.0 Y=774.6
+Envelope | X=52.6 Y=774.6
+ID: | X=88.2 Y=774.6
+C4EE2EA6-E444-85E3-8185-CD2A2FCD096D | X=100.6 Y=774.6
+PROVIDED | X=355.9 Y=772.8
+BY | X=399.9 Y=772.8
+DOCUSIGN | X=412.8 Y=772.8
+ONLINE | X=458.1 Y=772.8
+SIGNING | X=490.1 Y=772.8
+SERVICE | X=526.1 Y=772.8
+999 | X=355.9 Y=761.9
+3rd | X=371.4 Y=761.9
+Ave, | X=385.2 Y=761.9
+Suite | X=403.5 Y=761.9
+1700 | X=423.9 Y=761.9
+• | X=446.2 Y=761.9
+Seattle | X=451.2 Y=761.9
+• | X=478.3 Y=761.9
+Washington | X=483.3 Y=761.9
+98104 | X=527.8 Y=761.9
+• | X=552.3 Y=761.9
+(206) | X=557.3 Y=761.9
+219-0200 | X=578.2 Y=761.9
+www.docusign.com | X=355.9 Y=750.9
+Individual | X=35.7 Y=743.3
+Advisor | X=135.0 Y=741.0
+Fee | X=199.0 Y=741.0
+Options | X=231.0 Y=741.0
+and | X=295.9 Y=741.0
+Elections | X=328.8 Y=741.0
+Employer | X=36.0 Y=715.5
+Authorized | X=89.2 Y=715.5
+Elections | X=149.7 Y=715.5
+If | X=36.0 Y=702.2
+boxes | X=43.5 Y=702.2
+A | X=70.0 Y=702.2
+or | X=78.5 Y=702.2
+B | X=89.1 Y=702.2
+below | X=97.6 Y=702.2
+are | X=123.6 Y=702.2
+not | X=139.1 Y=702.2
+checked, | X=154.1 Y=702.2
+the | X=192.7 Y=702.2
+Advisor | X=207.7 Y=702.2
+will | X=240.2 Y=702.2
+be | X=255.2 Y=702.2
+responsible | X=267.8 Y=702.2
+to | X=316.1 Y=702.2
+invoice | X=326.1 Y=702.2
+the | X=356.7 Y=702.2
+Employer | X=371.7 Y=702.2
+directly | X=412.2 Y=702.2
+for | X=443.1 Y=702.2
+the | X=456.2 Y=702.2
+Advisor’s | X=471.2 Y=702.2
+services. | X=510.2 Y=702.2
+A. | X=36.0 Y=685.2
+Automated | X=54.0 Y=685.2
+Advisor | X=103.5 Y=685.2
+Fee | X=139.5 Y=685.2
+Processing | X=157.5 Y=685.2
+Employer | X=54.0 Y=674.3
+represents | X=94.5 Y=674.3
+that | X=139.5 Y=674.3
+it | X=157.1 Y=674.3
+has | X=164.1 Y=674.3
+entered | X=181.1 Y=674.3
+into | X=214.1 Y=674.3
+an | X=231.1 Y=674.3
+agreement | X=243.6 Y=674.3
+(“Advisor | X=289.2 Y=674.3
+Agreement”) | X=327.6 Y=674.3
+with | X=380.2 Y=674.3
+its | X=398.6 Y=674.3
+investment | X=410.2 Y=674.3
+advisor | X=456.2 Y=674.3
+(“Advisor”) | X=487.7 Y=674.3
+which | X=532.2 Y=674.3
+requires, | X=54.0 Y=663.3
+among | X=91.5 Y=663.3
+other | X=121.5 Y=663.3
+things, | X=144.5 Y=663.3
+that | X=173.5 Y=663.3
+Employer | X=191.0 Y=663.3
+pay | X=231.5 Y=663.3
+certain | X=248.5 Y=663.3
+fees | X=278.1 Y=663.3
+(“Advisor | X=297.6 Y=663.3
+Fees”) | X=336.1 Y=663.3
+to | X=364.7 Y=663.3
+the | X=374.7 Y=663.3
+Advisor | X=389.6 Y=663.3
+as | X=422.1 Y=663.3
+compensation | X=434.1 Y=663.3
+for | X=492.6 Y=663.3
+the | X=505.6 Y=663.3
+Advisor’s | X=520.6 Y=663.3
+services. | X=54.0 Y=652.3
+The | X=91.9 Y=652.3
+Advisors | X=110.0 Y=652.3
+Fees | X=146.9 Y=652.3
+will | X=169.5 Y=652.3
+be | X=184.5 Y=652.3
+paid | X=197.0 Y=652.3
+from | X=216.6 Y=652.3
+plan | X=237.1 Y=652.3
+assets | X=256.6 Y=652.3
+on | X=285.1 Y=652.3
+a | X=297.6 Y=652.3
+quarterly | X=305.1 Y=652.3
+basis. | X=342.7 Y=652.3
+To | X=368.7 Y=652.3
+direct | X=381.7 Y=652.3
+Ascensus | X=406.2 Y=652.3
+to | X=447.7 Y=652.3
+automatically | X=457.7 Y=652.3
+process | X=512.8 Y=652.3
+the | X=546.8 Y=652.3
+Advisor | X=54.0 Y=641.3
+Fees, | X=86.5 Y=641.3
+the | X=111.5 Y=641.3
+Employer | X=126.5 Y=641.3
+must | X=167.0 Y=641.3
+select | X=189.0 Y=641.3
+and | X=215.0 Y=641.3
+complete | X=232.6 Y=641.3
+one | X=271.6 Y=641.3
+of | X=289.1 Y=641.3
+the | X=299.1 Y=641.3
+two | X=314.1 Y=641.3
+options | X=330.6 Y=641.3
+in | X=362.1 Y=641.3
+Section | X=371.6 Y=641.3
+B. | X=404.1 Y=641.3
+below | X=415.2 Y=641.3
+that | X=441.2 Y=641.3
+reflects | X=458.7 Y=641.3
+how | X=490.2 Y=641.3
+the | X=509.2 Y=641.3
+Advisor | X=524.2 Y=641.3
+is | X=556.7 Y=641.3
+compensated | X=54.0 Y=630.3
+pursuant | X=110.5 Y=630.3
+to | X=148.1 Y=630.3
+the | X=158.1 Y=630.3
+Advisor | X=173.1 Y=630.3
+Agreement. | X=205.6 Y=630.3
+If | X=254.6 Y=630.3
+no | X=262.1 Y=630.3
+option | X=274.6 Y=630.3
+is | X=301.6 Y=630.3
+selected | X=310.6 Y=630.3
+in | X=346.6 Y=630.3
+Section | X=356.2 Y=630.3
+B. | X=388.7 Y=630.3
+below | X=399.7 Y=630.3
+Ascensus | X=425.7 Y=630.3
+will | X=467.2 Y=630.3
+not | X=482.2 Y=630.3
+initiate | X=497.3 Y=630.3
+the | X=525.8 Y=630.3
+processing | X=54.0 Y=619.3
+of | X=100.0 Y=619.3
+the | X=110.0 Y=619.3
+payment | X=125.0 Y=619.3
+of | X=162.0 Y=619.3
+the | X=172.1 Y=619.3
+Advisor | X=187.1 Y=619.3
+Fees | X=219.5 Y=619.3
+and | X=242.0 Y=619.3
+Employer | X=259.5 Y=619.3
+will | X=300.1 Y=619.3
+need | X=315.1 Y=619.3
+to | X=337.7 Y=619.3
+pay | X=347.7 Y=619.3
+the | X=364.7 Y=619.3
+Advisor | X=379.7 Y=619.3
+directly. | X=412.1 Y=619.3
+The | X=445.6 Y=619.3
+Employer | X=463.6 Y=619.3
+acknowledges | X=504.1 Y=619.3
+that | X=54.0 Y=608.3
+if | X=71.5 Y=608.3
+the | X=78.5 Y=608.3
+Automated | X=93.5 Y=608.3
+Advisor | X=139.5 Y=608.3
+Fee | X=172.0 Y=608.3
+Processing | X=190.0 Y=608.3
+option | X=237.1 Y=608.3
+is | X=264.1 Y=608.3
+selected, | X=273.1 Y=608.3
+the | X=311.7 Y=608.3
+Employer, | X=326.7 Y=608.3
+as | X=369.7 Y=608.3
+Plan | X=381.7 Y=608.3
+fiduciary | X=402.2 Y=608.3
+and/or | X=438.2 Y=608.3
+plan | X=466.3 Y=608.3
+administrator, | X=485.8 Y=608.3
+is | X=542.8 Y=608.3
+responsible | X=54.0 Y=597.3
+for | X=102.5 Y=597.3
+selecting | X=115.6 Y=597.3
+the | X=153.5 Y=597.3
+appropriate | X=168.5 Y=597.3
+Advisor | X=216.6 Y=597.3
+Payment | X=249.1 Y=597.3
+Option | X=287.1 Y=597.3
+for | X=316.0 Y=597.3
+the | X=329.0 Y=597.3
+Plan. | X=344.0 Y=597.3
+Check | X=72.0 Y=580.9
+here | X=100.0 Y=580.9
+if | X=120.5 Y=580.9
+the | X=127.5 Y=580.9
+automated | X=142.5 Y=580.9
+advisor | X=187.6 Y=580.9
+fee | X=219.1 Y=580.9
+processing | X=234.1 Y=580.9
+option | X=280.0 Y=580.9
+will | X=307.1 Y=580.9
+NOT | X=322.1 Y=580.9
+be | X=343.7 Y=580.9
+used | X=356.2 Y=580.9
+and | X=378.2 Y=580.9
+the | X=395.7 Y=580.9
+Advisor | X=410.7 Y=580.9
+will | X=443.2 Y=580.9
+invoice | X=458.2 Y=580.9
+the | X=488.7 Y=580.9
+Employer | X=503.7 Y=580.9
+directly | X=544.2 Y=580.9
+for | X=72.0 Y=569.2
+the | X=85.0 Y=569.2
+Advisor’s | X=100.0 Y=569.2
+services. | X=139.0 Y=569.2
+If | X=177.0 Y=569.2
+this | X=184.5 Y=569.2
+box | X=200.9 Y=569.2
+is | X=218.0 Y=569.2
+checked, | X=227.0 Y=569.2
+do | X=265.5 Y=569.2
+not | X=278.0 Y=569.2
+complete | X=293.1 Y=569.2
+Section | X=332.1 Y=569.2
+B. | X=364.5 Y=569.2
+or | X=375.6 Y=569.2
+Section | X=386.1 Y=569.2
+A. | X=418.6 Y=569.2
+of | X=429.6 Y=569.2
+Advisor | X=439.6 Y=569.2
+Elections. | X=472.1 Y=569.2
+B. | X=36.0 Y=550.9
+Advisor | X=54.0 Y=550.9
+Payment | X=90.0 Y=550.9
+Options | X=130.0 Y=550.9
+Option | X=72.0 Y=534.7
+1: | X=103.5 Y=534.7
+Process | X=114.0 Y=534.7
+a | X=151.5 Y=534.7
+flat | X=159.0 Y=534.7
+dollar | X=175.1 Y=534.7
+amount | X=202.1 Y=534.7
+from | X=237.1 Y=534.7
+Plan’s | X=259.6 Y=534.7
+Assets | X=288.5 Y=534.7
+(pro | X=320.5 Y=534.7
+rata | X=340.5 Y=534.7
+based | X=359.5 Y=534.7
+on | X=388.1 Y=534.7
+account | X=401.6 Y=534.7
+balance) | X=438.6 Y=534.7
+– | X=477.6 Y=534.7
+The | X=485.1 Y=534.7
+Employer | X=503.1 Y=534.7
+directs | X=543.6 Y=534.7
+n | X=54.8 Y=533.9
+Ascensus | X=72.0 Y=523.0
+to | X=113.4 Y=523.0
+initiate | X=123.4 Y=523.0
+the | X=152.0 Y=523.0
+deduction | X=167.0 Y=523.0
+of | X=208.6 Y=523.0
+an | X=218.6 Y=523.0
+annual | X=231.1 Y=523.0
+fee | X=260.6 Y=523.0
+in | X=275.6 Y=523.0
+the | X=285.1 Y=523.0
+amount | X=300.2 Y=523.0
+of | X=332.6 Y=523.0
+$____________ | X=342.7 Y=523.0
+from | X=410.3 Y=523.0
+the | X=430.8 Y=523.0
+Plan’s | X=445.8 Y=523.0
+assets, | X=472.7 Y=523.0
+and | X=503.7 Y=523.0
+to | X=521.2 Y=523.0
+deliver | X=531.2 Y=523.0
+the | X=560.2 Y=523.0
+555 | X=350.6 Y=523.0
+Employer’s | X=72.0 Y=511.4
+instruction | X=119.0 Y=511.4
+for | X=162.6 Y=511.4
+such | X=175.6 Y=511.4
+amount | X=197.1 Y=511.4
+to | X=229.6 Y=511.4
+be | X=239.6 Y=511.4
+paid | X=252.2 Y=511.4
+directly | X=271.7 Y=511.4
+to | X=302.7 Y=511.4
+the | X=312.7 Y=511.4
+Advisor’s | X=327.7 Y=511.4
+firm | X=366.6 Y=511.4
+named | X=384.2 Y=511.4
+in | X=414.1 Y=511.4
+Section | X=423.7 Y=511.4
+A. | X=456.2 Y=511.4
+of | X=467.2 Y=511.4
+Advisor | X=477.2 Y=511.4
+Elections | X=509.7 Y=511.4
+below | X=548.8 Y=511.4
+and | X=72.0 Y=499.9
+that | X=89.5 Y=499.9
+the | X=107.0 Y=499.9
+fee | X=122.0 Y=499.9
+should | X=137.0 Y=499.9
+be | X=166.0 Y=499.9
+paid | X=178.6 Y=499.9
+quarterly | X=198.1 Y=499.9
+in | X=235.6 Y=499.9
+arrears. | X=245.1 Y=499.9
+The | X=278.6 Y=499.9
+amount | X=296.6 Y=499.9
+payable | X=329.1 Y=499.9
+each | X=363.2 Y=499.9
+quarter | X=385.2 Y=499.9
+will | X=416.2 Y=499.9
+be | X=431.2 Y=499.9
+25% | X=443.7 Y=499.9
+of | X=464.2 Y=499.9
+the | X=474.2 Y=499.9
+annual | X=489.3 Y=499.9
+fee. | X=518.8 Y=499.9
+If | X=536.3 Y=499.9
+the | X=543.8 Y=499.9
+Plan | X=72.0 Y=488.2
+is | X=92.5 Y=488.2
+established | X=101.5 Y=488.2
+or | X=149.5 Y=488.2
+terminated | X=160.0 Y=488.2
+during | X=205.1 Y=488.2
+the | X=232.6 Y=488.2
+quarter, | X=247.7 Y=488.2
+the | X=281.2 Y=488.2
+fee | X=296.1 Y=488.2
+for | X=311.1 Y=488.2
+that | X=324.1 Y=488.2
+quarter | X=341.6 Y=488.2
+will | X=372.6 Y=488.2
+be | X=387.6 Y=488.2
+prorated | X=400.1 Y=488.2
+to | X=436.2 Y=488.2
+cover | X=446.2 Y=488.2
+only | X=470.7 Y=488.2
+the | X=489.6 Y=488.2
+period | X=504.6 Y=488.2
+for | X=532.2 Y=488.2
+which | X=545.2 Y=488.2
+the | X=72.0 Y=476.6
+Plan | X=87.0 Y=476.6
+was | X=107.5 Y=476.6
+serviced | X=126.0 Y=476.6
+by | X=162.1 Y=476.6
+Ascensus. | X=174.1 Y=476.6
+Payments | X=218.0 Y=476.6
+will | X=260.5 Y=476.6
+be | X=275.5 Y=476.6
+made | X=288.0 Y=476.6
+payable | X=313.0 Y=476.6
+to | X=347.0 Y=476.6
+the | X=357.1 Y=476.6
+Advisor’s | X=372.1 Y=476.6
+firm; | X=411.1 Y=476.6
+(Generally, | X=431.1 Y=476.6
+payment | X=477.6 Y=476.6
+is | X=514.6 Y=476.6
+issued | X=523.6 Y=476.6
+approximately | X=72.0 Y=465.1
+15 | X=130.5 Y=465.1
+calendar | X=143.0 Y=465.1
+days | X=180.0 Y=465.1
+after | X=201.5 Y=465.1
+the | X=222.0 Y=465.1
+applicable | X=237.0 Y=465.1
+calendar | X=280.0 Y=465.1
+quarter | X=317.0 Y=465.1
+end.) | X=348.0 Y=465.1
+Option | X=72.0 Y=447.4
+2: | X=103.5 Y=447.4
+Process | X=114.0 Y=447.4
+an | X=151.5 Y=447.4
+asset-based | X=164.5 Y=447.4
+amount | X=219.1 Y=447.4
+from | X=254.1 Y=447.4
+the | X=276.6 Y=447.4
+Plan’s | X=292.6 Y=447.4
+Assets | X=321.6 Y=447.4
+(pro | X=353.6 Y=447.4
+rata | X=373.6 Y=447.4
+based | X=392.6 Y=447.4
+upon | X=421.2 Y=447.4
+account | X=445.7 Y=447.4
+balance) | X=482.6 Y=447.4
+– | X=521.6 Y=447.4
+The | X=529.1 Y=447.4
+Employer | X=72.0 Y=435.8
+directs | X=112.5 Y=435.8
+Ascensus | X=141.6 Y=435.8
+to | X=183.0 Y=435.8
+deduct | X=193.0 Y=435.8
+an | X=222.5 Y=435.8
+annual | X=235.0 Y=435.8
+fee | X=264.6 Y=435.8
+in | X=279.6 Y=435.8
+the | X=289.1 Y=435.8
+amount | X=304.1 Y=435.8
+of | X=336.6 Y=435.8
+_________% | X=346.6 Y=435.8
+of | X=402.3 Y=435.8
+Plan | X=412.3 Y=435.8
+assets | X=432.8 Y=435.8
+from | X=461.3 Y=435.8
+the | X=481.8 Y=435.8
+Plan’s | X=496.8 Y=435.8
+assets, | X=523.8 Y=435.8
+and | X=554.9 Y=435.8
+to | X=72.0 Y=424.3
+deliver | X=82.0 Y=424.3
+the | X=111.1 Y=424.3
+Employer’s | X=126.1 Y=424.3
+instruction: | X=173.2 Y=424.3
+i) | X=219.2 Y=424.3
+for | X=226.7 Y=424.3
+such | X=239.7 Y=424.3
+amount | X=261.2 Y=424.3
+to | X=293.8 Y=424.3
+be | X=303.7 Y=424.3
+paid | X=316.2 Y=424.3
+directly | X=335.7 Y=424.3
+to | X=366.6 Y=424.3
+the | X=376.7 Y=424.3
+Advisor’s | X=391.7 Y=424.3
+firm | X=430.7 Y=424.3
+named | X=448.2 Y=424.3
+in | X=478.2 Y=424.3
+Section | X=487.8 Y=424.3
+A. | X=520.3 Y=424.3
+of | X=531.3 Y=424.3
+Advisor | X=541.3 Y=424.3
+Elections | X=72.0 Y=412.6
+below, | X=111.0 Y=412.6
+ii) | X=139.5 Y=412.6
+that | X=149.0 Y=412.6
+such | X=166.5 Y=412.6
+fee | X=188.0 Y=412.6
+should | X=203.0 Y=412.6
+be | X=232.0 Y=412.6
+paid | X=244.6 Y=412.6
+quarterly | X=264.1 Y=412.6
+in | X=301.6 Y=412.6
+arrears, | X=311.2 Y=412.6
+and | X=344.5 Y=412.6
+iii) | X=362.0 Y=412.6
+should | X=373.6 Y=412.6
+be | X=402.5 Y=412.6
+based | X=415.1 Y=412.6
+upon | X=442.1 Y=412.6
+the | X=464.6 Y=412.6
+average | X=479.6 Y=412.6
+daily | X=514.7 Y=412.6
+balance | X=535.7 Y=412.6
+of | X=72.0 Y=401.0
+the | X=82.0 Y=401.0
+Plan. | X=97.0 Y=401.0
+The | X=120.0 Y=401.0
+amount | X=138.1 Y=401.0
+payable | X=170.6 Y=401.0
+each | X=204.6 Y=401.0
+quarter | X=226.6 Y=401.0
+will | X=257.7 Y=401.0
+be | X=272.7 Y=401.0
+25% | X=285.2 Y=401.0
+of | X=305.8 Y=401.0
+the | X=315.7 Y=401.0
+annual | X=330.7 Y=401.0
+fee. | X=360.2 Y=401.0
+If | X=377.8 Y=401.0
+the | X=385.3 Y=401.0
+Plan | X=400.3 Y=401.0
+is | X=420.7 Y=401.0
+established | X=429.8 Y=401.0
+or | X=477.8 Y=401.0
+terminated | X=488.4 Y=401.0
+during | X=533.2 Y=401.0
+the | X=560.8 Y=401.0
+quarter, | X=72.0 Y=389.5
+the | X=105.5 Y=389.5
+fee | X=120.5 Y=389.5
+for | X=135.5 Y=389.5
+that | X=148.5 Y=389.5
+quarter | X=166.0 Y=389.5
+will | X=197.0 Y=389.5
+be | X=212.0 Y=389.5
+prorated | X=224.6 Y=389.5
+to | X=260.7 Y=389.5
+cover | X=270.7 Y=389.5
+only | X=295.1 Y=389.5
+the | X=314.2 Y=389.5
+period | X=329.2 Y=389.5
+for | X=356.7 Y=389.5
+which | X=369.8 Y=389.5
+the | X=395.2 Y=389.5
+Plan | X=410.2 Y=389.5
+was | X=430.8 Y=389.5
+serviced | X=449.3 Y=389.5
+by | X=485.3 Y=389.5
+Ascensus. | X=497.3 Y=389.5
+In | X=156.0 Y=382.2
+Process | X=246.0 Y=382.2
+Payments | X=72.0 Y=377.8
+will | X=114.5 Y=377.8
+be | X=129.5 Y=377.8
+made | X=142.1 Y=377.8
+payable | X=167.1 Y=377.8
+to | X=201.1 Y=377.8
+the | X=211.2 Y=377.8
+Advisor’s | X=226.2 Y=377.8
+firm; | X=265.2 Y=377.8
+(Generally, | X=285.2 Y=377.8
+payment | X=331.7 Y=377.8
+is | X=368.7 Y=377.8
+issued | X=377.7 Y=377.8
+approximately | X=406.2 Y=377.8
+15 | X=464.8 Y=377.8
+calendar | X=477.3 Y=377.8
+days | X=514.3 Y=377.8
+after | X=535.9 Y=377.8
+the | X=556.4 Y=377.8
+applicable | X=72.0 Y=366.2
+calendar | X=115.0 Y=366.2
+quarter | X=152.1 Y=366.2
+end.) | X=183.1 Y=366.2
+Advisor | X=36.0 Y=343.8
+Elections | X=80.0 Y=343.8
+A. | X=36.0 Y=324.4
+Payment | X=54.0 Y=324.4
+Information | X=94.1 Y=324.4
+If | X=54.0 Y=313.6
+any | X=61.5 Y=313.6
+option | X=78.5 Y=313.6
+under | X=105.5 Y=313.6
+Advisor | X=131.0 Y=313.6
+Payment | X=163.6 Y=313.6
+Options | X=201.6 Y=313.6
+above | X=235.1 Y=313.6
+is | X=262.1 Y=313.6
+selected, | X=271.1 Y=313.6
+please | X=309.7 Y=313.6
+complete | X=338.6 Y=313.6
+the | X=377.6 Y=313.6
+following | X=392.6 Y=313.6
+information, | X=430.1 Y=313.6
+which | X=479.7 Y=313.6
+is | X=505.1 Y=313.6
+required | X=514.1 Y=313.6
+in | X=549.7 Y=313.6
+order | X=54.0 Y=302.6
+for | X=77.5 Y=302.6
+Ascensus | X=90.5 Y=302.6
+to | X=132.1 Y=302.6
+initiate | X=142.1 Y=302.6
+the | X=170.7 Y=302.6
+processing | X=185.7 Y=302.6
+of | X=231.7 Y=302.6
+payments | X=241.8 Y=302.6
+to | X=283.3 Y=302.6
+the | X=293.3 Y=302.6
+Advisor’s | X=308.3 Y=302.6
+firm. | X=347.3 Y=302.6
+RJ | X=242.5 Y=288.6
+QA | X=256.0 Y=288.6
+re-Test | X=271.5 Y=288.6
+Corporation | X=302.5 Y=288.6
+LLC | X=352.0 Y=288.6
+Advisor’s | X=54.0 Y=287.5
+Firm | X=93.0 Y=287.5
+Name | X=113.5 Y=287.5
+____________________________________________________________________ | X=234.1 Y=286.3
+(to | X=140.0 Y=287.5
+be | X=153.0 Y=287.5
+placed | X=165.5 Y=287.5
+on | X=194.5 Y=287.5
+check) | X=207.1 Y=287.5
+991234515 | X=269.9 Y=274.3
+Advisor’s | X=54.0 Y=272.5
+Firm | X=92.9 Y=272.5
+Employer | X=113.5 Y=272.5
+Identification | X=154.0 Y=272.5
+Number | X=207.0 Y=272.5
+(EIN) | X=241.6 Y=272.5
+_____________________________________________________________ | X=268.8 Y=271.3
+A. | X=128.0 Y=259.9
+Reiley | X=139.0 Y=259.9
+Crosby | X=166.5 Y=259.9
+Advisor’s | X=54.0 Y=257.5
+Name | X=92.8 Y=257.5
+___________________________________________________________________________________________ | X=119.4 Y=256.3
+6249274 | X=154.8 Y=244.5
+CRD | X=54.0 Y=242.5
+No. | X=76.0 Y=242.5
+_____________________________________________________________________________________ | X=149.4 Y=241.3
+(if | X=92.5 Y=242.5
+applicable) | X=102.5 Y=242.5
+12345000 | X=447.4 Y=230.2
+Advisor’s | X=54.0 Y=227.5
+Account | X=93.0 Y=227.5
+Number | X=128.0 Y=227.5
+to | X=162.6 Y=227.5
+include | X=172.6 Y=227.5
+on | X=203.6 Y=227.5
+Payment | X=216.1 Y=227.5
+Check | X=254.2 Y=227.5
+__________________________ | X=443.2 Y=226.3
+(optional; | X=282.1 Y=227.5
+if | X=321.6 Y=227.5
+assigned | X=328.6 Y=227.5
+by | X=367.1 Y=227.5
+Advisor’s | X=379.2 Y=227.5
+Firm) | X=418.2 Y=227.5
+1 | X=240.4 Y=214.8
+test | X=247.9 Y=214.8
+Drive | X=264.9 Y=214.8
+Suite | X=288.4 Y=214.8
+400 | X=311.5 Y=214.8
+Advisor’s | X=54.0 Y=212.5
+Firm | X=93.0 Y=212.5
+Address | X=113.5 Y=212.5
+______________________________________________________________________ | X=224.1 Y=211.3
+(for | X=149.0 Y=212.5
+check | X=165.0 Y=212.5
+mailing) | X=191.0 Y=212.5
+Harrisburg | X=210.4 Y=199.4
+PA | X=254.9 Y=199.4
+17111 | X=269.4 Y=199.4
+Advisor’s | X=54.0 Y=197.5
+Firm | X=93.0 Y=197.5
+City, | X=113.5 Y=197.5
+State | X=134.0 Y=197.5
+and | X=157.5 Y=197.5
+Zip | X=175.1 Y=197.5
+_____________________________________________________________________________ | X=189.2 Y=196.3
+4435644600 | X=190.4 Y=185.1
+Advisor’s | X=54.0 Y=182.5
+Firm | X=92.9 Y=182.5
+Phone | X=113.5 Y=182.5
+Number | X=142.0 Y=182.5
+________________________________________________________________________________ | X=174.3 Y=181.3
+Individual(k) | X=36.0 Y=19.7
+Advisor | X=70.0 Y=19.7
+Fee | X=91.7 Y=19.7
+Options | X=103.7 Y=19.7
+and | X=126.0 Y=19.7
+Elections | X=137.7 Y=19.7
+CP | X=163.7 Y=19.7
+iTags | X=177.1 Y=19.7
+(Rev. | X=198.4 Y=19.7
+9/2026) | X=214.4 Y=19.7
+1 | X=303.8 Y=19.7
+Copyright | X=431.2 Y=19.7
+©2026 | X=458.5 Y=19.7
+Ascensus, | X=477.9 Y=19.7
+LLC. | X=507.3 Y=19.7
+All | X=521.6 Y=19.7
+Rights | X=530.0 Y=19.7
+Reserved. | X=548.6 Y=19.7
+glyph 'n' X=186.0 Y=382.2 font=Courier-Bold
+glyph 'o' X=306.0 Y=382.2 font=Courier-Bold
+glyph 'n' X=38.1 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=84.9 Y=19.6 font=AICNHF+Arial
+glyph 'o' X=114.9 Y=19.6 font=AICNHF+Arial
+glyph 'n' X=118.4 Y=19.7 font=AICNHF+Arial
+glyph 'n' X=129.8 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=152.5 Y=19.6 font=AICNHF+Arial
+glyph 'n' X=156.0 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=435.7 Y=19.6 font=AICNHF+Arial
+glyph 'n' X=491.7 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=179.2 Y=740.8 font=AICNIH+Arial,Bold
+glyph 'o' X=263.7 Y=740.8 font=AICNIH+Arial,Bold
+glyph 'n' X=274.0 Y=741.0 font=AICNIH+Arial,Bold
+glyph 'n' X=306.0 Y=741.0 font=AICNIH+Arial,Bold
+glyph 'o' X=372.2 Y=740.8 font=AICNIH+Arial,Bold
+glyph 'n' X=382.4 Y=741.0 font=AICNIH+Arial,Bold
+glyph 'o' X=63.3 Y=715.4 font=AICNIH+Arial,Bold
+glyph 'o' X=114.7 Y=715.4 font=AICNIH+Arial,Bold
+glyph 'o' X=179.5 Y=715.4 font=AICNIH+Arial,Bold
+glyph 'n' X=186.6 Y=715.5 font=AICNIH+Arial,Bold
+glyph 'o' X=49.0 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=79.0 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=110.0 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=139.4 Y=702.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=144.6 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=230.1 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=285.5 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=290.4 Y=702.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=319.0 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=328.4 Y=702.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=338.1 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=392.6 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=446.1 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=493.6 Y=702.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=69.3 Y=685.1 font=AICNIH+Arial,Bold
+glyph 'o' X=128.4 Y=685.1 font=AICNIH+Arial,Bold
+glyph 'o' X=167.3 Y=685.1 font=AICNIH+Arial,Bold
+glyph 'n' X=195.6 Y=685.2 font=AICNIH+Arial,Bold
+glyph 'o' X=74.8 Y=674.2 font=AICNHF+Arial
+glyph 'n' X=125.6 Y=674.3 font=AICNHF+Arial
+glyph 'n' X=186.7 Y=674.3 font=AICNHF+Arial
+glyph 'n' X=216.7 Y=674.3 font=AICNHF+Arial
+glyph 'o' X=223.8 Y=674.2 font=AICNHF+Arial
+glyph 'n' X=236.7 Y=674.3 font=AICNHF+Arial
+glyph 'n' X=279.7 Y=674.3 font=AICNHF+Arial
+glyph 'o' X=317.4 Y=674.2 font=AICNHF+Arial
+glyph 'n' X=364.8 Y=674.3 font=AICNHF+Arial
+glyph 'n' X=412.8 Y=674.3 font=AICNHF+Arial
+glyph 'n' X=446.7 Y=674.3 font=AICNHF+Arial
+glyph 'o' X=477.5 Y=674.2 font=AICNHF+Arial
+glyph 'o' X=515.9 Y=674.2 font=AICNHF+Arial
+glyph 'o' X=104.3 Y=663.2 font=AICNHF+Arial
+glyph 'n' X=109.6 Y=663.3 font=AICNHF+Arial
+glyph 'o' X=121.8 Y=663.2 font=AICNHF+Arial
+glyph 'n' X=154.6 Y=663.3 font=AICNHF+Arial
+glyph 'o' X=211.8 Y=663.2 font=AICNHF+Arial
+glyph 'n' X=271.2 Y=663.3 font=AICNHF+Arial
+glyph 'o' X=325.9 Y=663.2 font=AICNHF+Arial
+glyph 'o' X=367.5 Y=663.2 font=AICNHF+Arial
+glyph 'o' X=411.9 Y=663.2 font=AICNHF+Arial
+glyph 'o' X=438.9 Y=663.2 font=AICNHF+Arial
+glyph 'n' X=461.7 Y=663.3 font=AICNHF+Arial
+glyph 'o' X=480.4 Y=663.2 font=AICNHF+Arial
+glyph 'n' X=485.7 Y=663.3 font=AICNHF+Arial
+glyph 'o' X=495.4 Y=663.2 font=AICNHF+Arial
+glyph 'o' X=542.9 Y=663.2 font=AICNHF+Arial
+glyph 'o' X=132.3 Y=652.2 font=AICNHF+Arial
+glyph 'o' X=222.3 Y=652.2 font=AICNHF+Arial
+glyph 'n' X=249.7 Y=652.3 font=AICNHF+Arial
+glyph 'o' X=285.4 Y=652.2 font=AICNHF+Arial
+glyph 'n' X=290.7 Y=652.3 font=AICNHF+Arial
+glyph 'o' X=374.5 Y=652.2 font=AICNHF+Arial
+glyph 'n' X=426.8 Y=652.3 font=AICNHF+Arial
+glyph 'o' X=450.5 Y=652.2 font=AICNHF+Arial
+glyph 'o' X=470.5 Y=652.2 font=AICNHF+Arial
+glyph 'o' X=521.1 Y=652.2 font=AICNHF+Arial
+glyph 'o' X=76.3 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=147.3 Y=641.2 font=AICNHF+Arial
+glyph 'n' X=220.6 Y=641.3 font=AICNHF+Arial
+glyph 'o' X=237.4 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=271.9 Y=641.2 font=AICNHF+Arial
+glyph 'n' X=277.2 Y=641.3 font=AICNHF+Arial
+glyph 'o' X=289.4 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=323.4 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=330.9 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=345.4 Y=641.2 font=AICNHF+Arial
+glyph 'n' X=350.7 Y=641.3 font=AICNHF+Arial
+glyph 'n' X=364.7 Y=641.3 font=AICNHF+Arial
+glyph 'o' X=391.9 Y=641.2 font=AICNHF+Arial
+glyph 'n' X=397.2 Y=641.3 font=AICNHF+Arial
+glyph 'o' X=427.5 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=495.5 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=546.5 Y=641.2 font=AICNHF+Arial
+glyph 'o' X=58.8 Y=630.2 font=AICNHF+Arial
+glyph 'n' X=81.6 Y=630.3 font=AICNHF+Arial
+glyph 'n' X=138.6 Y=630.3 font=AICNHF+Arial
+glyph 'o' X=150.9 Y=630.2 font=AICNHF+Arial
+glyph 'o' X=195.4 Y=630.2 font=AICNHF+Arial
+glyph 'n' X=242.7 Y=630.3 font=AICNHF+Arial
+glyph 'n' X=262.7 Y=630.3 font=AICNHF+Arial
+glyph 'o' X=267.4 Y=630.2 font=AICNHF+Arial
+glyph 'o' X=274.9 Y=630.2 font=AICNHF+Arial
+glyph 'o' X=289.4 Y=630.2 font=AICNHF+Arial
+glyph 'n' X=294.7 Y=630.3 font=AICNHF+Arial
+glyph 'n' X=349.3 Y=630.3 font=AICNHF+Arial
+glyph 'o' X=376.5 Y=630.2 font=AICNHF+Arial
+glyph 'n' X=381.7 Y=630.3 font=AICNHF+Arial
+glyph 'o' X=412.0 Y=630.2 font=AICNHF+Arial
+glyph 'n' X=446.3 Y=630.3 font=AICNHF+Arial
+glyph 'n' X=482.8 Y=630.3 font=AICNHF+Arial
+glyph 'o' X=487.6 Y=630.2 font=AICNHF+Arial
+glyph 'n' X=499.8 Y=630.3 font=AICNHF+Arial
+glyph 'o' X=62.3 Y=619.2 font=AICNHF+Arial
+glyph 'n' X=88.1 Y=619.3 font=AICNHF+Arial
+glyph 'o' X=100.3 Y=619.2 font=AICNHF+Arial
+glyph 'n' X=152.6 Y=619.3 font=AICNHF+Arial
+glyph 'o' X=162.3 Y=619.2 font=AICNHF+Arial
+glyph 'o' X=209.3 Y=619.2 font=AICNHF+Arial
+glyph 'n' X=247.6 Y=619.3 font=AICNHF+Arial
+glyph 'o' X=280.4 Y=619.2 font=AICNHF+Arial
+glyph 'n' X=315.7 Y=619.3 font=AICNHF+Arial
+glyph 'o' X=340.4 Y=619.2 font=AICNHF+Arial
+glyph 'o' X=401.9 Y=619.2 font=AICNHF+Arial
+glyph 'o' X=484.3 Y=619.2 font=AICNHF+Arial
+glyph 'n' X=518.7 Y=619.3 font=AICNHF+Arial
+glyph 'o' X=523.4 Y=619.2 font=AICNHF+Arial
+glyph 'o' X=107.3 Y=608.2 font=AICNHF+Arial
+glyph 'o' X=161.8 Y=608.2 font=AICNHF+Arial
+glyph 'o' X=199.3 Y=608.2 font=AICNHF+Arial
+glyph 'n' X=225.1 Y=608.3 font=AICNHF+Arial
+glyph 'o' X=237.4 Y=608.2 font=AICNHF+Arial
+glyph 'o' X=251.8 Y=608.2 font=AICNHF+Arial
+glyph 'n' X=257.2 Y=608.3 font=AICNHF+Arial
+glyph 'o' X=347.5 Y=608.2 font=AICNHF+Arial
+glyph 'n' X=395.2 Y=608.3 font=AICNHF+Arial
+glyph 'n' X=443.8 Y=608.3 font=AICNHF+Arial
+glyph 'o' X=456.1 Y=608.2 font=AICNHF+Arial
+glyph 'n' X=478.9 Y=608.3 font=AICNHF+Arial
+glyph 'n' X=505.9 Y=608.3 font=AICNHF+Arial
+glyph 'o' X=530.1 Y=608.2 font=AICNHF+Arial
+glyph 'o' X=71.8 Y=597.2 font=AICNHF+Arial
+glyph 'n' X=77.1 Y=597.3 font=AICNHF+Arial
+glyph 'o' X=105.3 Y=597.2 font=AICNHF+Arial
+glyph 'n' X=141.6 Y=597.3 font=AICNHF+Arial
+glyph 'o' X=186.9 Y=597.2 font=AICNHF+Arial
+glyph 'o' X=238.9 Y=597.2 font=AICNHF+Arial
+glyph 'n' X=277.6 Y=597.3 font=AICNHF+Arial
+glyph 'o' X=303.8 Y=597.2 font=AICNHF+Arial
+glyph 'n' X=309.1 Y=597.3 font=AICNHF+Arial
+glyph 'o' X=318.8 Y=597.2 font=AICNHF+Arial
+glyph 'n' X=357.7 Y=597.3 font=AICNHF+Arial
+glyph 'o' X=155.3 Y=580.8 font=AICNHF+Arial
+glyph 'o' X=208.9 Y=580.8 font=AICNHF+Arial
+glyph 'o' X=242.3 Y=580.8 font=AICNHF+Arial
+glyph 'n' X=268.1 Y=580.9 font=AICNHF+Arial
+glyph 'o' X=280.3 Y=580.8 font=AICNHF+Arial
+glyph 'o' X=294.9 Y=580.8 font=AICNHF+Arial
+glyph 'n' X=300.1 Y=580.9 font=AICNHF+Arial
+glyph 'n' X=383.7 Y=580.9 font=AICNHF+Arial
+glyph 'o' X=433.0 Y=580.8 font=AICNHF+Arial
+glyph 'n' X=460.8 Y=580.9 font=AICNHF+Arial
+glyph 'o' X=470.0 Y=580.8 font=AICNHF+Arial
+glyph 'o' X=524.5 Y=580.8 font=AICNHF+Arial
+glyph 'o' X=74.8 Y=569.1 font=AICNHF+Arial
+glyph 'o' X=122.3 Y=569.1 font=AICNHF+Arial
+glyph 'o' X=206.4 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=271.0 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=278.3 Y=569.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=283.5 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=298.0 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=352.5 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=357.3 Y=569.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=376.1 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=406.5 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=411.4 Y=569.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=430.1 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=462.0 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=494.6 Y=569.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=499.4 Y=569.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=78.9 Y=550.8 font=AICNIH+Arial,Bold
+glyph 'n' X=119.6 Y=550.9 font=AICNIH+Arial,Bold
+glyph 'o' X=148.4 Y=550.8 font=AICNIH+Arial,Bold
+glyph 'n' X=154.2 Y=550.9 font=AICNIH+Arial,Bold
+glyph 'o' X=90.3 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'n' X=96.1 Y=534.7 font=AICNIH+Arial,Bold
+glyph 'o' X=123.9 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'o' X=180.9 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'o' X=215.4 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'n' X=226.7 Y=534.7 font=AICNIH+Arial,Bold
+glyph 'o' X=243.9 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'n' X=273.7 Y=534.7 font=AICNIH+Arial,Bold
+glyph 'o' X=332.9 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'o' X=388.4 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'n' X=394.2 Y=534.7 font=AICNIH+Arial,Bold
+glyph 'o' X=416.9 Y=534.6 font=AICNIH+Arial,Bold
+glyph 'n' X=428.2 Y=534.7 font=AICNIH+Arial,Bold
+glyph 'n' X=457.3 Y=534.7 font=AICNIH+Arial,Bold
+glyph 'o' X=523.9 Y=534.6 font=AICNHF+Arial
+glyph 'n' X=92.5 Y=523.0 font=AICNHF+Arial
+glyph 'o' X=116.2 Y=522.9 font=AICNHF+Arial
+glyph 'n' X=126.0 Y=523.0 font=AICNHF+Arial
+glyph 'o' X=196.4 Y=522.9 font=AICNHF+Arial
+glyph 'n' X=201.7 Y=523.0 font=AICNHF+Arial
+glyph 'o' X=208.9 Y=522.9 font=AICNHF+Arial
+glyph 'n' X=224.2 Y=523.0 font=AICNHF+Arial
+glyph 'n' X=236.7 Y=523.0 font=AICNHF+Arial
+glyph 'n' X=241.7 Y=523.0 font=AICNHF+Arial
+glyph 'n' X=278.2 Y=523.0 font=AICNHF+Arial
+glyph 'o' X=313.0 Y=522.9 font=AICNHF+Arial
+glyph 'n' X=323.2 Y=523.0 font=AICNHF+Arial
+glyph 'o' X=332.9 Y=522.9 font=AICNHF+Arial
+glyph 'o' X=416.1 Y=522.9 font=AICNHF+Arial
+glyph 'n' X=459.3 Y=523.0 font=AICNHF+Arial
+glyph 'n' X=509.3 Y=523.0 font=AICNHF+Arial
+glyph 'o' X=524.0 Y=522.9 font=AICNHF+Arial
+glyph 'o' X=92.8 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=121.6 Y=511.4 font=AICNHF+Arial
+glyph 'o' X=150.3 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=155.6 Y=511.4 font=AICNHF+Arial
+glyph 'o' X=165.3 Y=511.3 font=AICNHF+Arial
+glyph 'o' X=209.9 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=220.2 Y=511.4 font=AICNHF+Arial
+glyph 'o' X=232.4 Y=511.3 font=AICNHF+Arial
+glyph 'o' X=305.5 Y=511.3 font=AICNHF+Arial
+glyph 'o' X=349.9 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=384.7 Y=511.4 font=AICNHF+Arial
+glyph 'n' X=416.8 Y=511.4 font=AICNHF+Arial
+glyph 'o' X=443.9 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=449.2 Y=511.4 font=AICNHF+Arial
+glyph 'o' X=467.5 Y=511.3 font=AICNHF+Arial
+glyph 'o' X=499.5 Y=511.3 font=AICNHF+Arial
+glyph 'o' X=532.0 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=537.3 Y=511.4 font=AICNHF+Arial
+glyph 'o' X=561.1 Y=511.3 font=AICNHF+Arial
+glyph 'n' X=77.6 Y=499.9 font=AICNHF+Arial
+glyph 'o' X=146.8 Y=499.8 font=AICNHF+Arial
+glyph 'n' X=238.2 Y=499.9 font=AICNHF+Arial
+glyph 'o' X=309.4 Y=499.8 font=AICNHF+Arial
+glyph 'n' X=319.7 Y=499.9 font=AICNHF+Arial
+glyph 'o' X=464.5 Y=499.8 font=AICNHF+Arial
+glyph 'n' X=494.9 Y=499.9 font=AICNHF+Arial
+glyph 'n' X=499.9 Y=499.9 font=AICNHF+Arial
+glyph 'n' X=85.6 Y=488.2 font=AICNHF+Arial
+glyph 'o' X=149.8 Y=488.1 font=AICNHF+Arial
+glyph 'n' X=180.6 Y=488.2 font=AICNHF+Arial
+glyph 'n' X=220.7 Y=488.2 font=AICNHF+Arial
+glyph 'o' X=313.9 Y=488.1 font=AICNHF+Arial
+glyph 'o' X=408.4 Y=488.1 font=AICNHF+Arial
+glyph 'o' X=439.0 Y=488.1 font=AICNHF+Arial
+glyph 'o' X=451.0 Y=488.1 font=AICNHF+Arial
+glyph 'o' X=471.0 Y=488.1 font=AICNHF+Arial
+glyph 'n' X=476.2 Y=488.2 font=AICNHF+Arial
+glyph 'o' X=520.0 Y=488.1 font=AICNHF+Arial
+glyph 'o' X=535.0 Y=488.1 font=AICNHF+Arial
+glyph 'n' X=100.6 Y=476.6 font=AICNHF+Arial
+glyph 'n' X=194.6 Y=476.6 font=AICNHF+Arial
+glyph 'n' X=246.6 Y=476.6 font=AICNHF+Arial
+glyph 'o' X=349.8 Y=476.5 font=AICNHF+Arial
+glyph 'o' X=394.4 Y=476.5 font=AICNHF+Arial
+glyph 'n' X=446.4 Y=476.6 font=AICNIJ+Arial,Italic
+glyph 'n' X=504.9 Y=476.6 font=AICNIJ+Arial,Italic
+glyph 'o' X=90.5 Y=465.0 font=AICNIJ+Arial,Italic
+glyph 'n' X=159.8 Y=465.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=296.8 Y=465.1 font=AICNIJ+Arial,Italic
+glyph 'n' X=353.3 Y=465.1 font=AICNIJ+Arial,Italic
+glyph 'o' X=90.3 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'n' X=96.1 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'o' X=123.9 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'n' X=157.2 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'o' X=232.4 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'n' X=243.7 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'o' X=260.9 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'n' X=306.7 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'o' X=366.0 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'o' X=432.5 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'n' X=438.3 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'o' X=461.0 Y=447.3 font=AICNIH+Arial,Bold
+glyph 'n' X=472.3 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'n' X=501.2 Y=447.4 font=AICNIH+Arial,Bold
+glyph 'o' X=92.7 Y=435.7 font=AICNHF+Arial
+glyph 'n' X=162.1 Y=435.8 font=AICNHF+Arial
+glyph 'o' X=185.8 Y=435.7 font=AICNHF+Arial
+glyph 'n' X=228.1 Y=435.8 font=AICNHF+Arial
+glyph 'n' X=240.6 Y=435.8 font=AICNHF+Arial
+glyph 'n' X=245.6 Y=435.8 font=AICNHF+Arial
+glyph 'n' X=282.2 Y=435.8 font=AICNHF+Arial
+glyph 'o' X=316.9 Y=435.7 font=AICNHF+Arial
+glyph 'n' X=327.2 Y=435.8 font=AICNHF+Arial
+glyph 'o' X=336.9 Y=435.7 font=AICNHF+Arial
+glyph 'o' X=402.6 Y=435.7 font=AICNHF+Arial
+glyph 'n' X=425.9 Y=435.8 font=AICNHF+Arial
+glyph 'o' X=467.1 Y=435.7 font=AICNHF+Arial
+glyph 'n' X=510.4 Y=435.8 font=AICNHF+Arial
+glyph 'n' X=560.5 Y=435.8 font=AICNHF+Arial
+glyph 'o' X=74.8 Y=424.2 font=AICNHF+Arial
+glyph 'o' X=146.9 Y=424.2 font=AICNHF+Arial
+glyph 'n' X=175.8 Y=424.3 font=AICNHF+Arial
+glyph 'o' X=204.5 Y=424.2 font=AICNHF+Arial
+glyph 'n' X=209.8 Y=424.3 font=AICNHF+Arial
+glyph 'o' X=229.5 Y=424.2 font=AICNHF+Arial
+glyph 'o' X=274.0 Y=424.2 font=AICNHF+Arial
+glyph 'n' X=284.4 Y=424.3 font=AICNHF+Arial
+glyph 'o' X=296.6 Y=424.2 font=AICNHF+Arial
+glyph 'o' X=369.5 Y=424.2 font=AICNHF+Arial
+glyph 'o' X=413.9 Y=424.2 font=AICNHF+Arial
+glyph 'n' X=448.8 Y=424.3 font=AICNHF+Arial
+glyph 'n' X=480.8 Y=424.3 font=AICNHF+Arial
+glyph 'o' X=508.0 Y=424.2 font=AICNHF+Arial
+glyph 'n' X=513.3 Y=424.3 font=AICNHF+Arial
+glyph 'o' X=531.6 Y=424.2 font=AICNHF+Arial
+glyph 'o' X=563.5 Y=424.2 font=AICNHF+Arial
+glyph 'o' X=94.3 Y=412.5 font=AICNHF+Arial
+glyph 'n' X=99.6 Y=412.6 font=AICNHF+Arial
+glyph 'o' X=123.3 Y=412.5 font=AICNHF+Arial
+glyph 'o' X=212.8 Y=412.5 font=AICNHF+Arial
+glyph 'n' X=304.2 Y=412.6 font=AICNHF+Arial
+glyph 'n' X=350.1 Y=412.6 font=AICNHF+Arial
+glyph 'o' X=383.3 Y=412.5 font=AICNHF+Arial
+glyph 'o' X=452.4 Y=412.5 font=AICNHF+Arial
+glyph 'n' X=457.7 Y=412.6 font=AICNHF+Arial
+glyph 'n' X=553.3 Y=412.6 font=AICNHF+Arial
+glyph 'o' X=72.3 Y=400.9 font=AICNHF+Arial
+glyph 'n' X=110.6 Y=401.0 font=AICNHF+Arial
+glyph 'o' X=150.8 Y=400.9 font=AICNHF+Arial
+glyph 'n' X=161.2 Y=401.0 font=AICNHF+Arial
+glyph 'o' X=306.1 Y=400.9 font=AICNHF+Arial
+glyph 'n' X=336.2 Y=401.0 font=AICNHF+Arial
+glyph 'n' X=341.2 Y=401.0 font=AICNHF+Arial
+glyph 'n' X=413.8 Y=401.0 font=AICNHF+Arial
+glyph 'o' X=478.1 Y=400.9 font=AICNHF+Arial
+glyph 'n' X=508.9 Y=401.0 font=AICNHF+Arial
+glyph 'n' X=548.9 Y=401.0 font=AICNHF+Arial
+glyph 'o' X=138.3 Y=389.4 font=AICNHF+Arial
+glyph 'o' X=232.9 Y=389.4 font=AICNHF+Arial
+glyph 'o' X=263.4 Y=389.4 font=AICNHF+Arial
+glyph 'o' X=275.5 Y=389.4 font=AICNHF+Arial
+glyph 'o' X=295.4 Y=389.4 font=AICNHF+Arial
+glyph 'n' X=300.8 Y=389.5 font=AICNHF+Arial
+glyph 'o' X=344.4 Y=389.4 font=AICNHF+Arial
+glyph 'o' X=359.5 Y=389.4 font=AICNHF+Arial
+glyph 'n' X=423.8 Y=389.5 font=AICNHF+Arial
+glyph 'n' X=517.8 Y=389.5 font=AICNHF+Arial
+glyph 'n' X=100.5 Y=377.8 font=AICNHF+Arial
+glyph 'o' X=203.9 Y=377.7 font=AICNHF+Arial
+glyph 'o' X=248.5 Y=377.7 font=AICNHF+Arial
+glyph 'n' X=300.5 Y=377.8 font=AICNIJ+Arial,Italic
+glyph 'n' X=359.0 Y=377.8 font=AICNIJ+Arial,Italic
+glyph 'o' X=424.7 Y=377.7 font=AICNIJ+Arial,Italic
+glyph 'n' X=494.1 Y=377.8 font=AICNIJ+Arial,Italic
+glyph 'n' X=131.9 Y=366.2 font=AICNIJ+Arial,Italic
+glyph 'n' X=188.4 Y=366.2 font=AICNIJ+Arial,Italic
+glyph 'o' X=66.4 Y=343.7 font=AICNIH+Arial,Bold
+glyph 'o' X=109.8 Y=343.7 font=AICNIH+Arial,Bold
+glyph 'n' X=116.9 Y=343.8 font=AICNIH+Arial,Bold
+glyph 'n' X=83.7 Y=324.4 font=AICNIH+Arial,Bold
+glyph 'n' X=97.2 Y=324.4 font=AICNIH+Arial,Bold
+glyph 'o' X=105.4 Y=324.3 font=AICNIH+Arial,Bold
+glyph 'o' X=132.8 Y=324.3 font=AICNIH+Arial,Bold
+glyph 'n' X=138.6 Y=324.4 font=AICNIH+Arial,Bold
+glyph 'n' X=67.1 Y=313.6 font=AICNHF+Arial
+glyph 'o' X=78.8 Y=313.5 font=AICNHF+Arial
+glyph 'o' X=93.3 Y=313.5 font=AICNHF+Arial
+glyph 'n' X=98.6 Y=313.6 font=AICNHF+Arial
+glyph 'n' X=111.1 Y=313.6 font=AICNHF+Arial
+glyph 'o' X=153.4 Y=313.5 font=AICNHF+Arial
+glyph 'n' X=192.2 Y=313.6 font=AICNHF+Arial
+glyph 'o' X=218.4 Y=313.5 font=AICNHF+Arial
+glyph 'n' X=223.7 Y=313.6 font=AICNHF+Arial
+glyph 'o' X=245.4 Y=313.5 font=AICNHF+Arial
+glyph 'o' X=343.4 Y=313.5 font=AICNHF+Arial
+glyph 'o' X=395.4 Y=313.5 font=AICNHF+Arial
+glyph 'o' X=404.4 Y=313.5 font=AICNHF+Arial
+glyph 'n' X=418.2 Y=313.6 font=AICNHF+Arial
+glyph 'n' X=432.8 Y=313.6 font=AICNHF+Arial
+glyph 'o' X=439.9 Y=313.5 font=AICNHF+Arial
+glyph 'o' X=464.9 Y=313.5 font=AICNHF+Arial
+glyph 'n' X=470.3 Y=313.6 font=AICNHF+Arial
+glyph 'n' X=552.3 Y=313.6 font=AICNHF+Arial
+glyph 'o' X=54.3 Y=302.5 font=AICNHF+Arial
+glyph 'o' X=80.3 Y=302.5 font=AICNHF+Arial
+glyph 'n' X=111.1 Y=302.6 font=AICNHF+Arial
+glyph 'o' X=134.9 Y=302.5 font=AICNHF+Arial
+glyph 'n' X=144.7 Y=302.6 font=AICNHF+Arial
+glyph 'o' X=194.0 Y=302.5 font=AICNHF+Arial
+glyph 'n' X=219.8 Y=302.6 font=AICNHF+Arial
+glyph 'o' X=232.0 Y=302.5 font=AICNHF+Arial
+glyph 'n' X=269.3 Y=302.6 font=AICNHF+Arial
+glyph 'o' X=286.0 Y=302.5 font=AICNHF+Arial
+glyph 'o' X=330.6 Y=302.5 font=AICNHF+Arial
+glyph 'o' X=76.3 Y=287.4 font=AICNHF+Arial
+glyph 'o' X=145.9 Y=287.4 font=AICNIJ+Arial,Italic
+glyph 'o' X=195.0 Y=287.4 font=AICNIJ+Arial,Italic
+glyph 'n' X=199.9 Y=287.5 font=AICNIJ+Arial,Italic
+glyph 'o' X=76.3 Y=272.4 font=AICNHF+Arial
+glyph 'o' X=134.2 Y=272.4 font=AICNHF+Arial
+glyph 'n' X=167.1 Y=272.5 font=AICNHF+Arial
+glyph 'o' X=194.8 Y=272.4 font=AICNHF+Arial
+glyph 'n' X=200.1 Y=272.5 font=AICNHF+Arial
+glyph 'o' X=76.2 Y=257.4 font=AICNHF+Arial
+glyph 'o' X=82.8 Y=242.4 font=AICNHF+Arial
+glyph 'o' X=76.3 Y=227.4 font=AICNHF+Arial
+glyph 'o' X=108.3 Y=227.4 font=AICNHF+Arial
+glyph 'n' X=118.6 Y=227.5 font=AICNHF+Arial
+glyph 'o' X=165.4 Y=227.4 font=AICNHF+Arial
+glyph 'n' X=175.2 Y=227.5 font=AICNHF+Arial
+glyph 'o' X=203.9 Y=227.4 font=AICNHF+Arial
+glyph 'n' X=209.2 Y=227.5 font=AICNHF+Arial
+glyph 'n' X=244.8 Y=227.5 font=AICNHF+Arial
+glyph 'o' X=285.5 Y=227.4 font=AICNIJ+Arial,Italic
+glyph 'o' X=300.0 Y=227.4 font=AICNIJ+Arial,Italic
+glyph 'n' X=304.9 Y=227.5 font=AICNIJ+Arial,Italic
+glyph 'n' X=349.9 Y=227.5 font=AICNIJ+Arial,Italic
+glyph 'o' X=401.6 Y=227.4 font=AICNIJ+Arial,Italic
+glyph 'o' X=76.3 Y=212.4 font=AICNHF+Arial
+glyph 'o' X=154.9 Y=212.4 font=AICNIJ+Arial,Italic
+glyph 'n' X=209.8 Y=212.5 font=AICNIJ+Arial,Italic
+glyph 'o' X=76.3 Y=197.4 font=AICNHF+Arial
+glyph 'n' X=163.1 Y=197.5 font=AICNHF+Arial
+glyph 'o' X=76.3 Y=182.4 font=AICNHF+Arial
+glyph 'o' X=124.8 Y=182.4 font=AICNHF+Arial
+glyph 'n' X=130.0 Y=182.5 font=AICNHF+Arial
+glyph 'n' X=40.9 Y=743.2 font=AICNMJ+TimesNewRoman,BoldItalic
+glyph 'n' X=54.8 Y=533.9 font=ZapfDingbats
+glyph 'o' X=176.0 Y=259.9 font=Helvetica
+glyph 'o' X=309.0 Y=288.6 font=Helvetica
+glyph 'o' X=322.0 Y=288.6 font=Helvetica
+glyph 'o' X=339.5 Y=288.6 font=Helvetica
+glyph 'n' X=344.5 Y=288.6 font=Helvetica
+glyph 'o' X=23.0 Y=774.5 font=TCAKGE+ArialMT
+glyph 'n' X=46.4 Y=774.6 font=TCAKGE+ArialMT
+glyph 'n' X=58.4 Y=774.6 font=TCAKGE+ArialMT
+glyph 'o' X=72.9 Y=774.5 font=TCAKGE+ArialMT
+glyph 'n' X=506.1 Y=761.9 font=TCAKGE+ArialMT
+glyph 'o' X=516.9 Y=761.8 font=TCAKGE+ArialMT
+glyph 'n' X=521.7 Y=761.9 font=TCAKGE+ArialMT
+glyph 'o' X=380.1 Y=750.9 font=TCAKGE+ArialMT
+glyph 'n' X=403.5 Y=750.9 font=TCAKGE+ArialMT
+glyph 'o' X=413.9 Y=750.9 font=TCAKGE+ArialMT
+===== PAGE 2 =====
+DEMONSTRATION | X=355.9 Y=783.7
+DOCUMENT | X=428.3 Y=783.7
+ONLY | X=476.8 Y=783.7
+Docusign | X=17.0 Y=774.6
+Envelope | X=52.6 Y=774.6
+ID: | X=88.2 Y=774.6
+C4EE2EA6-E444-85E3-8185-CD2A2FCD096D | X=100.6 Y=774.6
+PROVIDED | X=355.9 Y=772.8
+BY | X=399.9 Y=772.8
+DOCUSIGN | X=412.8 Y=772.8
+ONLINE | X=458.1 Y=772.8
+SIGNING | X=490.1 Y=772.8
+SERVICE | X=526.1 Y=772.8
+999 | X=355.9 Y=761.9
+3rd | X=371.4 Y=761.9
+Ave, | X=385.2 Y=761.9
+Suite | X=403.5 Y=761.9
+1700 | X=423.9 Y=761.9
+• | X=446.2 Y=761.9
+Seattle | X=451.2 Y=761.9
+• | X=478.3 Y=761.9
+Washington | X=483.3 Y=761.9
+98104 | X=527.8 Y=761.9
+• | X=552.3 Y=761.9
+(206) | X=557.3 Y=761.9
+219-0200 | X=578.2 Y=761.9
+www.docusign.com | X=355.9 Y=750.9
+Advisor | X=36.0 Y=741.0
+Authorization | X=100.0 Y=741.0
+and | X=207.5 Y=741.0
+Signature | X=240.4 Y=741.0
+Advisor | X=36.0 Y=719.8
+hereby | X=68.5 Y=719.8
+agrees | X=98.6 Y=719.8
+that: | X=128.6 Y=719.8
+(a) | X=148.6 Y=719.8
+the | X=162.2 Y=719.8
+payment | X=177.2 Y=719.8
+instructions | X=214.2 Y=719.8
+set | X=262.2 Y=719.8
+forth | X=276.8 Y=719.8
+above | X=297.1 Y=719.8
+are | X=324.2 Y=719.8
+correct; | X=339.7 Y=719.8
+(b) | X=372.2 Y=719.8
+Advisor | X=385.7 Y=719.8
+is | X=418.1 Y=719.8
+entitled | X=427.1 Y=719.8
+to | X=458.7 Y=719.8
+receive | X=468.7 Y=719.8
+payment | X=500.2 Y=719.8
+with | X=537.2 Y=719.8
+respect | X=36.0 Y=708.8
+to | X=68.0 Y=708.8
+the | X=78.0 Y=708.8
+Plan | X=93.0 Y=708.8
+(whether | X=113.5 Y=708.8
+from | X=151.1 Y=708.8
+the | X=171.5 Y=708.8
+Employer | X=186.6 Y=708.8
+or | X=227.0 Y=708.8
+otherwise) | X=237.6 Y=708.8
+under | X=281.6 Y=708.8
+all | X=307.1 Y=708.8
+applicable | X=318.7 Y=708.8
+laws, | X=361.7 Y=708.8
+rules | X=384.7 Y=708.8
+and | X=406.8 Y=708.8
+regulations; | X=424.3 Y=708.8
+(c) | X=473.4 Y=708.8
+If | X=486.3 Y=708.8
+the | X=493.9 Y=708.8
+Employer | X=508.8 Y=708.8
+elects | X=549.2 Y=708.8
+to | X=36.0 Y=697.9
+have | X=46.0 Y=697.9
+fees | X=68.0 Y=697.9
+automatically | X=87.5 Y=697.9
+paid | X=142.5 Y=697.9
+to | X=162.1 Y=697.9
+the | X=172.1 Y=697.9
+Advisor, | X=187.1 Y=697.9
+the | X=222.0 Y=697.9
+Advisor | X=237.0 Y=697.9
+is | X=269.6 Y=697.9
+responsible | X=278.6 Y=697.9
+to | X=327.1 Y=697.9
+ensure | X=337.1 Y=697.9
+payments | X=367.1 Y=697.9
+are | X=408.6 Y=697.9
+received | X=424.1 Y=697.9
+and | X=460.6 Y=697.9
+proper. | X=478.2 Y=697.9
+Should | X=511.7 Y=697.9
+any | X=542.2 Y=697.9
+fees | X=36.0 Y=686.8
+not | X=55.5 Y=686.8
+be | X=70.5 Y=686.8
+paid | X=83.0 Y=686.8
+or | X=102.6 Y=686.8
+paid | X=113.1 Y=686.8
+in | X=132.6 Y=686.8
+an | X=142.1 Y=686.8
+incorrect | X=154.7 Y=686.8
+amount, | X=191.6 Y=686.8
+the | X=226.7 Y=686.8
+Advisor | X=241.7 Y=686.8
+must | X=274.2 Y=686.8
+notify | X=296.1 Y=686.8
+Ascensus | X=320.1 Y=686.8
+within | X=361.6 Y=686.8
+six | X=387.2 Y=686.8
+(6) | X=400.7 Y=686.8
+months | X=414.1 Y=686.8
+of | X=446.1 Y=686.8
+the | X=456.1 Y=686.8
+date | X=471.1 Y=686.8
+of | X=491.1 Y=686.8
+the | X=501.2 Y=686.8
+fee | X=516.2 Y=686.8
+payment | X=531.2 Y=686.8
+error | X=36.0 Y=675.8
+to | X=57.5 Y=675.8
+receive | X=67.5 Y=675.8
+corrected | X=99.1 Y=675.8
+payment; | X=139.0 Y=675.8
+and | X=178.6 Y=675.8
+(d) | X=196.1 Y=675.8
+Advisor | X=209.6 Y=675.8
+will | X=242.0 Y=675.8
+be | X=257.1 Y=675.8
+responsible | X=269.6 Y=675.8
+for: | X=318.1 Y=675.8
+the | X=333.7 Y=675.8
+offer | X=348.7 Y=675.8
+and | X=369.2 Y=675.8
+sale | X=386.7 Y=675.8
+of | X=405.7 Y=675.8
+the | X=415.7 Y=675.8
+investment | X=430.7 Y=675.8
+options | X=476.8 Y=675.8
+to | X=508.3 Y=675.8
+the | X=518.3 Y=675.8
+Employer | X=533.2 Y=675.8
+and | X=36.0 Y=664.9
+the | X=53.5 Y=664.9
+Plan; | X=68.5 Y=664.9
+the | X=91.5 Y=664.9
+retail | X=106.6 Y=664.9
+relationship | X=128.6 Y=664.9
+with | X=177.1 Y=664.9
+the | X=195.5 Y=664.9
+Employer | X=210.6 Y=664.9
+and | X=251.1 Y=664.9
+the | X=268.6 Y=664.9
+Plan; | X=283.7 Y=664.9
+suitability | X=306.7 Y=664.9
+determinations | X=346.2 Y=664.9
+with | X=407.7 Y=664.9
+respect | X=426.2 Y=664.9
+to | X=458.3 Y=664.9
+the | X=468.3 Y=664.9
+Employer | X=483.3 Y=664.9
+and | X=523.8 Y=664.9
+the | X=541.2 Y=664.9
+Plan; | X=36.0 Y=653.8
+and | X=59.0 Y=653.8
+compliance | X=76.5 Y=653.8
+with | X=124.5 Y=653.8
+all | X=143.0 Y=653.8
+laws, | X=154.6 Y=653.8
+rules | X=177.5 Y=653.8
+and | X=199.5 Y=653.8
+regulations | X=217.1 Y=653.8
+applicable | X=263.6 Y=653.8
+to | X=306.6 Y=653.8
+its | X=316.6 Y=653.8
+relationship | X=328.1 Y=653.8
+with | X=376.6 Y=653.8
+the | X=395.2 Y=653.8
+Employer | X=410.2 Y=653.8
+and | X=450.8 Y=653.8
+the | X=468.3 Y=653.8
+Plan, | X=483.3 Y=653.8
+including | X=506.3 Y=653.8
+laws, | X=544.3 Y=653.8
+rules | X=36.0 Y=642.8
+and | X=58.0 Y=642.8
+regulations | X=75.6 Y=642.8
+relating | X=122.1 Y=642.8
+to | X=154.2 Y=642.8
+suitability, | X=164.2 Y=642.8
+conflicts | X=206.2 Y=642.8
+of | X=241.2 Y=642.8
+interest, | X=251.2 Y=642.8
+investment | X=285.6 Y=642.8
+advice, | X=331.6 Y=642.8
+privacy | X=362.7 Y=642.8
+and | X=393.7 Y=642.8
+money | X=411.1 Y=642.8
+laundering; | X=440.6 Y=642.8
+and | X=487.6 Y=642.8
+the | X=505.1 Y=642.8
+training | X=520.2 Y=642.8
+and | X=552.2 Y=642.8
+supervision | X=36.0 Y=631.9
+of | X=84.0 Y=631.9
+its | X=94.0 Y=631.9
+personnel. | X=105.5 Y=631.9
+A. | X=96.7 Y=593.8
+Reiley | X=107.7 Y=593.8
+Crosby | X=135.2 Y=593.8
+Advisor | X=36.0 Y=592.4
+Name | X=67.7 Y=592.4
+Title | X=387.0 Y=592.4
+[[SertifiSStamp_8]] | X=158.5 Y=562.9
+nature | X=48.7 Y=546.1
+Date | X=387.0 Y=546.1
+Sig | X=36.0 Y=546.1
+Employer | X=36.0 Y=485.4
+Authorization | X=113.3 Y=485.4
+and | X=220.9 Y=485.4
+Signature | X=253.7 Y=485.4
+The | X=36.0 Y=464.2
+Employer | X=54.0 Y=464.2
+will | X=94.5 Y=464.2
+be | X=109.4 Y=464.2
+liable | X=122.0 Y=464.2
+for | X=145.5 Y=464.2
+and | X=158.5 Y=464.2
+indemnify | X=176.0 Y=464.2
+the | X=217.0 Y=464.2
+Indemnitees | X=232.0 Y=464.2
+against | X=283.5 Y=464.2
+any | X=315.0 Y=464.2
+and | X=332.0 Y=464.2
+all | X=349.5 Y=464.2
+Damages | X=361.1 Y=464.2
+suffered | X=402.1 Y=464.2
+or | X=437.1 Y=464.2
+incurred | X=447.7 Y=464.2
+by | X=482.7 Y=464.2
+an | X=494.7 Y=464.2
+Indemnitee | X=507.2 Y=464.2
+to | X=554.2 Y=464.2
+the | X=36.0 Y=453.2
+extent | X=51.0 Y=453.2
+based | X=77.9 Y=453.2
+on | X=105.0 Y=453.2
+or | X=117.5 Y=453.2
+arising | X=128.0 Y=453.2
+out | X=157.0 Y=453.2
+of | X=172.0 Y=453.2
+the | X=182.0 Y=453.2
+Advisor | X=197.0 Y=453.2
+Agreement | X=229.6 Y=453.2
+or | X=276.1 Y=453.2
+the | X=286.6 Y=453.2
+payment | X=301.7 Y=453.2
+of | X=338.7 Y=453.2
+the | X=348.7 Y=453.2
+Advisor | X=363.8 Y=453.2
+Fees. | X=396.3 Y=453.2
+Employer | X=36.0 Y=436.2
+is | X=76.5 Y=436.2
+responsible | X=85.5 Y=436.2
+for | X=134.1 Y=436.2
+notifying | X=147.1 Y=436.2
+Ascensus | X=183.1 Y=436.2
+in | X=224.7 Y=436.2
+writing | X=234.2 Y=436.2
+of | X=262.7 Y=436.2
+any | X=272.7 Y=436.2
+changes | X=289.6 Y=436.2
+to | X=326.2 Y=436.2
+the | X=336.2 Y=436.2
+terms | X=351.2 Y=436.2
+of | X=376.2 Y=436.2
+the | X=386.3 Y=436.2
+Advisor | X=401.2 Y=436.2
+Agreement | X=433.7 Y=436.2
+that | X=480.3 Y=436.2
+impact | X=497.8 Y=436.2
+this | X=526.9 Y=436.2
+Automated | X=36.0 Y=425.2
+Advisor | X=81.9 Y=425.2
+Fee | X=114.5 Y=425.2
+Processing | X=132.5 Y=425.2
+Agreement, | X=179.5 Y=425.2
+including | X=228.5 Y=425.2
+the | X=266.5 Y=425.2
+desire | X=281.5 Y=425.2
+of | X=308.5 Y=425.2
+Employer | X=318.6 Y=425.2
+to | X=359.2 Y=425.2
+discontinue | X=369.2 Y=425.2
+automated | X=417.3 Y=425.2
+processing | X=462.3 Y=425.2
+of | X=508.4 Y=425.2
+the | X=518.4 Y=425.2
+Advisor | X=533.4 Y=425.2
+Fees | X=36.0 Y=414.2
+in | X=58.5 Y=414.2
+accordance | X=68.0 Y=414.2
+with | X=117.1 Y=414.2
+this | X=135.6 Y=414.2
+Automated | X=152.1 Y=414.2
+Advisor | X=198.1 Y=414.2
+Fee | X=230.6 Y=414.2
+Processing | X=248.7 Y=414.2
+Agreement. | X=295.6 Y=414.2
+Notification | X=344.7 Y=414.2
+of | X=391.6 Y=414.2
+the | X=401.6 Y=414.2
+changes | X=416.7 Y=414.2
+should | X=453.2 Y=414.2
+be | X=482.3 Y=414.2
+sent | X=494.8 Y=414.2
+to: | X=514.3 Y=414.2
+Ascensus, | X=36.0 Y=399.2
+LLC | X=80.0 Y=399.2
+200 | X=36.0 Y=388.2
+Dryden | X=53.5 Y=388.2
+Road | X=84.9 Y=388.2
+In | X=156.0 Y=382.2
+Process | X=246.0 Y=382.2
+Dresher, | X=36.0 Y=377.2
+PA | X=73.0 Y=377.2
+19025 | X=87.5 Y=377.2
+Attention: | X=36.0 Y=366.2
+Finance | X=76.5 Y=366.2
+Department | X=111.0 Y=366.2
+Mark | X=103.1 Y=335.0
+Smith | X=125.6 Y=335.0
+Employer | X=36.0 Y=332.0
+Name | X=75.6 Y=332.0
+Title | X=387.0 Y=332.0
+[[SertifiSStamp_1]] | X=158.5 Y=294.4
+Signature | X=36.0 Y=274.3
+Date | X=387.0 Y=274.3
+Individual(k) | X=36.0 Y=19.7
+Advisor | X=70.0 Y=19.7
+Fee | X=91.7 Y=19.7
+Options | X=103.7 Y=19.7
+and | X=126.0 Y=19.7
+Elections | X=137.7 Y=19.7
+CP | X=163.7 Y=19.7
+iTags | X=177.1 Y=19.7
+(Rev. | X=198.4 Y=19.7
+9/2026) | X=214.4 Y=19.7
+2 | X=303.8 Y=19.7
+Copyright | X=431.2 Y=19.7
+©2026 | X=458.5 Y=19.7
+Ascensus, | X=477.9 Y=19.7
+LLC. | X=507.3 Y=19.7
+All | X=521.6 Y=19.7
+Rights | X=530.0 Y=19.7
+Reserved. | X=548.6 Y=19.7
+glyph 'n' X=186.0 Y=382.2 font=Courier-Bold
+glyph 'o' X=306.0 Y=382.2 font=Courier-Bold
+glyph 'n' X=38.1 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=84.9 Y=19.6 font=AICNHF+Arial
+glyph 'o' X=114.9 Y=19.6 font=AICNHF+Arial
+glyph 'n' X=118.5 Y=19.7 font=AICNHF+Arial
+glyph 'n' X=129.8 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=152.6 Y=19.6 font=AICNHF+Arial
+glyph 'n' X=156.0 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=435.7 Y=19.6 font=AICNHF+Arial
+glyph 'n' X=491.7 Y=19.7 font=AICNHF+Arial
+glyph 'o' X=80.2 Y=740.8 font=AICNIH+Arial,Bold
+glyph 'o' X=137.1 Y=740.8 font=AICNIH+Arial,Bold
+glyph 'o' X=184.2 Y=740.8 font=AICNIH+Arial,Bold
+glyph 'n' X=194.5 Y=741.0 font=AICNIH+Arial,Bold
+glyph 'n' X=217.6 Y=741.0 font=AICNIH+Arial,Bold
+glyph 'n' X=266.5 Y=741.0 font=AICNIH+Arial,Bold
+glyph 'o' X=58.3 Y=719.7 font=AICNHF+Arial
+glyph 'n' X=204.8 Y=719.8 font=AICNHF+Arial
+glyph 'n' X=216.8 Y=719.8 font=AICNHF+Arial
+glyph 'o' X=245.5 Y=719.7 font=AICNHF+Arial
+glyph 'n' X=250.8 Y=719.8 font=AICNHF+Arial
+glyph 'o' X=279.6 Y=719.7 font=AICNHF+Arial
+glyph 'o' X=307.4 Y=719.7 font=AICNHF+Arial
+glyph 'o' X=344.5 Y=719.7 font=AICNHF+Arial
+glyph 'o' X=407.9 Y=719.7 font=AICNHF+Arial
+glyph 'n' X=432.7 Y=719.8 font=AICNHF+Arial
+glyph 'o' X=461.5 Y=719.7 font=AICNHF+Arial
+glyph 'n' X=527.8 Y=719.8 font=AICNHF+Arial
+glyph 'o' X=70.8 Y=708.7 font=AICNHF+Arial
+glyph 'n' X=106.6 Y=708.8 font=AICNHF+Arial
+glyph 'o' X=156.8 Y=708.7 font=AICNHF+Arial
+glyph 'o' X=207.3 Y=708.7 font=AICNHF+Arial
+glyph 'o' X=227.3 Y=708.7 font=AICNHF+Arial
+glyph 'o' X=237.9 Y=708.7 font=AICNHF+Arial
+glyph 'n' X=287.2 Y=708.8 font=AICNHF+Arial
+glyph 'n' X=412.4 Y=708.8 font=AICNHF+Arial
+glyph 'o' X=454.2 Y=708.7 font=AICNHF+Arial
+glyph 'n' X=459.4 Y=708.8 font=AICNHF+Arial
+glyph 'o' X=529.6 Y=708.7 font=AICNHF+Arial
+glyph 'o' X=38.8 Y=697.8 font=AICNHF+Arial
+glyph 'o' X=100.3 Y=697.8 font=AICNHF+Arial
+glyph 'o' X=164.9 Y=697.8 font=AICNHF+Arial
+glyph 'o' X=209.3 Y=697.8 font=AICNHF+Arial
+glyph 'o' X=259.3 Y=697.8 font=AICNHF+Arial
+glyph 'o' X=296.3 Y=697.8 font=AICNHF+Arial
+glyph 'n' X=301.7 Y=697.9 font=AICNHF+Arial
+glyph 'o' X=329.9 Y=697.8 font=AICNHF+Arial
+glyph 'n' X=342.7 Y=697.9 font=AICNHF+Arial
+glyph 'n' X=394.7 Y=697.9 font=AICNHF+Arial
+glyph 'n' X=466.2 Y=697.9 font=AICNHF+Arial
+glyph 'o' X=486.4 Y=697.8 font=AICNHF+Arial
+glyph 'o' X=522.9 Y=697.8 font=AICNHF+Arial
+glyph 'n' X=547.7 Y=697.9 font=AICNHF+Arial
+glyph 'n' X=56.1 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=60.8 Y=686.7 font=AICNHF+Arial
+glyph 'o' X=102.9 Y=686.7 font=AICNHF+Arial
+glyph 'n' X=135.2 Y=686.8 font=AICNHF+Arial
+glyph 'n' X=147.8 Y=686.8 font=AICNHF+Arial
+glyph 'n' X=157.3 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=166.5 Y=686.7 font=AICNHF+Arial
+glyph 'o' X=204.5 Y=686.7 font=AICNHF+Arial
+glyph 'n' X=214.8 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=264.0 Y=686.7 font=AICNHF+Arial
+glyph 'n' X=296.7 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=301.4 Y=686.7 font=AICNHF+Arial
+glyph 'n' X=340.7 Y=686.8 font=AICNHF+Arial
+glyph 'n' X=380.2 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=421.9 Y=686.7 font=AICNHF+Arial
+glyph 'n' X=427.2 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=446.4 Y=686.7 font=AICNHF+Arial
+glyph 'o' X=491.4 Y=686.7 font=AICNHF+Arial
+glyph 'n' X=558.7 Y=686.8 font=AICNHF+Arial
+glyph 'o' X=47.3 Y=675.7 font=AICNHF+Arial
+glyph 'o' X=60.3 Y=675.7 font=AICNHF+Arial
+glyph 'o' X=103.9 Y=675.7 font=AICNHF+Arial
+glyph 'n' X=166.6 Y=675.8 font=AICNHF+Arial
+glyph 'n' X=184.1 Y=675.8 font=AICNHF+Arial
+glyph 'o' X=231.8 Y=675.7 font=AICNHF+Arial
+glyph 'o' X=287.4 Y=675.7 font=AICNHF+Arial
+glyph 'n' X=292.7 Y=675.8 font=AICNHF+Arial
+glyph 'o' X=320.9 Y=675.7 font=AICNHF+Arial
+glyph 'o' X=349.0 Y=675.7 font=AICNHF+Arial
+glyph 'n' X=374.8 Y=675.8 font=AICNHF+Arial
+glyph 'o' X=406.0 Y=675.7 font=AICNHF+Arial
+glyph 'n' X=433.4 Y=675.8 font=AICNHF+Arial
+glyph 'n' X=467.4 Y=675.8 font=AICNHF+Arial
+glyph 'o' X=477.1 Y=675.7 font=AICNHF+Arial
+glyph 'o' X=491.6 Y=675.7 font=AICNHF+Arial
+glyph 'n' X=496.8 Y=675.8 font=AICNHF+Arial
+glyph 'o' X=511.1 Y=675.7 font=AICNHF+Arial
+glyph 'o' X=554.0 Y=675.7 font=AICNHF+Arial
+glyph 'n' X=41.6 Y=664.9 font=AICNHF+Arial
+glyph 'n' X=82.1 Y=664.9 font=AICNHF+Arial
+glyph 'o' X=148.4 Y=664.8 font=AICNHF+Arial
+glyph 'n' X=153.7 Y=664.9 font=AICNHF+Arial
+glyph 'o' X=231.4 Y=664.8 font=AICNHF+Arial
+glyph 'n' X=256.7 Y=664.9 font=AICNHF+Arial
+glyph 'n' X=297.3 Y=664.9 font=AICNHF+Arial
+glyph 'n' X=376.7 Y=664.9 font=AICNHF+Arial
+glyph 'o' X=391.0 Y=664.8 font=AICNHF+Arial
+glyph 'n' X=396.3 Y=664.9 font=AICNHF+Arial
+glyph 'o' X=461.1 Y=664.8 font=AICNHF+Arial
+glyph 'o' X=504.1 Y=664.8 font=AICNHF+Arial
+glyph 'n' X=529.3 Y=664.9 font=AICNHF+Arial
+glyph 'n' X=49.6 Y=653.8 font=AICNHF+Arial
+glyph 'n' X=64.6 Y=653.8 font=AICNHF+Arial
+glyph 'o' X=81.3 Y=653.7 font=AICNHF+Arial
+glyph 'n' X=108.1 Y=653.8 font=AICNHF+Arial
+glyph 'n' X=205.1 Y=653.8 font=AICNHF+Arial
+glyph 'o' X=246.8 Y=653.7 font=AICNHF+Arial
+glyph 'n' X=252.1 Y=653.8 font=AICNHF+Arial
+glyph 'o' X=309.4 Y=653.7 font=AICNHF+Arial
+glyph 'o' X=347.9 Y=653.7 font=AICNHF+Arial
+glyph 'n' X=353.2 Y=653.8 font=AICNHF+Arial
+glyph 'o' X=430.9 Y=653.7 font=AICNHF+Arial
+glyph 'n' X=456.3 Y=653.8 font=AICNHF+Arial
+glyph 'n' X=496.9 Y=653.8 font=AICNHF+Arial
+glyph 'n' X=508.9 Y=653.8 font=AICNHF+Arial
+glyph 'n' X=532.3 Y=653.8 font=AICNHF+Arial
+glyph 'n' X=63.6 Y=642.8 font=AICNHF+Arial
+glyph 'o' X=105.4 Y=642.7 font=AICNHF+Arial
+glyph 'n' X=110.7 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=142.2 Y=642.8 font=AICNHF+Arial
+glyph 'o' X=157.0 Y=642.7 font=AICNHF+Arial
+glyph 'o' X=211.0 Y=642.7 font=AICNHF+Arial
+glyph 'n' X=216.3 Y=642.8 font=AICNHF+Arial
+glyph 'o' X=241.5 Y=642.7 font=AICNHF+Arial
+glyph 'n' X=253.8 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=288.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=322.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=399.2 Y=642.8 font=AICNHF+Arial
+glyph 'o' X=418.9 Y=642.7 font=AICNHF+Arial
+glyph 'n' X=424.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=453.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=473.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=493.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=533.2 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=540.3 Y=642.8 font=AICNHF+Arial
+glyph 'n' X=557.8 Y=642.8 font=AICNHF+Arial
+glyph 'o' X=71.8 Y=631.7 font=AICNHF+Arial
+glyph 'n' X=77.1 Y=631.9 font=AICNHF+Arial
+glyph 'o' X=84.3 Y=631.7 font=AICNHF+Arial
+glyph 'o' X=123.3 Y=631.7 font=AICNHF+Arial
+glyph 'n' X=128.6 Y=631.9 font=AICNHF+Arial
+glyph 'n' X=133.6 Y=631.9 font=AICNHF+Arial
+glyph 'o' X=57.7 Y=592.3 font=AICNHF+Arial
+glyph 'n' X=49.3 Y=546.1 font=AICNHF+Arial
+glyph 'o' X=75.8 Y=485.2 font=AICNIH+Arial,Bold
+glyph 'o' X=150.4 Y=485.2 font=AICNIH+Arial,Bold
+glyph 'o' X=197.5 Y=485.2 font=AICNIH+Arial,Bold
+glyph 'n' X=207.8 Y=485.4 font=AICNIH+Arial,Bold
+glyph 'n' X=230.9 Y=485.4 font=AICNIH+Arial,Bold
+glyph 'n' X=279.8 Y=485.4 font=AICNIH+Arial,Bold
+glyph 'o' X=74.7 Y=464.1 font=AICNHF+Arial
+glyph 'o' X=148.3 Y=464.1 font=AICNHF+Arial
+glyph 'n' X=164.1 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=178.6 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=201.1 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=235.1 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=257.5 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=301.1 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=320.6 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=337.6 Y=464.2 font=AICNHF+Arial
+glyph 'o' X=437.4 Y=464.1 font=AICNHF+Arial
+glyph 'n' X=450.3 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=500.3 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=510.3 Y=464.2 font=AICNHF+Arial
+glyph 'n' X=532.8 Y=464.2 font=AICNHF+Arial
+glyph 'o' X=557.0 Y=464.1 font=AICNHF+Arial
+glyph 'n' X=68.5 Y=453.2 font=AICNHF+Arial
+glyph 'o' X=105.3 Y=453.1 font=AICNHF+Arial
+glyph 'n' X=110.6 Y=453.2 font=AICNHF+Arial
+glyph 'o' X=117.8 Y=453.1 font=AICNHF+Arial
+glyph 'n' X=145.1 Y=453.2 font=AICNHF+Arial
+glyph 'o' X=157.3 Y=453.1 font=AICNHF+Arial
+glyph 'o' X=172.3 Y=453.1 font=AICNHF+Arial
+glyph 'o' X=219.4 Y=453.1 font=AICNHF+Arial
+glyph 'n' X=266.7 Y=453.2 font=AICNHF+Arial
+glyph 'o' X=276.4 Y=453.1 font=AICNHF+Arial
+glyph 'n' X=329.3 Y=453.2 font=AICNHF+Arial
+glyph 'o' X=339.0 Y=453.1 font=AICNHF+Arial
+glyph 'o' X=386.1 Y=453.1 font=AICNHF+Arial
+glyph 'o' X=56.8 Y=436.1 font=AICNHF+Arial
+glyph 'o' X=103.3 Y=436.1 font=AICNHF+Arial
+glyph 'n' X=108.6 Y=436.2 font=AICNHF+Arial
+glyph 'o' X=136.9 Y=436.1 font=AICNHF+Arial
+glyph 'n' X=147.7 Y=436.2 font=AICNHF+Arial
+glyph 'o' X=152.4 Y=436.1 font=AICNHF+Arial
+glyph 'n' X=171.2 Y=436.2 font=AICNHF+Arial
+glyph 'n' X=203.7 Y=436.2 font=AICNHF+Arial
+glyph 'n' X=227.3 Y=436.2 font=AICNHF+Arial
+glyph 'n' X=250.8 Y=436.2 font=AICNHF+Arial
+glyph 'o' X=263.0 Y=436.1 font=AICNHF+Arial
+glyph 'n' X=278.3 Y=436.2 font=AICNHF+Arial
+glyph 'n' X=304.8 Y=436.2 font=AICNHF+Arial
+glyph 'o' X=329.0 Y=436.1 font=AICNHF+Arial
+glyph 'o' X=376.5 Y=436.1 font=AICNHF+Arial
+glyph 'o' X=423.5 Y=436.1 font=AICNHF+Arial
+glyph 'n' X=470.9 Y=436.2 font=AICNHF+Arial
+glyph 'o' X=49.8 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=104.3 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=141.8 Y=425.1 font=AICNHF+Arial
+glyph 'n' X=167.6 Y=425.2 font=AICNHF+Arial
+glyph 'n' X=216.6 Y=425.2 font=AICNHF+Arial
+glyph 'n' X=231.1 Y=425.2 font=AICNHF+Arial
+glyph 'n' X=254.6 Y=425.2 font=AICNHF+Arial
+glyph 'o' X=308.8 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=339.4 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=362.0 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=385.5 Y=425.1 font=AICNHF+Arial
+glyph 'n' X=390.8 Y=425.2 font=AICNHF+Arial
+glyph 'n' X=400.3 Y=425.2 font=AICNHF+Arial
+glyph 'o' X=430.1 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=470.6 Y=425.1 font=AICNHF+Arial
+glyph 'n' X=496.4 Y=425.2 font=AICNHF+Arial
+glyph 'o' X=508.7 Y=425.1 font=AICNHF+Arial
+glyph 'o' X=555.7 Y=425.1 font=AICNHF+Arial
+glyph 'n' X=61.1 Y=414.2 font=AICNHF+Arial
+glyph 'o' X=82.3 Y=414.1 font=AICNHF+Arial
+glyph 'n' X=100.7 Y=414.2 font=AICNHF+Arial
+glyph 'o' X=165.9 Y=414.1 font=AICNHF+Arial
+glyph 'o' X=220.4 Y=414.1 font=AICNHF+Arial
+glyph 'o' X=257.9 Y=414.1 font=AICNHF+Arial
+glyph 'n' X=283.7 Y=414.2 font=AICNHF+Arial
+glyph 'n' X=332.7 Y=414.2 font=AICNHF+Arial
+glyph 'o' X=351.5 Y=414.1 font=AICNHF+Arial
+glyph 'o' X=379.4 Y=414.1 font=AICNHF+Arial
+glyph 'n' X=384.7 Y=414.2 font=AICNHF+Arial
+glyph 'o' X=391.9 Y=414.1 font=AICNHF+Arial
+glyph 'n' X=431.7 Y=414.2 font=AICNHF+Arial
+glyph 'o' X=463.0 Y=414.1 font=AICNHF+Arial
+glyph 'n' X=504.9 Y=414.2 font=AICNHF+Arial
+glyph 'o' X=517.1 Y=414.1 font=AICNHF+Arial
+glyph 'n' X=56.6 Y=399.2 font=AICNHF+Arial
+glyph 'n' X=78.0 Y=388.2 font=AICNHF+Arial
+glyph 'o' X=91.8 Y=388.1 font=AICNHF+Arial
+glyph 'n' X=52.6 Y=366.2 font=AICNHF+Arial
+glyph 'o' X=61.8 Y=366.1 font=AICNHF+Arial
+glyph 'n' X=67.1 Y=366.2 font=AICNHF+Arial
+glyph 'n' X=84.6 Y=366.2 font=AICNHF+Arial
+glyph 'n' X=94.6 Y=366.2 font=AICNHF+Arial
+glyph 'n' X=151.1 Y=366.2 font=AICNHF+Arial
+glyph 'o' X=56.4 Y=331.9 font=AICNHF+Arial
+glyph 'n' X=49.6 Y=274.3 font=AICNHF+Arial
+glyph 'o' X=144.7 Y=593.8 font=Helvetica
+glyph 'o' X=23.0 Y=774.5 font=TCAKGE+ArialMT
+glyph 'n' X=46.4 Y=774.6 font=TCAKGE+ArialMT
+glyph 'n' X=58.4 Y=774.6 font=TCAKGE+ArialMT
+glyph 'o' X=72.9 Y=774.5 font=TCAKGE+ArialMT
+glyph 'n' X=506.1 Y=761.9 font=TCAKGE+ArialMT
+glyph 'o' X=516.9 Y=761.8 font=TCAKGE+ArialMT
+glyph 'n' X=521.7 Y=761.9 font=TCAKGE+ArialMT
+glyph 'o' X=380.1 Y=750.9 font=TCAKGE+ArialMT
+glyph 'n' X=403.5 Y=750.9 font=TCAKGE+ArialMT
+glyph 'o' X=413.9 Y=750.9 font=TCAKGE+ArialMT

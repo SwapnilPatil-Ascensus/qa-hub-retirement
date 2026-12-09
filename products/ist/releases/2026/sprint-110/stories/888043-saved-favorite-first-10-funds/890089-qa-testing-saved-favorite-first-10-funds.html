@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>890089 QA Testing — saved favorite shows the first 10 funds</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 760px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 760px; }
+    #comment p { margin: 0 0 12px; }
+    #comment ol, #comment ul { margin: 0 0 12px; padding-left: 22px; }
+    #comment li { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Task 890089.</strong> Click Copy comment, then paste into the Discussion box on the task. Headings and bullets stay formatted. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>QA Testing: Saved favorite page shows the first 10 funds on initial load (story 888043)</strong></p>
+    <p><strong>Summary</strong></p>
+    <p>QA on command center 23. A new favorite with 12 funds shows 10 funds and “1 - 10 of 12” on the first paint of “How would you like to use this saved favorite?”, before any radio or pager click. Page 2 shows the other 2 funds and “11 - 12 of 12”. The old failure (5 funds, label “1 - of N”) was not seen. Submit was not clicked.</p>
+    <p><strong>Steps performed</strong></p>
+    <ol>
+      <li>Created a QA investment on command center 23 and saved favorite QA110-A12 with 12 funds. Did not overwrite invt12.</li>
+      <li>Opened a new investment, chose QA110-A12, and counted the Fund Lineup before clicking anything else.</li>
+      <li>Paged forward and back, then selected “I'd like to make edits” and counted again.</li>
+      <li>Opened an existing 5-fund favorite on the same investment and confirmed it kept its own funds.</li>
+      <li>Walked the lineup, model portfolio, plan default, and designated account screens, then stopped on Review the plan.</li>
+    </ol>
+    <p><strong>Results</strong></p>
+    <ul>
+      <li>Fund Lineup on first load shows the first 10 of 12 funds with the label “1 - 10 of 12”: <strong>Pass</strong></li>
+      <li>Page 2 shows the remaining 2 funds with the label “11 - 12 of 12”: <strong>Pass</strong></li>
+      <li>The first 10 funds show on first load without any click: <strong>Pass</strong></li>
+      <li>Selecting “I'd like to make edits” keeps the same 10 funds on screen: <strong>Pass</strong></li>
+      <li>Adding funds to a lineup and saving it as a new favorite: <strong>Pass</strong></li>
+      <li>Saved favorite fund count matches the page (12 funds saved, 12 shown): <strong>Pass</strong></li>
+      <li>A 5-fund favorite shows its own 5 funds: <strong>Pass</strong></li>
+    </ul>
+    <p><strong>Defects</strong></p>
+    <ul>
+      <li>None found.</li>
+    </ul>
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>When a favorite fits on one page, the page arrows are hidden and every fund is listed.</li>
+      <li>Saving a favorite happens on the step after the designated accounts. Choosing “Yes” to update the favorite you started from replaces it under the same name.</li>
+    </ul>
+    <p><strong>Verdict: Pass</strong></p>
+  </article>
+  <script>
+    document.getElementById("copy").addEventListener("click", function () {
+      var el = document.getElementById("comment");
+      var html = "<html><body>" + el.innerHTML + "</body></html>";
+      var text = el.innerText;
+      var done = function () {
+        document.getElementById("status").textContent = "Copied. Paste it into the task.";
+      };
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          })
+        ]).then(done).catch(function () {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand("copy");
+          done();
+        });
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        done();
+      }
+    });
+  </script>
+</body>
+</html>

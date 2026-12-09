@@ -1,0 +1,54 @@
+﻿{
+    "id":  887607,
+    "rev":  5,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 110",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "In Progress",
+                   "System.Reason":  "Work started",
+                   "System.AssignedTo":  "Swapnil Patil \u003cRSD\\swpatil\u003e",
+                   "System.CreatedDate":  "2026-11-05T14:14:54.057Z",
+                   "System.CreatedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.ChangedDate":  "2026-11-12T14:07:41.203Z",
+                   "System.ChangedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "QA Testing Group 2",
+                   "System.Parent":  879035
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/879035",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887607"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887607/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887607/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887607/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/887607"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887607"
+}

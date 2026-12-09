@@ -1,0 +1,16 @@
+{
+    "id":  "283924740",
+    "title":  "Payroll 360 - Daily",
+    "url":  "https://confluence.ascensus.com/display/MTP/Payroll+360+-+Daily",
+    "version":  55,
+    "modified":  "2024-11-12T09:14:05.427-05:00",
+    "modifiedBy":  "Diego Emanuel Travieso",
+    "created":  "2024-10-22T15:38:00.933-04:00",
+    "createdBy":  "Diego Emanuel Travieso",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Regression Tests"
+                  ]
+}

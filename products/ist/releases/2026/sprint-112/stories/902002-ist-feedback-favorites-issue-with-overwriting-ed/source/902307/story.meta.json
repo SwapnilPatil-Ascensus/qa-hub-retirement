@@ -1,0 +1,16 @@
+﻿{
+    "id":  902307,
+    "type":  "Task",
+    "state":  "In Progress",
+    "title":  "QA Review -  Issue with Overwriting Editing Choices on Second Runthrough with Favorites",
+    "sprint":  "Sprint 112",
+    "assigned":  "Swapnil Patil",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902307",
+    "parent":  {
+                   "id":  902002,
+                   "title":  "IST Feedback Favorites - Issue with Overwriting Editing Choices on Second Runthrough"
+               },
+    "children":  [
+
+                 ]
+}

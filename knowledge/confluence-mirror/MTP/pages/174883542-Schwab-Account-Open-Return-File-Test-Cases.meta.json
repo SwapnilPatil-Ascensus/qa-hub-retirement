@@ -1,0 +1,18 @@
+{
+    "id":  "174883542",
+    "title":  "Schwab Account Open Return File Test Cases",
+    "url":  "https://confluence.ascensus.com/display/MTP/Schwab+Account+Open+Return+File+Test+Cases",
+    "version":  5,
+    "modified":  "2023-05-12T09:07:58.773-04:00",
+    "modifiedBy":  "Anitha Moturi",
+    "created":  "2022-08-29T15:09:57.580-04:00",
+    "createdBy":  "Anitha Moturi",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Testing Documentation"
+                  ]
+}

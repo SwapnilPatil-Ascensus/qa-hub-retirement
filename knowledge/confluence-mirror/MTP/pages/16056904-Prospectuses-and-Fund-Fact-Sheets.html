@@ -1,0 +1,93 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Prospectuses+and+Fund+Fact+Sheets | id 16056904 | title: Prospectuses and Fund Fact Sheets | version 8 | modified 2020-05-27T17:23:51.393-04:00 by Tracy Hill | created 2015-08-11T10:16:00.067-04:00 by Unknown User (rsandova) -->
+<h1>Prospectuses and Fund Fact Sheets</h1>
+<p><br/></p><p><strong>Funds.cfm</strong> =&gt; <strong>custFunds.cfm </strong> =&gt; <strong>qryGetFundList.cfm</strong></p><p><strong>SP:</strong>  BISYS..PlanFundListCusip( @GenPlanIDSys = genPlanIDSys, null, null, null)</p><p><br/></p><p><strong>Funds.cfm - &quot;Fund Name Link&quot;</strong><br/>            FORM SUBMIT: document.FVTTSX.submit()&quot;&gt;Vanguard Target Ret 2060 Inv&lt;/a&gt;<br/>            url = &quot;<a href="http://ntdevweb/IntPartSite/FundInformation.cfm?FUNDID=VTTSX" class="external-link" rel="nofollow">http://ntdevweb/IntPartSite/FundInformation.cfm?FUNDID=VTTSX</a>&quot;</p><p>            FundInformation.cfm?FUNDID=VTTSX - Fund Performance:<br/><a href="http://ntdevweb/IntPartSite/FundInformation.cfm?FUNDID=VTTSX" class="external-link" rel="nofollow">            http://ntdevweb/IntPartSite/FundInformation.cfm?FUNDID=VTTSX</a><br/><br/><strong>Funds.cfm - &quot;Prospectus Links&quot;</strong><br/>            EXTERNAL LINK: '<a href="http://prospectus-express.newriver.com/get_template.asp?clientid=ascenpre&amp;fundid=92202E839" class="external-link" rel="nofollow">http://prospectus-express.newriver.com/get_template.asp?clientid=ascenpre&amp;fundid=92202E839</a>'<br/><br/><strong>Funds.cfm - &quot; Fund Fact Links:</strong><br/>            EXTERNAL LINK: '<a href="http://qa-dcss.broadridge.com/Ascensus/FundFactSheetViewer.aspx?CUSIP=92202E839&amp;PartnerId=2" class="external-link" rel="nofollow">http://qa-dcss.broadridge.com/Ascensus/FundFactSheetViewer.aspx?CUSIP=92202E839&amp;PartnerId=2</a>'</p><p><br/></p><p><br/></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">PlanFundListCusip</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 1; theme: Eclipse; collapse: true" data-theme="Eclipse">Create Proc PlanFundListCusip 
+   ( 
+     @GenPlanIDSys char(12),
+     @IID int =NULL ,
+     @CFID int =NULL ,
+     @CFTOKEN int =NULL 
+   ) 
+   As
+BEGIN
+    /***************************************************************************************
+    WHAT:    -  PlanFundListCusip
+    WHY:     -  insert request into PRS for NewKirk reports
+    PVCS:    -
+    USE:     -  Return resultset to NewKirk XML file .net app
+    PARAMS:  -  
+    WHO:     -  J.McCloskey
+    WHEN:    -  09/15/2006              
+    TABLES:  -  
+    TO DO:   -  
+    TO FIX:  -
+    LOG:     - MM/DD/YYYY  who    - description of changes
+    ****************************************************************************************/
+    /*
+    ** $Modtime:   Oct 26 2006 15:36:18  $
+    **
+    ** $Log:   //BISYS/Archives/Database/archives/Sybase/BISYS/SP/PlanFundListCusip.sql-arc  $
+-- 
+--    Rev 1.7   Oct 26 2006 15:36:54   jmcclosk
+-- RSDB 2006-1199 - minor fix to proc to enable Models to return in recordset.
+-- 
+--    Rev 1.6   Oct 26 2006 13:20:20   jmcclosk
+-- RSDB 2006-1197 - fix to show models.  Outer Join for Fund Cusips
+-- 
+-- 
+--    Rev 1.5   Oct 26 2006 13:06:52   jmcclosk
+-- RSDB 2006-1197 - fix to show models.  Outer Join for Fund Cusips
+-- 
+--    Rev 1.4   Sep 25 2006 10:15:36   jmcclosk
+-- RSDB 2005-0705 - change back to use IS NULL instead of = Null as requested by DBA's.
+-- 
+--    Rev 1.3   Sep 22 2006 11:13:06   jmcclosk
+-- RSDB 2006-0705 - fix again for db code review, stupid error on my part.
+-- 
+--    Rev 1.1   Sep 22 2006 00:50:54   jmcclosk
+-- RSDB 2006-0704 - Newkirk changes to xml output for Newkirk One system, including ID changes
+-- 
+--    Rev 1.0   Sep 18 2006 13:32:14   jmcclosk
+-- Initial revision.
+    */
+    -- check to see if we have data for this plan, if not, build it and select results back
+    -- if not exists (select 1 from BISYS..FundListByPlan WHERE GenPlanIDSys = @GenPlanIDSys)
+    
+    exec BISYS..PlanFundList @GenPlanIDSys,@IID,@CFID,@CFTOKEN,0
+    
+IF @GenPlanIDSys IS NOT NULL AND @IID IS NULL AND @CFID IS NULL AND @CFTOKEN IS NULL
+    BEGIN        
+        select f.GenPlanIDSys, f.IID, f.CFID, f.CFTOKEN, f.FundType, f.FundCode, f.FundID, f.FundShortName, f.FundLongName, f.FundClass, f.Dscrptn, f.Units, f.GlobFundPrice, f.MktValueAmt, f.FundStatus, f.XfrDirection, f.ParticCurrModel, f.ParticCurrInvPctAmt, f.FundPerfInd, f.OnLineTxnsInd, f.EnrollFormsInd, f.AvailFundsInd, f.GlobFundDecimalPosition, f.VsnNo, f.DisplayOrder, f.CoStkFundCode, f.NoNewMoneyInd, f.UpdtUserID, f.UpdtDateTime, g.GlobFundCUSIP  
+        from BISYS..FundListByPlan f, GLOBAL..GFUND g
+        WHERE f.GenPlanIDSys = @GenPlanIDSys
+          and f.FundID *= g.GlobFundID 
+          AND f.IID IS NULL
+          AND f.CFID IS NULL
+          AND f.CFTOKEN IS NULL
+        order by DisplayOrder, FundCode
+    END
+ELSE IF @GenPlanIDSys IS NOT NULL AND @IID IS NOT NULL AND @CFID IS NOT NULL AND @CFTOKEN IS NOT NULL 
+    BEGIN        
+        select f.GenPlanIDSys, f.IID, f.CFID, f.CFTOKEN, f.FundType, f.FundCode, f.FundID, f.FundShortName, f.FundLongName, f.FundClass, f.Dscrptn, f.Units, f.GlobFundPrice,
+               f.MktValueAmt, f.FundStatus, f.XfrDirection, f.ParticCurrModel, f.ParticCurrInvPctAmt, f.FundPerfInd, f.OnLineTxnsInd, f.EnrollFormsInd, f.AvailFundsInd,
+               f.GlobFundDecimalPosition, f.VsnNo, f.DisplayOrder, f.CoStkFundCode, f.NoNewMoneyInd, f.UpdtUserID, f.UpdtDateTime, g.GlobFundCUSIP  
+        from BISYS..FundListByPlan f, GLOBAL..GFUND g
+        WHERE f.GenPlanIDSys = @GenPlanIDSys
+          and f.FundID *= g.GlobFundID 
+          AND f.IID = @IID
+          AND f.CFID = @CFID
+          AND f.CFTOKEN = @CFTOKEN
+        order by DisplayOrder, FundCode
+    END
+ELSE
+    BEGIN
+        --wrong combination of parameters
+        RETURN 1
+    END
+END</pre>
+ </div>
+</div><p>Mutual of Omaha uses different logic to display different links (not using Broadridge links).</p><p>Mutual of Omaha brand uses a Fund Disclosure link - the content of this disclosure is also used in the Mobile App - if changes need to be made to the content on the website, the Mobile App will need a separate change (as it uses a copy of the website content, not shared).</p>

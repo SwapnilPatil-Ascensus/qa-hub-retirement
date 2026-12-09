@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 1 Transfer — what we did (steps)</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 28px; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    .amber { color: #855500; font-weight: 700; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+    ol { margin: 6px 0 12px 22px; }
+    li { margin: 4px 0; }
+    .callout { padding: 12px 14px; border-left: 5px solid var(--brand); background: var(--pale); }
+    a { color: #1b5794; }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>1 Dec 2026</span></header>
+  <h1>Group 1 Ascensus BF Transfer — what we did</h1>
+  <p class="subtitle">Steps · test plan coverage · Task 887606 retest</p>
+
+  <div class="callout">
+    Findings + screenshots: <code>Group1-AscensusBF-Transfer-LogRocket-2026-12-01.html</code>.
+    LogRocket:
+    <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a2320e-509a-7daf-a516-c096e2ac7f90/0">session 6-01a2320e…</a>
+  </div>
+
+  <h2 id="create">1. How we created the session</h2>
+  <ol>
+    <li>Opened DOE QA from <code>C:\Development\workspace\doe-qa-automation</code> (<code>Open-QaApp.ps1</code> / Ascensus BF).</li>
+    <li>Ran <strong>Transfer</strong> end-to-end: advisor finish + sponsor DocuSign.</li>
+    <li>Business name set to <strong>QA SWP 1201 Ascensus BF Transfer</strong> so LogRocket session list matches.</li>
+    <li>Typed synthetic PII on Matt list fields (EIN, NAICS, SSN, address, accounts, feedback comments).</li>
+    <li>Recorded plan <strong>549350</strong>, onboarding and submission ids in <code>RUN-LOG.md</code>.</li>
+    <li>Opened matching session in QA LogRocket project <code>smallbusinessonboarding-qa</code> only.</li>
+    <li>Scrubbed UI at firm, business EIN, participant, and feedback screens; captured screenshots into <code>evidence/AscensusBF-Transfer/</code>.</li>
+  </ol>
+
+  <h2 id="criteria">2. Acceptance criteria</h2>
+  <table>
+    <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="green">Pass / Masked</span></td><td>Typed value hidden (hatch, mask, or blank) — no readable PII</td></tr>
+      <tr><td>Empty (note)</td><td>Typed but blank in replay — developer note; not cleartext fail</td></tr>
+      <tr><td>Cleartext Fail</td><td>Readable typed sensitive value (SSN, account, etc.)</td></tr>
+      <tr><td>Feedback OK</td><td>Free-text Lorem/hatch accepted by team (not combo fail)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="steps">3. DOE Transfer steps exercised</h2>
+  <table>
+    <thead><tr><th>#</th><th>Step</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Advisor welcome / firm</td><td>Fill firm, advisor, CRD, address, contact</td></tr>
+      <tr><td>2</td><td>Client business</td><td>Business name, address, existing plan Yes + date/seq</td></tr>
+      <tr><td>3</td><td>Advisor finish</td><td>~9:43 AM EST</td></tr>
+      <tr><td>4</td><td>Sponsor business info</td><td>EIN, NAICS, establishment, tax year, business type</td></tr>
+      <tr><td>5</td><td>Participant details</td><td>SSN, DOB, mailing address, account numbers</td></tr>
+      <tr><td>6</td><td>Acknowledgement / DocuSign</td><td>Sponsor signing_complete ~9:52 AM</td></tr>
+      <tr><td>7</td><td>Feedback modal</td><td>Easy + Additional Comments (Lorem) for LR check</td></tr>
+      <tr><td>8</td><td>Welcome</td><td>Confirmation screen</td></tr>
+      <tr><td>9</td><td>LogRocket scrub</td><td>UI + attempt Network; document results</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="lr">4. LogRocket scrub steps</h2>
+  <ol>
+    <li>Open session by business name / time (~9:42 AM EST).</li>
+    <li>Confirm URL is QA project only.</li>
+    <li>Pause on firm / business review → screenshot masked fields.</li>
+    <li>Seek Text input events for <code>businessEIN</code>, <code>businessNAICSCode</code>, <code>participantSSN</code>, <code>textarea#textComments</code>.</li>
+    <li>Record Masked / Empty / Cleartext / OK for each.</li>
+    <li>Attempt Network filter for POST / createplancontact / blobData (not completed this pass).</li>
+    <li>Save evidence PNGs; build HTML/Word/paste deliverables.</li>
+  </ol>
+
+  <h2 id="matrix">5. Coverage matrix (this pass)</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Ascensus BF Transfer UI masking</td><td><span class="green">Done — Pass</span></td></tr>
+      <tr><td>Feedback popup</td><td><span class="green">Done — OK (Lorem)</span></td></tr>
+      <tr><td>Network blobData</td><td><span class="amber">Not reconfirmed</span></td></tr>
+      <tr><td>Ascensus BF Startup</td><td>Deferred</td></tr>
+      <tr><td>Other Group 1 partners (Ameriprise / JPM / Daily)</td><td>Out of this pack</td></tr>
+      <tr><td>Group 2 ShareBuilder Add employee</td><td>Next</td></tr>
+    </tbody>
+  </table>
+
+  <footer>Ascensus Team Ravens QA · retest-2026-12-01-group1 · STEPS-what-we-did</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Performance+Testing%3A+Steps+for+Medium+and+Large+Participants | id 19136820 | title: Performance Testing: Steps for Medium and Large Participants | version 8 | modified 2023-03-14T16:46:59.227-04:00 by Anitha Moturi | created 2015-11-18T17:17:34.377-05:00 by Unknown User (eberzofs) -->
+<h1>Performance Testing: Steps for Medium and Large Participants</h1>
+<p><br/></p><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1795210968494 {padding: 0px;}
+div.rbtoc1795210968494 ul {margin-left: 0px;}
+div.rbtoc1795210968494 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1795210968494'>
+<ul class='toc-indentation'>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-Purpose'>Purpose</a></li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-SpecialNotesonUsingDataStagingStoredProcs'>Special Notes on Using DataStaging Stored Procs</a></li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-DefinitionsofSmall,Medium,andLargeParticipants'>Definitions of Small, Medium, and Large Participants</a>
+<ul class='toc-indentation'>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-Small'>Small</a></li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-Medium'>Medium</a></li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-Large'>Large</a></li>
+</ul>
+</li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-SQLsNeeded'>SQLs Needed</a>
+<ul class='toc-indentation'>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-AddInvestmentElections'>Add Investment Elections</a></li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-AddMoneyType'>Add Money Type</a></li>
+<li><a href='#PerformanceTesting:StepsforMediumandLargeParticipants-AddFinancialTransactions'>Add Financial Transactions</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="PerformanceTesting:StepsforMediumandLargeParticipants-Purpose">Purpose</h1><p>The goal of this page is to document the SQL commands needed for expanding IIDs and making them Medium and Large participants.</p><h1 id="PerformanceTesting:StepsforMediumandLargeParticipants-SpecialNotesonUsingDataStagingStoredProcs">Special Notes on Using DataStaging Stored Procs</h1><p>Usually, the Middle Tier team's data setup code leverages the stored procedures in the DataStaging database to simplify and standardize the SQL commands needed to create data on the fly. Unfortunately, the DataStaging stored procedures are NOT deployed to production. This raises two possibilities:</p><ol><li>Use the DataStaging stored procedures to inflate the small IIDs in DEV and QA, and then switch to using the underlying SQL commands in PRO</li><li>Use the underlying SQL commands in all three environments</li></ol><p>Based on readings in the book <a class="external-link" href="http://www.amazon.com/Continuous-Delivery-Deployment-Automation-Addison-Wesley/dp/0321601912/ref=sr_1_1?s=books&amp;ie=UTF8&amp;qid=1445047738&amp;sr=1-1&amp;keywords=continuous+delivery" rel="nofollow">Continuous Delivery</a>, it is better to use option 2 above and call the underlying SQL commands in all three environments. This avoids things working in DEV and QA, and then not working in PRO.</p><h1 id="PerformanceTesting:StepsforMediumandLargeParticipants-DefinitionsofSmall,Medium,andLargeParticipants">Definitions of Small, Medium, and Large Participants</h1><h2 id="PerformanceTesting:StepsforMediumandLargeParticipants-Small">Small</h2><ul><li>Invested in 2 – 3 funds</li><li>1-      2 Money Types</li><li>Limited activity in PLANS..FINDTL table, could be a takeover balance as an example.</li></ul><h2 id="PerformanceTesting:StepsforMediumandLargeParticipants-Medium">Medium</h2><ul><li>Invested in 5-7 funds</li><li>At least 2 money types with activity</li><li>Contributing for the last 3 years</li><li>Transfers his balance 2x a year for the last 3 years</li></ul><h2 id="PerformanceTesting:StepsforMediumandLargeParticipants-Large">Large</h2><ul><li>Invested in 8-12 funds</li><li>Part of his money is in a model – Single Model plus funds</li><li>Has money in 3 money types  EE, Er and Roth</li><li>Has been contributing for 10 years</li><li>Has a loan he is paying back</li><li>Transfers have happened 4x a year</li><li>Balance over $100,000</li></ul><h1 id="PerformanceTesting:StepsforMediumandLargeParticipants-SQLsNeeded">SQLs Needed</h1><h2 id="PerformanceTesting:StepsforMediumandLargeParticipants-AddInvestmentElections">Add Investment Elections</h2><p>Usually we call the DataStaging..AddInvestmentElection stored procedure, which takes a FundCode, IID, InvPct (decimal representing percentage, so 1 is 100%), and MTGroupNumber. Under the covers, the stored procedure does:</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">SQL for Adding Investment Election</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">declare @EffectiveDate smalldatetime
+select @EffectiveDate = convert(char(11),getdate()) + ' 12:00AM'
+	INSERT INTO PLANS..PARTMTGF	(
+		EffectiveDate,
+		FundCode,
+		IID,
+		InvPct,
+		MTGroupNumber)
+	VALUES	
+	(
+		@EffectiveDate,
+		@FundCode,
+		@IID,
+		@InvPct,
+		@MTGroupNumber
+	)
+if exists( select 1 from PLANS..EE_PLAN where IID = @IID) 
+BEGIN
+UPDATE PLANS..EE_PLAN 
+    SET LastInvPctChangeDate = getdate() 
+    WHERE IID = @IID
+END
+else
+BEGIN
+    INSERT INTO PLANS..EE_PLAN
+    (
+        IID,
+        LastInvPctChangeDate
+    )
+    VALUES
+    (
+        @IID,
+        @EffectiveDate
+    )
+END</pre>
+ </div>
+</div><h2 id="PerformanceTesting:StepsforMediumandLargeParticipants-AddMoneyType"><span style="color: rgb(0,0,0);">Add Money Type</span></h2><p><span style="color: rgb(0,0,0);">Code to add a Money Type. mtLegalDefTax,, mtLegalDefSource, and mtContAllowed all default to zero</span></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">SQL for Adding Money Types</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">INSERT INTO RULES..PRMT (GenPlanIDSys,MTNumber,MTInvGroupNum,MTLongName,MTShortName,MTLegalDefTax, MTContAllowedInd, MTLegalDefSource) VALUES ('{0}',{1},{2},'{3}','{4}',{5},{6},{7})".format(planID, mtNumber, mtInvGrpNum, mtLongName, mtShortName, mtLegalDefTax, mtContAllowed, mtLegalDefSource)
+&nbsp;
+-- sample invocation
+addMoneyType(planID=planId, mtNumber=3, mtInvGrpNum=1, mtLongName='EMPLOYEE DEFERRAL 401(k)', mtShortName='MN1')</pre>
+ </div>
+</div><h2 id="PerformanceTesting:StepsforMediumandLargeParticipants-AddFinancialTransactions">Add Financial Transactions</h2><p>Code to add a transaction. Normally we would call the DataStaging..AddFindetail stored procedure with the following defaults:</p><ul><li>Cash=100</li><li>Contract=5</li><li>Cost=1</li><li>Units=1</li><li>FundCode=1</li><li>IID=1</li><li>MTNum=0</li><li>RequestDate=(date.today() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')</li><li>RkType=1</li><li>TradeCash=-100</li><li>TradeDate=(date.today() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')</li><li>TradeType=0</li></ul><p><br/></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">SQL for adding Financial Transactions</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">&nbsp;declare @ProcessStepNum int,
+            @PostStepNum int
+    
+    select @RequestDate = convert(smalldatetime,convert(char(10),@RequestDate,101))
+    select @TradeDate = convert(smalldatetime,convert(char(10),@TradeDate,101))
+    select @ProcessStepNum = max(ProcessStepNum) 
+      from PLANS..FINDTL
+      
+    select @PostStepNum = @ProcessStepNum + 1
+    if not exists (select 1 from PLANS..FINDTL
+                    where IID = @IID
+                      and Fund = @Fund
+                      and MT = @MT
+                      and TradeDate = @TradeDate)
+        begin
+            insert PLANS..FINDTL
+            (
+                Cash,
+                Contract,
+                Cost,
+                Fund,
+                IID,
+                MT,
+                PostStepNum,
+                ProcessStepNum,
+                RequestDate,
+                RkType,
+                TradeCash,
+                TradeDate,
+                TradeType,
+                Units
+            )
+            values	
+            (
+                @Cash,
+                @Contract,
+                @Cost,
+                @Fund,
+                @IID,
+                @MT,
+                @PostStepNum,
+                @ProcessStepNum,
+                @RequestDate,
+                @RkType,
+                @TradeCash,
+                @TradeDate,
+                @TradeType,
+                @Units
+            )
+        end
+    else
+        begin
+            update PLANS..FINDTL
+               set Cash = @Cash,
+                   Contract = @Contract,
+                   Cost = @Cost,
+                   PostStepNum = @PostStepNum,
+                   ProcessStepNum = @ProcessStepNum,
+                   RequestDate = @RequestDate,
+                   RkType = @RkType,
+                   TradeCash = @TradeCash,
+                   TradeType = @TradeType,
+                   Units = @Units
+             where IID = @IID
+               and Fund = @Fund
+               and MT = @MT
+               and TradeDate = @TradeDate
+        end
+
+</pre>
+ </div>
+</div>

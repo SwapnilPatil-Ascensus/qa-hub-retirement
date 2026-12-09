@@ -1,0 +1,31 @@
+# Scenario: Masking verification on latest / sample session replays
+id: masking-session-replay-v1
+title: LogRocket session replay — field masking audit
+description: >
+  Open LogRocket sessions for the Unqork QA project, open a target session replay,
+  and scan the visible DOM (and optionally iframe content) for cleartext patterns
+  that suggest PII is not masked.
+
+preconditions:
+  - Valid LogRocket access (SSO) and storage_state.json exported per docs/SSO-AUTH.md
+  - LOGROCKET_SESSIONS_URL points at the correct environment (e.g. QA)
+
+steps:
+  - id: navigate_sessions
+    action: goto_sessions_url
+  - id: assert_authenticated
+    action: ensure_not_login_screen
+  - id: open_latest_or_named
+    action: open_session_by_index
+    params: { index: 0 }
+  - id: audit_replay_dom
+    action: run_masking_audit
+    params: { include_iframes: true }
+
+expected:
+  - No high-severity pattern matches in replay DOM snapshot (see sensitive_patterns.yaml)
+  - Report written to reports/json/
+
+notes:
+  - If selectors break after a LogRocket UI update, edit config/selectors/logrocket.yaml
+  - For PROD readiness, extend patterns and add network-body checks separately (not in v1)

@@ -1,0 +1,100 @@
+{
+  "blocks": [
+    { "type": "title", "text": "For Emanuel Pedraza — QA recheck of your 890142 scan" },
+    { "type": "p", "text": "From Swapnil Patil. Date 2026-11-23. Parent story 890140. Validation task 893180. Your scan task 890142. Nothing was changed in TFS by QA — please update links/comments if you agree." },
+    { "type": "p", "text": "Bottom line: your method and your seven candidates are still correct. They remain candidates for the module workbook, not confirmed PRO misses. Below are four specific asks with links and screenshots, then optional extras.", "bold": true },
+
+    { "type": "h1", "text": "Your Teams request (context)" },
+    { "type": "p", "text": "You asked the Ravens intro chat for QA help verifying that IST backlog items reached QA but lack PRO evidence. You linked task 890142. Aashay was still on the Excel workbook. Russ confirmed 882324 can be excluded (known PRO issue; related 889482)." },
+    { "type": "image", "path": "evidence/teams-emma-2026-11/01-emma-teams-request-and-task-890142.png", "caption": "Teams: your request and link to 890142", "width": 468 },
+    { "type": "image", "path": "evidence/teams-emma-2026-11/02-emma-teams-seven-candidates-and-exclusions.png", "caption": "Teams: your seven candidates and exclusions", "width": 468 },
+    { "type": "image", "path": "evidence/teams-emma-2026-11/03-teams-reply-aashay-workbook-russ-882324-889482.png", "caption": "Teams: Aashay still on Excel; Russ excludes 882324, points to 889482", "width": 468 },
+
+    { "type": "h1", "text": "What we agree with" },
+    {
+      "type": "bullets",
+      "items": [
+        "Done + QA evidence + no PRO comment = candidate, not a confirmed gap.",
+        "Keep all seven: 843857, 836837, 823562, 811562, 805265, 863519, 876945.",
+        "Exclude Target Date, Favorites, and 882324 (PROD promote comment + Russ).",
+        "Treat 852741 as a deployment record."
+      ]
+    },
+
+    { "type": "pagebreak" },
+    { "type": "h1", "text": "Ask 1 — Wrong related id: 525592 should be 825592" },
+    { "type": "p", "text": "In Teams you correctly named 825592 as an IST production deployment record. On TFS task 890142, the Related link that was created is 525592. That item is not IST." },
+    { "type": "p", "text": "525592 = Task “Post Review Changes”, Area Portfolio\\Satellite Teams\\Team Blue - Spartans, Dec 2023. Link: http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/525592" },
+    { "type": "image", "path": "evidence/tfs-proof-2026-11-23/04-tfs-525592-post-review-changes-not-ist.png", "caption": "TFS 525592 — not IST; Related back to 890142", "width": 450 },
+    { "type": "p", "text": "825592 = PBI “IST - Production Deployment - Fixed and PickOne”, Area Portfolio\\IST, Sprint 101, Done, Production promotion. Link: http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/825592" },
+    { "type": "image", "path": "evidence/tfs-proof-2026-11-23/05-tfs-825592-ist-production-deployment.png", "caption": "TFS 825592 — the IST production deployment record", "width": 450 },
+    { "type": "p", "text": "Please do: on 890142 remove Related 525592, add Related 825592 (or comment the correction).", "bold": true },
+
+    { "type": "pagebreak" },
+    { "type": "h1", "text": "Ask 2 — 876945 has stronger QA evidence than the task alone" },
+    { "type": "p", "text": "Your comment says 876945 has no clear QA evidence in the task. The task is a child. QA promote + tags are on parent 876397; QA documentation is child 879441." },
+    {
+      "type": "table",
+      "header": ["Id", "Role", "What it shows"],
+      "rows": [
+        ["876945", "CSS child task", "Fix note; corrected module name to IST Fund Lineup Open Arc File Upload - DEV"],
+        ["876397", "Parent PBI", "Tags QA + tested. Comment: Changes promoted on QA and Dev2"],
+        ["879441", "QA doc child", "Done — Test execution and results documentation"]
+      ]
+    },
+    { "type": "p", "text": "Links: 876945 http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/876945 · 876397 http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/876397 · 879441 http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/879441" },
+    { "type": "image", "path": "evidence/tfs-proof-2026-11-23/06-tfs-876397-upload-modal-qa-tested-tags.png", "caption": "Parent 876397 — Done, tags QA + tested", "width": 450 },
+    { "type": "image", "path": "evidence/tfs-proof-2026-11-23/07-tfs-876397-promoted-qa-dev2-and-children.png", "caption": "Parent 876397 — promote comment; children include 876945 and 879441", "width": 450 },
+    { "type": "p", "text": "Please do: update the 876945 bullet to say QA evidence is on 876397/879441; PRO still needs the workbook. This is also the closest trail to the 11/11 Open Arc miss.", "bold": true },
+
+    { "type": "pagebreak" },
+    { "type": "h1", "text": "Ask 3 — Two different Open Arc module ids on 885173" },
+    { "type": "p", "text": "Unqork module edits create versions. The 11/11 roll found a QA fix missed in PRO. On the same PBI 885173, the description table and the discussion comment name different module ids." },
+    {
+      "type": "table",
+      "header": ["Where on 885173", "Name", "Module id"],
+      "rows": [
+        ["Description rollout table", "IST Fund Lineup Open Arc File Upload", "6a61e8afb7483b6fda76d112"],
+        ["Discussion (the miss)", "IST Fund Lineup Open Arc", "68f1df1553e6a685d9443efc"]
+      ]
+    },
+    { "type": "p", "text": "PBI: http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/885173 · Release page: https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/[11-09-2026]---IST-Changes--Trakit-[29342].aspx" },
+    { "type": "image", "path": "evidence/tfs-proof-2026-11-23/08-tfs-885173-rollout-table-module-6a61.png", "caption": "885173 description — File Upload module id starts with 6a61…", "width": 450 },
+    { "type": "image", "path": "evidence/tfs-proof-2026-11-23/09-tfs-885173-discussion-missed-module-68f1.png", "caption": "885173 discussion — missed module id starts with 68f1…", "width": 450 },
+    { "type": "p", "text": "Please do: in Designer or Aashay’s Excel, confirm same module vs two modules, and which id is in QA vs PRO. Reply on 890140 or 895586.", "bold": true },
+
+    { "type": "pagebreak" },
+    { "type": "h1", "text": "Ask 4 — Optional extras (Keep / Drop / Already covered)" },
+    { "type": "p", "text": "Same pattern as your scan. Not claimed as PRO gaps. Mark each Keep for workbook / Drop / Already covered." },
+    {
+      "type": "table",
+      "header": ["Id", "Title", "Why it may matter"],
+      "rows": [
+        ["880425", "CSS - did not replace, instead saving as new", "QA tested; Open Arc save behavior"],
+        ["880234", "Model page funds in random order", "Promoted DEV2 & QA"],
+        ["873988", "CSS Review data crossing table border", "Later closed as fixed; still workbook glance"],
+        ["878340", "CSS upload warning spacing", "Upload family"],
+        ["873023", "Available funds table headers missing", "QA pass"],
+        ["863505", "Fund Lineup upload file issue", "Promoted DEV2 & QA"],
+        ["866607", "Update language on Submitted Screen", "Ties to Already Submitted module on 885173"],
+        ["860049", "Redirection from Designated Investment Account", "QA / DEV2"],
+        ["853553", "PickOne Review missing data", "PickOne Review family"]
+      ]
+    },
+    { "type": "p", "text": "Full links are in comments-for-emma.md in the same folder." },
+
+    { "type": "h1", "text": "What “done” looks like from you" },
+    {
+      "type": "bullets",
+      "items": [
+        "525592 → 825592 fixed (or you disagree with why).",
+        "876945 wording updated (or you disagree).",
+        "68f1 vs 6a61 answered (same / different / unknown + owner).",
+        "Optional extras: Keep / Drop / Already covered each.",
+        "After workbook / task 895586: label each of the original seven as promoted / excluded / pending / confirmed gap."
+      ]
+    },
+    { "type": "p", "text": "Status note: 890141 (Verify QA vs Pro module list) is Done as of 2026-11-20 with no conclusion comment. Open mechanical follow-up is 895586 (Compare modified dates Dev vs QA vs Prod)." },
+    { "type": "p", "text": "Folder: ISTAppAutomation\\releases\\2026\\sprint-110\\stories\\893180-ist-module-promotion-review\\" }
+  ]
+}

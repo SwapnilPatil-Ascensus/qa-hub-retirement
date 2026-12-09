@@ -1,0 +1,19 @@
+{
+    "id":  "248747894",
+    "title":  "IDA Account Balances Processing Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/IDA+Account+Balances+Processing+Diagram",
+    "version":  3,
+    "modified":  "2024-03-07T14:46:33.603-05:00",
+    "modifiedBy":  "George Michle Devadhas",
+    "created":  "2024-03-07T11:40:46.610-05:00",
+    "createdBy":  "George Michle Devadhas",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Matrix Outside Brokerage",
+                      "Matrix Outside Brokerage Documentation",
+                      "Matrix IDA Files in Scope",
+                      "IDA Account Info Balance File"
+                  ]
+}

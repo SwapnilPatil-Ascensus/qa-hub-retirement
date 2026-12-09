@@ -1,0 +1,24 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Distributed+Processing | id 64133072 | title: Distributed Processing | version 8 | modified 2019-02-21T16:44:36.253-05:00 by Unknown User (dcassar) | created 2018-08-13T16:36:40.273-04:00 by Unknown User (dcassar) -->
+<h1>Distributed Processing</h1>
+<h3 id="DistributedProcessing-Step1:Jobcreationandpopulationofqueue">Step 1: Job creation and population of queue</h3><p>On the initial call, <strong>Business.Billing</strong> assigns a unique ID for this Job, populates MSMQ with one message per discrete calculation to be performed, and then immediately returns the JobID back to the caller.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Asynchronous Billing Calculations</li>
+                            </ul>
+</div>
+</p><h3 id="DistributedProcessing-Step2:Parallelprocessingandperiodicstatusupdates">Step 2: Parallel processing and periodic status updates</h3><p>Each instance of <strong>Business.Billing</strong> has a configurable number of queue processing threads for handling messages from MSMQ. A queue processor thread removes a message from the queue, instructs the service to process the calculation it describes, and then updates the database with the results of that calculation. Then, it goes back to the job table and updates the job with the total number of records processed so far.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Distributed processing 2</li>
+                            </ul>
+</div>
+</p><h3 id="DistributedProcessing-Step3:Jobcompletion">Step 3: Job completion</h3><p>Once the number of records in the database are equal to the total number of records expected for the job, the Job is marked as complete. The next time the Control-M job asks for status, it will see that the job is done, and it will be able to see the results.</p><p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Distributed processing 3</li>
+                            </ul>
+</div>
+</p>

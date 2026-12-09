@@ -1,0 +1,8 @@
+"RecordType","PlanID","EmployeeName","EmployeeSSN","EffectiveDate","EndAllDeferrals","ContributionCode","DeferralPercent","DeferralAmt","PlanEntryDate","LoanNumber","LoanPaymentAmount","LoanGoal"
+"D","424212","Automatic Rehir Payroll TS","424212028","10012024","","401K","2.00","","","","",""
+"D","424212","Voluntary After Payroll TS","424212029","10012024","","401K","2.00","","","","",""
+"D","424212","TEST XYZ","424212008","10012024","","401K","2.00","","","","",""
+"D","424212","TEST TEN","424212010","10012024","","401K","2.00","","","","",""
+"D","424212","TEST XYZ","424224001","12312023","","401K","2.00","","","","",""
+"D","424212","TEST XYZ","424212020","10012024","","401K","2.00","","","","",""
+"D","424212","Automatic Payroll TS","424212027","10012024","","401K","2.00","","","","",""

@@ -1,0 +1,297 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plan+with+60+days+eligibility+with+opt-out | id 267880729 | title: Plan with 60 days eligibility with opt-out | version 15 | modified 2024-07-15T09:12:00.120-04:00 by Diego Emanuel Travieso | created 2024-07-09T10:54:06.720-04:00 by Anitha Moturi -->
+<h1>Plan with 60 days eligibility with opt-out</h1>
+<p><div class="aui-message error shadowed">
+    <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+    <p>An error occurred while rendering this diagram.  Please contact your administrator.</p>
+    <ul>
+        <li><strong>Name:</strong> Autoenrollment flow (no autoincrease)</li>
+                            </ul>
+</div>
+<br/><br/></p><h3 style="text-align: left;" id="Planwith60dayseligibilitywithoptout-Plansetup#1.1-">Plan setup #1.1 - </h3><ul style="text-align: left;"><li>Auto enroll Type :  ACA Newport/EACA Newport/QACA</li><li>Auto enroll at 2%</li><li>No Auto increase</li><li>Eligibility Date: 60 days from hire date </li><li>Opt out period: 30 days from Eligibility Date</li></ul><h3 style="text-align: left;" id="Planwith60dayseligibilitywithoptout-Usecase#1-Participanttakesnoactionandisauto-enrolledafteropt-outperiod">Use case #1 - Participant takes no action and is auto-enrolled after opt-out period</h3><ol><li style="text-align: left;">The participant is hired on 3/1/2024, that makes the eligibility date 5/1/2024 (60 days after hire). <span>PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li style="text-align: left;">The participant takes no action regarding their deferrals .<span style="letter-spacing: 0.0px;"> </span><span>PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li style="text-align: left;">Eligibility date is reached (the status is<span style="letter-spacing: 0.0px;"> </span><strong style="letter-spacing: 0.0px;">ELND). </strong>PCUSTCODE Field 27 value will be<strong style="letter-spacing: 0.0px;"><span> <strong>automatic</strong></span></strong></li><li style="text-align: left;">Participant does not take action , the participant is auto enrolled on 6/1/2024 at 2% (status changes to<span> </span><strong>ACTV</strong><span>). PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li style="text-align: left;">No further modifications are made to the participant's deferrals.</li></ol><p style="text-align: left;"><strong>ParticipationDate </strong>in EDB is 6/1/2024 (Eligibility Date + Opt Out Period).</p><p style="text-align: left;"><br/></p><h3 style="text-align: left;" id="Planwith60dayseligibilitywithoptout-Usecase#2-Participanttakesactionbeforeeligibilitydate">Use case #2 - Participant takes action before eligibility date</h3><ol><li>The participant is hired on 3/1/2024, that makes the eligibility date 5/1/2024 (60 days after hire). <span>PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li>The participant takes action on 4/7/2024 and changes their deferrals to 6% .<span> </span><span>PCUSTCODE Field 27 value will be <strong>voluntary</strong></span></li><li>Eligibility date is reached (the status is<span> <strong>ACTV</strong></span><strong>). </strong>PCUSTCODE Field 27 value will be<strong><span> voluntary</span></strong></li><li>No further modifications are made to the participant's deferrals.</li></ol><p style="text-align: left;"><strong>ParticipationDate </strong>in EDB is 5/1/2024 (Eligibility Date).</p><p style="text-align: left;"><br/></p><h3 style="text-align: left;" id="Planwith60dayseligibilitywithoptout-Usecase#3-Participanttakesactionduringoptoutperiod">Use case #3- Participant takes action during opt out period</h3><ol><li>The participant is hired on 3/1/2024, that makes the eligibility date 5/1/2024 (60 days after hire). <span>PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li>Eligibility date is reached 5/1/2024 (the status is<span> </span><strong>ELND). </strong>PCUSTCODE Field 27 value will be<strong><span> <strong>automatic</strong></span></strong></li><li>The participant takes action on 5/7/2024 (and changes their deferrals to 6% (the status is <strong>ACTV</strong>) .<span> </span><span>PCUSTCODE Field 27 value will be <strong>voluntary</strong></span></li><li>No further modifications are made to the participant's deferrals.</li></ol><p style="text-align: left;"><strong>ParticipationDate </strong>in EDB is 5/1/2024 (Eligibility Date).</p><p style="text-align: left;"><br/></p><h3 style="text-align: left;" id="Planwith60dayseligibilitywithoptout-Usecase#4-Participanttakesactionafterbeingautoenrolledwithanoptoutperiod">Use case #4 - Participant takes action after being auto enrolled with an opt out period</h3><ol><li>The participant is hired on 3/1/2024, that makes the eligibility date 5/1/2024 (60 days after hire). <span>PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li>The participant takes no action regarding their deferrals .<span> </span><span>PCUSTCODE Field 27 value will be <strong>automatic</strong></span></li><li>Eligibility date is reached (the status is<span> </span><strong>ELND). </strong>PCUSTCODE Field 27 value will be<strong><span> automatic</span></strong></li><li>Participant does not take action , the participant is auto enrolled on 6/1/2024 at 2% (status changes to<span> </span><strong>ACTV</strong><span>). PCUSTCODE Field 27 value will be <strong>automatic ParticipationDate </strong>in EDB is 6/1/2024 (Eligibility Date + Opt<strong> </strong>Out Period)</span></li><li>The participant takes action on 10/7/2024 (and changes their deferrals to 6% (the status is <strong>ACTV</strong>) .<span> </span><span>PCUSTCODE Field 27 value will be <strong>voluntary</strong></span></li><li>No further modifications are made to the participant's deferrals.</li></ol><p style="text-align: left;"><strong>ParticipationDate </strong>in EDB is 5/1/2024 (Eligibility Date)</p><p style="text-align: left;"><br/></p><p style="text-align: left;">    
+    
+
+<div class="aui-message warning shadowed">
+
+            <!-- Zero or more than one matching names -->
+        <p class="title"><span class="gliffy-aui-icon"></span>Gliffy Macro Error</p>
+        <p>Cannot find a diagram with these parameters:</p>
+        <ul>
+            <li><strong>Name:</strong> Diagram 4</li>
+                                            </ul>
+        <br/>
+
+                    <!-- More than one drawing found, offer user a list to select linked drawing -->
+            <hr/>
+            <p>Diagrams with the same name were found on the following pages:</p>
+            <p id="gliffy-macrolink-hover-advice">Hover over the link to preview, click to set.</p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: NO | OptOut: NO | AutoIncrease: YES</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880852/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES | OptOut: YES | AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267878823/thumbnail?version=2" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES  |  OptOut: NO  |  AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880664/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">Plan with 60 days eligibility - (424204)</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880705/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: NO | OptOut: NO | AutoIncrease: YES</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880852/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: NO | OptOut: NO | AutoIncrease: YES</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880852/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: NO | OptOut: NO | AutoIncrease: YES</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880852/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES | OptOut: YES | AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267878823/thumbnail?version=2" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES | OptOut: YES | AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267878823/thumbnail?version=2" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES | OptOut: YES | AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267878823/thumbnail?version=2" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES  |  OptOut: NO  |  AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880664/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES  |  OptOut: NO  |  AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880664/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">AutoEnroll: YES  |  OptOut: NO  |  AutoIncrease: NO</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880664/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">Plan with 60 days eligibility - (424204)</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880705/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">Plan with 60 days eligibility - (424204)</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880705/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                                    <p class="gliffy-macrolink-selection-item">
+                        <div id="gliffy-link-thumbnail-preview-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-macrolink-selection-container">
+                            <label id="gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" class="gliffy-text-link">Plan with 60 days eligibility - (424204)</label>
+                            <div class="gliffy-macrolink-selection-container-thumb">
+                                <img id="gliffy-link-thumbnail-preview-img-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b" 
+                                    src="/confluence/rest/gliffy/1.0/diagrams/267880705/thumbnail?version=1" 
+                                    alt="thumbnail"/>
+                                <i> </i>
+                            </div>
+                        </div>
+                    </p>
+                        
+    
+    <script type="text/javascript">
+        AJS.toInit(function () {
+            require(['gliffy/confluence/macro/missing/missingmacroutils'], function(macroUtils) {
+                                    // Multiple targets, bind event handlers to links
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880849');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267878565');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880656');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880702');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880849');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880849');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880849-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880849');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267878565');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267878565');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267878565-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267878565');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880656');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880656');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880656-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880656');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880702');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880702');
+                            e.preventDefault();
+                        });
+                    /*  */
+                        jQuery('#gliffy-link-to-page-267880702-85f82fd1-072d-442c-a340-e6e4702d7e8b').on('click', function(e) {
+                            macroUtils.linkToPage('0cab6310-3ddb-4f5f-86fc-f694c7fb0dca', '267880729', 'Diagram 4', '267880702');
+                            e.preventDefault();
+                        });
+                    /*  */
+                            });
+
+        });
+
+    </script>
+
+</div>
+</p><p><br/></p>

@@ -1,0 +1,22 @@
+---
+description: Unified QA Hub workspace rules for Retirement QA (DOE, IST, LogRocket, Story Reports, KB). QA only. Never update TFS.
+alwaysApply: true
+---
+
+# QA Hub — Unified Workspace Rules
+
+Workspace: `C:\Development\workspace\qa-hub`  
+External KB (`C:\Development\workspace\qa-automation-kb`): leave completely untouched; read/update Retirement knowledge inside `knowledge/` here.
+
+- **QA Only:** Never open, hit, or automate PRO hosts (`retsupport.unqork.io`, `secure.ascensus.com` without `-qa`, `internal-api.ascensus.com`, PRO SQL). Swapnil runs PRO manually.
+- **No TFS Mutations:** Never update, comment, transition, or attach on TFS/ADO. Pull read-only; save paste-ready `<taskId>-tfs-comment.html` in the story folder.
+- **Zero Secrets:** Never write passwords, portal tokens (`token=`), OTP codes, `.env`, `runs.json` entries, `storage_state.json`, or real/999-PRO SSNs in any file. Show OTPs in chat only.
+- **Stop for Sign-In:** If SSO, Authenticator, or Unqork login is needed, stop and ask Swapnil.
+- **Unified Story Locations:**
+  - DOE stories: `products/doe/releases/<year>/sprint-<n>/stories/<id>-<slug>/`
+  - IST stories: `products/ist/releases/<year>/sprint-<n>/stories/<id>-<slug>/`
+  - LogRocket stories: `products/logrocket/releases/<year>/sprint-<n>/stories/<id>-<slug>/`
+- **Unified Report Standard:** Every story builds both HTML + Word `.docx` (`0.5 in` margins, running header pages 2+, `Page X of Y` footer pages 1..N, light-blue masked PROD comparisons) using `templates/QaReport.ps1` and `templates/REPORT-STANDARD.md`. After any real QA walk: **How we tested** tab with Walk A/B/C (steps + screenshots under each walk). When Swapnil says **ready for ROLL TO PRO**, add tab `ROLL TO PRO` (`RollToProChecklist`, create criteria, matrix, exact PRO steps) — see REPORT-STANDARD §10–§11 / story 902002.
+- **Stories Homepage Lifecycle:** Run `.\templates\Build-StoriesHome.ps1` whenever a story is created, updated, or archived in `hub-data/story-status.json`.
+- **DOE Plan Ledger:** Every DOE plan created goes into `products/doe/Docs/PLAN-LEDGER.md` immediately; run `.\products\doe\Get-QaPlanStates.ps1` before stopping. Do not reuse a `Not final` onboarding.
+- **IST Rules:** Never click Submit on Review unless instructed. Stop before Submit. Trust `commandCenterCode` and experience flags.

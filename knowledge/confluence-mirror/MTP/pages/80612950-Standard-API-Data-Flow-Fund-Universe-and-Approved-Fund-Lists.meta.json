@@ -1,0 +1,17 @@
+{
+    "id":  "80612950",
+    "title":  "Standard API Data Flow | Fund Universe and Approved Fund Lists",
+    "url":  "https://confluence.ascensus.com/display/MTP/Standard+API+Data+Flow+%7C+Fund+Universe+and+Approved+Fund+Lists",
+    "version":  1,
+    "modified":  "2019-08-23T12:03:58.753-04:00",
+    "modifiedBy":  "Unknown User (bwilliam)",
+    "created":  "2019-08-23T12:03:58.753-04:00",
+    "createdBy":  "Unknown User (bwilliam)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub",
+                      "Morningstar | Standard API Data Flows"
+                  ]
+}

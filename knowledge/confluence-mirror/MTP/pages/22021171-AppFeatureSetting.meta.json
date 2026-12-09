@@ -1,0 +1,17 @@
+{
+    "id":  "22021171",
+    "title":  "AppFeatureSetting",
+    "url":  "https://confluence.ascensus.com/display/MTP/AppFeatureSetting",
+    "version":  2,
+    "modified":  "2016-03-24T08:11:47.857-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2016-03-17T13:31:41.770-04:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Documentation",
+                      "Database Documentation",
+                      "Web"
+                  ]
+}

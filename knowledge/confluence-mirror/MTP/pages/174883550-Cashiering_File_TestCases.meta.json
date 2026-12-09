@@ -1,0 +1,18 @@
+{
+    "id":  "174883550",
+    "title":  "Cashiering_File_TestCases",
+    "url":  "https://confluence.ascensus.com/display/MTP/Cashiering_File_TestCases",
+    "version":  3,
+    "modified":  "2022-08-29T15:22:29.623-04:00",
+    "modifiedBy":  "Anitha Moturi",
+    "created":  "2022-08-29T15:13:18.110-04:00",
+    "createdBy":  "Anitha Moturi",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation",
+                      "Testing Documentation"
+                  ]
+}

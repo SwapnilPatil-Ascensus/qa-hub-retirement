@@ -1,0 +1,18 @@
+{
+    "id":  "36308482",
+    "title":  "User Login with MFA",
+    "url":  "https://confluence.ascensus.com/display/MTP/User+Login+with+MFA",
+    "version":  3,
+    "modified":  "2017-05-02T13:03:50.247-04:00",
+    "modifiedBy":  "Unknown User (dcassar)",
+    "created":  "2017-05-02T12:20:23.810-04:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Knowledge / How To / Research",
+                      "Product Backlog Research",
+                      "MFA",
+                      "Workflow Diagrams"
+                  ]
+}

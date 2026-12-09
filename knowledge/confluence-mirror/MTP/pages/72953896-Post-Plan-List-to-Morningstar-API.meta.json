@@ -1,0 +1,17 @@
+{
+    "id":  "72953896",
+    "title":  "Post Plan List to Morningstar API",
+    "url":  "https://confluence.ascensus.com/display/MTP/Post+Plan+List+to+Morningstar+API",
+    "version":  5,
+    "modified":  "2019-03-14T16:10:49.290-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2019-02-21T11:32:11.050-05:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "3(38) Parking Lot",
+                      "3(38) Eligible Fund List Synchronization Process Design"
+                  ]
+}

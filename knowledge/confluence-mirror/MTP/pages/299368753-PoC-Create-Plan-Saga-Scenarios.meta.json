@@ -1,0 +1,17 @@
+{
+    "id":  "299368753",
+    "title":  "PoC - Create Plan Saga - Scenarios",
+    "url":  "https://confluence.ascensus.com/display/MTP/PoC+-+Create+Plan+Saga+-+Scenarios",
+    "version":  16,
+    "modified":  "2024-12-30T15:44:08.513-05:00",
+    "modifiedBy":  "Federico Pizzaro",
+    "created":  "2024-12-30T12:53:39.903-05:00",
+    "createdBy":  "Federico Pizzaro",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Meetings and Other Useful Videos",
+                      "MassTransit - Saga implementation options"
+                  ]
+}

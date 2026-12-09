@@ -1,0 +1,302 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plus+File+-+SQR+Analysis | id 221038688 | title: Plus File - SQR Analysis | version 11 | modified 2023-09-29T15:14:18.390-04:00 by Federico Pizzaro | created 2023-09-13T14:41:26.797-04:00 by Federico Pizzaro -->
+<h1>Plus File - SQR Analysis</h1>
+<h2 id="PlusFileSQRAnalysis-Workflow">Workflow</h2><ol><li><span style="color: rgb(23,43,77);">Unix_0015_800_</span>Schwab_Plus_<br/>a. This job executes the following command<br/><ol><li style="list-style-type: none;"><ol><li>LogonRunCmd.ksh basuser bps_dev &quot;cd /bps_dev/project/distributions/exe;<span style="color: rgb(23,43,77);">run_Schwab_SDE<span> </span></span>\$1 \$2 A \$4 \$5;&quot; Schwab_Plus</li><li>Here is the sqr for the <span style="color: rgb(23,43,77);">run_Schwab_SDE<span> </span></span>sqr script<ol><li><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F3.%20Prod%2FUNIX%2Fproject%2Fdistribution%2Frun_Schwab_SDE&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">run_Schwab_SDE.sqr</a></li></ol></li><li>run_Schwab_SDE.sqr script executes another sqr script called<span> </span><em>pmt_Schwab_SDE.sqr</em><ol><li>sqr pmt_Schwab_SDE.sqr -XP $1/$sybase_password -V$2 &quot;/$2/data/schwabtrust/distribs&quot;  &quot;$batch_no&quot;  -F&quot;/$2/print/distributions/SCHWAB_SDE&quot;</li><li>Here is the sqr for the pmt_Schwab_SDE sqr</li><li><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FUNIX%2Fproject%2Fdistribution%2Fpmt_Schwab_SDE.sqr&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">pmt_Schwab_SDE.sqr</a></li></ol></li><li>pmt_Schwab_SDE.sqr calls a stored procedure named BISYS..UpdateTax<ol><li>Here is the source code of the sp</li><li><a href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FDatabase%2FSybase%2FBISYS%2FSP%2FUpdateTax.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">UpdateTax.sql</a></li><li>The UpdateTax sp calls<span> </span><span style="color: rgb(23,43,77);">a nested sp to state tax updates:</span></li><li><span style="color: rgb(23,43,77);"><a class="external-link" href="http://tfs.ascensus.com:8080/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FDatabase%2FSybase%2FBISYS%2FSP%2FUpdateStateTax.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" rel="nofollow">UpdateStateTax.sql</a></span></li></ol></li></ol></li></ol></li></ol><p><br/></p><h2 id="PlusFileSQRAnalysis-pmt_Schwab_SDE.sqrAnalysis"><span style="color: rgb(23,43,77);">pmt_Schwab_SDE.sqr Analysis</span></h2><p><br/></p><p><strong>Data Setup</strong></p><p>#EEPTAX</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/><col/></colgroup><tbody><tr><th class="confluenceTh">TaxRollAmt</th><th class="confluenceTh">Comment1</th><th class="confluenceTh">GroupID</th></tr><tr><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td></tr></tbody></table></div><p><br/></p><p>#EEPTAXFEES</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/><col/><col/></colgroup><tbody><tr><th class="confluenceTh">TaxRollAmt</th><th class="confluenceTh">TaxComment1</th><th class="confluenceTh">TaxComment2</th><th class="confluenceTh">GroupID </th></tr><tr><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td></tr></tbody></table></div><p><br/></p><p>#NEWLOANS</p><div class="table-wrap"><table class="wrapped confluenceTable"><colgroup><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><th class="confluenceTh">IID</th><th class="confluenceTh">LoanNum</th><th class="confluenceTh">AmtDistributed</th><th class="confluenceTh">OriginalAmt</th><th class="confluenceTh">IssueFee</th><th class="confluenceTh">ResidencePurch</th><th class="confluenceTh">Comment</th><th class="confluenceTh">ProcStepNum</th><th class="confluenceTh">LoanNewFeeAmt</th><th class="confluenceTh">GenPlanIDSys</th><th class="confluenceTh">ExtPID</th><th class="confluenceTh">LoanFeeTypeCode</th><th class="confluenceTh">LoanCheckFeeAmt</th><th class="confluenceTh">PostStepNum</th><th class="confluenceTh">GroupID </th></tr><tr><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td><td class="confluenceTd"><br/></td></tr></tbody></table></div><p><br/></p><p><strong>Global Variables Intialization</strong></p><p><br/></p><ol><li>Set <strong>PlanID </strong>to 'SHWBTRUSTSDE'</li><li>Open target report file for writing</li><li>If file cannot be opened display an error and exit.</li><li><p>Initialize the <strong>TaxEIN</strong> to this value:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">TaxEIN = (Select ACCT.ProcessValue
+From BISYS..ProcessKey   ACCT
+Where (ACCT.ProcessKey = &#39;TaxEin&#39;) and (ACCT.ProcessName = &#39;SchwabPlus&#39;))</pre>
+</div></div></li><li>Set the <strong>TPAID</strong> to '553'</li><li><p>Reset Special Email Instructions</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">Update  DataEntry..SpeclMailInstr
+Set Stage = null
+From DataEntry..SpeclMailInstr Des
+Where  (Stage = &#39;G&#39;)</pre>
+</div></div><p>   </p></li></ol><p><strong>Prepare Dates</strong></p><ol><li>Set <strong>OutDate </strong>to now (YYYY-MM-DD hh:mm:ss) → 2023-09-14 09:25:32</li><li>Set <strong>PlusDate </strong>to today at midnight (YYYMMDD) → '20230914'</li><li>Set <strong>CheckDate </strong>to today at midnight (MM/DD/YYYY) → '09/14/2023'</li><li>Set <strong>EndDate </strong>to now (YYYY-MM-DD hh:mm:ss) → 2023-09-14 09:25:32</li><li>Set the <strong>TxnDate </strong>to today</li><li>Set the <strong>TxnTime </strong>to now's time</li></ol><p><br/></p><p><strong>Track the new Plus Run</strong></p><ol><li><p>Initialize the <strong>IsHoliday </strong>variable to indicate if today is holiday or weekend</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">IsHoliday = (select count(*)
+from	BISYS..Holidays
+where	datepart(dw, &amp;out_date) in (7,1) or (GroupID=&#39;CBIZSWBTCSDE&#39; and convert(char(8),HolidayDate,112) = $PlusDate)
+group by GroupID)</pre>
+</div></div></li><li><p>If NOT <strong>IsHoliday  </strong>(IsHoliday = 0) then delete all the PlusRuns rows whose FinalRunDate equals the <strong>PlusDate</strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">delete BISYS..PlusRuns
+where (convert(char(8),BISYS..PlusRuns.FinalRunDate,112) = $PlusDate) and (BISYS..PlusRuns.TrustName = &#39;SHWBTRUSTSDE&#39;) </pre>
+</div></div></li><li><p>Insert a new PlusRuns record to track this execution: </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert BISYS..PlusRuns
+values (&quot;SHWBTRUSTSDE&quot;, &amp;out_date, $username, &amp;out_date)</pre>
+</div></div></li></ol><p><strong>Get the last Plus Run date</strong></p><ol><li><p>Get the latest Plus</p></li><li><p>Run date that is prior to <strong>PlusDate </strong>(today) and set this value to the <strong>BeginDate </strong>variable</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select max(FinalRunDate)
+from  BISYS..PlusRuns
+where (BISYS..PlusRuns.TrustName = &#39;SHWBTRUSTSDE&#39;) 
+and   (convert(char(8),BISYS..PlusRuns.FinalRunDate,112) != PlusDate)</pre>
+</div></div></li></ol><p><strong>Clean up</strong></p><ol><li>Delete any records created after the <strong>BeginDate</strong> (all records created today)</li></ol><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence"> delete BISYS..PlusFileExtractedRecords
+ where Selection = $PlanID
+ and UpdtDateTime &gt; $CheckDate</pre>
+</div></div><div role="region" aria-label="Info" class="confluence-information-macro  confluence-information-macro-information" ><p class="title conf-macro-render">Note extracted from code:</p><span role="presentation" class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon" ></span><div class="confluence-information-macro-body">!This process is run several times throughout the day with the only good run being the last run of the day<br/>!This will only leave those records from the final run of the day</div></div><p style="margin-left: 80.0px;"><br/></p><p><strong>Prepare Loans Data</strong></p><ol><li>Get from DB the loans records where the process date is between <strong>BeginDate </strong>and <strong>EndDate</strong> and the <strong>PlanId </strong>matches the current Plan and the Partner Name is 'SHWBTRUSTSDE' or 'SCHWABTRUST'<br/><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into
+        #NEWLOANS
+select
+        PLOANGEN.IID,
+        PLOANGEN.LoanNum,
+        PLOANGEN.AmtDistributed,
+        PLOANGEN.OriginalAmt,
+        PLOANGEN.IssueFee,
+        PLOANGEN.ResidencePurch,
+        PLOANGEN.Comment,
+        PLOANGEN.ProcStepNum,
+        prloan.LoanNewFeeAmt,
+        EE_MASTER.GenPlanIDSys,
+        EE_MASTER.ExtPID,
+        CLIENT.LoanFeeTypeCode,
+        prloan.LoanNewFeeCheckInd,
+        CLIENT.LoanCheckFeeTypeCode,
+        CLIENT.LoanCheckFeeAmt,
+        PLOANGEN.PostStepNum,
+        prgen.GroupID 
+From  EE..EE_MASTER          	EE_MASTER,
+      PLANS..PLOANGEN        	PLOANGEN,
+      RULES..PRGEN           	prgen,
+      RULES..PRLOAN         	prloan,
+      Trust..PlanGroupTrustAcct plangrouptrust,
+      Trust..TrustAcct       	trustacct,
+      TRADE..PROCESS         	PROCESS,
+      Client..PlanInfo         	CLIENT,
+      TRADE..XMIT_CONFIRM_ACCT  xca
+ Where (($PlanID                    = prgen.GenPlanIDSys) or ($PlanID = &#39;SHWBTRUSTSDE&#39;))
+  and (EE_MASTER.IID                = PLOANGEN.IID)
+  and (plangrouptrust.GroupID       = prgen.GroupID)
+  and (plangrouptrust.AcctID        = trustacct.AcctID)
+  and (plangrouptrust.AcctID        = &#39;TDSCHWABCSTC&#39;)
+  and (AcctTypeCode                 = &#39;D&#39;)
+  and (prgen.GenPlanIDSys           = xca.GenPlanIDSys)
+  and (xca.PartnerName              in (&#39;SHWBTRUSTSDE&#39;,&#39;SCHWABTRUST&#39;))
+  and (xca.AcctType                 = &#39;contrib&#39;)
+  and (prgen.GenPlanIDSys           = EE_MASTER.GenPlanIDSys)
+  and (prloan.GenPlanIDSys          = EE_MASTER.GenPlanIDSys)
+  and (CLIENT.GenPlanIDSys          = EE_MASTER.GenPlanIDSys)
+  and (PLOANGEN.PostStepNum         = PROCESS.ProcessNum)
+  and (PROCESS.ProcessDate          &gt;= $BeginDate)
+  and (PROCESS.ProcessDate          &lt; $EndDate)</pre>
+</div></div></li><li><p>Delete from the #NewLoans table all the records that are considered  'conversions':</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">delete #NEWLOANS
+where (AmtDistributed = 0) or 
+      (Comment = &#39;EBAS converted loan&#39;) or 
+      (Comment = &#39;EBAS Converted Loan&#39;) or 
+      (Comment = &#39;TAKEOVER&#39;)</pre>
+</div></div></li></ol><p><strong>Get Account Info</strong></p><p>Get the account name for each Loan's associated Plan<strong><br/></strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+	ACCT.AcctName
+From TRADE..XMIT_CONFIRM_ACCT   ACCT
+Where (ACCT.GenPlanIDSys = #NEWLOANS.GenPlanIDSys) and (ACCT.AcctType = &#39;invest&#39;)</pre>
+</div></div><p><strong><br/>Insert Loan Fees</strong></p><p>If #NEWLOANS.IssueFee &gt; 0 then insert the Loan Fees into the #Fees temporary table (these #Fee records will be used later when Fees are processed):</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into ##FEES
+values (#NEWLOANS.IssueFee,          
+        &#39;LOAN FEE FROM PROGRAM&#39;,
+        null,
+        #NEWLOANS.GenPlanIDSys,         
+		#NEWLOANS.GroupID)</pre>
+</div></div><p><br/><strong>Get PPT info</strong></p><p>Get from EE..Master the of the ppt associated to the loan record (#NEWLOANS.IID)<br/><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+	EE_MASTER.BirthDate,
+	EE_MASTER.FirstName,
+	EE_MASTER.LastName,
+	EE_MASTER.Initials,
+	EE_MASTER.CurStdUnitID,
+	EE_MASTER.CurExtraUnitID,
+	EE_MASTER.Country,
+	EE_MASTER.ExtPID
+From EE..EE_MASTER    EE_MASTER
+Where (EE_MASTER.IID = #NEWLOANS.IID)</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+	EE_MASTER.Address1,
+	EE_MASTER.Address2,
+	EE_MASTER.Address3,
+	EE_MASTER.City,
+	EE_MASTER.State,
+	EE_MASTER.Zip,
+	EE_MASTER.Country,
+From EE..EE_MASTER    EE_MASTER
+Where (EE_MASTER.IID = #NEWLOANS.IID)</pre>
+</div></div><p><br/></p><p><strong>Prepare Non Loans Data</strong></p><ol><li><p>Get Tax Fees records from DB whose process date is between <strong>BeginDate </strong>and <strong>EndDate</strong> and the <strong>PlanId</strong> matches the current Plan and the PartnerName is 'SHWBTRUSTSDE' or 'SCHWABTRUST' and the Account ID is 'TDSCHWABCSTC'</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert ##EEPTAXFEES
+select
+        ep.*,
+        er.TaxRollAmt,
+        isnull(eu.TaxComment1,&#39; &#39;),
+        isnull(eu.TaxComment2,&#39; &#39;),
+        prgen.GroupID 
+from
+        EE..PTAX 					ep,
+        EE..PTAXR 					er,
+        EE..PTAXU 					eu,
+        RULES..PRGEN           		prgen,
+        Trust..PlanGroupTrustAcct  	plangrouptrust,
+        Trust..TrustAcct       		trustacct,
+        TRADE..PROCESS         		PROCESS,
+        RULES..PRDWDN 				PRD,
+        TRADE..XMIT_CONFIRM_ACCT    xca
+ Where (($PlanID		          		    = prgen.GenPlanIDSys) or ($PlanID = &#39;SHWBTRUSTSDE&#39;))
+  		and (plangrouptrust.GroupID         = prgen.GroupID)
+		and (plangrouptrust.AcctID          = trustacct.AcctID)
+		and (plangrouptrust.AcctID          = &#39;TDSCHWABCSTC&#39;)
+		and (trustacct.AcctTypeCode         = &#39;D&#39;)
+		and (prgen.GenPlanIDSys             = xca.GenPlanIDSys)
+		and (xca.PartnerName                in (&#39;SHWBTRUSTSDE&#39;,&#39;SCHWABTRUST&#39;))
+		and (xca.AcctType                   = &#39;contrib&#39;)
+		and (prgen.GenPlanIDSys             = PROCESS.GenPlanIDSys)
+		and (ep.PostStepNum                 = PROCESS.ProcessNum)
+		and ((ep.PostStepNum = #in_ProcessStepNum) or (#in_ProcessStepNum = 0))
+		and (PROCESS.ProcessDate            &gt;= $BeginDate)
+		and (PROCESS.ProcessDate            &lt;  $EndDate)
+		and (ep.IID                         = er.IID)
+		and (ep.DistNum                     = er.DistNum)
+		and (eu.IID                         =* ep.IID)
+		and (eu.DistNum                     =* ep.DistNum)
+		and  ep.TaxFeesWithheld             &gt; 0
+		and  PRD.GenPlanIDSys               = prgen.GenPlanIDSys
+		and  ep.TaxFeesWithheld             = PRD.DrawFee
+		and (PRD.DrawOptNumber              = ep.TaxPmtOpt)</pre>
+</div></div></li><li><p>Delete from #EEPTAXFEES those records that were already modified</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">delete #EEPTAXFEES
+where TaxComment2 = &#39;MODIFIED BY PLUS&#39;
+or    TaxComment1 = &#39;RECORDKEEPING ONLY&#39;</pre>
+</div></div></li><li><p>Delete from #EEPTAXFEES those records that were already changed</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">delete 
+	#EEPTAXFEES
+from 
+	#EEPTAXFEES 				ep, 
+	dictionary..dd_var_values 	dd, 
+	BISYS..DistribsToBypassFees bd
+where 
+	ep.TaxPmtReas  = dd.val_index
+	and val_ide_name   = &#39;IDE_PPTM_00B_CB&#39;
+    and bd.Description = val_text_desc</pre>
+</div></div></li></ol><p><strong>Update Taxes</strong></p><ol><li><p>Call UpdateTax stored procedure</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">execute -C1 -XC BISYS..UpdateTax</pre>
+</div></div></li></ol><p><strong>Get Tax data</strong></p><ol><li><p>Get Tax records from DB whose process date is between <strong>BeginDate </strong>and <strong>EndDate</strong> and the <strong>PlanId</strong> matches the current Plan and the PartnerName is 'SHWBTRUSTSDE' or 'SCHWABTRUST' and the Account ID is 'TDSCHWABCSTC'</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into 
+	##EEPTAX
+select
+	ep.*,
+    er.TaxRollAmt,
+    isnull(eu.TaxComment1,&#39; &#39;),
+    prgen.GroupID 
+from
+	EE..PTAX               		ep,
+    EE..PTAXR              		er,
+    EE..PTAXU              		eu,
+    RULES..PRGEN           		prgen,
+    Trust..PlanGroupTrustAcct  	plangrouptrust,
+    Trust..TrustAcct       		trustacct,
+    TRADE..PROCESS         		PROCESS,
+    TRADE..XMIT_CONFIRM_ACCT    xca
+Where (($PlanID = prgen.GenPlanIDSys) or ($PlanID = &#39;SHWBTRUSTSDE&#39;))
+	and (plangrouptrust.GroupID                    = prgen.GroupID)
+	and (plangrouptrust.AcctID                     = trustacct.AcctID) 
+	and (plangrouptrust.AcctID                     = &#39;TDSCHWABCSTC&#39;)
+  	and (trustacct.AcctTypeCode                    = &#39;D&#39;)
+  	and (prgen.GenPlanIDSys                        = xca.GenPlanIDSys)
+  	and (xca.PartnerName                           in (&#39;SHWBTRUSTSDE&#39;,&#39;SCHWABTRUST&#39;))
+  	and (xca.AcctType                              = &#39;contrib&#39;)  
+  	and (prgen.GenPlanIDSys                        = PROCESS.GenPlanIDSys)     
+  	and (ep.PostStepNum                            = PROCESS.ProcessNum)
+  	and ((ep.PostStepNum = #in_ProcessStepNum) or (#in_ProcessStepNum = 0))
+  	and (PROCESS.ProcessDate                      &gt;= $BeginDate)
+  	and (PROCESS.ProcessDate                      &lt;  $EndDate)
+  	and (ep.IID                                    = er.IID)
+  	and (ep.DistNum                                = er.DistNum)
+  	and (eu.IID                                    =* ep.IID)
+  	and (eu.DistNum                                =* ep.DistNum)</pre>
+</div></div></li><li>Delete 'Zero' Tax records<br/><pre>delete #EEPTAX
+where (TaxComment1 = 'RECORDKEEPING ONLY')
+</pre></li></ol><p><br/></p><p><br/></p><p><strong>Get Non Loan Fee Distributions Data</strong></p><p>The code that pulls the Fees from DB has been commented out so I'm not sure if this step makes sense...</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+	EE_MASTER.GenPlanIDSys              
+	PTAX.IID                            
+	PTAX.ProcessStepNum                 
+	PTAX.GroupID                       
+	PTAX.DistNum                        
+	PTAX.TaxSSN                         
+	PTAX.TaxName                        
+	PTAX.TaxAddr1                       
+	PTAX.TaxAddr2                       
+	PTAX.TaxAddr3                       
+	PTAX.TaxCity                        
+	PTAX.TaxState                       
+	PTAX.TaxZip                         
+	PTAX.TaxCountry                     
+	PTAX.TaxPmtReas                     
+	PTAX.TaxPmtType                     
+	PTAX.TaxPartCash                    
+	PTAX.TaxPreTaxLoanBal               
+	PTAX.TaxPstTaxLoanBal               
+	PTAX.TaxFeesWithheld                
+	PTAX.TaxFedWithholdAmt              
+	PTAXS.TaxStateWithholdAmt           
+	PTAX.TaxCapGains                    
+	PTAX.TaxPartInKindShrsVal           
+	PTAX.TaxPostTaxEEConts              
+	PTAX.TaxUnrealAppr                  
+	PTAX.TaxOrdInc                      
+	PTAX.TaxPaidAll                     
+	PTAX.TaxPmtOpt                     
+	PTAX.Tax1099RCode                   
+	PTAX.Tax1099RCodeA                  
+	PTAXR.TaxRollRPType                 
+	PTAXR.TaxRollRPTrusteeName          
+	PTAXR.TaxRollRPTrusteeAddr1         
+	PTAXR.TaxRollRPTrusteeAddr2         
+	PTAXR.TaxRollRPTrusteeCity          
+	PTAXR.TaxRollRPTrusteeState         
+	PTAXR.TaxRollRPTrusteeZip           
+	PTAXR.TaxRollRPAcctNo               
+	PTAXR.TaxRollCash                   
+	PTAXR.TaxRollInKindShrsVal          
+	PTAX.TaxAntyVal                     
+	PTAX.GenPlanIDSys                   
+From EE..EE_MASTER          EE_MASTER,
+     #EEPTAX               PTAX,
+     EE..PTAXR              PTAXR,
+     EE..PTAXS              PTAXS
+Where (EE_MASTER.IID                             = PTAX.IID)
+  and (PTAX.IID                                  = PTAXR.IID)
+  and (PTAX.DistNum                              = PTAXR.DistNum)
+  and (PTAX.IID                                  = PTAXS.IID)
+  and (PTAX.DistNum                              = PTAXS.DistNum)
+Order by PTAX.GroupID,
+         EE_MASTER.GenPlanIDSys,
+         EE_MASTER.ExtPID,
+         PTAX.DistNum</pre>
+</div></div><p><br/></p><p><strong>Get Account Info</strong></p><p>Get the account name for each Loan's associated Plan<strong><br/></strong></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+	ACCT.AcctName
+From TRADE..XMIT_CONFIRM_ACCT   ACCT
+Where (ACCT.GenPlanIDSys = #NEWLOANS.GenPlanIDSys) and (ACCT.AcctType = &#39;invest&#39;)</pre>
+</div></div><p><strong><br/>Insert Distribution Fees</strong></p><p>For each PTAX record, If PTAX.TaxFeesWithheld &gt; 0 then insert the Loan Distribution Fees into the #Fees temporary table (these #Fee records will be used later when Fees are processed):</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into #FEES
+values
+	(PTAX.TaxFeesWithheld,          
+    null,
+    null,
+    EE_MASTER.GenPlanIDSys,
+    PTAX.GroupID)</pre>
+</div></div><p><br/></p><p><strong>Get Fee Distributions Data (All)</strong></p><p>Process the #Fees records collected in the previous steps</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select
+	FEES.GenPlanIDSys
+	FEES.GroupID
+	FEES.ProcessNum
+	sum(FEES.FeeAmount)
+	FEES.Comment
+From  #FEES FEES
+group By FEES.GroupID, FEES.GenPlanIDSys, FEES.Comment
+order by FEES.GroupID, FEES.GenPlanIDSys</pre>
+</div></div><p><br/></p><p><strong>Get Fee Distribution Data (Loans Only)</strong></p><p>Get from the #FEES table all the records where the Comment column matches = 'LOAN FEE FROM PROGRAM'</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select distinct
+	FEES.GenPlanIDSys
+	FEES.GroupID     
+	FEES.ProcessNum  
+	sum(FEES.FeeAmount)
+	FEES.Comment 
+From  ##FEES   FEES
+	where FEES.Comment = &#39;LOAN FEE FROM PROGRAM&#39;
+group By FEES.GroupID, FEES.GenPlanIDSys, FEES.Comment
+order by FEES.GroupID, FEES.GenPlanIDSys</pre>
+</div></div><p><br/></p><p><br/></p><p><strong>Close File</strong></p><p><br/></p><p><strong>End Report</strong></p><p><br/></p>

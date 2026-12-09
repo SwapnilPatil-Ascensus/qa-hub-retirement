@@ -1,0 +1,366 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Plan+Highlights+-+Contributions | id 16056852 | title: Plan Highlights - Contributions | version 2 | modified 2015-08-10T15:18:17.643-04:00 by Franklin Zabala | created 2015-08-10T14:47:40.670-04:00 by Franklin Zabala -->
+<h1>Plan Highlights - Contributions</h1>
+<p> </p><p>PlanContributionRulesQueryHandler.Execute</p><p><strong>BISYS..GetMatchTiersByPlan</strong></p><p><strong>BISYS..GetEmployerContributionsRules</strong></p><p><strong>GLOBAL..GetSearchprpal00_all_fe</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public QueryResult Execute(PlanContributionRulesQuery query)
+        {
+            var enrollTxnScript = new EnrollmentTransactionScript();
+            var tiers = enrollTxnScript.GetMatchTiersByPlan(query.GenPlanIDSys);
+            var contribRules = enrollTxnScript.GetEmployerContributionsRules(query.GenPlanIDSys);
+            var changeLimit = enrollTxnScript.GetPractLimitsForPlan(query.GenPlanIDSys)
+                .Where(rule =&gt; rule.ActivityCode == 1)
+                .FirstOrDefault();
+            var client = new Enrollments.Services.Data.CoreHelper()
+                .GetCore&lt;BRS.Core.PlanServices.NonFinancial.PlanIndicative.PlanInfo.PlanInfoClient&gt;();
+            var moneyTypes = client.GetMoneyTypes(query.GenPlanIDSys);
+            if (moneyTypes.Status.Code != 0) return null;
+            var employeeMoneyTypes = moneyTypes.Results
+                .Where(mt =&gt; mt.MTLegalDefSource == (int)MoneyTypeSource.Employee
+                    &amp;&amp; mt.MTContAllowedInd == 1)
+                .Select(mt =&gt; new MoneyType
+                {
+                    Id = mt.MTNumber,
+                    LongName = mt.MTLongName,
+                    ContributionDeductionPercentMinimum = mt.MTContDedPctMin,
+                    ContributionDeductionPercentMaximum = mt.MTContDedPctMax,
+                })
+                .ToList();
+            var eeContribRule = client.GetEligibilityContributionRules(query.GenPlanIDSys);
+            var matchFreq = new MatchFrequency();
+            var changeFreq = new ChangeFrequency();
+            return new PlanContributionRulesResult
+            {
+                EmployeeContribution = new EmployeeContributionRules
+                {
+                    EmployeeCombinedPercentage = eeContribRule.DeferralChangeLimit,
+                    MoneyTypes = employeeMoneyTypes,
+                    ChangeFrequency = changeFreq.CodeToDisplayName(changeLimit.DaysBetweenChanges)
+                },
+                MatchRules = new MatchFormula
+                {
+                    HasEmployerMatch = contribRules.Match,
+                    IsDiscretionary = contribRules.DiscrInd,
+                    MatchTiers = tiers,
+                    MatchFrequency = matchFreq.CodeToDisplayName(contribRules.MatchFreqTypeCode)
+                },
+                ProfitSharingRules = new ProfitShareFormula
+                {
+                    HasProfitSharing = contribRules.ProfitSharing,
+                    IsDiscretionary = contribRules.PSDisrInd,
+                    PercentOfContribution = contribRules.PSPct,
+                    MaxSharedAmount = contribRules.PSMaxAmt
+                },
+                RolloverRules = new RolloverFormula
+                {
+                    HasRollover = contribRules.Rollover
+                }
+            };
+        }</pre>
+ </div>
+</div><p>GetMoneyTypes</p><p><strong>BISYS..GetPRMTsForPlan</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        public ArrayReturn&lt;MoneyType&gt; GetMoneyTypes(string GenPlanIDSys)
+        {
+            ArrayReturn&lt;MoneyType&gt; oReturn = new ArrayReturn&lt;MoneyType&gt;();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("BISYS..GetPRMTsForPlan");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.VarChar, 12).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    throw new ApplicationException(string.Format("No Money Type information was found for plan '{0}'.", GenPlanIDSys));
+                }
+                foreach (DataRow oRow in dtbData.Rows)
+                {
+                    MoneyType oMoneyType = new MoneyType();
+                    oMoneyType.ADPMTTestCode = DBConvert.ToInt(oRow, "ADPMTTestCode");
+                    oMoneyType.GenPlanIDSys = DBConvert.ToString(oRow, "GenPlanIDSys");
+                    oMoneyType.IVRIndex = DBConvert.ToInt(oRow, "IVRIndex");
+                    oMoneyType.IVROrder = DBConvert.ToInt(oRow, "IVROrder");
+                    oMoneyType.MT24MoGroupNum = DBConvert.ToInt(oRow, "MT24MoGroupNum");
+                    oMoneyType.MTAccrSplitFundInd = DBConvert.ToInt(oRow, "MTAccrSplitFundInd");
+                    oMoneyType.MTContAccrInd = DBConvert.ToInt(oRow, "MTContAccrInd");
+                    oMoneyType.MTContAllowedInd = DBConvert.ToInt(oRow, "MTContAllowedInd");
+                    oMoneyType.MTContDedPctMax = DBConvert.ToDecimal(oRow, "MTContDedPctMax");
+                    oMoneyType.MTContDedPctMin = DBConvert.ToDecimal(oRow, "MTContDedPctMin");
+                    oMoneyType.MTInvGroupNum = DBConvert.ToInt(oRow, "MTInvGroupNum");
+                    oMoneyType.MTLegalDefMatch = DBConvert.ToDecimal(oRow, "MTLegalDefMatch");
+                    oMoneyType.MTLegalDefSource = DBConvert.ToInt(oRow, "MTLegalDefSource");
+                    oMoneyType.MTLegalDefTax = DBConvert.ToInt(oRow, "MTLegalDefTax");
+                    oMoneyType.MTLegalEEMatch = DBConvert.ToInt(oRow, "MTLegalEEMatch");
+                    oMoneyType.MTLegalERMatch = DBConvert.ToInt(oRow, "MTLegalERMatch");
+                    oMoneyType.MTLoanInd = DBConvert.ToInt(oRow, "MTLoanInd");
+                    oMoneyType.MTLongName = DBConvert.ToString(oRow, "MTLongName");
+                    oMoneyType.MTMatchERMTCode = DBConvert.ToInt(oRow, "MTMatchERMTCode");
+                    oMoneyType.MTMatchPct = DBConvert.ToDecimal(oRow, "MTMatchPct");
+                    oMoneyType.MTMatchPctMax = DBConvert.ToDecimal(oRow, "MTMatchPctMax");
+                    oMoneyType.MTMatchPlanYrMax = DBConvert.ToDecimal(oRow, "MTMatchPlanYrMax");
+                    oMoneyType.MTMatchSource = DBConvert.ToInt(oRow, "MTMatchSource");
+                    oMoneyType.MTMaxYearlyCont = DBConvert.ToDecimal(oRow, "MTMaxYearlyCont");
+                    oMoneyType.MTNumber = DBConvert.ToInt(oRow, "MTNumber");
+                    oMoneyType.MTShortName = DBConvert.ToString(oRow, "MTShortName");
+                    oMoneyType.MTSuspGroupNum = DBConvert.ToInt(oRow, "MTSuspGroupNum");
+                    oMoneyType.MTVestCustomName = DBConvert.ToString(oRow, "MTVestCustomName");
+                    oMoneyType.MTVestMeth = DBConvert.ToInt(oRow, "MTVestMeth");
+                    oMoneyType.MTVestTbl1ID = DBConvert.ToInt(oRow, "MTVestTbl1ID");
+                    oMoneyType.MTVestTbl2ID = DBConvert.ToInt(oRow, "MTVestTbl2ID");
+                    oMoneyType.EEAfterTaxDesc = DBConvert.ToString(oRow, "EEAfterTaxDesc");
+                    oMoneyType.EEAfterTaxID = DBConvert.ToInt(oRow, "EEAfterTaxID");
+                    oMoneyType.MTMaxCombinePctInd = DBConvert.ToInt(oRow, "MTMaxCombinePctInd");
+                    oMoneyType.DefinedMoneyTypes = SetDefinedMoneyTypes(oMoneyType);
+                    oReturn.Results.Add(oMoneyType);
+                }
+            }
+            catch (SybaseException oSybEx)
+            {
+                oReturn.HandleExeption(oSybEx, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                if (oComm != null)
+                {
+                    oComm.Dispose();
+                    oComm = null;
+                }
+                if (oDA != null)
+                {
+                    oDA.Dispose();
+                    oDA = null;
+                }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p>GetEligibilityContributionRules</p><p><strong>BISYS..GetEligContribRules</strong></p><p><strong>BISYS..GetPRMTsForPlan</strong></p><p><strong>BISYS..GetPRDEFELECTByPlan</strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: c#; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">        [OperationContract]
+        [BRSMethod(Name = "GetEligibilityContributionRules", Desc = "Get Employer Contributions Info from Wystar for match, amounts, and frequency")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        public EligibilityContributionRules GetEligibilityContributionRules(string GenPlanIDSys)
+        {
+            return GetEligibilityContributionRulesByMT(GenPlanIDSys, int.MinValue, int.MinValue);
+        }
+        [OperationContract]
+        [BRSMethod(Name = "GetEligibilityContributionRulesByMT", Desc = "Get Employer Contributions Info from Wystar for match, amounts, and frequency")]
+        [BRSParameter(Name = "GenPlanIDSys", Desc = "Gen Plan ID")]
+        [BRSParameter(Name = "iMTNumber", Desc = "Money Type Number")]
+        [BRSParameter(Name = "iMTGNumber", Desc = "Money Type Group Number")]
+        public EligibilityContributionRules GetEligibilityContributionRulesByMT(string GenPlanIDSys, int iMTNumber, int iMTGNumber)
+        {
+            EligibilityContributionRules oReturn = new EligibilityContributionRules();
+            SybaseCommand oComm = null;
+            SybaseDataAdapter oDA = null;
+            DataTable dtbData = null;
+            DataRow oRow = null;
+            try
+            {
+                oComm = base.GetWiredSybaseCommand("BISYS..GetEligContribRules");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.Char, 12).Value = GenPlanIDSys;
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                if (dtbData.Rows.Count == 0)
+                {
+                    if (iMTNumber == int.MinValue)
+                    {
+                        throw new ApplicationException(string.Format("No Eligibility Contribution Rules information found for plan '{0}'", GenPlanIDSys));
+                    }
+                    else
+                    {
+                        throw new ApplicationException(string.Format("No Eligibility Contribution Rules information found for plan '{0}' and Money Type '{1}'", GenPlanIDSys, iMTNumber));
+                    }
+                }
+                else
+                {
+                    oRow = dtbData.Rows[0];
+                }
+                if (dtbData.Rows.Count &gt; 0)
+                {
+                    oReturn.AgeRequirement = DBConvert.ToInt(oRow, "AgeReqmt");
+                    oReturn.ServiceRequirement = DBConvert.ToInt(oRow, "MosOfSvcReqmt");
+                    oReturn.HoursRequirement = DBConvert.ToInt(oRow, "HrsReqmt");
+                    oReturn.CatchUpAllowed = DBConvert.ToBool(oRow, "EgtraCatchUpInd");
+                    //oReturn.EnrollmentDate      = (EnrollmentDate)DBConvert.ToInt(oRow, "EnrollCycle");
+                    switch (DBConvert.ToInt(oRow, "EnrollCycle"))
+                    {
+                        case 0: oReturn.EnrollmentDate = EnrollmentDate.Daily;
+                            break;
+                        case 1: oReturn.EnrollmentDate = EnrollmentDate.Monthly;
+                            break;
+                        case 2: oReturn.EnrollmentDate = EnrollmentDate.Quarterly;
+                            break;
+                        case 3: oReturn.EnrollmentDate = EnrollmentDate.SemiAnnual;
+                            break;
+                        case 4: oReturn.EnrollmentDate = EnrollmentDate.Annual;
+                            break;
+                        default: oReturn.EnrollmentDate = EnrollmentDate.Invalid;
+                            break;
+                    }
+                    //Daily      = 0,
+                    //Monthly    = 1,
+                    //Quarterly  = 2,
+                    //SemiAnnual = 3,
+                    //Annual     = 4
+                    oReturn.DeferralChangeLimit = DBConvert.ToDecimal(oRow, "EECombinedPct");
+                    //0 or NULL = Percent; 1 = Percent or Dollar; 2 = Dollar. - Nus
+                    switch (DBConvert.ToInt(oRow, "DedType"))
+                    {
+                        case 1: oReturn.DeferralDeductionAllowed = "Percent or Dollar";
+                            break;
+                        case 2: oReturn.DeferralDeductionAllowed = "Dollar";
+                            break;
+                        case 0:
+                        case int.MinValue:
+                            oReturn.DeferralDeductionAllowed = "Percent";
+                            break;
+                        default: oReturn.DeferralDeductionAllowed = "Invalid";
+                            break;
+                    }
+                    oReturn.HCELimit = DBConvert.ToBool(oRow, "HCE401kInd");
+                    oReturn.HCELimitPercentage = DBConvert.ToDecimal(oRow, "HCE401kPct");
+                }
+                //lets clean up the connection before opening a new one
+                try { if (oComm != null) { oComm.Connection.Close(); oComm.Dispose(); } }
+                catch {}
+                //-------------------------------------------
+                // Contribution Min/Max Data for oDEDPct
+                //-------------------------------------------
+                oComm = base.GetWiredSybaseCommand("BISYS..GetPRMTsForPlan");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.Char, 12).Value = GenPlanIDSys;
+                if (iMTNumber != int.MinValue)
+                {
+                    oComm.Parameters.Add("@MTNumber", SybaseDbType.Int).Value = iMTNumber;
+                }
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                List&lt;DedPct&gt; lPCT = new List&lt;DedPct&gt;();
+                if (dtbData.Rows.Count == 0)
+                {
+                    oReturn.Status.Code = ReturnBase.ERROR_CODE;
+                    if (iMTNumber == int.MinValue)
+                    {
+                        oReturn.Status.Message = string.Format("No money type information was found for plan '{0}'", GenPlanIDSys);
+                    }
+                    else
+                    {
+                        oReturn.Status.Message = string.Format("No money type information was found for plan '{0}' and Money Type '{1}'", GenPlanIDSys, iMTNumber);
+                    }
+                }
+                else
+                {
+                    foreach (DataRow oMTRow in dtbData.Rows)
+                    {
+                        DedPct oPCT = new DedPct();
+                        oPCT.MTContDedPctMin = DBConvert.ToDecimal(oMTRow, "MTContDedPctMin");
+                        oPCT.MTContDedPctMax = DBConvert.ToDecimal(oMTRow, "MTContDedPctMax");
+                        oPCT.MTNumber = DBConvert.ToDecimal(oMTRow, "MTNumber");
+                        lPCT.Add(oPCT);
+                    }
+                }
+                oReturn.oDEDPct = lPCT;
+                //lets clean up the connection before opening a new one
+                try { if (oComm != null) { oComm.Connection.Close(); oComm.Dispose(); } }
+                catch { }
+                //-------------------------------------------
+                // Default Fund Data 
+                //-------------------------------------------
+                oComm = base.GetWiredSybaseCommand("BISYS..GetPRDEFELECTByPlan");
+                oComm.Parameters.Add("@GenPlanIDSys", SybaseDbType.Char, 12).Value = GenPlanIDSys;
+                if (iMTGNumber != int.MinValue)
+                {
+                    oComm.Parameters.Add("@MTGroupNumber", SybaseDbType.Int).Value = iMTGNumber;
+                }
+                oDA = new SybaseDataAdapter(oComm);
+                dtbData = new DataTable();
+                oDA.Fill(dtbData);
+                List&lt;DefaultFund&gt; lDefaultFund = new List&lt;DefaultFund&gt;();
+                if (dtbData.Rows.Count == 0)
+                {
+                    // Don't want to retun an error, just pass a message that the data was not found
+                    //oReturn.Status.Code = ReturnBase.ERROR_CODE;
+                    if (iMTGNumber == int.MinValue)
+                    {
+                        oReturn.Status.Message = string.Format("No default fund information was found for plan '{0}'", GenPlanIDSys);
+                    }
+                    else
+                    {
+                        oReturn.Status.Message = string.Format("No default fund information was found for plan '{0}' and Money Type Group '{1}'", GenPlanIDSys, iMTGNumber);
+                    }
+                }
+                else
+                {
+                    foreach (DataRow oMTRow in dtbData.Rows)
+                    {
+                        // Only add if MTGroupInvElectOption = 1 (Default Funds)
+                        if (DBConvert.ToInt(oMTRow, "MTGroupInvElectOption") == 1)
+                        {
+                            DefaultFund oDefFund = new DefaultFund();
+                            oDefFund.FundCode = DBConvert.ToString(oMTRow, "FundCode");
+                            oDefFund.FundLongName = DBConvert.ToString(oMTRow, "FundLongName");
+                            oDefFund.MTGroupNum = DBConvert.ToInt(oMTRow, "MTGroupNum");
+                            oDefFund.DefaultElectPct = DBConvert.ToDecimal(oMTRow, "DefaultElectPct");
+                            lDefaultFund.Add(oDefFund);
+                        }
+                    }
+                }
+                oReturn.oDefaultFund = lDefaultFund;
+            }
+            catch (SybaseException oSybEx)
+            {
+                oReturn.HandleExeption(oSybEx, this);
+            }
+            catch (ApplicationException oAppEx)
+            {
+                //HandleApplicationException will ONLY set the return object values for status and message.
+                //Logging and publishing error will NOT take place.
+                oReturn.HandleApplicationException(oAppEx, this);
+            }
+            catch (Exception oEx)
+            {
+                oReturn.HandleExeption(oEx, this);
+            }
+            finally
+            {
+                try { if (oDA != null) oDA.Dispose(); }
+                catch { }
+                try
+                {
+                    if (oComm != null)
+                    {
+                        oComm.Dispose();
+                    }
+                }
+                catch { }
+                try { if (dtbData != null) dtbData.Dispose(); }
+                catch { }
+            }
+            return oReturn;
+        }</pre>
+ </div>
+</div><p> </p><p>Some data is coming from:</p><div class="WordSection1"><p><a href="http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Enrollments/_versionControl#path=%24%2FEnrollments%2Fsrc%2FEnrollments%2Fdomain%2FEnrollments.Services&amp;_a=contents</a></p><p> </p><p>And some from:</p><p><a href="http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/archive/source/_versioncontrol#path=%24%2fsource%2f1.+dev%2fdotnet_applications%2fbrs.core%2fbrs.core.planservices.nonfinancial.planindicative&amp;_a=contents</a></p></div>

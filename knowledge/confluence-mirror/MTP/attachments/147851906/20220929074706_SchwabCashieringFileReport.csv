@@ -1,0 +1,27 @@
+Date Run, 9/29/2022
+Time Run, 07:47:06 AM
+File Name, 20220929074706_SchwabCashieringFileReport.csv
+
+SUBSCRIPTIONS
+GroupName, Client Number, PlanID, SSN, Participant Name, Account Number, FundID, Fund Code, Transaction Code, Principal Amount, Trade Date, Process Number, Loan Repay
+"=""Vanguard Small""","=""238685""","=""5458""",074-64-6574,"=""Lafrpccs, TEST""",46008695,SDBASRC,40,15,$966.25,9/27/2022,358555303,
+"=""Vanguard Small Advisor""","=""230952""","=""5457""",406-98-5464,"=""RUMS, TEST""",46010438,SDBAS,70,15,$395.52,9/27/2022,358482644,
+"=""Vanguard Small Advisor""","=""230952""","=""5457""",406-98-5464,"=""RUMS, TEST""",46010438,SDBAS,70,20,$13.93,9/27/2022,358483806,LP
+"=""Vanguard Small Advisor""","=""230952""","=""5457""",406-98-5464,"=""RUMS, TEST""",46010438,SDBAS,70,20,$96.16,9/27/2022,358483806,LP
+"=""Vanguard Small Advisor RK Only""","=""258387""","=""5455""",306-58-7102,"=""HALSRAS, TEST""",46010144,SDBAS,36,15,$3812.50,9/27/2022,358474579,
+"=""Vanguard Small Advisor RK Only""","=""258387""","=""5455""",528-25-0421,"=""ULCCFCE, TEST""",46010153,SDBAS,36,15,$3812.50,9/27/2022,358474579,
+"=""Vanguard Small Advisor RK Only""","=""258387""","=""5455""",529-90-3069,"=""NFMPPCE, TEST""",46010149,SDBAS,36,15,$3812.50,9/27/2022,358474579,
+"=""Vanguard Small Advisor RK Only""","=""258387""","=""5455""",561-59-2720,"=""EAVEKZOCJ, TEST""",46010156,SDBAS,36,15,$3812.50,9/27/2022,358474579,
+"=""Vanguard Small Advisor RK Only""","=""258387""","=""5455""",594-07-1159,"=""NECRR, TEST""",46010446,SDBAS,36,15,$254.17,9/27/2022,358474579,
+
+EXCHANGES
+GroupName, Client Number, PlanID, SSN, Participant Name, Account Number, FundID, Fund Code, Exchange To FundID, Transaction Code, Cash Amount, Trade Date, Process Number
+"=""Ascensus Commission Based Select""","=""209101""","=""5456""",163-46-0746,"=""Dkavorjcurgk, TEST""",46000975,SDBAS,41,PURXX,25,$123.16,9/27/2022,358548830
+"=""Vanguard Small""","=""238685""","=""5458""",074-64-6574,"=""Lafrpccs, TEST""",46008615,VMFXX,38,SDBAS,25,$1374.97,9/27/2022,358555303
+"=""Vanguard Small""","=""238685""","=""5458""",074-64-6574,"=""Lafrpccs, TEST""",46008615,VMFXX,38,SDBAS,27,$0.81,9/27/2022,358555303
+"=""Vanguard Small Advisor""","=""231948""","=""5459""",279-42-0655,"=""Fmearc, TEST""",46006324,SDBAS,39,VMRXX,25,$19075.96,9/27/2022,358344998
+"=""Vanguard Small Advisor""","=""231948""","=""5459""",279-42-0655,"=""Fmearc, TEST""",46006325,SDBASRC,44,VMRXX,25,$20043.19,9/27/2022,358344998
+
+Total # of records, 14
+Total amount of Cash, $57594.12
+

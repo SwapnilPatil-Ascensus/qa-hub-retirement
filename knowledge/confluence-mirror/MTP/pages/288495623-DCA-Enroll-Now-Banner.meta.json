@@ -1,0 +1,16 @@
+{
+    "id":  "288495623",
+    "title":  "DCA - Enroll Now Banner",
+    "url":  "https://confluence.ascensus.com/display/MTP/DCA+-+Enroll+Now+Banner",
+    "version":  3,
+    "modified":  "2024-11-04T08:46:53.833-05:00",
+    "modifiedBy":  "Federico Pizzaro",
+    "created":  "2024-11-01T08:33:16.917-04:00",
+    "createdBy":  "Federico Pizzaro",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Auto Enrollment Opt Out",
+                      "Regression Tests"
+                  ]
+}

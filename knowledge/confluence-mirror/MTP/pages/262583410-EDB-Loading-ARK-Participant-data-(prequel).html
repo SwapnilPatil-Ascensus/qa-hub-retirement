@@ -1,0 +1,66 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=262583410 | id 262583410 | title: EDB Loading ARK Participant data (prequel) | version 4 | modified 2024-06-19T14:09:47.953-04:00 by Diego Emanuel Travieso | created 2024-06-18T15:03:35.663-04:00 by Diego Emanuel Travieso -->
+<h1>EDB Loading ARK Participant data (prequel)</h1>
+<p>The following is the flow of the information related to participants from ARK to the staging phase in EDB.</p><p>Particularly focused on the eligibility date, since it will probably be useful if we have to follow a similar path with the Opt Out Period information so it gets to EBD participants.</p><p><br/></p><h3 id="EDBLoadingARKParticipantdata(prequel)-OriginforParticipant"><strong>Origin for Participant</strong></h3><p>The following query is executed in Sybase (ARK) and then used to insert the Staging records for participants in EDB.</p><p>The following information was taken from ARK_to_EDB Solution in <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/EIM?_a=contents&amp;version=GBmaster" class="external-link" rel="nofollow">EIM Repo</a></p><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">SELECT e.SSN, e.IID 
+       , e.GenPlanIDSys 
+       , e.PhoneNum 
+       , e.Address1 
+       , e.Address2 
+       , e.Address3 
+       , e.City 
+       , e.State 
+       , e.Zip 
+       , e.Country, e.MaritalStatus, e.TopHeavyInd 
+       , e.EENum, e.CurYrHighCompReas 
+       , e.FirstName 
+       , e.Initials 
+       , e.LastName 
+       , e.BirthDate, e.Sex, e.PriHireDate, e.PriTermDate 
+       , CASE WHEN x.SSNNo IS NULL THEN &#39;N&#39; ELSE &#39;Y&#39; END AS ExcludedSSNInd 
+FROM EE..EE_MASTER e 
+LEFT JOIN BISYS..SSNExclude x 
+ON x.SSNNo = e.SSN 
+WHERE e.GenPlanIDSys &lt;&gt; &#39;777777&#39;</pre>
+</div></div><p><br/></p><p>SE_Participant data transfer pack</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="400" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/EDB%20Loading%20ARK%20Participant%20data%20(prequel)/image-2024-6-18_16-15-39.png?api=v2"></span></p><p><br/></p><p><br/></p><h2 id="EDBLoadingARKParticipantdata(prequel)-OriginforParticipantEIMDW(Planinformation):"><strong>Origin for Participant EIMDW (Plan information)</strong>:</h2><p>In Sybase field EligDate in table PLANS..EE_PLAN</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">
+SELECT TOP 1 p.AssetRebalanceInd, p.BegYrExtraUnitID, p.BegYrPlanStatusCode, p.BegYrStdUnitID, p.CheckFlag, p.ContAdjSvcMos, p.ContPriSvcMos, 
+    p.ContPriYrsMos, p.ConvDate, p.CurContribInd, p.CurEntryDate, p.DCFraction, p.DollarDedInd, p.ESOPCont, p.ElapAdjSvcMos, p.ElapPriSvcMos, 
+    p.EligDate, p.EnrolledInPlanInd, p.FedROC, p.FundXfrDate, p.FundXfrsNum, p.GenPost86AftTax, p.GenPre87AftTax, p.GrandfatherForm, p.HourEquivDate, 
+    p.HrAdjSvcMos, p.HrCurSvcHrs, p.HrFirstYrSvcHrs, p.HrPriSvcMos, p.HrPriYrsMos, p.IID, p.InvElectChangeCount, p.InvalidPinLockoutCnt, p.LastInvPctChangeDate, 
+    p.LastInvalidPinDate, p.LoanRepayFreq, p.LumpSumYrAge, p.LumpSumYrDeath, p.LumpSumYrSeparation, p.PRYR401kConts, p.PendForfInd, p.PriEligDate, 
+    p.PriEntryDate, p.PriPlanEligDate, p.PriPlanSvcMos, p.PriRolloverInd, p.PriStatus, p.PriVestDate, p.RehireDate, p.RehireInd, p.RestrictPaperLessLoanInd, 
+    p.Restricted401KAmt, p.Restricted401KDate, p.RollEligRecvedYTD, p.SepPre87AftTax, p.Seppost86AftTax, p.StateROC, p.StatusChangeDate, p.StatusPart, p.VestDate 
+FROM PLANS..EE_PLAN p
+
+SELECT p.EligDate FROM PLANS..EE_PLAN p</pre>
+</div></div><p><br/></p><p><br/>File of reference: <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/EIM?path=%2FSSIS%2FDW%2FDW_SSIS%2FAPA%2FSL_EE_PLAN.dtsx&amp;_a=contents&amp;version=GBmaster" class="external-link" rel="nofollow">http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_git/EIM?path=%2FSSIS%2FDW%2FDW_SSIS%2FAPA%2FSL_EE_PLAN.dtsx&amp;_a=contents&amp;version=GBmaster</a></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="400" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/EDB%20Loading%20ARK%20Participant%20data%20(prequel)/image-2024-6-18_16-22-26.png?api=v2"></span></p><p><br/></p><p>In [ARK] database (SQL server)<br/>ARK..L_EE_PLAN field EligDate<br/><a href="https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FARK_usp_ARK_EE_PLAN_L_to_A.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FARK_usp_ARK_EE_PLAN_L_to_A.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T</a></p><p>In [ARK] database (SQL server)<br/>ARK..A_EE_PLAN field EligDate<br/><a href="https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FARK_usp_ARK_EE_PLAN_A_to_C.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FARK_usp_ARK_EE_PLAN_A_to_C.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T</a></p><p>In [ARK] database (SQL server)<br/>ARK..C_EE_PLAN field EligDate<br/><a href="https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FARK_vw_B_AccountHolder_Inserts.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FARK_vw_B_AccountHolder_Inserts.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T</a></p><p>In [EIMDW] database (SQL server)<br/>ARK.dbo.vw_B_AccountHolder_Updates or ARK.dbo.vw_B_AccountHolder_Inserts field EligDate<br/><a href="https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FEIMDW_usp_ARK_Load_ETL3_C_to_B_AccountHolder.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FAscensus_Releases%2FPSG%2FEIM%2FPlatform%2FDatabaseEngine%2FEIMDW_usp_ARK_Load_ETL3_C_to_B_AccountHolder.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T</a></p><p><br/></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">SELECT 
+   b.[IID],
+   b.[ParticipantPlanStatus],
+   b.[EligibilityDate] ,
+   b.[CurrentHireDate] ,
+   b.[CurrentTerminationDate],
+   b.[NextAutoIncreaseDate],
+   b.[AutoIncreaseParticipatingFlag],
+   l.[EmailAddress],
+   CASE WHEN p.[Value] = &#39;automatic&#39; AND ps.[AutoEnrollmentType] &lt;&gt; 0  THEN  1 ELSE 0 END AS IsAutoEnroll
+FROM [EIMDW]..[B_AccountHolder] AS b 
+ JOIN
+   [ARK]..[L_EE_MASTER] AS e
+ON
+   b.[IID] =e.[IID]
+LEFT JOIN
+  ARK..L_PlanSmartAutoEnrollment ps
+ON
+  ps.[GenPlanIDSys] = e.[GenPlanIDSys]
+LEFT JOIN
+  [ARK]..[L_WorkEmailAddress] AS l 
+ON 
+  b.[IID] = l.[IID] 
+LEFT JOIN
+   ARK.dbo.L_PCUSTCOD AS p
+ON
+p.[FieldNum]= 27
+AND  p.IID = b.IID
+WHERE [B_IUD] &lt;&gt; &#39;D&#39;</pre>
+</div></div><p><br/></p><p>Following the path of &quot;EIM Data Flow Task&quot; in the E_Participant data transfer pack referenced above, the results of the previous query updates the Ark.E_Participant table in Staging database (SQL Server).</p><p><br/></p><p><br/></p><p><br/></p><p><br/></p><p><br/></p>

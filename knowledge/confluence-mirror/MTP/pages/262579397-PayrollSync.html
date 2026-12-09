@@ -1,0 +1,97 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/PayrollSync | id 262579397 | title: PayrollSync | version 6 | modified 2024-09-03T11:06:57.660-04:00 by Matthew Cox | created 2024-06-12T13:34:23.067-04:00 by Federico Pizzaro -->
+<h1>PayrollSync</h1>
+<h3 id="PayrollSync-UpdateonJuly1st2024:JessicaEllisandTracyHillconfirmedthatPayrollsyncreportisusedbyH.AscensusplansonlyanditisnotavailabletothemigratedplansfromTRAC."><span style="color: rgb(0,0,0);">Update on July 1st 2024:  Jessica Ellis and Tracy Hill confirmed that Payrollsync report is used by H.Ascensus plans only and it is not available to  the migrated plans from TRAC.</span></h3><h3 id="PayrollSync-HowtoexecutethePayrollReport">How to execute the Payroll Report</h3><p><br/></p><p>Navigate to the Heritage Ascensus Plan site and click the <em>Reports </em>option from the Main Menu.</p><p>Then, filter by <em>Payroll and Contributions</em> as shown in the following picture:</p><p><br/></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="400" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/PayrollSync/image-2024-6-12_14-39-30.png?api=v2"></span></p><p><br/></p><p>Select the report PayrollSync report:</p><p><br/></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="150" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/PayrollSync/image-2024-6-12_14-44-27.png?api=v2"></span></p><p>Last, enter the From and To dates and click on 'Run Report'</p><p><br/></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="400" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/PayrollSync/image-2024-6-12_14-48-14.png?api=v2"></span></p><p><br/></p><p><br/></p><h3 id="PayrollSync-ReportAnalysis">Report Analysis</h3><p>The report data is extracted by the stored procedure &quot;Web..RptPayrollFeedbackDeferrals&quot;</p><p>You can find the stored procedure script <a href="https://tfs.ascensus.com/tfs/Archive/Source/_versionControl?path=%24%2FSource%2F1.%20Dev%2FDatabase%2FSybase%2FGoldRollsBackups%2FTrakIT_13051%2FRptPayrollFeedbackDeferrals.sql&amp;vc.GitRepositoryName=%24%2FSource&amp;_a=contents&amp;version=T" class="external-link" rel="nofollow">here</a>.</p><p>The stored procedure has 3 input arguments:</p><ul style="list-style-type: square;"><li>PlanId</li><li>BeginDate</li><li>EndDate</li></ul><p>The logic that pulls the data from the database can be divided into x sub-queries:</p><ol><li>The first query gets all the ppts whose deduction percentage has changed in the given date range or has never changed<br/><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">select 
+       SSN, e.EENum, e.IID, e.FirstName,e.Initials, LastName, p.EligDate, 
+       m.MTNumber, mt.MTLongName, m.LastDedPctChangeDate, m.DedAmt, m.DedPct,
+       e.CurStdUnitID, e.CurExtraUnitID,
+       StatusPart,e.CurTermDate,e.CurHireDate  --TrakIT 11131
+	   ,pe.LTPTEligibilityDate,pe.StandardEligibilityDate
+from EE..EE_MASTER e,
+     PLANS..PARTMT m,
+     PLANS..EE_PLAN p,
+     RULES..PRMT mt,
+	 PLANS..ParticipantEligibility pe
+where e.GenPlanIDSys = @GenPlanIDSys
+and mt.GenPlanIDSys = @GenPlanIDSys
+and e.IID = m.IID
+and e.IID = p.IID
+and m.IID = p.IID
+and e.IID*=pe.IID
+and m.MTNumber = mt.MTNumber
+and (m.LastDedPctChangeDate between @BeginDate and @EndDate or
+     m.LastDedPctChangeDate is null)
+and mt.MTLegalDefSource = 0</pre>
+</div></div></li><li> The second query selects from the above result all the ppts whose deduction percentage has changed in the given date range AND exists a <em>deferral </em>associated to the ppt whose <em>Money Type</em> matches the <em>Money Type</em> of the updated deduction percentage.<br/><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into #DefChangeReport  
+select 
+       SSN, EENum, IID, FirstName,Initials, LastName, EligibilityDate, 
+       MoneyTypeCode, MoneyTypeName, LastDedPctChangeDate,
+       DeferralAmount, DeferralPercent, PlanAutoEnrollEffDate, PPTAutoEnrollStatus,
+       CoCode, ServiceCenter,
+       StatusPart,CurTermDate,CurHireDate  --TrakIT 11131
+	   ,LTPTEligibilityDate,StdEligibilityDate
+from #DefChange c
+where LastDedPctChangeDate between @BeginDate and @EndDate
+and exists (select 1 from PLANS..PARTDeferrals d
+            where d.IID = c.IID
+            and d.MTNumber = c.MoneyTypeCode)</pre>
+</div></div></li><li>The third query selects from the <em>first </em>result set the ppts whose deduction percentage has changed in the given date range AND the updated deduction percentages do not have a deferral associated to their <em>Money Type.<br/></em><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into #DefChangeReport 
+select 
+       SSN, EENum, IID, FirstName,Initials, LastName, EligibilityDate, 
+       MoneyTypeCode, MoneyTypeName, LastDedPctChangeDate, 
+       DeferralAmount, DeferralPercent, PlanAutoEnrollEffDate, PPTAutoEnrollStatus,
+       CoCode, ServiceCenter,
+       StatusPart,CurTermDate,CurHireDate  --TrakIT 11131
+	   ,LTPTEligibilityDate,StdEligibilityDate
+from #DefChange d
+where exists (select 1 from #DefChangeReport b
+                  where d.IID = b.IID
+                  and d.MoneyTypeCode &lt;&gt; b.MoneyTypeCode) 
+and not exists (select 1 from #DefChangeReport c
+                where d.IID = c.IID
+                and d.MoneyTypeCode = c.MoneyTypeCode)                     
+and LastDedPctChangeDate between @BeginDate and @EndDate</pre>
+</div></div></li><li>The fourth query selects from the <em>first</em> result set all the ppts whose deduction percentage has never been updated AND their <em>Eligibility Date</em> is in the given date range.<br/><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into #DefChangeReport 
+select  SSN, EENum, IID, FirstName,Initials, LastName, EligibilityDate, 
+       MoneyTypeCode, MoneyTypeName, LastDedPctChangeDate, 
+       DeferralAmount, DeferralPercent, PlanAutoEnrollEffDate, PPTAutoEnrollStatus,
+       CoCode, ServiceCenter,
+       StatusPart,CurTermDate,CurHireDate  --TrakIT 11131
+	   ,LTPTEligibilityDate,StdEligibilityDate
+from #DefChange
+where LastDedPctChangeDate is null
+and EligibilityDate between @BeginDate and @EndDate</pre>
+</div></div></li><li>The fifth query selects from the first result set the ppts whose deduction percentage has not changed in the given date range but whose <em>Enrollment Status</em> is '<em>automatic</em>' AND the <em>Eligibility Date</em> is less or equal than the ppt's <em>Plan Auto Enrollment Effective</em> <em>Date</em> AND this last date is in the given date range.<br/>In other words, this query selects the ppts that didn't enroll voluntarily and although they don't have their deferral percent changed, they're still eligible and their <em>Plan Auto Enrollment Effective</em> <em>Date</em> is in the given date range.<br/><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into #DefChangeReport 
+select 
+       SSN, EENum, IID,  FirstName,Initials, LastName, EligibilityDate, 
+       MoneyTypeCode, MoneyTypeName, LastDedPctChangeDate, 
+       DeferralAmount, DeferralPercent, PlanAutoEnrollEffDate, PPTAutoEnrollStatus,
+       CoCode, ServiceCenter,
+       StatusPart,CurTermDate,CurHireDate  --TrakIT 11131
+	   ,LTPTEligibilityDate,StdEligibilityDate
+from #DefChange b
+where not exists (select 1 from #DefChangeReport d
+                  where b.IID = d.IID
+                  and b.MoneyTypeCode = d.MoneyTypeCode)
+and b.EligibilityDate &lt;= b.PlanAutoEnrollEffDate
+and b.PlanAutoEnrollEffDate between @BeginDate and @EndDate
+and b.PPTAutoEnrollStatus = &#39;automatic&#39;</pre>
+</div></div></li><li>The sixth and last query selects the ppts whose deduction percentage has changed in the given date range but that change doesn't put a record in PARTDeferrals table.<br/><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">insert into #DefChangeReport 
+select
+       SSN, EENum, IID, FirstName,Initials, LastName, EligibilityDate, 
+       MoneyTypeCode, MoneyTypeName, LastDedPctChangeDate, 
+       DeferralAmount, DeferralPercent, PlanAutoEnrollEffDate, PPTAutoEnrollStatus,
+       CoCode, ServiceCenter,
+       StatusPart,CurTermDate,CurHireDate  --TrakIT 11131
+	   ,LTPTEligibilityDate,StdEligibilityDate
+from #DefChange b
+where not exists (select 1 from #DefChangeReport d
+                  where b.IID = d.IID
+                  and b.MoneyTypeCode = d.MoneyTypeCode)
+and LastDedPctChangeDate between @BeginDate and @EndDate</pre>
+</div></div></li></ol><p><br/></p><p>Example Report</p><p><a href="/display/MTP/PayrollSync?preview=%2F262579397%2F279250505%2FPAYROLLSYNC_W05032024_05092024.xls"><span style="background: url('/s/x9ifpb/9104/1nd5f50/18.9.50/_/download/resources/com.atlassian.confluence.plugins.confluence-view-file-macro:view-file-macro-resources/images/placeholder-medium-spreadsheet.png'); width: 250px; height: 95px; display: inline-block; padding-top: 155px; margin: 2px; border: 1px solid #ddd; text-align: center; vertical-align: text-bottom; text-decoration: none; font-size: 12px; color: #000;">PAYROLLSYNC_W05032024_05…</span></a></p><p><br/></p><p><br/></p><p><br/></p>

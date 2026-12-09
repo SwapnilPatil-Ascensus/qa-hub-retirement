@@ -1,0 +1,16 @@
+{
+    "id":  889065,
+    "type":  "Task",
+    "state":  "Done",
+    "title":  "Researching issue with faovries fund counts on pagination ",
+    "sprint":  "Sprint 110",
+    "assigned":  "Matheus Pimentel",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/889065",
+    "parent":  {
+                   "id":  888043,
+                   "title":  "IST Favorites - only displaying \"part\" of the fund lineup on the \"how would you like to use saved favorite\" page"
+               },
+    "children":  [
+
+                 ]
+}

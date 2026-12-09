@@ -1,0 +1,249 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Recon_Position_UseCases | id 174883528 | title: Recon_Position_UseCases | version 6 | modified 2022-09-07T13:35:51.833-04:00 by Matthew Cox | created 2022-08-29T15:07:49.497-04:00 by Anitha Moturi -->
+<h1>Recon_Position_UseCases</h1>
+<p><strong><span style="text-decoration: underline;">Processing BD Core Position Reconciliation File</span></strong>  <br/>
+<strong><span style="text-decoration: underline;">009233/527690513/</span></strong><br/>
+<strong>Header Record detail file spec: &quot;H1&quot;, &quot;&lt;CustodianID&gt;&quot;,&quot;&lt;Master Account Number&gt;&quot;,&quot;&lt;Master Account Name&gt;&quot;,&quot;&lt;Business Date&gt;&quot;,&quot;&lt;File Type&gt;&quot;,&quot;&lt;Version Number&gt;&quot;</strong><br/>
+<strong>Participant detail file spec: &quot;D2&quot;,&quot;&lt;Custodian ID&gt;&quot;,&quot;&lt;Master Account Number&gt;&quot;,&quot;&lt;Master Account Name&gt;&quot;,&quot;&lt;Business Date&gt;&quot;,&quot;&lt;Account ID&gt;&quot;,&quot;(pos 225-241)&lt;Net Credit Or Debit Settled &amp; Unsettled&gt;&quot;,&quot;(pos 261-277)&lt;Total Available To Pay&gt;&quot;,&quot;(pos 513-529)&lt;Net Market Value (Positions Only)&gt;&quot;</strong><br/>
+<strong>Trailer Record detail file spec: &quot;T1&quot; – Only Parsing Record Type T1</strong> 
+<br class="atl-forced-newline"/>
+<strong>Test Case 1 – Header Record Exists Use Case</strong><br/>
+Given that BD Core Position Reconciliation file is received from Schwab<br/>
+And an H1 Header Record is not present in the file<br/>
+When the Process Account Balances File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the batch job will fail<br/>
+And a log file is created containing the failure information<br/>
+And an e-mail is sent to the correct recipients
+<br class="atl-forced-newline"/>
+File:<br/>
+\\nt1.rsd.crumprsd.com\bisys\Trading Group\SelfDirectedBrokerage\QA\SchwabPCRA\AccountBalancesFile\Archive <strong>20220906_2053_CRS20220901.RPS</strong>
+<br class="atl-forced-newline"/>
+<strong>Failure email</strong><br/>
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="415" width="565" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Recon_Position_UseCases/worddav1ed1a5832d0755538096a6e22b4b9cfa.png?api=v2"></span>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Test Case 2 – Trailer Record Exits Use Case</strong><br/>
+Given that BD Core Position Reconciliation file is received from Schwab<br/>
+And a T1 Trailer Record is not present in the file<br/>
+When the Process Account Balances File batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the batch job will fail<br/>
+And a log file is created containing the failure information<br/>
+And an e-mail is sent to the correct recipients
+<br class="atl-forced-newline"/>
+File:<br/>
+\\nt1.rsd.crumprsd.com\bisys\Trading Group\SelfDirectedBrokerage\QA\SchwabPCRA\AccountBalancesFile\Archive<br/>
+<strong>20220906_2057_CRS20220902.RPS</strong>
+<br class="atl-forced-newline"/>
+<strong>Failure email</strong><br/>
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="449" width="606" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Recon_Position_UseCases/worddav8f817823f38b0a45ef0aeebc95d22895.png?api=v2"></span>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Test Case 3</strong> <strong>– Processing Balances</strong><br/>
+<strong><span style="text-decoration: underline;">009233/527690513/3624634/94343334</span></strong><br/>
+Given that there is a participant who has values in the D2 detail record in the: net credit or debit settled or unsettled (projected balance, field 12), total available to pay (current balance, field 14), and net market positions only (projected positions value, field 28)<br/>
+When Process Account Balances batch job is called with arguments &lt;Today's Date&gt; <em>and</em> SchwabPCRA<br/>
+Then the job is completed successfully<br/>
+And the log file is created<br/>
+And the file contains data like below:
+<br class="atl-forced-newline"/>
+D2|SCHWAB  |000802xxxx|THIRD PARTY ADMINISTRATOR     |20200610|<span style="color: rgb(112,173,71);"><strong>0094343334</strong></span>|TEST TRUST CO LLC TTEE                       | MILLER &amp; CHEVALIER CHARTERED CASH OR DEFERRED|FBO TEST Qmzmbl                             |PCRAT|S1   |<span style="text-decoration: underline;"><span style="color: rgb(112,173,71);"><strong>0000000025000.00</strong></span>|+0000000000000.00|</span><span style="color: rgb(112,173,71);"><strong>0000000025031.55</strong></span>|<span style="text-decoration: underline;">0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|+0000000000000.00|</span><span style="color: rgb(112,173,71);"><strong>0000000001000.00</strong></span>|+0000000000000.00|+0000000000000.00|+0000000000000.00|VER01.03|+0000000000000.00|
+<br class="atl-forced-newline"/>
+The participant's cash balance and SDB Investment balance are properly reflected in ARK with the balances contained in the file
+<br class="atl-forced-newline"/>
+And transactions are created to either raise or lower the balances on ARK according to the values contained on the file:<br/>
+\\nt1.rsd.crumprsd.com\bisys\Trading Group\SelfDirectedBrokerage\QA\SchwabPCRA\AccountBalancesFile\Archive 20220906_2016_CRS20220906.RPS
+<br class="atl-forced-newline"/>
+<strong>Balance in SDB funds before processing:</strong></p>
+<div class="table-wrap"><table class="confluenceTable"><tbody>
+<tr>
+<td class="confluenceTd"><p><strong>IID</strong></p></td>
+<td class="confluenceTd"><p><strong>AccountNumber</strong></p></td>
+<td class="confluenceTd"><p><strong>Fund Description</strong></p></td>
+<td class="confluenceTd"><p><strong>Fund</strong></p></td>
+<td class="confluenceTd"><p><strong>CurrentBalance</strong></p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>94343334 </p></td>
+<td class="confluenceTd"><p>SDB Cash Fund 1</p></td>
+<td class="confluenceTd"><p>41</p></td>
+<td class="confluenceTd"><p>26031.55</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p>SDB Inv Fund 1</p></td>
+<td class="confluenceTd"><p>42</p></td>
+<td class="confluenceTd"><p>0.00</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>73187543 </p></td>
+<td class="confluenceTd"><p>SDB Cash Fund 2</p></td>
+<td class="confluenceTd"><p>45</p></td>
+<td class="confluenceTd"><p>0.00</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p>SDB Inv Fund 2</p></td>
+<td class="confluenceTd"><p>46</p></td>
+<td class="confluenceTd"><p>0.00</p></td>
+</tr>
+</tbody></table></div>
+
+<p><br class="atl-forced-newline"/>
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="496" width="720" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Recon_Position_UseCases/worddav97f9b86d08811f5357424b85a7f9bb64.png?api=v2"></span>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="500" width="720" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Recon_Position_UseCases/worddavb419fed340cfdf174109222880a119b7.png?api=v2"></span>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Balance in SDB funds after processing:</strong></p>
+<div class="table-wrap"><table class="confluenceTable"><tbody>
+<tr>
+<td class="confluenceTd"><p><strong>IID</strong></p></td>
+<td class="confluenceTd"><p><strong>AccountNumber</strong></p></td>
+<td class="confluenceTd"><p><strong>Fund Description</strong></p></td>
+<td class="confluenceTd"><p><strong>Fund</strong></p></td>
+<td class="confluenceTd"><p><strong>CurrentBalance</strong></p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>94343334 </p></td>
+<td class="confluenceTd"><p>SDB Cash Fund 1</p></td>
+<td class="confluenceTd"><p>41</p></td>
+<td class="confluenceTd"><p>25031.55</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p>SDB Inv Fund 1</p></td>
+<td class="confluenceTd"><p>42</p></td>
+<td class="confluenceTd"><p>1000.00</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>73187543 </p></td>
+<td class="confluenceTd"><p>SDB Cash Fund 2</p></td>
+<td class="confluenceTd"><p>45</p></td>
+<td class="confluenceTd"><p>0.00</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p> </p></td>
+<td class="confluenceTd"><p>SDB Inv Fund 2</p></td>
+<td class="confluenceTd"><p>46</p></td>
+<td class="confluenceTd"><p>0.00</p></td>
+</tr>
+</tbody></table></div>
+
+<p><br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<strong>Submitted Transactions:</strong></p>
+<div class="table-wrap"><table class="confluenceTable"><tbody>
+<tr>
+<td class="confluenceTd"><p><strong>IID</strong></p></td>
+<td class="confluenceTd"><p><strong>Fund</strong></p></td>
+<td class="confluenceTd"><p><strong>MT</strong></p></td>
+<td class="confluenceTd"><p><strong>Cash</strong></p></td>
+<td class="confluenceTd"><p><strong>ProcessStepNum</strong></p></td>
+<td class="confluenceTd"><p><strong>RkType</strong></p></td>
+<td class="confluenceTd"><p><strong>Units</strong></p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>41</p></td>
+<td class="confluenceTd"><p>1</p></td>
+<td class="confluenceTd"><p>-444.44</p></td>
+<td class="confluenceTd"><p>2000011886</p></td>
+<td class="confluenceTd"><p>310</p></td>
+<td class="confluenceTd"><p>-444.44</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>41</p></td>
+<td class="confluenceTd"><p>3</p></td>
+<td class="confluenceTd"><p>-540.97</p></td>
+<td class="confluenceTd"><p>2000011886</p></td>
+<td class="confluenceTd"><p>310</p></td>
+<td class="confluenceTd"><p>-540.97</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>41</p></td>
+<td class="confluenceTd"><p>20</p></td>
+<td class="confluenceTd"><p>-14.59</p></td>
+<td class="confluenceTd"><p>2000011886</p></td>
+<td class="confluenceTd"><p>310</p></td>
+<td class="confluenceTd"><p>-14.59</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>42</p></td>
+<td class="confluenceTd"><p>1</p></td>
+<td class="confluenceTd"><p>444.44</p></td>
+<td class="confluenceTd"><p>2000011886</p></td>
+<td class="confluenceTd"><p>310</p></td>
+<td class="confluenceTd"><p>444.44</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>42</p></td>
+<td class="confluenceTd"><p>3</p></td>
+<td class="confluenceTd"><p>540.97</p></td>
+<td class="confluenceTd"><p>2000011886</p></td>
+<td class="confluenceTd"><p>310</p></td>
+<td class="confluenceTd"><p>540.97</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>3624634</p></td>
+<td class="confluenceTd"><p>42</p></td>
+<td class="confluenceTd"><p>20</p></td>
+<td class="confluenceTd"><p>14.59</p></td>
+<td class="confluenceTd"><p>2000011886</p></td>
+<td class="confluenceTd"><p>310</p></td>
+<td class="confluenceTd"><p>14.59</p></td>
+</tr>
+</tbody></table></div>
+
+<p><br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+<br class="atl-forced-newline"/>
+The $1,000.00 change in value that came from the file was prorated based on the Mkt Value of the funds prior to the transaction posting.
+<br class="atl-forced-newline"/></p>
+<div class="table-wrap"><table class="confluenceTable"><tbody>
+<tr>
+<td class="confluenceTd"><p><strong>Fund /MT</strong></p></td>
+<td class="confluenceTd"><p><strong>Mkt Val Prior</strong></p></td>
+<td class="confluenceTd"><p><strong>Percent of Total</strong></p></td>
+<td class="confluenceTd"><p><strong>Proration of $1,000</strong></p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>41 1</p></td>
+<td class="confluenceTd"><p>11569.59</p></td>
+<td class="confluenceTd"><p>44.444%</p></td>
+<td class="confluenceTd"><p>$ 444.44</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>41 3</p></td>
+<td class="confluenceTd"><p>14082.1</p></td>
+<td class="confluenceTd"><p>54.096%</p></td>
+<td class="confluenceTd"><p>$ 540.96</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p>41 20</p></td>
+<td class="confluenceTd"><p>379.86</p></td>
+<td class="confluenceTd"><p>1.459%</p></td>
+<td class="confluenceTd"><p>$   14.59</p></td>
+</tr>
+<tr>
+<td class="confluenceTd"><p><strong>TOTAL</strong></p></td>
+<td class="confluenceTd"><p>26031.55</p></td>
+<td class="confluenceTd"><p>100.00%</p></td>
+<td class="confluenceTd"><p>$1000.00</p></td>
+</tr>
+</tbody></table></div>

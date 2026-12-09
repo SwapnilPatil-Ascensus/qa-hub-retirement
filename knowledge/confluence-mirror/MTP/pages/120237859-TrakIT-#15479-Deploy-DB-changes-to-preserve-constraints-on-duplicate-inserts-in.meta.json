@@ -1,0 +1,15 @@
+{
+    "id":  "120237859",
+    "title":  "TrakIT #15479 - Deploy DB changes to preserve constraints on duplicate inserts in EquityWashFundMapping table",
+    "url":  "https://confluence.ascensus.com/pages/viewpage.action?pageId=120237859",
+    "version":  1,
+    "modified":  "2021-03-26T09:37:57.167-04:00",
+    "modifiedBy":  "Unknown User (hethapu)",
+    "created":  "2021-03-26T09:37:57.167-04:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Implementation Schedule",
+                      "2021 - Implementation"
+                  ]
+}

@@ -1,0 +1,80 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/UI+to+table.field+mapping+doc | id 59050401 | title: UI to table.field mapping doc | version 1 | modified 2018-04-27T17:55:31.680-04:00 by Unknown User (kwidmar) | created 2018-04-27T17:55:31.680-04:00 by Unknown User (kwidmar) -->
+<h1>UI to table.field mapping doc</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div id="panel1" style='display:block'>
+<table class="offconn-3" style='border:1pt solid #c0c0c0;border-collapse:collapse;table-layout:fixed;width:666' border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" >
+<col width="215" />
+<col width="236" />
+<col width="215" />
+<tr style='height:20.0px'><td class="oc-0" rowspan="1" colspan="3">ARK-&gt;Plan-&gt;Rules-&gt;Accounting and Billing-&gt;Master Billing</td></tr>
+<tr style='height:20.0px'><td class="oc-0">Billing</td><td class="oc-0"></td><td class="oc-0"></td></tr>
+<tr style='height:20.0px'><td class="oc-1">dbo.MasterBilling</td><td class="oc-2"></td><td class="oc-2"></td></tr>
+<tr style='height:20.0px'><td class="oc-3"></td><td class="oc-3"></td><td class="oc-3"></td></tr>
+<tr style='height:20.0px'><td class="oc-4">UI Field Name</td><td class="oc-4">DB Field Name</td><td class="oc-4">Comments</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Billing Cycle</td><td class="oc-5">CycleCode</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Lag Time</td><td class="oc-5">UseInd</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Type</td><td class="oc-5">ClntTypeCode</td><td class="oc-5">&quot;Neither&quot; is [Null]</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Plan Year End</td><td class="oc-5">?</td><td class="oc-6">(pulled from another table?)</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Bill Month</td><td class="oc-5">MLBillMonth</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Initial Bill Date</td><td class="oc-5">InitBillDate</td><td class="oc-5"></td></tr>
+<tr style='height:40.0px'><td class="oc-5">Share Class Category
+Share Class Type</td><td class="oc-5">ShareClassType</td><td class="oc-7">dbo.ShareClassMaint
+(pulled from another table?)</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Annual Bill</td><td class="oc-5">AnnualAmt</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Eligible Employees</td><td class="oc-5">NbrEmplBilled</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Number of Participants</td><td class="oc-5">NbrPartBilled</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Participant Plan Indicator</td><td class="oc-5">PartPlanInd</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Fee Increase 1</td><td class="oc-5">LastIncrDate</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Fee Increase 2</td><td class="oc-5">NextIncrDate</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Fee Increase 3</td><td class="oc-5">IncrLtrDate</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Remarks</td><td class="oc-5">Comment</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Last Changed</td><td class="oc-8">UpdtUserID</td><td class="oc-8"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Last Changed</td><td class="oc-9">UpdtDateTime</td><td class="oc-9"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Pricing Schedule</td><td class="oc-5">PricSchedCode</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Proposed Schedule</td><td class="oc-5">PriceSchedProp</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">5500 Price Schedule</td><td class="oc-5">Sched5500</td><td class="oc-5"></td></tr>
+<tr style='height:20.0px'><td class="oc-5">Hard Copy</td><td class="oc-5">HardOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-10">5500</td><td class="oc-5">OvrInd5500</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Profit Sharing</td><td class="oc-5">PShrOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Direct Debit</td><td class="oc-5">DDOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Multiple Allocations</td><td class="oc-5">MAOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Alter Tax Contribution</td><td class="oc-5">ATxCOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Postage/Statements</td><td class="oc-5">PSOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Multiple Site</td><td class="oc-5">MSOvrInd</td><td class="oc-5">Over Ride Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Trustee Asset</td><td class="oc-5">MLAssetTrustInd</td><td class="oc-5">Set Fee Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Base Fee</td><td class="oc-5">MLBaseInd</td><td class="oc-5">Set Fee Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Proto Type Fee</td><td class="oc-5">MLPrototypeInd</td><td class="oc-5">Set Fee Flags</td></tr>
+<tr style='height:20.0px'><td class="oc-5">Employer Stock</td><td class="oc-5">ErStckInd</td><td class="oc-5">Set Fee Flags</td></tr>
+</table>
+<style>
+table.offconn-3 tr td.oc-0 {
+border: 1.0pt solid rgb(192,192,192);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: bold;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: baseline; }
+table.offconn-3 tr td.oc-1 {
+border: 1.0pt solid rgb(192,192,192);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: bold;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-2 {
+border: 1.0pt solid rgb(192,192,192);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-3 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(192,192,192);border-top: 1.0pt solid rgb(192,192,192);border-left: 1.0pt solid rgb(192,192,192);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-4 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(217,217,217);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: bold;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-5 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-6 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: italic;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-7 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: bold;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-8 {
+border-bottom: 1.0pt solid rgb(192,192,192);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-9 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(192,192,192);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-3 tr td.oc-10 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: baseline; }
+</style>
+</div>
+
+    </div>
+</div>
+</p>

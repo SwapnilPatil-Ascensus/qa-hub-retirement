@@ -1,0 +1,175 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 2.2 LogRocket masking — 2026-11-22</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1040px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 30px; line-height: 1.15; }
+    h2 { margin: 28px 0 8px; color: var(--brand); font-size: 21px; border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { margin: 18px 0 6px; color: var(--brand); font-size: 17px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 17px; margin: 5px 0 14px; }
+    .callout { padding: 13px 16px; border-left: 5px solid #aa6700; background: #fff7e6; }
+    .obs { padding: 13px 16px; border-left: 5px solid #5a6b7a; background: #f4f6f8; }
+    .pass { padding: 13px 16px; border-left: 5px solid #11632c; background: #f1faf3; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    .amber { color: #855500; font-weight: 700; }
+    code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    a { color: #1b5794; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); break-inside: avoid; }
+    figure img { display: block; max-width: 100%; max-height: 640px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .small { color: var(--muted); font-size: 13px; }
+    @media print { body { background: #fff; } main { margin: 0; padding: 16px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>22 Nov 2026</span></header>
+  <h1>Group 2.2 + Sales Portal LogRocket masking</h1>
+  <p class="subtitle">Story 879035 · Task 887608 · QA only</p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Story</td><td>879035 — LogRocket set up for SBR client flow tracking</td></tr>
+      <tr><td>Task</td><td>887608 Group 2.2 / Sales Portal</td></tr>
+      <tr><td>Tester</td><td>Swapnil Patil / Team Ravens QA (agent-assisted record)</td></tr>
+      <tr><td>Date</td><td>22 November 2026</td></tr>
+      <tr><td>Environment</td><td>QA only — project <strong>smallbusinessonboarding-qa</strong></td></tr>
+      <tr><td>Sessions</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">LogRocket sessions</a></td></tr>
+      <tr><td>Entry</td><td>QA Sales Portal (Unqork) → Ascensus Individual(k) Balance Forward Direct Sold Startup</td></tr>
+      <tr><td>Acceptance</td><td><span class="green">Masked / blank / hatched = Pass</span> for typed PII. Feedback free-text cleartext = <strong>observation only</strong> (does not fail).</td></tr>
+      <tr><td>TFS paste</td><td><code>comment-887608-group22-PASTE.md</code> (this folder). Do not auto-post.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pass">
+    <strong>G22-A overall: Pass</strong> for typed PII on business name/address, EIN/NAICS/dates, contact name/DOB/address (lorem or hatch masking). SSN typed but empty in replay — developer note (same Ascensus BF pattern as Group 1). No separate bank-routing screen in this Direct BF Startup path; plan contact account field was exercised.
+  </div>
+
+  <div class="obs" style="margin-top:10px">
+    <strong>Observation (not a combo fail):</strong> Feedback modal <em>Additional Comments</em> records in cleartext
+    (same pattern as Group 1 / BAML / ShareBuilder). Paul / team: acceptable for this free-text box; still logged as a finding.
+  </div>
+
+  <h2 id="combos">Combinations tested</h2>
+  <table>
+    <thead><tr><th>Id</th><th>Combination</th><th>Status</th><th>Plan / LR</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>G22-A</strong></td>
+        <td>Ascensus IK · Direct Sold · Balance Forward · Startup · owner-only · no successor · template A Welcome</td>
+        <td><span class="green">Pass</span></td>
+        <td>Plan <strong>542650</strong> · onboarding <code>a7459d20-6dfc-485e-a2a5-5a7ff18286b6</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">Offering key <code>Dynamic:Ascensus</code>. Spouse / successor combos not in this pass (optional follow-up).</p>
+
+  <h2 id="links">Links and IDs — G22-A</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Business</td><td>QA SWP 1122 Ascensus G22 Startup</td></tr>
+      <tr><td>Sales Portal</td><td>Ascensus · Individual(k) · Balance Forward · Direct Sold · Startup</td></tr>
+      <tr><td>Sponsor</td><td>Swapnil Patil / swapnil.patil@ascensus.com</td></tr>
+      <tr><td>Start mail</td><td>Set up your Individual(k) plan · 2026-11-22 ~1:41 PM</td></tr>
+      <tr><td>Ascensus style</td><td><code>retsupport-qax.unqork.io</code> · <code>style=Ascensus</code> · offering <code>Dynamic:Ascensus</code></td></tr>
+      <tr><td>Plan id</td><td><strong>542650</strong></td></tr>
+      <tr><td>Onboarding id</td><td><code>a7459d20-6dfc-485e-a2a5-5a7ff18286b6</code></td></tr>
+      <tr><td>Submission id</td><td><code>6b034dff3e90cd5be4fef3a1</code></td></tr>
+      <tr><td>LogRocket session</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a204e8-a6aa-747b-b150-2296e17e2002/0">6-01a204e8-a6aa-747b-b150-2296e17e2002</a> · Ascensus User · 3:18 PM EST · ~11:08</td></tr>
+      <tr><td>DocuSign</td><td>4 Sign Here · Finish · <code>event=signing_complete</code></td></tr>
+      <tr><td>OTP</td><td>Email type 3 + phone type 1 via <code>Get-QaOtp.ps1</code> — codes not saved</td></tr>
+      <tr><td>Welcome</td><td><strong>Template A confirmed</strong> · 3:29 PM · subject Welcome to your Ascensus Individual(k) Plan · client line 542650 + business · Next Steps + both FW addresses · investment provider · no fax</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="legend">How to read a field</h2>
+  <table>
+    <thead><tr><th>Replay look</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Hatched / striped overlay, or LogRocket lorem replacement</td><td class="green">Masked — Pass</td></tr>
+      <tr><td>Blank though a value was typed</td><td class="amber">Empty — note for developers</td></tr>
+      <tr><td>Readable typed value</td><td>Cleartext — Fail for PII; observation only for feedback comments</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="fields">G22-A field results</h2>
+  <table>
+    <thead><tr><th>Screen / field</th><th>Result</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Business name / display / address / city / state / ZIP</td><td class="green">Masked</td><td>Lorem + hatch</td></tr>
+      <tr><td>EIN</td><td class="green">Masked</td><td>Lorem replacement (not real digits)</td></tr>
+      <tr><td>NAICS / establishment date / tax year end</td><td class="green">Masked</td><td>Hatched</td></tr>
+      <tr><td>Contact first name / birth date / address</td><td class="green">Masked</td><td>Hatched / lorem</td></tr>
+      <tr><td>SSN (typed)</td><td class="amber">Empty</td><td>Known Ascensus BF pattern — note</td></tr>
+      <tr><td>Plan contact account # (<code>participantAcctNum</code>)</td><td class="green">Exercised</td><td>Event present; no cleartext digits observed on-screen</td></tr>
+      <tr><td>Confirm &amp; Sign / Almost done</td><td class="green">N/A PII</td><td>Acknowledgement gate before DocuSign</td></tr>
+      <tr><td>Feedback Additional Comments</td><td class="amber">Cleartext</td><td>Observation only — does not fail</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="shots">Screenshots</h2>
+
+  <h3>Business name / address (masked)</h3>
+  <figure>
+    <img src="images/Group22-Ascensus-IK-Direct-BF-Startup/01-LogRocket-business-name-address-MASKED.png" alt="Business fields masked in LogRocket">
+    <figcaption>01 — Business name, display name, address — lorem/hatch masking</figcaption>
+  </figure>
+
+  <h3>Contact name / DOB / address (hatched)</h3>
+  <figure>
+    <img src="images/Group22-Ascensus-IK-Direct-BF-Startup/02-LogRocket-contact-name-dob-address-HATCHED.png" alt="Contact fields hatched in LogRocket">
+    <figcaption>02 — Tell us more about yourself — name, DOB, address hatched</figcaption>
+  </figure>
+
+  <h3>EIN / NAICS / dates (masked)</h3>
+  <figure>
+    <img src="images/Group22-Ascensus-IK-Direct-BF-Startup/03-LogRocket-business-EIN-NAICS-MASKED.png" alt="EIN and NAICS masked in LogRocket">
+    <figcaption>03 — EIN shows lorem (not real EIN); NAICS and dates hatched</figcaption>
+  </figure>
+
+  <h3>SSN empty / DOB hatched</h3>
+  <figure>
+    <img src="images/Group22-Ascensus-IK-Direct-BF-Startup/04-LogRocket-contact-SSN-EMPTY-dob-HATCHED.png" alt="SSN empty DOB hatched">
+    <figcaption>04 — SSN empty in replay (typed); DOB/address masked</figcaption>
+  </figure>
+
+  <h3>Confirm &amp; Sign</h3>
+  <figure>
+    <img src="images/Group22-Ascensus-IK-Direct-BF-Startup/05-LogRocket-confirm-almost-done.png" alt="Almost done confirm screen">
+    <figcaption>05 — Almost done / Confirm &amp; Sign gate</figcaption>
+  </figure>
+
+  <h3>Feedback Additional Comments (CLEARTEXT — observation)</h3>
+  <figure>
+    <img src="images/Group22-Ascensus-IK-Direct-BF-Startup/06-LogRocket-feedback-AdditionalComments-CLEARTEXT.png" alt="Feedback comments cleartext observation">
+    <figcaption>06 — Feedback Additional Comments cleartext (observation only)</figcaption>
+  </figure>
+
+  <h2 id="obs">Observations</h2>
+  <ol>
+    <li>Feedback free-text cleartext — observation only (Paul / prior G1 agreement).</li>
+    <li>SSN empty in Ascensus BF replay when typed — same note as Group 1 Ascensus BF.</li>
+    <li>OTP always from SQL via <code>Get-QaOtp.ps1</code> (email type 3, phone type 1). Cell fallback only if DB empty.</li>
+  </ol>
+
+  <footer>QA only · Do not update TFS from this package · Story folder <code>retest-2026-11-22-group22/</code></footer>
+</main>
+</body>
+</html>
+
+

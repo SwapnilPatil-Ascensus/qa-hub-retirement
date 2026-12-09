@@ -1,0 +1,27 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/How+to+Install+the+LDS+Browser | id 33196075 | title: How to Install the LDS Browser | version 7 | modified 2023-01-23T12:26:35.230-05:00 by Pamela Barone | created 2017-03-01T13:32:32.527-05:00 by Unknown User (dcassar) -->
+<h1>How to Install the LDS Browser</h1>
+<p>This document describes how to install the LDS browser software.</p><h2 id="HowtoInstalltheLDSBrowser-Step-by-stepguide">Step-by-step guide</h2><ol><li>Navigate to the following folder: <code>\\nt1\systech\Shared Software\Softerra LDAP Browser\</code></li><li>Run the installer named <code><span>ldapbrowser-4.5.10625.0-x64-eng.msi</span></code></li><li>Accept the &quot;Typical&quot; installation option</li><li>When the installer finishes, launch the application (&quot;Softerra LDAP Browser&quot;)</li><li>In the scope pane to the left, right-click on the root node and select New &gt; Profile</li><li>Provide a name for the profile (&quot;External&quot; would be an appropriate name)</li><li>In the next screen, provide the following values:<br/><strong>Host:</strong><code>lds-dev.rsd.crumprsd.com</code><br/><strong>Port:</strong><code>50101</code><br/><strong>Base DN:</strong><code>DC=CIRRUS,DC=ASCENSUS,DC=COM</code></li><li>Check the option to &quot;Use secure connection (SSL)&quot;</li><li>Click Next</li><li>Select &quot;Other credentials&quot;</li><li>Select the &quot;Simple&quot; Mechanism</li><li>Enter the following <strong>Principal:</strong><code>CN=FpLdsUserDev,CN=Administrative Accounts,CN=Retirement Users,DC=CIRRUS,DC=ASCENSUS,DC=COM</code></li><li>Enter the following <strong>Password:</strong><code>FpLdsUserD3V</code></li><li>Click &quot;Finish&quot;</li></ol><h2 id="HowtoInstalltheLDSBrowser-UsingtheBrowser">Using the Browser</h2><p>Expand the folder that says &quot;CN=Retirement Users&quot; and navigate to the folder &quot;CN=External Accounts&quot;</p><p>Beneath that folder is a list of folders that organize users by the first character of their username.  Expand any folder to see the individual account information contained within it.</p><h2 id="HowtoInstalltheLDSBrowser-Relatedarticles">Related articles</h2><p>I found these articles useful for understanding how LDS and Active Directory work:</p><p><a href="https://technet.microsoft.com/en-us/library/6a3bedf7-9c5b-4ada-9a51-6b794adc9ab8" class="external-link" rel="nofollow">https://technet.microsoft.com/en-us/library/6a3bedf7-9c5b-4ada-9a51-6b794adc9ab8</a></p><p><a href="https://blogs.technet.microsoft.com/ashwinexchange/2012/12/18/understanding-active-directory-for-beginners-part-1/" class="external-link" rel="nofollow">https://blogs.technet.microsoft.com/ashwinexchange/2012/12/18/understanding-active-directory-for-beginners-part-1/</a></p><p>
+
+
+
+
+
+
+
+
+
+
+
+<ul class="content-by-label">
+        <li>
+        <div>
+                <span class="icon aui-icon content-type-page" title="Page">Page:</span>        </div>
+
+        <div class="details">
+                        <a href="$request.contextPath/display/MTP/How+to+Install+the+LDS+Browser">How to Install the LDS Browser</a>
+                
+                        
+                    </div>
+    </li>
+    </ul>
+</p><p><br/></p><p><br/></p>

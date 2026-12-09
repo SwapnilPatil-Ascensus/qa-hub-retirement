@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IST Studio — QA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;520;640&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <aside class="rail">
+    <div class="mark">
+      <div class="mark-badge" aria-hidden="true"></div>
+      <div>
+        <h1>IST Studio</h1>
+        <p>QA only</p>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-page="create" class="active">Create a link</button>
+      <button data-page="map">Screens and flow</button>
+      <button data-page="shapes">Command center</button>
+      <button data-page="cases">Test plan</button>
+      <button data-page="desk">Story desk</button>
+      <button data-page="knowledge">Knowledge base</button>
+      <button data-page="dashboard">Partner dashboard</button>
+      <button data-page="reference">API and rules</button>
+    </nav>
+    <div class="rail-foot">
+      <strong>localhost.</strong> This writes real investments on the QA onboarding API. It does not touch PRO, and it does not update TFS.
+    </div>
+  </aside>
+  <main class="workspace">
+    <div class="top">
+      <div>
+        <p class="eyebrow" id="eyebrow">Investment Selection Tool</p>
+        <h2 id="title">Make a portal link.</h2>
+        <p class="lede" id="lede">One click creates a QA investment and returns the IST link. The shape comes from a Command Center row, not from a made-up product mix.</p>
+      </div>
+      <div class="pill" id="health"><i></i><span>Checking QA API</span></div>
+    </div>
+    <div id="page"><p class="loading">Loading the command center index and checking the QA API. The first load takes a few seconds.</p></div>
+  </main>
+  <script src="dashboard.js"></script>
+  <script src="knowledge.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

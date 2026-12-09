@@ -1,0 +1,16 @@
+{
+    "id":  "93805773",
+    "title":  "Morningstar API - Plan Lineups (GET/v1/plan-lineups)",
+    "url":  "https://confluence.ascensus.com/pages/viewpage.action?pageId=93805773",
+    "version":  7,
+    "modified":  "2020-05-04T10:42:20.903-04:00",
+    "modifiedBy":  "Unknown User (hethapu)",
+    "created":  "2020-05-04T09:27:07.367-04:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub"
+                  ]
+}

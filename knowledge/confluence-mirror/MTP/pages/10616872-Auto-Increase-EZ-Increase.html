@@ -1,0 +1,166 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=10616872 | id 10616872 | title: Auto Increase / EZ Increase | version 11 | modified 2015-09-14T16:25:16.023-04:00 by Unknown User (rsandova) | created 2015-05-28T14:02:34.007-04:00 by Rimma Guberman -->
+<h1>Auto Increase / EZ Increase</h1>
+<p>ColdFusion File</p><p>\VirtPart\Custom\custDeferralContent.cfm</p><p> </p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">		&lt;cfif Variables.SmartAutoEnroll gt 1&gt;
+			&lt;!--- If ppt increase date is blank set to either the hire or plan default date ---&gt;
+			&lt;cfif not IsDate(session.qryPPTAutoEnroll.pptIncDate) &gt;
+				&lt;cfif session.qryPlanAutoEnroll.AnnualDefIncDateType IS 1&gt;
+					&lt;cfif IsDate(session.qryPPTAutoEnroll.CurHireDate)&gt;
+						&lt;cfif Day(session.qryPPTAutoEnroll.CurHireDate) GT 1 &gt;
+							&lt;cfset variables.NewIncDate = DateFormat(DateAdd('M', 1, session.qryPPTAutoEnroll.CurHireDate), "MM/DD/YYYY")&gt;
+						&lt;cfelse&gt;
+							&lt;cfset variables.NewIncDate = DateFormat(session.qryPPTAutoEnroll.CurHireDate, "MM/DD/YYYY")&gt;
+						&lt;/cfif&gt;
+					&lt;cfelse&gt;&lt;!--- Per Tracy Hill set to 1/1 of next year if CurHireDate is null ---&gt;
+						&lt;cfset variables.NewIncDate = "01/01/" &amp; Year(Now()) + 1&gt;
+					&lt;/cfif&gt;
+				&lt;cfelseif session.qryPlanAutoEnroll.AnnualDefIncDateType IS 2&gt;
+					&lt;cfset variables.NewIncDate = DateFormat(session.qryPlanAutoEnroll.AnnualDefIncDate, "MM/DD/YYYY")&gt;
+				&lt;/cfif&gt;
+			&lt;cfelse&gt;
+				&lt;cfset variables.NewIncDate = DateFormat(session.qryPPTAutoEnroll.pptIncDate, "MM/DD/YYYY")&gt;
+			&lt;/cfif&gt;
+			&lt;!--- Set day to 1 and add 1 to year if date &lt; current date ---&gt;
+			&lt;cfset variables.NewIncMonth = Month(variables.NewIncDate)&gt;
+			&lt;cfset variables.NewIncDay = '01'&gt;
+			&lt;cfif Year(variables.NewIncDate) LT Year(Now())&gt;
+				&lt;cfset variables.NewIncYear = Year(Now())&gt;
+			&lt;cfelse&gt;
+				&lt;cfset variables.NewIncYear = right(variables.NewIncDate,4)&gt;
+			&lt;/cfif&gt;
+			&lt;cfif variables.NewIncMonth LT 9&gt;
+				&lt;cfset variables.NewIncMonth = "0"&amp;variables.NewIncMonth&gt;
+			&lt;/cfif&gt;
+
+			&lt;cfif  variables.NewIncMonth&amp;"/"&amp;variables.NewIncDay&amp;"/"&amp;variables.NewIncYear LT Now()&gt;
+				&lt;cfset variables.NewIncYear = variables.NewIncYear + 1&gt;
+			&lt;/cfif&gt;
+			&lt;cfset variables.pptIncDate =  variables.NewIncMonth&amp;"/"&amp;variables.NewIncDay&amp;"/"&amp;variables.NewIncYear&gt;
+			&lt;!---if ppt increase is blank check default date set above against the wait period---&gt;
+			&lt;cfif Variables.SmartAutoEnroll eq 3 and IsDate(session.qryPlanAutoEnroll.AutoEnrollEffDate)&gt;
+				&lt;cfif not IsDate(session.qryPPTAutoEnroll.pptIncDate) and (session.qryPlanAutoEnroll.AnnualDefIncDateType is 1 or session.qryPlanAutoEnroll.AnnualDefIncDateType is 2) &gt;
+					&lt;cfset variables.WaitEffDate = 0&gt;
+					&lt;cfswitch expression="#session.qryPlanAutoEnroll.FrstIncDateWaitPeriodID#"&gt;
+						&lt;cfcase value= "1"&gt;
+							&lt;cfset variables.WaitEffDate = DateAdd('D', 60, session.qryPlanAutoEnroll.AutoEnrollEffDate)&gt;
+						&lt;/cfcase&gt;
+						&lt;cfcase value="2"&gt;
+							&lt;cfset variables.WaitEffDate = DateAdd('D', 90, session.qryPlanAutoEnroll.AutoEnrollEffDate)&gt;
+						&lt;/cfcase&gt;
+						&lt;cfcase value="3"&gt;
+							&lt;cfset variables.WaitEffDate = DateAdd('M', 6, session.qryPlanAutoEnroll.AutoEnrollEffDate)&gt;
+						&lt;/cfcase&gt;
+						&lt;cfcase value="4"&gt;
+							&lt;cfset variables.WaitEffDate = DateAdd('YYYY', 1, session.qryPlanAutoEnroll.AutoEnrollEffDate)&gt;
+						&lt;/cfcase&gt;
+					&lt;/cfswitch&gt;
+					&lt;cfif IsDate(variables.WaitEffDate)&gt;
+						&lt;cfif DateFormat(variables.pptIncDate, "MM/DD/YYYY")  LT DateFormat(variables.WaitEffDate, "MM/DD/YYYY") &gt;
+							&lt;cfset variables.pptIncDate = DateAdd('YYYY', 1, variables.pptIncDate)&gt;
+							&lt;cfset variables.pptIncDate = DateFormat(variables.pptIncDate, "MM/DD/YYYY")&gt;
+						 &lt;/cfif&gt;
+					&lt;/cfif&gt;
+				&lt;/cfif&gt;
+			&lt;/cfif&gt;
+			&lt;!--- create line to seperate Auto Enroll code ---&gt;
+			&lt;TR&gt;&lt;TD colspan="3"&gt;&lt;hr&gt;&lt;/TD&gt;&lt;/TR&gt;
+			&lt;TR&gt;&lt;TD COLSPAN="2" class="bodyText"&gt;Current Automatic Deferral Increase&lt;/TD&gt;&lt;/TR&gt;
+			&lt;TR&gt;
+				&lt;TD class= "bodytext"&gt;Status:&lt;/TD&gt;
+				&lt;TD class = "bodytext"&gt;
+					&lt;CFIF ((trim(session.qryPPTAutoEnroll.PPTAutoEnrollStatus) IS "automatic" and session.qryPlanAutoEnroll.AllowAutoEnroll eq 3) or (IsDefined("session.qryPPTAutoEnroll.pptIncDate")) and IsDate(session.qryPPTAutoEnroll.pptIncDate) and  ((Dedtype.DedType IS 1 and Variables.Def LT session.qryPlanAutoEnroll.MaxAutoEnrollDef) or (not Dedtype.DedType and Pct LT session.qryPlanAutoEnroll.MaxAutoEnrollDef))) &gt;
+					Increase Annually
+					&lt;CFELSE&gt;
+					No Increase
+					&lt;/CFIF&gt;
+				&lt;/TD&gt;
+			&lt;/TR&gt;
+			&lt;TR&gt;
+				&lt;TD class= "bodytext"&gt;Increase Date Anniversary:&lt;/TD&gt;
+				&lt;cfif session.qryPlanAutoEnroll.AnnDefIncDateChAllow eq 1&gt;
+				&lt;TD&gt;&lt;CFINPUT TYPE="Text" SIZE="12" class="DefaultTextBox" VALUE="#DateFormat(variables.PPTIncDate, "MM/DD/YYYY")#" NAME="PPTIncreaseDate"  MESSAGE="Please Enter a Valid Date (MM/DD/YYYY)" MAXLENGTH="10"&gt;&lt;/TD&gt;
+			&lt;/TR&gt;
+			&lt;TR&gt;
+				&lt;td&gt;&lt;/td&gt;
+				&lt;TD class = "bodytext"  &gt;
+ 					&lt;i&gt;Choose only 1st of month&lt;/i&gt;
+				&lt;/TD&gt;
+			&lt;/TR&gt;
+				&lt;cfelse&gt;
+					&lt;TD class = "bodytext"&gt;#DateFormat(variables.PPTIncDate, "MM/DD/YYYY")#&lt;/TD&gt;
+					&lt;INPUT TYPE="hidden" VALUE="#DateFormat(variables.PPTIncDate, 'MM/DD/YYYY')#" NAME="PPTIncreaseDate"&gt;
+				&lt;/TR&gt;
+				 &lt;/cfif&gt;
+			&lt;TR&gt;
+				&lt;TD class= "bodytext"&gt;Increase Deferral Rate Annually:&lt;/TD&gt;
+				&lt;TD class = "bodytext"&gt;
+					&lt;input type="radio" onClick="EnableIncDate(this.value);" name="IncDefRate" value="0" &lt;cfif CurrentDedtype.DollarDedInd IS 1  or Not IsDate(session.qryPPTAutoEnroll.pptIncDate)  or ((Dedtype.DedType IS 1 and Variables.Def GTE session.qryPlanAutoEnroll.MaxAutoEnrollDef ) or (not Dedtype.DedType and Pct GTE session.qryPlanAutoEnroll.MaxAutoEnrollDef)) &gt;checked="Yes"&lt;/CFIF&gt;&gt;No&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;
+					&lt;input type="radio" onClick="EnableIncDate(this.value);" name="IncDefRate" value="1" &lt;cfif ((trim(session.qryPPTAutoEnroll.PPTAutoEnrollStatus) IS "automatic" and session.qryPlanAutoEnroll.AllowAutoEnroll eq 3) or IsDate(session.qryPPTAutoEnroll.pptIncDate))  and ((Dedtype.DedType IS 1 and Variables.Def LT session.qryPlanAutoEnroll.MaxAutoEnrollDef) or (not Dedtype.DedType and Pct LT session.qryPlanAutoEnroll.MaxAutoEnrollDef))&gt;checked="Yes"&lt;/CFIF&gt;&gt;Yes*
+				&lt;/TD&gt;
+			&lt;/TR&gt;
+		&lt;/cfif&gt; &lt;!--- end cfif Variables.SmartAutoEnroll gt 1 ---&gt;
+</pre>
+ </div>
+</div><p> </p><p>Stored Procedures / Queries:</p><p><strong><span style="color: rgb(0,0,0);">Client.dbo.GetAutoEnrollPPTOpt   - this will get the PPT auto increase settings</span></strong></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">Client.dbo.GetAutoEnrollPPTOptCreate Proc GetAutoEnrollPPTOpt ( 
+     @IID int) 
+As
+  Begin
+ 
+/*************************************************************************
+*Procedure  Name: GetAutoEnrollPPTOpt
+*Database: Web
+*Server: bps_dev
+*CAST SQL-Builder  R3.7
+*Purpose: Retrieve  Auto-Enroll with Increase options for participant
+************************************************************************/
+ 
+/************************************************************************
+$Log:   //BISYS/Archives/Database/archives/Client/SP/GetAutoEnrollPPTOpt.sql-arc  $    
+-- 
+--    Rev 1.4   Feb 17 2006 18:37:26   wmckay
+-- code to handle no row existing in PLANS..PCUSTDAT
+-- 
+--    Rev 1.2   Nov 15 2005 09:40:50   wmckay
+-- make DBA recommended changes
+-- 
+--    Rev 1.1   Nov 14 2005 13:47:26wmckay
+-- make DBA requested changes
+************************************************************************/
+ 
+declare @IncDate  smalldatetime 
+ 
+/*must return null for PPTIncDate when
+1. no row exists in PLANS..PCUSTDAT 
+2. Value has been set to blank */
+ 
+select @IncDate = case DAT.Value
+		when "" then Null 
+                else DAT.Value 
+		end
+From PLANS..PCUSTDAT DAT
+where DAT.IID = @IID  and FieldNum = 11
+ 
+Select 
+	 @IncDate as PPTIncDate,
+	 COD.Value as PPTAutoEnrollStatus, 
+	 EE.CurHireDate
+From  PLANS..PCUSTCOD COD, EE..EE_MASTER EE
+where  COD.IID = @IID 
+	  and EE.IID  = COD.IID 
+          and COD.FieldNum = 27  
+ 
+  End
+
+
+</pre>
+ </div>
+</div><p> </p><p><strong>Client.dbo.InsAutoEnrollPPTOpt - this will submit the Auto Increase value and Auto Increase start Date (if any)</strong></p><p> </p><p>7/23/2015 - KEW</p><p>The scope of this research was EnrollPlanMethodID = 2 Standard EZ Increase and EnrollPlanMethodID = 5 Standard EZ Increase without Reporting. No AutoEnroll options are in this research story.</p><p>A plan setup as a EnrollPlanMethodID = 5 (w/o reporting) will not show any EZ Increase screen or text on the Deferral Rate(s) PPT web site page. This is expected behavior on the existing PPT web site. Method 5 is now out of scope for this research story.</p><p>A plan setup as a EnrollPlanMethodID = 2 (with reporting) should show the EZ increase screen and text (7/23 all afternoon the QA ppt web site has been down). I queried and found plans with a 2 method in test but am unable to get the site to launch.</p><p>So, I decided to setup a plan with a 2 method. HOWEVER, when I try to set up a plan for a method = 2, the current ARK screen prevents a plan from having no auto enroll feature (AutoEnroll option = No) and the Reporting feature set to Yes.</p><p>I also did a query in pro for the number of plans that are methods 2 and 5s. 2 = 107 plans in pro 5 are demo plans, 5 = 21 plans in pro 5 are demo plans. A very low number.</p><p>I found out that the Increase effective date and the reporting effect date are new fields in the ARK screen (they did not exist in VB Main). Any plan setup using the ARK screen will have these two fields which explains why my queries were showing plans without the increase effective date or the reporting effective date. This is why I was having issues when trying to find a valid PPT for the tutorial.</p><p> </p><p>(there is a screen shot of the ARK page in the link below)</p><p>Method = 2</p><p>AutoEnroll option                            Ez Increase              Reporting</p><p>No                                                   Yes                           Yes</p><p>Method = 5</p><p>AutoEnroll option                            Ez Increase              Reporting</p><p>No                                                   Yes                           No</p><p> </p><p> </p><p> </p><p> </p><p>Link to spreadsheet that maps ARK Auto Enrollment screen options to the Client..PlanSmartAutoEnrollment.EnrollPlanMethodID</p><p><a href="https://confluence.ascensus.com/download/attachments/10616872/auto%20enroll%20ark%20to%20table%20mapping.xlsx?version=4&amp;modificationDate=1437748425657&amp;api=v2" data-linked-resource-id="15597718" data-linked-resource-version="4" data-linked-resource-type="attachment" data-linked-resource-default-alias="auto enroll ark to table mapping.xlsx" data-nice-type="Excel Spreadsheet" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-linked-resource-container-id="10616872" data-linked-resource-container-version="11">auto enroll ark to table mapping.xlsx</a></p><p> Link to Turtorial showing a plan and ppt in dev.</p><p><a href="https://confluence.ascensus.com/download/attachments/10616872/Dev%20ez%20increase%20tutorial.docx?version=1&amp;modificationDate=1437746625037&amp;api=v2" data-linked-resource-id="15597754" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Dev ez increase tutorial.docx" data-nice-type="Word Document" data-linked-resource-content-type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-linked-resource-container-id="10616872" data-linked-resource-container-version="11">Dev ez increase tutorial.docx</a></p>

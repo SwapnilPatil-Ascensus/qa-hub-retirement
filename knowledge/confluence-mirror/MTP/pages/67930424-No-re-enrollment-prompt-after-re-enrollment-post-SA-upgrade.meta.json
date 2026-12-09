@@ -1,0 +1,16 @@
+{
+    "id":  "67930424",
+    "title":  "No re-enrollment prompt after re-enrollment post-SA upgrade",
+    "url":  "https://confluence.ascensus.com/display/MTP/No+re-enrollment+prompt+after+re-enrollment+post-SA+upgrade",
+    "version":  2,
+    "modified":  "2018-10-18T11:15:20.507-04:00",
+    "modifiedBy":  "Unknown User (bwilliam)",
+    "created":  "2018-10-17T15:00:07.027-04:00",
+    "createdBy":  "Unknown User (bwilliam)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "SecureAuth 9.2 Upgrade"
+                  ]
+}

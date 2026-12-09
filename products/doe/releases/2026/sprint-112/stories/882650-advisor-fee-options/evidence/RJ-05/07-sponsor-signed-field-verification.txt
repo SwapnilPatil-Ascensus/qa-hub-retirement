@@ -1,0 +1,36 @@
+RJ-05 sponsor-signed Combined PDF field verification (plan 553435)
+Source: Downloads ddcc4e92-….tmp → evidence/RJ-05/docusign-sponsor-signed-combined.pdf (11,903,684 B, 267 pages)
+Fee form = packet pages 1–2 (extract: 06-sponsor-signed-fee-form-extract.txt)
+Envelope: 43D824D0-970F-813F-817B-F0B541CF08B5
+Onboarding: fcc130d8-ff18-417f-abf4-04dcb214ab95
+SQL: ADVISOR FEE OPTIONS Id 00375a95-7ed6-4c57-6d88-08df5581ac05 Inserted 12/8/2026 6:26:09 PM
+Plan state: Complete, 14 docs (Get-QaPlanStates)
+
+Template: UFE Advisor Fee Options and Elections h.PAi Raymond James iTags (Rev. 9/2026) — PASS
+
+Section B Option 2:
+- Rate 0.5 at Y≈557 next to Option 2 — PASS
+- Checkbox glyph "n" at X=37.8 Y=568.3 immediately left of "Option" Y=568.1 — PASS (checked)
+
+Section A:
+- Firm Name QA River Dealer — PASS
+- Firm EIN 728891355 — PASS
+- Advisor Name Swapnil Patil — PASS
+- CRD No. 6249274 — PASS
+- Account Number 88001354 — PASS
+- Address 1 Test Drive / Harrisburg PA 17110 — PASS
+
+Plan header:
+- Plan ID 553435 — PASS
+- Plan Name QA SWP 1208 G22 FeeForm RJ5 401k — PASS
+
+Page 2 names / signatures:
+- Advisor Name Swapnil Patil (Y≈463.8) — PASS
+- Employer Name Swapnil Patil (Y≈330.1) — PASS
+- Date 12/8/2026 — PASS
+
+Flows:
+- Advisor DocuSign — Complete (presign verify 04-docusign-field-verification.txt)
+- Sponsor DocuSign — Complete (event=signing_complete → You're all set! evidence/05-sponsor-allset.png)
+
+Note: Combined PDF downloaded during signing still shows DocuSign "In Process" watermark; SQL/Cliff completed copy is the post-Finish twin (same merge fields).

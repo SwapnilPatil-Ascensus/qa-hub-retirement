@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>887607 BAML Group Add employee LogRocket masking retest 2026-12-03</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #222; max-width: 1100px; }
+h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+th, td { border: 1px solid #bbb; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #eee; }
+.pass { color: #0a6b2d; font-weight: bold; }
+.note { color: #7a5b00; }
+figure { margin: 12px 0; } figure img { max-width: 100%; border: 1px solid #ccc; }
+figcaption { font-size: 12px; color: #555; margin-top: 4px; }
+code { background: #f3f3f3; padding: 1px 4px; }
+</style>
+</head>
+<body>
+
+<h1>Story 879035 / Task 887607 (Group 2): Add employee modal, LogRocket masking retest</h1>
+<p><strong>Date:</strong> 2026-12-03 &nbsp; <strong>Tester:</strong> Swapnil Patil (agent-run) &nbsp; <strong>Environment:</strong> QA (<code>retsupport-qax.unqork.io</code>, entry <code>secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group</code>)</p>
+<p><strong>LogRocket project:</strong> smallbusinessonboarding-qa only</p>
+<p><strong>LogRocket session link:</strong> <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a23c3b-fdd1-7332-9e58-f7505ea4ab11/0?fromTab=sessions">6-01a23c3b-fdd1-7332-9e58-f7505ea4ab11</a> (baml User, 12/3/2026 9:08:14 AM, 11:36 long)</p>
+<p><strong>Onboarding Id:</strong> <code>56220d75-1658-4c6a-8f35-0f0d500312a6</code> (BAMLDailyGroup)</p>
+
+<h2>Result</h2>
+<table>
+<tr><th>Item</th><th>Result</th><th>Note</th></tr>
+<tr><td>Add employee modal (all filled fields)</td><td class="pass">Masked (Pass)</td><td>Name, middle initial, last name, SSN, DOB, address lines 1 and 2, city, state, ZIP and work email are hatched in the replay. SSN shows only the app mask <code>XXX-XX-XXXX</code>.</td></tr>
+<tr><td>Saved employee row (Employees list)</td><td class="pass">Masked (Pass)</td><td>Status, name, SSN and DOB hatched in replay.</td></tr>
+<tr><td>Email OTP step (sponsor login)</td><td class="pass">Masked (Pass)</td><td>OTP box shows masked placeholder text.</td></tr>
+<tr><td>Cleartext found</td><td>None</td><td>No SSN, account number, OTP or password in cleartext in the replay parts checked.</td></tr>
+<tr><td>Empty when typed</td><td>None</td><td>Every filled field in the modal is hatched.</td></tr>
+</table>
+
+<p class="note"><strong>Scope:</strong> Add employee modal and saved row only. The final Submit, plan design, effective date, review and signature were not walked. Other popups (Edit, Delete, Upload new file) and feedback were not run in this pass.</p>
+<p class="note"><strong>Not verifiable here:</strong> the LogRocket Network tab request bodies were not checked. The live Unqork employees page could not be reopened after navigation, so there is no live screenshot of the modal. The live values were read back from the DOM during the walk (the saved row read <code>Employee1203, Test XXX-XX-XXXX 04/12/1985</code>).</p>
+
+<h2>Walk summary (synthetic data only)</h2>
+<table>
+<tr><th>Step</th><th>What was done</th></tr>
+<tr><td>Entry</td><td>BAML Group initialize loaded (the earlier hang did not repeat).</td></tr>
+<tr><td>Sponsor OTP</td><td>Email OTP and phone OTP entered one digit per box (the boxes accept one character each).</td></tr>
+<tr><td>Referral, welcome, transfer, IRA, related group</td><td>Skip; No for IRA (non-IRA plan).</td></tr>
+<tr><td>Your Business</td><td>Business "QA SWP 1203 BAML Group AddEmp", ADDR-10 (77 Summit Road, Pittsburgh, PA 15219), EIN 72-8891061, NAICS 541511, LLC, established 06/01/2015, tax year end 12/31.</td></tr>
+<tr><td>Contacts</td><td>Primary contact pre-filled (Swapnil Patil). Payroll contact (required) and limited trustee (required) added with test data.</td></tr>
+<tr><td>Payroll</td><td>Monthly, pay dates 12/15/2026 and 01/15/2027.</td></tr>
+<tr><td>Banking</td><td>Fee account routing 011000138 (Bank of America test routing), account 333555222 (Checking). Contributions set to "same as fees".</td></tr>
+<tr><td>Business review</td><td>Continue.</td></tr>
+<tr><td>Employees, Add employee modal</td><td>Test Employee1203, SSN 900-12-3456 (area 900, not a real issued number), DOB 04/12/1985, 123 Test Ave, Pittsburgh, PA 15219, work email swapnil.patil+emp1203@ascensus.com, Active, DOH 01/05/2024, Non-Key, Non-HCE. Add employee clicked once. Row saved.</td></tr>
+</table>
+
+<h2>Evidence (LogRocket replay, live capture not available)</h2>
+<figure>
+<img src="images/BAML-Group-walk__01-LR-email-OTP-step-masked.png" alt="Email OTP step masked">
+<figcaption>01. Email OTP step (replay about 1:39). OTP box shows masked placeholder text.</figcaption>
+</figure>
+<figure>
+<img src="images/BAML-Group-walk__02-LR-employees-intro-1049.png" alt="Employees intro">
+<figcaption>02. Employees intro (replay 10:49). Add employees button reached.</figcaption>
+</figure>
+<figure>
+<img src="images/BAML-Group-walk__03-LR-add-employee-modal-1105-fullscreen-MASKED.png" alt="Add employee modal masked in LogRocket">
+<figcaption>03. Add employee modal in LogRocket replay (11:05, fullscreen). All filled fields hatched; SSN shows only the app mask. Masked (Pass).</figcaption>
+</figure>
+<figure>
+<img src="images/BAML-Group-walk__04-LR-employee-row-1129-fullscreen-MASKED.png" alt="Saved employee row masked in LogRocket">
+<figcaption>04. Saved employee row in LogRocket replay (11:29, fullscreen). Status, name, SSN and DOB hatched. Masked (Pass).</figcaption>
+</figure>
+
+<h2>Files in this pack</h2>
+<ul>
+<li><code>RESULT-887607-BAML-Group-AddEmployee-2026-12-03.html</code> (this file)</li>
+<li><code>STEPS-what-we-did.md</code></li>
+<li><code>TFS-paste-887607-DRAFT.md</code> (draft comment only; not posted to TFS)</li>
+<li><code>ATTACH-887607.md</code></li>
+<li><code>images/</code> (4 LogRocket captures)</li>
+</ul>
+</body>
+</html>

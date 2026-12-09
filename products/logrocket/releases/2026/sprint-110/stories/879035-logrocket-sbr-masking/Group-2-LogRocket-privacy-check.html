@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 2 LogRocket privacy check</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #3d4a54; --brand: #0f3d4c; --line: #b7c1c6; --pale: #f8f9fa; }
+    body { margin: 0; color: var(--ink); font: 15px/1.5 Calibri, "Segoe UI", Arial, sans-serif; background: #edf1f3; }
+    main { max-width: 1000px; margin: 28px auto; padding: 38px 48px; background: #fff; box-shadow: 0 2px 12px #162b3218; }
+    header { color: var(--brand); border-bottom: 2px solid var(--brand); padding-bottom: 8px; font-size: 13px; font-weight: 700; }
+    header span { float: right; }
+    footer { border-top: 1px solid var(--brand); margin-top: 32px; padding-top: 10px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 24px 0 0; color: var(--brand); font-size: 34px; line-height: 1.15; }
+    h2 { margin: 26px 0 8px; color: var(--brand); font-size: 21px; }
+    h3 { margin: 20px 0 5px; color: var(--brand); font-size: 17px; }
+    p { margin: 8px 0 12px; }
+    .subtitle { color: var(--muted); font-size: 18px; margin: 5px 0 14px; }
+    .callout { padding: 13px 16px; border-left: 5px solid #aa6700; background: #fff7e6; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; }
+    th { background: var(--brand); color: #fff; text-align: left; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--pale); }
+    .green { color: #11632c; font-weight: 700; }
+    .amber { color: #855500; font-weight: 700; }
+    .red { color: #9c2823; font-weight: 700; }
+    .blue { color: #1b5794; font-weight: 700; }
+    figure { margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line); break-inside: avoid; }
+    figure img { display: block; max-width: 100%; max-height: 720px; width: auto; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .small { color: var(--muted); font-size: 13px; }
+    .page-break { break-before: page; }
+    @media print { body { background: #fff; } main { margin: 0; padding: 20px; box-shadow: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>ASCENSUS &nbsp;&nbsp; Team Ravens QA <span>Group 2 privacy check</span></header>
+  <h1>Group 2 LogRocket privacy check</h1>
+  <p class="subtitle">Test record for the product discussion</p>
+  <p>Eight screenshots were provided from the BAML Individual(k) flow. This record lists the visible behavior and the questions for the team. It is preliminary evidence, not a closed defect call. The screenshots are included unchanged.</p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Story</td><td>879035 - LogRocket set up for SBR client flow tracking</td></tr>
+      <tr><td>Task</td><td>887607 - QA Testing Group 2</td></tr>
+      <tr><td>Plan</td><td>BAML Individual(k), Solo(k)</td></tr>
+      <tr><td>Tester</td><td>Swapnil Patil, Team Ravens</td></tr>
+      <tr><td>Date</td><td>17 November 2026</td></tr>
+      <tr><td>Environment</td><td>QA only. SmallBusinessOnboarding-QA</td></tr>
+      <tr><td>Result</td><td>Preliminary screenshot observations. Both test cases remain Not run because the full replay, session ID/time, and typed/selected state were not provided.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How to read a field</h2>
+  <p>Use the same colors as the Group 1 record. A screenshot showing an empty field does not prove that the field was typed before capture.</p>
+  <table>
+    <thead><tr><th>Color</th><th>What you see</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td class="green">Green</td><td>Lorem across a striped field</td><td>Appears masked; confirm the field was populated and the display is the replay mask.</td></tr>
+      <tr><td class="amber">Amber</td><td>Blank striped field</td><td>Unknown until the interaction shows whether a value was typed or selected.</td></tr>
+      <tr><td class="red">Red</td><td>A readable name or value</td><td>Potential privacy issue; ask whether this content should be masked.</td></tr>
+      <tr><td class="blue">Blue</td><td>Mask value appears stored but the box looks blank</td><td>Replay may be hard to interpret; verify the stored and rendered state.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Results so far</h2>
+  <table>
+    <thead><tr><th>Screen / field</th><th>What the screenshots show</th><th>Question or next check</th></tr></thead>
+    <tbody>
+      <tr><td>OTP destination</td><td>App masks most of the phone number but leaves a suffix visible.</td><td>Is the suffix an approved disclosure? This is app-level display and does not isolate LogRocket behavior.</td></tr>
+      <tr><td>OTP entry</td><td>Six cells show letter placeholders over stripes; the images do not show a numeric code.</td><td>Confirm the placeholders are the replay mask. Never record the actual OTP.</td></tr>
+      <tr><td>Owner and spouse names</td><td>Read-only names are visible in headings/name fields.</td><td>Should read-only identity text also be masked in replay?</td></tr>
+      <tr><td>Birth and establishment dates</td><td>Fields show Lorem-style placeholders while date pickers are open. Actual values are not readable.</td><td>Confirm the open calendar or selected date does not expose a value in the replay.</td></tr>
+      <tr><td>SSN, personal email, address</td><td>SSN/email placeholders appear in some frames; other striped fields are blank.</td><td>Typed/selected state is not established for every blank frame. The reported visible email domain is not established by these screenshots.</td></tr>
+      <tr><td>Validation and dropdowns</td><td>Future-date validation text is visible; some fields are blank/striped.</td><td>Confirm validation text is expected. A blank dropdown is not a mask unless a choice was made first.</td></tr>
+      <tr><td>Plan fund lineup</td><td>Fund names and tickers are readable.</td><td>Confirm these are static product/reference data and expected to stay visible.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Issue evidence</h2>
+  <p class="callout"><strong>Evidence note:</strong> The following screenshots are the original user-provided files copied byte-for-byte. No names, phone suffixes, or image content have been edited. The screenshots show no cleartext SSN, numeric OTP, bearer token, or bank account number.</p>
+
+  <h3>1. OTP delivery screens show a partial phone destination</h3>
+  <p>The sign-in and resend screens mask most digits but visibly retain the phone suffix. Confirm whether this intentional app-level display is acceptable. The screenshot does not establish whether LogRocket independently masks a typed phone field.</p>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/01-signin-destination.png" alt="BAML sign-in screen with text or call verification options"><figcaption>Sign-in choice. Original screenshot, unchanged.</figcaption></figure>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/06-otp-destination-resend.png" alt="Resend verification code destination screen"><figcaption>Resend-code choice. Original screenshot, unchanged.</figcaption></figure>
+
+  <h3>2. OTP verification cells show letter placeholders</h3>
+  <p>Each of the six cells shows a letter placeholder over a striped background. No numeric code is visible in the screenshot. Confirm this is the intended replay mask; do not capture or record the OTP.</p>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/07-otp-entry-fields.png" alt="OTP verification page with six letter placeholders"><figcaption>Verification screen. Original screenshot, unchanged.</figcaption></figure>
+
+  <h3>3. Fund lineup is readable on Plan Details</h3>
+  <p>Fund tickers and names are readable. They appear to be product/reference data rather than user-entered personal data, but the screenshot does not establish their source. Confirm the expected treatment.</p>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/02-plan-fund-lineup.png" alt="Fund lineup visible on Plan Details"><figcaption>Plan Details fund lineup. Original screenshot, unchanged.</figcaption></figure>
+
+  <h3>4. Owner name is readable; DOB field appears masked while the calendar is open</h3>
+  <p>The read-only first/last name is visible. The SSN field shows a placeholder; the DOB field shows Lorem-style text and stripes while the date picker is open. The personal email also shows a Lorem-style placeholder. The date itself is not readable, but the open calendar state should be checked against the replay.</p>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/03-owner-person-dob-open.png" alt="Owner page showing name, SSN placeholder, DOB placeholder and date picker"><figcaption>Owner information, date picker open. Original screenshot, unchanged.</figcaption></figure>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/04-owner-person-dob-open-2026.png" alt="Second owner page view with date picker open"><figcaption>Second owner date-picker view. Original screenshot, unchanged.</figcaption></figure>
+
+  <h3>5. Spouse name is readable and the date validation text is visible</h3>
+  <p>The read-only name appears in the heading and name fields. The DOB field shows a Lorem-style placeholder; the message “Cannot be a future date” is visible. The personal-email and address fields appear blank/striped, but the screenshots do not prove they were populated before capture.</p>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/05-spouse-person-validation.png" alt="Spouse details with name, date placeholder and validation message"><figcaption>Spouse information and date validation. Original screenshot, unchanged.</figcaption></figure>
+
+  <h3>6. Establishment date field appears masked with date picker open</h3>
+  <p>The establishment-date field shows Lorem-style text and stripes while the calendar is open. The screenshot does not reveal the actual date. The NAICS field shows a placeholder, while the business-type field appears blank/striped; prior entry state is unknown.</p>
+  <figure><img src="evidence/group-2-baml/replay-review-2026-11-17/08-business-establishment-date.png" alt="Business establishment date picker open"><figcaption>Business information date picker. Original screenshot, unchanged.</figcaption></figure>
+
+  <h2>Questions for the discussion</h2>
+  <ol>
+    <li>Should read-only owner and spouse names remain readable in replay?</li>
+    <li>Is the last-four-only phone display, and any reported visible email domain, an approved disclosure?</li>
+    <li>Does masking cover the selected value and date-picker state for birth and establishment dates?</li>
+    <li>Are validation messages expected in the replay?</li>
+    <li>Are fund lineup names/tickers static reference data and therefore intentionally readable?</li>
+    <li>For each blank dropdown/address frame, was a value selected or entered before the replay frame?</li>
+  </ol>
+
+  <h2>Not in this record</h2>
+  <p>No matched live replay was independently opened for this screenshot review. A session ID/time and confirmation of which fields were typed or selected are still needed. The user's separate observation that an email domain is visible needs a corresponding replay frame. TC-887607-001 and TC-887607-002 remain Not run. No TFS update was made.</p>
+
+  <footer>QA Only &nbsp; | &nbsp; 17 November 2026 &nbsp;&nbsp; Story 879035 &nbsp;&nbsp; Task 887607</footer>
+</main>
+</body>
+</html>

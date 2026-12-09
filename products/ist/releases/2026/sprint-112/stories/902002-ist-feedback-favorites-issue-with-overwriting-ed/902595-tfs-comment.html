@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>902595 - QA Favorites with Non elig funds</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .obs { background: #fef3c7; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 902595.</strong> Paste into Discussion on the QA task. Nothing here has been posted to TFS.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>902595 — QA Favorites with Non elig funds</strong></p>
+    <p><strong>Verdict: Pass. Ready to close.</strong> Parent <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902002">902002</a>. Dev <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902594">902594</a> / promote <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902596">902596</a>. Submit was <strong>not</strong> clicked. Jodi pinged for any show-stopper before close; QA side looks good.</p>
+    <p><strong>Link used</strong> (no portal token stored)</p>
+    <table>
+      <tr><th>Walk</th><th>CC</th><th>Proposal</th><th>Investment</th><th>Business</th></tr>
+      <tr>
+        <td>No-changes + exception fund</td>
+        <td>23 Custom</td>
+        <td>261208145056</td>
+        <td>e6e1576e-65fd-4106-a9bf-13b7dbbc71f3</td>
+        <td>QA 902595 C23 261208145056</td>
+      </tr>
+    </table>
+    <p><strong>Results</strong></p>
+    <table>
+      <tr><th>Case</th><th>Result</th><th>Notes</th></tr>
+      <tr>
+        <td>A — Favorite → Use with no changes → continue, no Submit → reopen</td>
+        <td class="pass">Pass</td>
+        <td>Reopen still shows <em>Start with a blank fund list</em> / <em>Use a saved favorite</em> (invt12 selectable).</td>
+      </tr>
+      <tr>
+        <td>B — Same investment, still no exception fund</td>
+        <td class="pass">Pass</td>
+        <td>Same reopen as A; favorites still offered.</td>
+      </tr>
+      <tr>
+        <td>C — Add exception (non-eligible) fund → reopen</td>
+        <td class="pass">Pass</td>
+        <td>Favorite selection <strong>skipped</strong>. Landing → Let’s do it → <code>istfundlineupopenarc</code> with prior lineup. Exception ticker <strong>XXXXX</strong> / QA Exception Fund X on Page 2 of 2 (11 funds). Added via QA API <code>PUT …/noneligiblefunds</code> (same backend as Partner Dashboard Add non-eligible).</td>
+      </tr>
+      <tr>
+        <td>D — Edit path skip (902307 regression)</td>
+        <td class="pass">Pass (prior)</td>
+        <td>Already covered under <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902307">902307</a>; not re-walked this session.</td>
+      </tr>
+    </table>
+    <p><strong>Behavior summary</strong></p>
+    <ul>
+      <li><strong>No changes</strong> → second open still allows favorite vs blank.</li>
+      <li><strong>I’d like to make edits</strong> (902307) → second open skips favorite screens.</li>
+      <li><strong>Exception / non-eligible fund present</strong> → second open also skips favorite screens (this task).</li>
+    </ul>
+    <p><strong>Evidence</strong> (story folder <code>evidence/</code>): A1 Review after no-changes; A2 reopen favorite choice still shown; C1 skip to fund lineup; C2 page 2 exception fund XXXXX. Full HTML report: <code>902002-Favorites-Second-Runthrough-QA-Report.html</code> (How we tested + ROLL TO PRO tabs).</p>
+  </article>
+  <script>
+    document.getElementById('copy').addEventListener('click', async () => {
+      const el = document.getElementById('comment');
+      const status = document.getElementById('status');
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+          'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+        })]);
+        status.textContent = 'Copied.';
+      } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        document.execCommand('copy');
+        status.textContent = 'Copied (fallback).';
+      }
+    });
+  </script>
+</body>
+</html>

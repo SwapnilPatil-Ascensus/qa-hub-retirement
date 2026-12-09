@@ -1,0 +1,11 @@
+﻿onboarding 465d27c6-caec-456e-ab73-7f92a0d06512
+PlanId 554834
+Business QA SWP 1209 G22 Locked GRP8
+ADDR-36 1140 Lock GRP Way
+Sponsor EIN 72-8891371
+Dealer EIN 72-8891372
+Acct 88001371
+Dealer CRD 7310482 QA River Dealer
+Advisor CRD 6249274
+Opt2 0.50% Pro rata
+DocuSign signing_complete

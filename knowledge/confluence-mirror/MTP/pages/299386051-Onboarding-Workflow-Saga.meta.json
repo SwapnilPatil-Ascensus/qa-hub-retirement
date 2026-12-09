@@ -1,0 +1,16 @@
+{
+    "id":  "299386051",
+    "title":  "Onboarding Workflow Saga",
+    "url":  "https://confluence.ascensus.com/display/MTP/Onboarding+Workflow+Saga",
+    "version":  4,
+    "modified":  "2025-05-05T16:02:22.193-04:00",
+    "modifiedBy":  "Diego Emanuel Travieso",
+    "created":  "2025-01-17T09:28:24.793-05:00",
+    "createdBy":  "Federico Pizzaro",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Dev information for Onboarding"
+                  ]
+}

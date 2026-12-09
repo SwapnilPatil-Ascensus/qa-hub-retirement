@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IST in pictures</title>
+<style>
+  :root {
+    --bg: #fbf8ef; --ink: #1f2430; --muted: #4a5160; --card: #ffffff; --line: #d9d2bf;
+    --fixed: #2f6fb3; --fixed-bg: #e3eefa;
+    --pick: #b9770e; --pick-bg: #fdf0d5;
+    --custom: #2b8a5a; --custom-bg: #dff3e8;
+    --bad: #b3261e; --bad-bg: #fde7e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif; font-size: 19px; line-height: 1.85;
+         letter-spacing: 0.02em; word-spacing: 0.08em; text-align: left; }
+  header { background: #22304a; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 30px; letter-spacing: 0.02em; }
+  header p { margin: 4px 0 0; color: #cfd8ea; font-size: 17px; }
+  nav { position: sticky; top: 0; z-index: 5; background: #efe9d6; border-bottom: 2px solid var(--line);
+        padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav button { font: inherit; font-size: 17px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 10px;
+               background: #fff; color: var(--ink); cursor: pointer; }
+  @media (max-width: 1250px) { nav { position: static; } }
+  nav button:hover { border-color: #22304a; }
+  nav button.active { background: #22304a; color: #fff; border-color: #22304a; }
+  main { max-width: 1250px; margin: 0 auto; padding: 22px 24px 80px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  h2 { font-size: 30px; margin: 6px 0 4px; }
+  h3 { font-size: 23px; margin: 28px 0 6px; }
+  p, li { max-width: 62em; }
+  .lead { font-size: 21px; color: var(--muted); margin: 0 0 14px; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 14px 0; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .fixed { background: var(--fixed-bg); border-color: var(--fixed); }
+  .pick  { background: var(--pick-bg);  border-color: var(--pick); }
+  .custom{ background: var(--custom-bg);border-color: var(--custom); }
+  .bad   { background: var(--bad-bg);   border-color: var(--bad); }
+  .tag { display: inline-block; padding: 1px 12px; border-radius: 999px; font-weight: bold; color: #fff; font-size: 16px; }
+  .tag.fixed { background: var(--fixed); } .tag.pick { background: var(--pick); } .tag.custom { background: var(--custom); } .tag.bad { background: var(--bad); }
+  .diagram { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 16px; margin: 14px 0; overflow-x: auto; }
+  .diagram svg { max-width: none !important; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 17px; }
+  th, td { border: 2px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+  th { background: #efe9d6; }
+  .note { border-left: 8px solid var(--pick); background: var(--pick-bg); padding: 10px 16px; border-radius: 6px; margin: 14px 0; }
+  .big { font-size: 24px; font-weight: bold; }
+  img.fig { max-width: 100%; border: 2px solid var(--line); border-radius: 10px; background: #fff; }
+  .gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .gallery figure { margin: 0; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px; }
+  .gallery figcaption { font-size: 16px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+  code { background: #efe9d6; padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+  .steps li { margin: 6px 0; }
+  a { color: #1b4f9c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>IST in pictures</h1>
+  <p>Investment Selection Tool. Pictures first, a few words after. QA only. Built 2026-11-20 from the Figma file, the command center, and the QA walks.</p>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<!-- 1 -->
+<section class="panel" data-title="1 Big picture" id="p1">
+  <h2>What IST is</h2>
+  <p class="lead">An advisor opens a link. The advisor builds the list of funds and the default for one plan. Then the advisor reviews it and submits.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["1 CREATE<br>A plan record is made<br>(partner dashboard or API)"] --> B["2 RULE ROW<br>Product, channel, fiduciary<br>pick ONE command center row"]
+  B --> C["3 LINK<br>The advisor gets one portal link"]
+  C --> D["4 WIZARD<br>Fund lineup, models,<br>plan default, accounts"]
+  D --> E["5 REVIEW<br>Every card is checked"]
+  E --> F["6 SUBMIT<br>The investment is finished"]
+  F --> G["7 AFTER<br>Write to ARK<br>Documents to CLIFF"]
+  classDef qa fill:#fdf0d5,stroke:#b9770e,stroke-width:3px,color:#1f2430;
+  class D,E qa;
+  </pre></div>
+  <div class="note"><b>Where QA spends its time:</b> the two orange boxes. Step 2 decides which screens exist. Step 4 and 5 are where the user can go Back and change things.</div>
+
+  <h3>The one idea that explains everything</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  P["What we send<br>product, channel,<br>compensation, fiduciary,<br>managed account, plan type"] --> M["Matches rows in the<br>COMMAND CENTER<br>(314 rows)"]
+  M --> R["ONE row = one code"]
+  R --> S["The row says which<br>screens appear and how<br>Fixed, Pick One, or Custom"]
+  </pre></div>
+  <p>Same product, different fiduciary: a different row. A different row: different screens. That is why one test is never enough.</p>
+
+  <h3>The size of the problem</h3>
+  <div class="grid">
+    <div class="card"><span class="big">314</span><br>command center rows</div>
+    <div class="card"><span class="big">65</span><br>different screen shapes</div>
+    <div class="card"><span class="big">28</span><br>shapes that show every pair of options</div>
+    <div class="card"><span class="big">2</span><br>install types: Startup and Takeover</div>
+    <div class="card bad"><span class="big">Back</span><br>a button on every screen. Never tested on purpose before 2026-11-20</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="panel" data-title="2 Three experiences" id="p2">
+  <h2>Fixed, Pick One, Custom</h2>
+  <p class="lead">Four decisions on the screens. Each one is one of three kinds.</p>
+  <div class="grid">
+    <div class="card fixed"><span class="tag fixed">FIXED</span>
+      <p><b>The product decides.</b><br>The advisor reads and continues.</p></div>
+    <div class="card pick"><span class="tag pick">PICK ONE</span>
+      <p><b>The advisor chooses from a short list.</b><br>Figma calls it "Limited / Pick One".</p></div>
+    <div class="card custom"><span class="tag custom">CUSTOM</span>
+      <p><b>The advisor builds it.</b><br>Screens and routes call it "Open Architecture".</p></div>
+  </div>
+  <div class="card"><b>NotAllowed / NotApplicable</b> means the screen is not there at all.</div>
+
+  <h3>The four decisions</h3>
+  <table>
+    <tr><th>Decision</th><th>Fixed</th><th>Pick One</th><th>Custom</th><th>Rows (Fixed / Pick One / Custom)</th></tr>
+    <tr><td><b>1 Fund list</b></td><td>Read the list</td><td>Pick from a drop-down</td><td>Search, browse or upload. At least 3 funds</td><td>113 / 148 / 53</td></tr>
+    <tr><td><b>2 Models</b></td><td>Predefined models</td><td>Pick one set (5 models)</td><td>Yes or No, then a grid. Each column totals 100%</td><td>37 / 4 / 99 (NotAllowed 174)</td></tr>
+    <tr><td><b>3 Plan default</b></td><td>Already set. Target date, model, fund, managed account or Hybrid QDIA</td><td>Pick target date or managed account</td><td>Choose the type, then build it (target date series, model, one fund)</td><td>214 Fixed / 100 Custom</td></tr>
+    <tr><td><b>4 Forfeiture and AFCA</b></td><td>Read only</td><td>(none in Figma)</td><td>Choose a fund for each account</td><td>FFR: 142 Fixed / 163 Custom</td></tr>
+  </table>
+  <div class="note">A <b>shape</b> is one combination of these four. Example: CC 23 is Custom, Custom, Custom, Custom. CC 14 is Pick One list with Fixed models.</div>
+</section>
+
+<!-- 3 -->
+<section class="panel" data-title="3 Custom flow" id="p3">
+  <h2>Custom: the long road <span class="tag custom">CC 23 is the model</span></h2>
+  <p class="lead">Every screen the advisor sees on a Custom plan, in order. Green = the advisor builds something.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  intro["Let's get started<br>(branded intro)"] --> setup["How do you want to set up?<br>Blank list, or a saved favorite"]
+  setup -->|"blank"| lineup
+  setup -->|"favorite"| usefav["Use the favorite<br>as-is, or make edits"]
+  usefav --> lineup["Build a fund lineup<br>at least 3 funds"]
+  lineup --> models{"Include model<br>portfolios?"}
+  models -->|"Yes"| build["Create model portfolios<br>each column totals 100%"]
+  models -->|"No"| pd
+  build --> pd["Plan default for people who<br>do not choose"]
+  pd -->|"Target date series"| td["Create target date series<br>basis, first year, increment"]
+  pd -->|"Model, fund, managed account"| acct
+  td --> acct["Forfeiture and AFCA<br>pick a fund for each"]
+  acct --> fav["Save or replace a favorite?"]
+  fav --> review["REVIEW THE PLAN"]
+  review -->|"Download a copy"| pdf["PDF"]
+  review -->|"Edit on a card"| lineup
+  review --> submit["Submit<br>NEVER in QA"]
+  classDef build fill:#dff3e8,stroke:#2b8a5a,stroke-width:2px;
+  classDef stop fill:#fde7e5,stroke:#b3261e,stroke-width:3px;
+  classDef rev fill:#fdf0d5,stroke:#b9770e,stroke-width:3px;
+  class lineup,build,td,acct build;
+  class submit stop;
+  class review rev;
+  </pre></div>
+  <div class="card"><b>Where it breaks if you go Back:</b> every green box feeds the Review. Change one of them after Review and the cards must follow. See tab 8.</div>
+  <p>Route names (from the page address): <code>landingpage</code>, <code>investmentlineupsetup</code>, <code>istfundlineupopenarc</code>, <code>istmodelportfolioscustom</code>, <code>istmodelportfolioscustomopenarc</code>, <code>istplandefaultcustomopenarc</code>, <code>targetdatecustom</code>, <code>istplanelectionffrcustom</code>, <code>istsavefavorite</code>, <code>istreview</code>, <code>istsubmission</code>.</p>
+</section>
+
+<!-- 4 -->
+<section class="panel" data-title="4 Fixed flow" id="p4">
+  <h2>Fixed: mostly reading <span class="tag fixed">FIXED</span></h2>
+  <p class="lead">From the "Fixed" section of Figma. The product has already decided. The advisor reviews and continues.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  intro["Intro"] --> lineup["Review fund lineup<br>(read only)"]
+  lineup --> mq{"Models in this product?"}
+  mq -->|"Fixed models"| models["Model portfolios, required<br>(predefined)"]
+  mq -->|"NotAllowed"| pd
+  models --> pd["Plan default (already set)<br>one of six kinds"]
+  pd --> acct["Forfeiture and AFCA<br>(read only)"]
+  acct --> review["REVIEW"]
+  subgraph kinds["Six kinds of fixed default"]
+    k1["Target date"]
+    k2["Single model"]
+    k3["Age-based models"]
+    k4["Individual fund"]
+    k5["Managed account"]
+    k6["Hybrid QDIA"]
+  end
+  pd -.-> kinds
+  classDef f fill:#e3eefa,stroke:#2f6fb3,stroke-width:2px;
+  class lineup,models,pd,acct f;
+  </pre></div>
+  <div class="note"><b>Test idea:</b> nothing to type, so bugs hide in what is shown. Check each of the six kinds on Review, and that "read only" really cannot be edited.</div>
+</section>
+
+<!-- 5 -->
+<section class="panel" data-title="5 Pick One flow" id="p5">
+  <h2>Pick One: choose from a short list <span class="tag pick">PICK ONE</span></h2>
+  <p class="lead">From the "Limited / Pick One" section of Figma.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  intro["Intro"] --> lineup1["Fund lineup, limited options<br>Empty"]
+  lineup1 --> lineup2["Pick a fund list<br>from the drop-down"]
+  lineup2 --> lineup3["Filled lineup"]
+  lineup3 --> mq{"Models in this product?"}
+  mq -->|"Pick One models"| m1["Select your model portfolios<br>Blank"]
+  m1 --> m2["Pick a set, for example<br>Global Market, Global Tilt,<br>Global Tilt Plus"]
+  mq -->|"NotAllowed"| pd
+  m2 --> pd["Plan default<br>blank, then target date<br>or managed account"]
+  pd --> review["REVIEW"]
+  classDef p fill:#fdf0d5,stroke:#b9770e,stroke-width:2px;
+  classDef bad fill:#fde7e5,stroke:#b3261e,stroke-width:3px;
+  class lineup1,lineup2,lineup3,m1,pd p;
+  class m2 bad;
+  </pre></div>
+  <div class="card bad"><b>Known break (red box):</b> on CC 42, change the model set, then go to Review. The model tables are empty ("Dynamic Grid is not configured as editable") and every table is named "None". Found 2026-11-20 in QA.</div>
+</section>
+
+<!-- 6 -->
+<section class="panel" data-title="6 Takeover (Transfer)" id="p6">
+  <h2>Takeover: extra screens</h2>
+  <p class="lead">A Takeover is a plan moving from another recordkeeper. The install type is set when the record is created. It cannot be changed inside IST. Make a new link.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  start["Same steps as the Startup<br>(lineup, models, default, accounts)"] --> nla["Non-liquid assets<br>(has an Other choice)"]
+  nla --> prev["Previous fund lineup<br>enter by hand, or upload a file"]
+  prev --> conv{"Plan asset conversion"}
+  conv -->|"Investment mapping"| map["Map each old fund<br>to a new fund"]
+  conv -->|"Liquidate and re-enroll"| review
+  map --> review["REVIEW<br>with Transfer Plan Details"]
+  classDef t fill:#fdf0d5,stroke:#b9770e,stroke-width:2px;
+  class nla,prev,conv,map t;
+  </pre></div>
+  <div class="note"><b>Order to confirm by a walk:</b> the Figma frame names and the QA walk of 2026-11-19 agree on these screens and on "Liquidate and re-enroll goes straight to Review". Their exact position among the earlier steps is not confirmed.</div>
+  <div class="note"><b>API detail:</b> a Takeover needs <code>planType</code> (for example <code>401(k)</code>) when the record is created. Without it, Non-Liquid Assets fails with a 500.</div>
+</section>
+
+<!-- 7 -->
+<section class="panel" data-title="7 Rule row to screens" id="p7">
+  <h2>How one command center row decides the screens</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  CC["COMMAND CENTER ROW<br>(one code)"]
+  CC --> a["fundListExperience"] --> a2["Fund lineup screen<br>Fixed, Pick One, Custom"]
+  CC --> b["modelExperience"] --> b2["Models question and screens<br>and the Review model card"]
+  CC --> c["planDefaultExperience<br>planDefaultType"] --> c2["Plan default screens<br>target date series"]
+  CC --> d["planElectionExperienceFFR<br>planElectionExperienceAFCA"] --> d2["Forfeiture and AFCA<br>and the Designated Investment card"]
+  CC --> e["managedAccount columns"] --> c2
+  CC --> f["mappingAllowed"] --> f2["Takeover investment mapping"]
+  CC --> g["satelliteFundExperience"] --> g2["Satellite funds<br>(effect: ask Julie)"]
+  classDef r fill:#fdf0d5,stroke:#b9770e,stroke-width:3px;
+  class CC r;
+  </pre></div>
+  <h3>Rows that matter most for the Merrill Lynch question</h3>
+  <table>
+    <tr><th>CC</th><th>What</th><th>Models</th><th>What the advisor sees</th></tr>
+    <tr><td>160</td><td>ML, fiduciary 3(21)</td><td>Custom, with the skip rule</td><td>Small plans skip the Models steps and Edit is hidden on Review. Large plans (1,000,000 or more on a Takeover) show Models. Story 893804</td></tr>
+    <tr><td>161 to 172</td><td>ML, fiduciary 3(38), pick-one fund list</td><td>Custom</td><td>Models shown</td></tr>
+    <tr><td>23</td><td>Ascensus, no fiduciary. The baseline</td><td>Custom</td><td>Everything Custom. Edit always shown</td></tr>
+  </table>
+  <div class="note"><b>Open question for Julie:</b> when Edit is hidden, the Model Portfolios card on Review has nothing to edit. Should it be removed? The story did not say.</div>
+</section>
+
+<!-- 8 -->
+<section class="panel" data-title="8 Back and change" id="p8">
+  <h2>The move that broke Production</h2>
+  <p class="lead">Walk to Review. Press Back. Change one answer. Come forward again. The cards must match the new answer.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["Walk straight<br>to Review"] --> B["Press Back"] --> C["Change ONE answer"] --> D["Save and continue<br>to Review"] --> E{"Cards match<br>the new answer?"}
+  E -->|"yes"| F["Download a copy<br>PDF matches?"]
+  E -->|"no"| G["DEFECT<br>write the screen,<br>the change, the wrong card"]
+  classDef bad fill:#fde7e5,stroke:#b3261e,stroke-width:3px;
+  class G bad;
+  </pre></div>
+
+  <h3>What depends on what</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph UP["Answers you can change"]
+    u1["Fund lineup<br>add or remove a fund"]
+    u2["Models Yes or No"]
+    u3["Model set or grid"]
+    u4["Plan default type"]
+    u5["Target date settings"]
+    u6["Forfeiture / AFCA fund"]
+    u7["Blank or favorite path"]
+    u8["Takeover conversion choice"]
+  end
+  subgraph DOWN["Must follow"]
+    d1["Models grid"]
+    d2["Plan default screens"]
+    d3["Target date bands"]
+    r1["Review: Fund Lineup"]
+    r2["Review: Model Portfolios"]
+    r3["Review: Plan Default"]
+    r4["Review: Designated accounts"]
+    r5["Review: Transfer details"]
+    pdf["PDF copy"]
+  end
+  u1 --> d1 & d3 & d2 & r1
+  u2 --> d1 & d2 & r2
+  u3 --> r2 & d2
+  u4 --> d3 & r3
+  u5 --> d3
+  u6 --> r4
+  u7 --> u1
+  u8 --> r5
+  r1 & r2 & r3 & r4 & r5 --> pdf
+  classDef bad fill:#fde7e5,stroke:#b3261e,stroke-width:3px;
+  class u2,u3 bad;
+  </pre></div>
+  <p>Red = changes that have already broken in QA or in Production (models Yes then No; PickOne model set). The full list with expected results is <code>REGRESSION-NAV-MATRIX.md</code> (NAV-01 to NAV-27).</p>
+
+  <h3>Other kinds of monkey moves</h3>
+  <div class="grid">
+    <div class="card">Browser Back and Forward buttons<br><small>not the page Back button</small></div>
+    <div class="card">Refresh on every screen</div>
+    <div class="card">Close the tab, reopen the link</div>
+    <div class="card">Two windows, two investments<br><small>caching clashes. Use a private window</small></div>
+    <div class="card">Double-click Save and continue</div>
+    <div class="card">Press continue with nothing filled in</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="panel" data-title="9 Test levels" id="p9">
+  <h2>Five levels of testing</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  S["SMOKE · 15 min<br>3 shapes, straight to Review"] --> N["SANITY · 45 to 60 min<br>the story, and what it touches"]
+  N --> C["CORE REGRESSION · half a day<br>10 shapes plus the key Back moves"]
+  C --> F["FULL REGRESSION · 2 days by hand, or overnight by script<br>28 shapes plus every move"]
+  X["EXPLORATORY · 60 to 90 min with a charter<br>free play to find the next break"] -.-> C
+  classDef s fill:#dff3e8,stroke:#2b8a5a,stroke-width:2px;
+  classDef c fill:#fdf0d5,stroke:#b9770e,stroke-width:2px;
+  classDef f fill:#e3eefa,stroke:#2f6fb3,stroke-width:2px;
+  class S,N s; class C c; class F f;
+  </pre></div>
+  <table>
+    <tr><th>Level</th><th>When</th><th>Shapes</th><th>Option pairs shown</th></tr>
+    <tr><td><b>Smoke</b></td><td>After each QA deploy. After each Production release</td><td>3</td><td>45 of 154 (29%)</td></tr>
+    <tr><td><b>Sanity</b></td><td>Every story</td><td>3 + the ones the story touches</td><td>depends</td></tr>
+    <tr><td><b>Core</b></td><td>Every release</td><td>10 (+ Takeover of the first 3)</td><td>108 of 154 (70%)</td></tr>
+    <tr><td><b>Full</b></td><td>Big release, quarter end</td><td>28</td><td>154 of 154 (100%)</td></tr>
+    <tr><td><b>Exploratory</b></td><td>Once a sprint, after a Production break</td><td>one chosen</td><td>finds the unknown</td></tr>
+  </table>
+  <h3>The first 10 shapes, in walking order</h3>
+  <table>
+    <tr><th>#</th><th>CC</th><th>Shape</th></tr>
+    <tr><td>1</td><td>14</td><td>Pick One list, Fixed models, target date default <span class="tag fixed">smoke</span></td></tr>
+    <tr><td>2</td><td>23</td><td>Everything Custom (the baseline) <span class="tag fixed">smoke</span></td></tr>
+    <tr><td>3</td><td>107</td><td>Fixed list, Pick One model, individual fund default <span class="tag fixed">smoke</span></td></tr>
+    <tr><td>4</td><td>75</td><td>Pick One list, no models, Hybrid QDIA</td></tr>
+    <tr><td>5</td><td>69</td><td>Fixed list, no models, target date, Custom and Custom accounts</td></tr>
+    <tr><td>6</td><td>210</td><td>Sharebuilder: Fixed list, Fixed models</td></tr>
+    <tr><td>7</td><td>90</td><td>Bell Bank: Custom list, no models, Custom default</td></tr>
+    <tr><td>8</td><td>161</td><td>Merrill Lynch 3(38): Pick One list, Custom models</td></tr>
+    <tr><td>9</td><td>38</td><td>Ascensus with Cetera 3(38): Fixed list, Custom models</td></tr>
+    <tr><td>10</td><td>295</td><td>Goldman: Custom list, Custom models, managed account default</td></tr>
+  </table>
+  <p>Full table with every column: <code>Docs\scenarios\combos\PAIRWISE-SET.md</code>.</p>
+</section>
+
+<!-- 10 -->
+<section class="panel" data-title="10 Every sprint" id="p10">
+  <h2>What happens every sprint</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["Sprint starts<br>stories arrive"] --> B["PRE-TEST<br>read the story,<br>open Figma,<br>look at the baseline"]
+  B --> C["PLAN<br>test plan and<br>test cases"]
+  C --> D["TEST REVIEW<br>meeting with Julie,<br>Erik, a developer"]
+  D --> E["Ready for test"]
+  E --> F["TEST<br>story cases<br>plus Sanity"]
+  F --> G["REGRESSION<br>Core plus the Back moves<br>for what changed"]
+  G --> H["REPORT<br>story-report.html<br>and a draft comment"]
+  H --> I["RELEASE<br>Smoke on QA<br>then Production checkout"]
+  classDef m fill:#fdf0d5,stroke:#b9770e,stroke-width:3px;
+  class D m;
+  </pre></div>
+  <div class="card"><b>The meeting (box D):</b> Swapnil walks the plan. Julie and Erik correct what the result should be. A developer says what else the change touches. Only then does the story go to test.</div>
+  <p>Steps and templates: <code>retirement\agent-playbook\SPRINT-QA-CYCLE.md</code> in the knowledge base, and <code>Docs\STORY-WORKFLOW.md</code> here.</p>
+</section>
+
+<!-- 11 -->
+<section class="panel" data-title="11 Figma pictures" id="p11">
+  <h2>Figma: the design we compare to</h2>
+  <p class="lead">168 screen frames are indexed. About 10 are saved as pictures. The rest open from the index. Figma's allowance for our seat ran out. See the strategy document for how to finish the export.</p>
+  <div class="card"><a href="../figma/FRAME-INDEX.md">Open the frame index</a> (every frame, with a link that opens it in Figma).</div>
+  <h3>Saved so far</h3>
+  <div class="gallery">
+    <figure><img class="fig" src="../figma/frames/fixed/003-fund-lineup-fixed-11334_33796.png" alt="Fund lineup fixed"><figcaption>Fixed: fund lineup (read only)</figcaption></figure>
+    <figure><img class="fig" src="../figma/frames/custom/038-plan-defaults-forfeiture-and-afca-accounts-filled-11235_17788.png" alt="Forfeiture and AFCA"><figcaption>Custom: forfeiture and AFCA accounts, filled</figcaption></figure>
+    <figure><img class="fig" src="../figma/frames/custom/037-plan-defaults-forfeiture-only-blank-11689_16265.png" alt="Forfeiture only"><figcaption>Custom: forfeiture only, blank</figcaption></figure>
+    <figure><img class="fig" src="../figma/frames/custom/075-plan-default-options-open-architecture-build-target-date-series-info-modal-11235_23726.png" alt="Target date info"><figcaption>Custom: build target date series, info modal</figcaption></figure>
+    <figure><img class="fig" src="../figma/frames/custom/073-plan-default-options-open-architecture-previously-added-fund-no-longer-available-15675_22290.png" alt="Fund no longer available"><figcaption>Custom: plan default, "previously added fund no longer available"</figcaption></figure>
+    <figure><img class="fig" src="../figma/frames/custom/109-transfer-plan-asset-conversion-previous-fund-lineup-options-upload-file-default-16102_36414.png" alt="Transfer upload file"><figcaption>Takeover: previous fund lineup, upload file</figcaption></figure>
+    <figure><img class="fig" src="../figma/frames/top-level/001-transfer-plan-asset-conversion-previous-fund-lineup-options-enter-manually-default-24048_52415.png" alt="Transfer enter manually"><figcaption>Takeover: previous fund lineup, enter manually</figcaption></figure>
+  </div>
+</section>
+
+</main>
+<script src="assets/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'loose',
+    flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis' },
+    themeVariables: { fontFamily: 'Verdana, Tahoma, sans-serif', fontSize: '17px',
+      primaryColor: '#ffffff', primaryBorderColor: '#4a5160', lineColor: '#4a5160', primaryTextColor: '#1f2430' } });
+  const panels = [...document.querySelectorAll('section.panel')];
+  const nav = document.getElementById('tabs');
+  function show(i) {
+    panels.forEach((p, k) => p.classList.toggle('active', k === i));
+    [...nav.children].forEach((b, k) => b.classList.toggle('active', k === i));
+    const nodes = [...panels[i].querySelectorAll('pre.mermaid:not([data-processed])')];
+    if (nodes.length) mermaid.run({ nodes });
+    history.replaceState(null, '', '#' + panels[i].id);
+    window.scrollTo(0, 0);
+  }
+  panels.forEach((p, i) => {
+    const b = document.createElement('button'); b.textContent = p.dataset.title; b.onclick = () => show(i); nav.appendChild(b);
+  });
+  const start = Math.max(0, panels.findIndex(p => '#' + p.id === location.hash));
+  show(start);
+</script>
+</body>
+</html>
+

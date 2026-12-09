@@ -1,0 +1,13 @@
+<div>
+<p><strong>QA update - story 895865, task 901235 (2026-12-07 afternoon)</strong></p>
+<p><strong>Result so far: PASS on G2.2 Essentials Group (551242) and Group 2 BAML Group Startup (551283). Raymond James + One Digital 3(38) Advisor Sold still pending Outlook/start-mail.</strong></p>
+<ul>
+<li><strong>TFS.</strong> <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895865">895865</a> · QA <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/901235">901235</a> · Dev <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/901230">901230</a>.</li>
+<li><strong>Hub report.</strong> <a href="http://qahub.localhost/f/hub/products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html">895865 QA Report</a> · playbook <code>MANUAL-STEPS-PROD-READY.md</code>.</li>
+<li><strong>Rule.</strong> Error only when hire date H &lt; business establishment E. H=E and H&gt;E allowed. Message: <em>Date of hire cannot be before business establishment date.</em></li>
+<li><strong>Where.</strong> Sponsor Business more info sets <strong>E</strong>. Sponsor Employees → Date of hire sets <strong>H</strong>.</li>
+<li><strong>G2.2 Essentials (551242).</strong> E=12/02/2026. H 12/01 error; 12/02 and 12/03 allowed. Evidence <code>evidence/qa-g22-group/</code>.</li>
+<li><strong>Group 2 BAML (551283).</strong> Onboarding <code>81c1589f-3a29-46f1-9bf3-987d5c5acab9</code>. Business <code>QA Hub DOH G2 BAML LLC</code>, EIN <code>72-8891330</code>. Same E/H matrix PASS. Evidence <code>evidence/qa-g2-baml/</code> (00 establishment + 01–03 DOH). Model <code>hiddenEstablishmentDate</code>=2026-12-02. Stopped on Employees (no Review Submit).</li>
+<li><strong>Still open.</strong> G2.2 Raymond James + One Digital 3(38) Advisor Sold Group (need Outlook start mail). Agent does not post to TFS.</li>
+</ul>
+</div>

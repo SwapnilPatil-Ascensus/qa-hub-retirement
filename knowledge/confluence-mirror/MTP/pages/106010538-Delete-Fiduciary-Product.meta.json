@@ -1,0 +1,19 @@
+{
+    "id":  "106010538",
+    "title":  "Delete Fiduciary Product",
+    "url":  "https://confluence.ascensus.com/display/MTP/Delete+Fiduciary+Product",
+    "version":  1,
+    "modified":  "2020-09-15T11:57:23.800-04:00",
+    "modifiedBy":  "Unknown User (hethapu)",
+    "created":  "2020-09-15T11:57:23.800-04:00",
+    "createdBy":  "Unknown User (hethapu)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "Third Party Investment Fiduciary Services Hub",
+                      "Design for Third Party Fiduciary Services Management",
+                      "Fiduciary Product Management",
+                      "Associating a Fiduciary Product to a Group"
+                  ]
+}

@@ -1,0 +1,17 @@
+{
+    "id":  "152052243",
+    "title":  "Data Setup for Schwab PCRA and Matrix PCRA Self Direct Brokerage",
+    "url":  "https://confluence.ascensus.com/display/MTP/Data+Setup+for+Schwab+PCRA+and+Matrix+PCRA+Self+Direct+Brokerage",
+    "version":  17,
+    "modified":  "2023-04-17T07:39:40.220-04:00",
+    "modifiedBy":  "Unknown User (zilchenk)",
+    "created":  "2022-03-15T11:21:22.940-04:00",
+    "createdBy":  "Unknown User (zilchenk)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab PCRA",
+                      "Schwab Documentation"
+                  ]
+}

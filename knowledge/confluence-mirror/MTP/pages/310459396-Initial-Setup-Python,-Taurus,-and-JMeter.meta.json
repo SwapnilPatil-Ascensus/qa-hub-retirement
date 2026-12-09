@@ -1,0 +1,17 @@
+{
+    "id":  "310459396",
+    "title":  "Initial Setup: Python, Taurus, and JMeter",
+    "url":  "https://confluence.ascensus.com/display/MTP/Initial+Setup%3A+Python%2C+Taurus%2C+and+JMeter",
+    "version":  11,
+    "modified":  "2025-04-04T10:52:02.090-04:00",
+    "modifiedBy":  "Chris Reynolds",
+    "created":  "2025-03-20T17:07:03.557-04:00",
+    "createdBy":  "Chris Reynolds",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Dev information for Onboarding",
+                      "Performance Testing"
+                  ]
+}

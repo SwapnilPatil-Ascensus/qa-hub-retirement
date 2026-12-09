@@ -1,0 +1,141 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Email+Use+Cases | id 40836213 | title: Email Use Cases | version 1 | modified 2017-08-01T16:44:44.630-04:00 by Unknown User (kwidmar) | created 2017-08-01T16:44:44.630-04:00 by Unknown User (kwidmar) -->
+<h1>Email Use Cases</h1>
+<p><br/></p><p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div id="panel1" style='display:block'>
+<table class="offconn-1" style='border:1pt solid #c0c0c0;border-collapse:collapse;table-layout:fixed;width:1706' border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" >
+<col width="64" />
+<col width="671" />
+<col width="523" />
+<col width="448" />
+<tr style='height:20.0px'><td class="oc-0">#</td><td class="oc-1">Use case</td><td class="oc-1">Acceptance Criteria</td><td class="oc-1">Below the line detail</td></tr>
+<tr style='height:180.0px'><td class="oc-0">1</td><td class="oc-1">Build - MFA - Ascensus Brand - One time OTP - to verify email address - MFA sign up</td><td class="oc-1">Given a New Web  / Migrating user signing up for MFA
+When the required email address is entered
+Then the user receives an email with a one time OTP</td><td class="oc-1">Header: ascensus logo
+Body: One TIme Code Notification
+Your time-sensitive One-Time code is XXXXXX
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: One TIme MFA Code Notification</td></tr>
+<tr style='height:180.0px'><td class="oc-0">2</td><td class="oc-1">Build - MFA - Ascensus Brand - One time OTP - enter OTP from email  - Forgot password/Untrusted Device</td><td class="oc-1">Given a valid user who has forgotten their password
+and is on a Untrusted Device, they are required to enter another OTP
+When they enter the OTP for phone (text or voice)
+Then the user recieves an email with a one time OTP </td><td class="oc-1">Header: ascensus logo
+Body: One TIme Code Notification
+Your time-sensitive One-Time code is XXXXXX
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: One TIme MFA Code Notification</td></tr>
+<tr style='height:180.0px'><td class="oc-0">3</td><td class="oc-1">Build - MFA - Ascensus Brand - Forgot UserName - no conflict</td><td class="oc-1">Given a  web user who has forgotten their UserName
+When the user clicks on the Forgot UserName link on the login page
+And enters their email address 
+and there is a single match to the email address and SSN digits
+Then the user receives an email with their UserName</td><td class="oc-1">Header: ascensus logo
+Body: Forgot UserName
+Your UserName is {   }
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: Forgot UserName</td></tr>
+<tr style='height:140.0px'><td class="oc-0"></td><td class="oc-1">Build - MFA - Ascensus Brand - Forgot UserName - with conflict</td><td class="oc-1">Given a  web user who has forgotten their UserName
+When the user clicks on the Forgot UserName link on the login page
+And enters their email address 
+and the last four digits of their SSN are required because of multiple email addresses
+and there is more than one match to the email address and SSN digits
+Then the user does not recieve an email with their UserName</td><td class="oc-1">8/04 mtg discussion point. Core service vesus UI for conflict logic</td></tr>
+<tr style='height:180.0px'><td class="oc-0">4</td><td class="oc-1">Build - MFA - Ascensus Brand - Your Account Information was updated - Phone #</td><td class="oc-1">Given a web user who updates their phone # on the Account Infromation page
+When the user changes their phone #
+Then the user receives an email with &quot;your {phone #} was changes, was that you?&quot;</td><td class="oc-1">Header: ascensus logo
+Body: Your Account Information was updated
+Your {Phone number} was changed
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: Changed Phone number</td></tr>
+<tr style='height:180.0px'><td class="oc-0">4</td><td class="oc-1">Build - MFA - Ascensus Brand - Your Account Information was updated - Changed Password -  Trusted &amp; Untrusted Device</td><td class="oc-1">Given a web user who updates their phone # on the Account Infromation page
+When the user changes their password
+Then the user receives an email with &quot;your {Password} was changes, was that you?&quot;</td><td class="oc-1">Header: ascensus logo
+Body: Your Account Information was updated
+Your {Password} was changed
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: Changed Password</td></tr>
+<tr style='height:180.0px'><td class="oc-0">4</td><td class="oc-1">Build - MFA - Ascensus Brand - Your Account Information was updated - Modify Trusted Device</td><td class="oc-1">Given a web user who updates their phone # on the Account Infromation page
+When the user modifies (clears or untrusts) their Trusted Device
+Then the user receives an email with &quot;your {Trusted Device} was changed, was that you?&quot;</td><td class="oc-1">Header: ascensus logo
+Body: Your Account Information was updated
+Your {Trusted Device} was modified
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: Modified trsuted Device </td></tr>
+<tr style='height:180.0px'><td class="oc-0">5</td><td class="oc-1">Build - MFA - Ascensus Brand - Your Account Information was updated - Email address</td><td class="oc-1">Given a web user who updates their phone # on the Account Infromation page
+When the user changes their email address
+Then the user receives an email to their OLD email address with &quot;your {email address} was changed, was that you?&quot;
+And will not receive an email &#39;your account infromation was updated&quot; email to their new email address.</td><td class="oc-1">Header: ascensus logo
+Body: Your Account Information was updated
+Your {Email address} was changed
+Footer: Partner’s Participant 800 number (same as Contact us logic).  
+Footer: Partner&#39;s Terms and Conditions link (SiteCore includes ascensus trademark and date)
+Footer: Link to website (URL driven)
+From address: service@accountsignup.com
+Subject line: Changed Email address</td></tr>
+<tr style='height:140.0px'><td class="oc-0">6</td><td class="oc-1">Build - MFA - Email HTML Structure ProcessKey setup </td><td class="oc-1">BISYS..ProcessKey
+ProcessName:
+ProcessSection:
+ProcessKey:
+ProcessValue:
+UpdtUserID:
+UpdtDateTime:</td><td class="oc-1">Based on Team Brown email project TBD BISYS..DriverValue
+Need one of these sets for each ( body, and subject line) of the 4 emails (account infromation has a parameter in the body) so 7 sets in all </td></tr>
+<tr style='height:20.0px'><td class="oc-0">7</td><td class="oc-1">Build - MFA - BISYS..Mail Barrel Inserts</td><td class="oc-2">BarrelID</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">ReferID</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">OutType</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">DoneStatus</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">SentFrom</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">SendToName</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">SendTo</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">Subject</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">CopyTo</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">FileName</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">FaxCoverPage</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">Message</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">OriginApp  =  BISYS..AppNotify.SystemID = MFA Sign up</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">SendDate</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">FaxEntry</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">ShowResult</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">ShowDate</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">CreateDate</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">Retry</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">UpdtUserID</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">UpdtDateTime</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">GenPlanIDSys</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-2">HoldUntilDate</td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0">10</td><td class="oc-1">Build - MFA - branded emails - logo</td><td class="oc-1"></td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1">Build - MFA - Private labeled emails</td><td class="oc-1"></td><td class="oc-1"></td></tr>
+<tr style='height:20.0px'><td class="oc-0"></td><td class="oc-1"></td><td class="oc-1"></td><td class="oc-1"></td></tr>
+</table>
+<style>
+table.offconn-1 tr td.oc-0 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-1 tr td.oc-1 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: top; }
+table.offconn-1 tr td.oc-2 {
+border-bottom: 1.0pt solid rgb(0,0,0);border-right: 1.0pt solid rgb(0,0,0);border-top: 1.0pt solid rgb(0,0,0);border-left: 1.0pt solid rgb(0,0,0);color: rgb(0,0,0);background: rgb(255,255,255);font-family: Calibri;font-size: 11.0pt;font-style: normal;font-weight: normal;padding-left: 1.0px;padding-right: 1.0px;padding-top: 1.0px;text-align: justify;vertical-align: middle; }
+</style>
+</div>
+
+    </div>
+</div>
+</p>

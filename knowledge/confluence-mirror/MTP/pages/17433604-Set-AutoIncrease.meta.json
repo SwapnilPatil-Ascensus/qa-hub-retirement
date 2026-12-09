@@ -1,0 +1,19 @@
+{
+    "id":  "17433604",
+    "title":  "Set AutoIncrease",
+    "url":  "https://confluence.ascensus.com/display/MTP/Set+AutoIncrease",
+    "version":  2,
+    "modified":  "2015-09-21T13:50:56.690-04:00",
+    "modifiedBy":  "Rimma Guberman",
+    "created":  "2015-09-21T13:44:01.180-04:00",
+    "createdBy":  "Rimma Guberman",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Documentation",
+                      "Services Inventory - business details",
+                      "Deferral Manager - business details",
+                      "Technical Architecture - deferrals",
+                      "Deferrals iDesign"
+                  ]
+}

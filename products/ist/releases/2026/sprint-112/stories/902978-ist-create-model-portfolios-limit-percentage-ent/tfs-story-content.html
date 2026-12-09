@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IST Create Model Portfolios — two decimal place limit (TFS draft)</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 860px; }
+    button { font: inherit; padding: 8px 14px; margin: 4px 8px 4px 0; cursor: pointer; }
+    #status { margin-left: 8px; color: #0a7d32; }
+    .box { background: #fff; border: 1px solid #d0d0d0; padding: 20px 24px; max-width: 860px; margin-bottom: 20px; }
+    .box h2 { margin: 0 0 10px; font-size: 14pt; color: #0f2942; }
+    .box h3 { margin: 16px 0 6px; font-size: 12pt; color: #0f2942; }
+    .box p, .box li { margin: 0 0 8px; line-height: 1.35; }
+    .box ul, .box ol { margin: 0 0 10px; padding-left: 22px; }
+    code { background: #f1f5f9; padding: 1px 4px; }
+    .meta { font-size: 10.5pt; color: #475569; margin-bottom: 12px; }
+    img { max-width: 100%; border: 1px solid #cbd5e1; margin: 8px 0; }
+    .cap { font-size: 9.5pt; color: #64748b; margin: 0 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Story <strong>902978</strong> exists. Use this page if you need to re-copy Description or AC. Do not post duplicates unless asked.</strong>
+    TFS: <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902978">902978</a>. Attach evidence from this story folder if images are still missing on the work item.
+    Suggested title is in the first box. Attach the two PNGs from <code>evidence/</code> after you create the item.
+    Portal tokens are not stored here. Screenshots stay local until you attach them in TFS.
+    <div>
+      <button type="button" id="copyTitle">Copy title</button>
+      <button type="button" id="copyDesc">Copy Description</button>
+      <button type="button" id="copyAc">Copy Acceptance Criteria</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Suggested title</h2>
+    <p id="titleText"><strong>IST Create Model Portfolios — Limit percentage entry to two decimal places</strong></p>
+    <p class="meta">
+      Type: Product Backlog Item<br>
+      Area: Portfolio\Team Ravens<br>
+      Tags: IST; Onboarding; Team Ravens<br>
+      Related context: Found while validating story 901542 (Fixed Review model total rounding). This item is for the <em>Custom</em> Create model portfolios grid, not the Fixed Review screen.
+    </p>
+  </div>
+
+  <div class="box" id="desc">
+    <h2>Description</h2>
+
+    <h3>Summary</h3>
+    <p>
+      On the <strong>Create model portfolios</strong> screen (Custom models), the percentage cells accept more than two digits after the decimal.
+      When the advisor leaves the cell, the value is chopped to two decimals instead of blocking the extra digits.
+      Product guidance (Jodi Morris): the field must allow a maximum of two decimal places while typing. Extra digits after the second decimal must not be enterable.
+    </p>
+
+    <h3>Background</h3>
+    <ul>
+      <li>Story <strong>901542</strong> fixed the Fixed / Review model portfolios total so Growth displays green <strong>100%</strong> instead of a long float such as 99.99999999%.</li>
+      <li>That Fixed screen is read-only. Advisors who build Custom models use <strong>Create model portfolios</strong>, where percentages are typed.</li>
+      <li>On that Create grid, typing a value such as <code>20.12999999</code> is currently allowed. On blur / commit, the cell shows <code>20.12%</code> (truncate / chop), not a hard stop at two decimals and not a round to the nearest hundredth.</li>
+      <li>Expected product behavior: hard stop at two decimal places. Example: once the advisor has typed <code>20.12</code>, further digits must not be accepted. The value remains <code>20.12</code>.</li>
+    </ul>
+
+    <h3>Environment</h3>
+    <ul>
+      <li>QA only: <code>retsupport-qax</code> / secure-qa portal, style IST Ascensus</li>
+      <li>Screen: Create model portfolios (Custom model experience)</li>
+      <li>Example walk used for discovery: business name <strong>Swapnil Review Models Test 1207001</strong> (Investment Selection)</li>
+      <li>Do not paste portal tokens into TFS. Attach screenshots instead.</li>
+    </ul>
+
+    <h3>Steps to reproduce</h3>
+    <ol>
+      <li>Create or open a QA investment whose command center returns <strong>Custom</strong> model experience (for example command center 23: Ascensus, Advisor Sold, Fee Based, fiduciary None).</li>
+      <li>Walk to the fund lineup. Add at least three funds. Save and continue.</li>
+      <li>On the models question, choose to create / edit model portfolios so the <strong>Create model portfolios</strong> grid opens.</li>
+      <li>Click a percentage cell in any model column (for example Conservative Model).</li>
+      <li>Type a value with more than two decimals, such as <code>20.12999999</code>.</li>
+      <li>Observe that the extra digits are accepted while the cell is focused.</li>
+      <li>Leave the cell (Tab or click away).</li>
+      <li>Observe the committed display value.</li>
+    </ol>
+
+    <h3>Actual result</h3>
+    <ul>
+      <li>While focused, the cell accepts values such as <code>20.12999999</code>.</li>
+      <li>After focus leaves the cell, the value is chopped to two decimals (for example <code>20.12%</code>), not blocked at entry and not rounded from a longer fraction in a controlled way.</li>
+      <li>Column totals use the chopped value (for example a Conservative column that already had <code>100%</code> on another fund plus <code>20.12%</code> shows red <code>120.12%</code>).</li>
+    </ul>
+
+    <h3>Expected result</h3>
+    <ul>
+      <li>Percentage entry allows at most <strong>two</strong> digits after the decimal point.</li>
+      <li>After <code>20.12</code>, additional keystrokes for digits must not change the value.</li>
+      <li>Paste or other input that would create more than two decimals must be rejected or reduced to two decimals at input time, consistent with the hard-stop rule.</li>
+      <li>Whole numbers and one-decimal values remain valid (for example <code>20</code>, <code>20.1</code>, <code>20.12</code>).</li>
+    </ul>
+
+    <h3>Evidence (attach in TFS)</h3>
+    <p>Local files (no token):</p>
+    <ul>
+      <li><code>evidence/01-create-model-allows-more-than-two-decimals.png</code> — focused cell shows <code>20.12999999</code></li>
+      <li><code>evidence/02-create-model-chops-to-two-decimals-on-blur.png</code> — after blur, cell shows <code>20.12%</code>; Conservative total red <code>120.12%</code></li>
+    </ul>
+    <p><img src="evidence/01-create-model-allows-more-than-two-decimals.png" alt="Create model allows more than two decimals"></p>
+    <p class="cap">While editing: Conservative Model cell accepts 20.12999999</p>
+    <p><img src="evidence/02-create-model-chops-to-two-decimals-on-blur.png" alt="Create model chops to two decimals on blur"></p>
+    <p class="cap">After leaving the cell: value shows 20.12%; total uses the chopped value</p>
+
+    <h3>Out of scope</h3>
+    <ul>
+      <li>Fixed / Required Fixed <strong>Review model portfolios</strong> (read-only Mercer totals — covered by 901542 / 901663).</li>
+      <li>Changing the rule that model columns must still total exactly 100% to continue.</li>
+      <li>Production checkout. Validate in QA first.</li>
+    </ul>
+
+    <h3>Notes</h3>
+    <ul>
+      <li>Discovered by Swapnil Patil during Sprint 112 IST QA. Confirmed with Jodi Morris: do not allow entry beyond the second decimal place.</li>
+      <li>Earlier Custom grid notes on 901542 also showed that typing <code>33.33333333</code> stored <code>33.33%</code> (chop), which matches this behavior.</li>
+    </ul>
+  </div>
+
+  <div class="box" id="ac">
+    <h2>Acceptance Criteria</h2>
+
+    <h3>AC1 — Hard stop at two decimal places while typing</h3>
+    <pre style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:10pt;background:#f8fafc;border:1px solid #e2e8f0;padding:10px;">
+Given I am on the Create model portfolios screen with Custom models
+When I type a percentage into a model cell
+Then I can enter at most two digits after the decimal point
+And any further digit keypress after the second decimal place does not change the value
+    </pre>
+
+    <h3>AC2 — Valid shorter decimals still work</h3>
+    <pre style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:10pt;background:#f8fafc;border:1px solid #e2e8f0;padding:10px;">
+Given I am editing a percentage cell on Create model portfolios
+When I enter 20 or 20.1 or 20.12
+Then the value is accepted
+And the cell displays that value with the normal percent formatting after I leave the cell
+    </pre>
+
+    <h3>AC3 — Excess decimals cannot be committed as a longer string</h3>
+    <pre style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:10pt;background:#f8fafc;border:1px solid #e2e8f0;padding:10px;">
+Given I attempt to enter or paste a value with more than two decimals (for example 20.12999999)
+When the cell is focused or when focus leaves the cell
+Then the stored / displayed value never keeps more than two decimal places
+And the preferred behavior is a hard stop during entry (not silent chop after the fact)
+    </pre>
+
+    <h3>AC4 — Totals use the two-decimal value</h3>
+    <pre style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:10pt;background:#f8fafc;border:1px solid #e2e8f0;padding:10px;">
+Given a model column has percentages entered with at most two decimals
+When the column total is calculated
+Then the total is based on those two-decimal values
+And the existing 100% continue rule still applies (short or over totals stay blocked)
+    </pre>
+
+    <h3>AC5 — Regression on Fixed Review models</h3>
+    <pre style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:10pt;background:#f8fafc;border:1px solid #e2e8f0;padding:10px;">
+Given a Fixed Mercer Required Fixed investment (command center 288)
+When I open Review model portfolios
+Then Growth still displays green 100% for 4.8 + 38.4 + 20 + 6.4 + 9.6 + 20.8
+And this change does not reintroduce a long float total such as 99.99999999
+    </pre>
+  </div>
+
+  <script>
+    function copyHtml(el, label) {
+      var html = el.innerHTML;
+      var text = el.innerText;
+      function ok() { document.getElementById('status').textContent = 'Copied ' + label + '.'; }
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(ok).catch(function () {
+          navigator.clipboard.writeText(text).then(ok);
+        });
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('copy');
+        sel.removeAllRanges();
+        ok();
+      }
+    }
+    document.getElementById('copyTitle').onclick = function () {
+      navigator.clipboard.writeText(document.getElementById('titleText').innerText.trim()).then(function () {
+        document.getElementById('status').textContent = 'Copied title.';
+      });
+    };
+    document.getElementById('copyDesc').onclick = function () { copyHtml(document.getElementById('desc'), 'Description'); };
+    document.getElementById('copyAc').onclick = function () { copyHtml(document.getElementById('ac'), 'Acceptance Criteria'); };
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,55 @@
+﻿{
+    "id":  902307,
+    "rev":  7,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "In Progress",
+                   "System.Reason":  "Work started",
+                   "System.AssignedTo":  "Swapnil Patil \u003cRSD\\swpatil\u003e",
+                   "System.CreatedDate":  "2026-12-07T13:44:27.41Z",
+                   "System.CreatedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.ChangedDate":  "2026-12-07T16:10:36.297Z",
+                   "System.ChangedBy":  "Swapnil Patil \u003cRSD\\swpatil\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "QA Review -  Issue with Overwriting Editing Choices on Second Runthrough with Favorites",
+                   "System.Description":  "\u003cdiv\u003e\u003cdiv style=\"box-sizing:border-box;outline:none;\"\u003eReturning to an investment after a Favorite was selected and possibly edited, it is confusing to be given the options of \u0026quot;Use a Saved Favorite\u0026quot; or \u0026quot;Start with a blank fund list\u0026quot; especially since \u0026quot;Use a Saved Favorite\u0026quot; would override any edits.\u0026nbsp; \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003e\u003cbr style=\"box-sizing:border-box;\"\u003e \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003eThis favorite selection screen should be skipped if a favorite was previously loaded and \u0026quot;I’d like to make edits\u0026quot; was selected.\u0026nbsp; \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003eCreate an investment that would allow favorites (Custom Fund LineUp, Custom FFR). On the initial workflow, you should see the option below. After selecting a favorite and then choosing to allow edits, continue to the workflow past the fund investment selection screen. Close out of the investment and then return to the same investment id. You should not be offered the favorite selection screen a second time.\u0026nbsp; \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv style=\"box-sizing:border-box;\"\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/e7339caf-b41e-4df0-b87a-da7efc8482af?fileName=image.png\" alt=Image\u003e\u003cbr\u003e \u003c/div\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Parent":  902002
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/902002",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/902307"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/902307/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/902307/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/902307/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/902307"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/902307"
+}

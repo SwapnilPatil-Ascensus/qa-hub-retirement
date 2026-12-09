@@ -1,0 +1,12 @@
+IstStudio/bin/
+IstStudio/obj/
+IstStudio/App_Data/runs.json
+tools/ExtractCc/bin/
+tools/ExtractCc/obj/
+Docs/_probe/
+*.user
+docs/walks/*-raw.json
+docs/_probe/
+releases/_inbox/
+
+IstStudio/App_Data/dashboard-snapshot.json

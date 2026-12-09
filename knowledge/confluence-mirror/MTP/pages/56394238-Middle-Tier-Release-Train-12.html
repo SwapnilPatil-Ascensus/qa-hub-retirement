@@ -1,0 +1,472 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Middle+Tier+Release+Train+12 | id 56394238 | title: Middle Tier Release Train 12 | version 2 | modified 2018-03-21T09:16:34.837-04:00 by Unknown User (kwidmar) | created 2018-03-13T09:11:23.537-04:00 by Unknown User (kwidmar) -->
+<h1>Middle Tier Release Train 12</h1>
+<p style="text-align: center;"><br/></p><p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="line-height:115%; font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center">
+<span>Middle Tier Core Services Team - Release Train 12</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center">
+<span>Team comfort level of a 3.0</span>
+<span>  </span>
+<span>on 03/22/2018</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt; text-align:center">
+<span>(Living doc that we will update as we sprint plan. This Release Train planning may only be for 3 sprints)</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Release Train Objectives: </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Support for Digital MFA through Groups 3 &amp; 4</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">MFA Digital Transition - knowledge transfer;</span>
+<span style="font-family:Calibri">  </span>
+<span style="font-family:Calibri">joint discussions</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Complete Microservices Gov/Onboarding</span>
+<span style="font-family:Calibri">  </span>
+<span style="font-family:Calibri">updates</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Implement ARK performance improvements (removing notes)</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:10pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Possible ARK Efficiencies</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Release Train Risks:</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Undefined scope for Oracle Finance</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Oracle Finance is an external vendor / unknown applications access levels</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Delay in Groups 3 &amp; 4 MFA activation for digital team / unresolved performance problems</span>
+<ul type="disc" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Group 3 has migrated</span>
+</li>
+</ul>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Lack of reliable test automation in ARK (UI and Middle Tier)</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Performance requirements around ARK are undefined (in our lower environs, data and user counts)</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Lack of clear requirements</span>
+<ul type="disc" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:-7.94pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Team Resources / Partial allocation of team members</span>
+</li>
+<li style="margin-left:-7.94pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Coordination of deployment across multiple teams</span>
+</li>
+<li style="margin-left:-7.94pt; margin-bottom:10pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Environments (Dev,QA,Pro) not in sync</span>
+</li>
+</ul>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-left:18pt; margin-bottom:10pt; text-indent:-18pt">
+<span>Release Train Challenges:</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Lack of knowledge in Business.Security for digital team</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Lack of knowledge in ARK / CI/CD pipeline</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Lack of domain knowledge Billing and Finance practices (Lawson, AS400)</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Off-shore personnel will be dependent on on-shore for domain knowledge transfer </span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:10pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Lack of expertise with logging tools (New Relic, Tea Leaf) </span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Release Train Dependencies</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Streamlining deployments for ARK &amp; ARK Beta (CI/CD pipeline) and monthly cadence needs to be defined</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Define scope and project charter for Oracle Finance</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Availability of Architects or Application Engineers </span>
+<ul type="disc" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:-7.94pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Backlog not fully seeded </span>
+</li>
+<li style="margin-left:-7.94pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Sybase Upgrade</span>
+</li>
+<li style="margin-left:-7.94pt; margin-bottom:10pt; padding-left:7.94pt">
+<span style="font-family:Calibri">Support from external vendors / applications</span>
+</li>
+</ul>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<img src="/plugins/servlet/benryanconversion?pageId=56394238&amp;attachment=Release+Train+12.docx&amp;name=56396631&amp;val=/image-1.png" width="624" height="180" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:0pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<br style="page-break-before:always; clear:both"/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Sprint 75 (3/26 – 4/6) Scope: MFA Digital Transition, Microservices Gov/Onboarding</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of Stories = 10 3 bugs</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of points = 58 story points 7 bug points 65 points total</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<img src="/plugins/servlet/benryanconversion?pageId=56394238&amp;attachment=Release+Train+12.docx&amp;name=56396631&amp;val=/image-2.png" width="624" height="280" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span style="font-weight:bold">Risks</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Unknowns related to MFA Performance/Load scalability</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Spike in SWAT/Triage support due to removal of Snooze and Group 3 activation</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Dibber inexperience</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Performance of SoapInvoker- DeleteTemporaryUser Batch job</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span style="font-weight:bold">Dependencies:</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Success of MFA Launch Group 3 </span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Rashief availability to work on Nginx stories</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Dmitri availability for consultation on Dibber</span>
+</li>
+</ul>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; margin-bottom:10pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-left:38.4pt; margin-bottom:10pt; text-indent:-18pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<br style="page-break-before:always; clear:both"/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Sprint 76 (4/09 – 4/20) Scope: MFA Digital Transition, Microservices Gov/Onboarding</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of Stories = 13 committed. Deployment story not counted – state of Approved</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of points = 61 points. Deployment story not counted = state of Approved</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<img src="/plugins/servlet/benryanconversion?pageId=56394238&amp;attachment=Release+Train+12.docx&amp;name=56396631&amp;val=/image-3.png" width="624" height="297" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Issues</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Risks</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Risks Unknowns related to MFA Performance/Load scalability</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Spike in SWAT/Triage support of</span>
+<span style="font-family:Calibri; font-size:11pt">  </span>
+<span style="font-family:Calibri; font-size:11pt">Group 4 activation (Team Orange)</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Dibber inexperience</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Rashief OOO</span>
+</li>
+<li style="margin-left:27.6pt; line-height:normal; padding-left:8.4pt; font-family:serif; font-size:10pt">
+<span style="font-family:Calibri; font-size:11pt">Unknown needs for MFA for Digital transition</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Dependency</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<br style="page-break-before:always; clear:both"/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Sprint 77 (4/23 – 5/04) Scope: Microservices Gov/Onboarding, ARK Performance</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of Stories =</span>
+<span>  </span>
+<span>17 committed stories, 2 approved</span>
+<span>  </span>
+<span>= 19 total stories</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of points = 67 committed points, 11 approved =</span>
+<span>  </span>
+<span>78 total points</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<img src="/plugins/servlet/benryanconversion?pageId=56394238&amp;attachment=Release+Train+12.docx&amp;name=56396631&amp;val=/image-4.png" width="624" height="340" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Issues</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; margin-bottom:10pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Risks </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Dependency</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<br style="page-break-before:always; clear:both"/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Sprint 78 (5/07 – 5/23) Scope: Continue ML EAT, Finish up Dibber stories, Documentation for onboarding new Dibber (Dibber stories finish up</span>
+<span>  </span>
+<span>governance for MT services)</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of Stories = 11(7)</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of points = 69(52)</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<img src="/plugins/servlet/benryanconversion?pageId=56394238&amp;attachment=Release+Train+12.docx&amp;name=56396631&amp;val=/image-5.png" width="624" height="306" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Issues</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Risks </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Oracle Finance</span>
+<ul type="circle" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:29.6pt; margin-bottom:10pt; padding-left:6.4pt">
+<span style="font-family:Calibri">Project scope</span>
+</li>
+</ul>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Dependency</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Working with external partner (ML)</span>
+<ul type="circle" style="margin-right:0pt; margin-left:0pt; padding-left:0pt">
+<li style="margin-left:29.6pt; padding-left:6.4pt">
+<span style="font-family:Calibri">Waiting on file – expected week of 5/7</span>
+</li>
+</ul>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:10pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">IT Operations</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<br style="page-break-before:always; clear:both"/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Sprint</span>
+<span>  </span>
+<span>79 (5/24 – 06/01) Scope:</span>
+<span>  </span>
+<span>Microservice governance and migrate from RKPlatform to Core.Distributions</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of Stories = 5</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of points = 44</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Issues</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Risks </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span style="width:36pt; display:inline-block"> </span>
+<span>Work with App Engineers and LDS to configure expiration date </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Dependency</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span style="width:36pt; display:inline-block"> </span>
+<span>Feedback from ML on file exchange </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<br style="page-break-before:always; clear:both"/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Sprint 80 (06/07 – 06/20) Scope: TBD</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of Stories = 8</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Number of points = 58</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<img src="/plugins/servlet/benryanconversion?pageId=56394238&amp;attachment=Release+Train+12.docx&amp;name=56396631&amp;val=/image-6.png" width="624" height="284" alt=""/>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Issues</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Unknown around SecureAuth upgrade will remove device fingerprint</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Vacation</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Risks </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Test coverage around core.distributions</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Domain knowledge around Finance </span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Sybase timeouts in DEV and QA</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-left:72pt; margin-bottom:10pt">
+<span> </span>
+</p>
+<p style="margin-top:0pt; margin-bottom:10pt">
+<span>Dependency</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">SecureAuth and Secops</span>
+</li>
+</ul>
+<p style="margin-top:0pt; margin-left:36pt; margin-bottom:10pt">
+<span> </span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

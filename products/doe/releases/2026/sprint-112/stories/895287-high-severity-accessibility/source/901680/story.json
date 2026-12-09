@@ -1,0 +1,56 @@
+{
+    "id":  901680,
+    "rev":  6,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "Done",
+                   "System.Reason":  "Work finished",
+                   "System.AssignedTo":  "Matheus Pimentel \u003cRSD\\mapiment\u003e",
+                   "System.CreatedDate":  "2026-12-04T14:22:02.09Z",
+                   "System.CreatedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.ChangedDate":  "2026-12-07T14:13:37.573Z",
+                   "System.ChangedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Dev ",
+                   "Microsoft.VSTS.Common.ClosedDate":  "2026-12-07T14:13:37.573Z",
+                   "System.Description":  "\u003cdiv\u003e\u003cp\u003e\u003cspan\u003eProblem\u003c/span\u003e \u003c/p\u003e\u003cp\u003eThe UsableNet audit (WCAG 2.2 AA) flagged two high-severity issues, both under success criterion 1.3.1 (Info and Relationships), in the header of the Group your business flow (\u003ccode\u003e\u003cspan\u003esponsor-plan-onboarding-baml/\u003c/span\u003e\u003cspan\u003eyourbusiness\u003c/span\u003e\u003c/code\u003e): \u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cspan\u003eAI85\u003c/span\u003e\u0026nbsp;— the \u0026quot;Plan onboarding\u0026quot; bar (\u003ccode\u003e\u003cspan\u003e.progress-bar-po\u003c/span\u003e\u003c/code\u003e) has\u0026nbsp;\u003ccode\u003erole=\u0026quot;progressbar\u0026quot;\u003c/code\u003e\u0026nbsp;and no accessible name. \u003c/li\u003e\u003cli\u003e\u003cspan\u003eAI87\u003c/span\u003e\u0026nbsp;— the \u0026quot;Review \u0026amp; Sign\u0026quot; bar (\u003ccode\u003e\u003cspan\u003e.progress-bar-rs\u003c/span\u003e\u003c/code\u003e) has the same problem. \u003c/li\u003e \u003c/ul\u003e\u003cp\u003eThe visible title sat in a sibling\u0026nbsp;\u003ccode\u003ediv\u003c/code\u003e\u0026nbsp;and was not associated with the bar.\u0026nbsp;\u003ccode\u003earia-valuenow\u003c/code\u003e,\u0026nbsp;\u003ccode\u003earia-valuemin\u003c/code\u003e, and\u0026nbsp;\u003ccode\u003earia-valuemax\u003c/code\u003e\u0026nbsp;were inside the\u0026nbsp;\u003ccode\u003e\u0026lt;style\u0026gt;\u003c/code\u003e\u0026nbsp;block, so the browser ignored them. \u003c/p\u003e\u003cp\u003e\u003cspan\u003eSolution\u003c/span\u003e \u003c/p\u003e\u003cp\u003eIn the\u0026nbsp;\u003cspan\u003eProgress Bar\u003c/span\u003e\u0026nbsp;library module (\u003ccode\u003e6882703dac1ef3cba628c228\u003c/code\u003e\u0026nbsp;on\u0026nbsp;\u003ccode\u003eretsupport-dev\u003c/code\u003e): \u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cspan\u003eAI85\u003c/span\u003e, in\u0026nbsp;\u003ccode\u003econtentBeneProgressBarPO\u003c/code\u003e: the bar now has\u0026nbsp;\u003ccode\u003earia-labelledby=\u0026quot;plan-onboarding-title\u0026quot;\u003c/code\u003e, plus\u0026nbsp;\u003ccode\u003earia-valuemin=\u0026quot;0\u0026quot;\u003c/code\u003e,\u0026nbsp;\u003ccode\u003earia-valuemax=\u0026quot;100\u0026quot;\u003c/code\u003e, and\u0026nbsp;\u003ccode\u003earia-valuenow=\u0026quot;{{ data.totalProgressValuePO }}\u0026quot;\u003c/code\u003e\u0026nbsp;on the element itself. The \u0026quot;Plan onboarding\u0026quot; title has that\u0026nbsp;\u003ccode\u003eid\u003c/code\u003e. \u003c/li\u003e\u003cli\u003e\u003cspan\u003eAI87\u003c/span\u003e, in the Review \u0026amp; Sign content: the same change, with\u0026nbsp;\u003ccode\u003earia-labelledby=\u0026quot;review-sign-title\u0026quot;\u003c/code\u003e,\u0026nbsp;\u003ccode\u003earia-valuenow=\u0026quot;{{ data.totalProgressValueRS }}\u0026quot;\u003c/code\u003e, and the\u0026nbsp;\u003ccode\u003eid\u003c/code\u003e\u0026nbsp;on the \u0026quot;Review \u0026amp; Sign\u0026quot; title. \u003c/li\u003e \u003c/ul\u003e\u003cp\u003e\u003ccode\u003earia-valuemax\u003c/code\u003e\u0026nbsp;is 100 because the bar width is already a percentage. The\u0026nbsp;\u003ccode\u003earia-*\u003c/code\u003e\u0026nbsp;lines were removed from the CSS. The change is saved on dev only. The module still needs to be promoted to\u0026nbsp;\u003ccode\u003e\u003cspan\u003eretsupport.unqork.io\u003c/span\u003e\u003c/code\u003e, which is the environment that was audited. \u003c/p\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Parent":  895287
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901680"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901680/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901680/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901680/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/901680"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901680"
+}

@@ -1,0 +1,18 @@
+{
+    "id":  "33196494",
+    "title":  "Use Case #2: User with completed MFA Profile",
+    "url":  "https://confluence.ascensus.com/pages/viewpage.action?pageId=33196494",
+    "version":  2,
+    "modified":  "2017-03-03T13:48:55.617-05:00",
+    "modifiedBy":  "Unknown User (dcassar)",
+    "created":  "2017-03-03T13:21:08.530-05:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Knowledge / How To / Research",
+                      "Product Backlog Research",
+                      "MFA",
+                      "Use Cases"
+                  ]
+}

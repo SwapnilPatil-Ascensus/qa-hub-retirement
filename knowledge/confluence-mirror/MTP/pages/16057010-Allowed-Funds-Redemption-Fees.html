@@ -1,0 +1,50 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Allowed+Funds+-+Redemption+Fees | id 16057010 | title: Allowed Funds - Redemption Fees | version 4 | modified 2015-08-12T13:26:11.490-04:00 by Franklin Zabala | created 2015-08-12T10:46:34.937-04:00 by Franklin Zabala -->
+<h1>Allowed Funds - Redemption Fees</h1>
+<p><strong>BISYS..GetAllRedemptionFees  </strong>- returns all funds in a plan / group that have redemption fees</p><p>example result set when calling </p><p>exec BISYS..GetAllRedemptionFees '713534', 'HANCOCKPLAT'</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" draggable="false" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Allowed%20Funds%20-%20Redemption%20Fees/image2015-8-12%2010:42:20.png?api=v2"></span></p><p> </p><p>The screen shot below shows the Redemption Fee Message for fund RBITX</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" draggable="false" src="https://confluence.ascensus.com/download/attachments/embedded-page/MTP/Allowed%20Funds%20-%20Redemption%20Fees/image2015-8-12%2010:44:56.png?api=v2"></span></p><p> </p><p>&quot;American Funds Trgt Date Ret 2050R2&quot; - FundLongName</p><p>&quot;has a 7.00% redemption fee&quot; - TierRate</p><p>&quot;if sold within 45 day(s)&quot; - TierTermDays </p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class="code-title">Redemption Fee Message Builder</b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">	&lt;CFIF ListFind(Session.RFeeFundList, Attributes.FundCode)&gt;
+		&lt;!--- Remption Fee Check ---&gt;	
+		&lt;!---  Wait to do Query of Queries when MX goes to Ext Pro ---&gt;
+		&lt;CFQUERY DBTYPE="query" NAME="CheckFundRFees"&gt;
+			SELECT  FundCode, FundLongName, TierTermDays, TierRate, ModelInd
+			FROM Session.qryFundRFees
+			WHERE FundCode = '#Attributes.FundCode#'
+		&lt;/CFQUERY&gt;
+		
+		&lt;!--- Output Redmption Fee Rules (If they exist)  ---&gt;
+		&lt;CFIF CheckFundRFees.RecordCount GT 0&gt;
+			&lt;!--- Indicates that a redemption fee icon has been displayed on the page ---&gt;
+			&lt;CFSET Caller.Variables.RFeeIconInd = 1&gt;
+			
+			&lt;CFIF NOT IsDefined("Attributes.FundLongName") OR Len(Trim(Attributes.FundLongName)) EQ 0&gt;
+				&lt;CFSET Attributes.FundLongName = CheckFundRFees.FundLongName&gt;
+			&lt;/CFIF&gt;
+&lt;!--- 		&lt;CFLOOP QUERY="Session.qryFundRFees"&gt;
+			&lt;CFIF Session.qryFundRFees.FundCode EQ Attributes.FundCode&gt; ---&gt;
+			&lt;CFIF CheckFundRFees.ModelInd EQ 1&gt;
+				&lt;CFSET Variables.RFeeMessage= "Transactions involving the #Trim(Attributes.FundName)# may be subject to a redemption fee."&gt;
+			&lt;CFELSE&gt;
+				&lt;CFSET Variables.RFeeMessage= "#Trim(Attributes.FundName)# has a #DecimalFormat(CheckFundRFees.TierRate)#% redemption fee if sold within #CheckFundRFees.TierTermDays# day(s)."&gt;
+			&lt;/CFIF&gt;
+			&lt;CFSET Variables.Height = Round((Len(Variables.RFeeMessage) / 30) * 15)&gt;
+			&lt;LINK REL="stylesheet" TYPE="text/css" HREF="/Javascript/WebControls/PopUp/DefaultPopUp.css"&gt;
+			&lt;CF_PopUp 
+				DisplayType="Span" 
+				AnimationEffect="StretchRight" 
+				AnimationSpeed="Fast" 
+				ShortMsg="#Variables.RFeeMessage#"
+				ControlName="txtRFeeMsg#Attributes.FundCode#"
+				Width="195"
+				Height="#Variables.Height#"
+				Label="&amp;nbsp;&lt;SUP STYLE='background-color:FF0000;color:FFFFFF;font-size:12px;font-weight:bold;padding-left:2px;padding-right:2px;'&gt;R&lt;/SUP&gt;"
+				WindowClass="PopUpTable"
+				TextClass="PopUpBody"&gt;
+&lt;!--- 			&lt;/CFIF&gt;
+		&lt;/CFLOOP&gt; ---&gt;
+		&lt;/CFIF&gt;
+	&lt;/CFIF&gt;</pre>
+ </div>
+</div>

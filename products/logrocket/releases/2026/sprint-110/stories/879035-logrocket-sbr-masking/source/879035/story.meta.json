@@ -1,0 +1,204 @@
+﻿{
+    "id":  879035,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "LogRocket Set up for SBR Client flow tracking",
+    "sprint":  "Sprint 110",
+    "assigned":  "Aashay Bhargava",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/879035",
+    "parent":  {
+                   "id":  875496,
+                   "title":  "Logrocket - Sponsor Group 2.2 401(k) flow with Advisor"
+               },
+    "children":  [
+                     {
+                         "id":  879821,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Setup Client Tracker as Logrocket in Unqork QA Env"
+                     },
+                     {
+                         "id":  880489,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Whitelisting LogRocket URLs From Network Team"
+                     },
+                     {
+                         "id":  880507,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Tracking Logs produced by LogRocket"
+                     },
+                     {
+                         "id":  880508,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking in Group 1 (Advisor and Sponsor Flows)"
+                     },
+                     {
+                         "id":  880509,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Removal of additional Network and log entries"
+                     },
+                     {
+                         "id":  880510,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Masking of PII data"
+                     },
+                     {
+                         "id":  880526,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Ian Macphail",
+                         "title":  "Analysis of Log entries from session recordings and identification of items to be added, removed or masked"
+                     },
+                     {
+                         "id":  882628,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking in Group 2 for sharebuilder and baml primary user"
+                     },
+                     {
+                         "id":  882629,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking in Group 2 for sharebuilder and baml for Prefill user"
+                     },
+                     {
+                         "id":  882630,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking in G2.2 for Primary User"
+                     },
+                     {
+                         "id":  882631,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking for sales portal"
+                     },
+                     {
+                         "id":  882632,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking for G2.2 for prefill user"
+                     },
+                     {
+                         "id":  884162,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add Masking in IST"
+                     },
+                     {
+                         "id":  887606,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing Group 1"
+                     },
+                     {
+                         "id":  887607,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing Group 2"
+                     },
+                     {
+                         "id":  887608,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing Group 2.2 and Sale Portal"
+                     },
+                     {
+                         "id":  887611,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Promote changes of G1 in Dev2 and QA"
+                     },
+                     {
+                         "id":  887612,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Promote changes of G2 in Dev2 and QA"
+                     },
+                     {
+                         "id":  887614,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "",
+                         "title":  "Promote changes of G2.2 in QA"
+                     },
+                     {
+                         "id":  887772,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Dev testing for G1"
+                     },
+                     {
+                         "id":  887774,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Dev Testing for G2"
+                     },
+                     {
+                         "id":  889849,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Add UserName and Email as an Identifier in LogRocket sessions"
+                     },
+                     {
+                         "id":  889850,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Dev testing for G2.2"
+                     },
+                     {
+                         "id":  889907,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Promote changes to Dev2 and QA for IST and Sales Portal"
+                     },
+                     {
+                         "id":  889908,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Dev Testing for IST"
+                     },
+                     {
+                         "id":  889910,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Dev Testing for Sales Portal"
+                     },
+                     {
+                         "id":  889913,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing IST"
+                     }
+                 ]
+}

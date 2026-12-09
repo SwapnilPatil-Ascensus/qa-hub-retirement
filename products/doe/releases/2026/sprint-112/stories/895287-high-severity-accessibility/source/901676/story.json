@@ -1,0 +1,56 @@
+{
+    "id":  901676,
+    "rev":  4,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "Done",
+                   "System.Reason":  "Work finished",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-12-04T14:21:49.013Z",
+                   "System.CreatedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.ChangedDate":  "2026-12-07T14:45:33.53Z",
+                   "System.ChangedBy":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "QA Promotion Task",
+                   "Microsoft.VSTS.Common.ClosedDate":  "2026-12-07T14:45:33.53Z",
+                   "System.Description":  "\u003cp\u003e\u003cspan\u003eModule to promote\u003c/span\u003e \u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cspan\u003eName:\u003c/span\u003e\u0026nbsp;Progress Bar \u003c/li\u003e\u003cli\u003e\u003cspan\u003eType:\u003c/span\u003e\u0026nbsp;Library module \u003c/li\u003e\u003cli\u003e\u003cspan\u003eWorkspace:\u003c/span\u003e\u0026nbsp;Onboarding \u0026gt; Sponsor Plan Onboarding \u003c/li\u003e \u003c/ul\u003e\u003cp\u003eThis is the only module. It contains both progress bars fixed for AI85 and AI87 (\u003ccode\u003econtentBeneProgressBarPO\u003c/code\u003e\u0026nbsp;and the Review \u0026amp; Sign content). \u003c/p\u003e\u003cbr\u003e",
+                   "System.Parent":  895287
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/895287",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901676"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901676/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901676/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901676/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/901676"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901676"
+}

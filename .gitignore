@@ -1,0 +1,27 @@
+# Secrets & sensitive runtime tokens — NEVER commit
+.env
+*.env
+*runs.json
+storage_state.json
+*.pem
+*.pfx
+*.key
+*password*
+*secret*
+*CLEARTEXT*
+*CLEARTEXT*.png
+*CLEARTEXT*.jpg
+
+# Virtual environments, build outputs, temp files
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+bin/
+obj/
+*.tmp.html
+*.tmp.docx
+~$*
+_probe/
+hub-data/runtime.json
+nul

@@ -1,0 +1,6 @@
+"RecordType","PlanID","EmployeeName","EmployeeSSN","EffectiveDate","EndAllDeferrals","ContributionCode","DeferralPercent","DeferralAmt","PlanEntryDate","LoanNumber","LoanPaymentAmount","LoanGoal"
+"D","424599","TEST TRIGGERFIFTEEN","424599015","10142024","","401K","7.00",".00","","","",""
+"D","424599","Automatic Rehir Payroll TS","424599038","10012024","","401K","2.00","","","","",""
+"D","424599","Vol After Opt o Payroll TS","424599040","10012024","","401K","3.00",".00","","","",""
+"D","424599","Vol After Elig Payroll TS","424599043","10012024","","401K","3.00",".00","","","",""
+"D","424599","Automatic Payroll TS","424599037","10012024","","401K","2.00","","","","",""

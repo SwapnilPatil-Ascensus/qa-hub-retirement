@@ -1,0 +1,182 @@
+﻿<!-- source: https://confluence.ascensus.com/pages/viewpage.action?pageId=25070584 | id 25070584 | title: 08/16/2016 EE instance implementation | version 1 | modified 2016-08-12T08:14:35.243-04:00 by Unknown User (kwidmar) | created 2016-08-12T08:14:35.243-04:00 by Unknown User (kwidmar) -->
+<h1>08/16/2016 EE instance implementation</h1>
+<p>    
+    
+<div class="office-container">
+        <div class="office-document">
+    <div style="font-family:Calibri; font-size:11pt">
+<div>
+<p style="margin-top:2pt; margin-bottom:2pt; text-align:center">
+<span>EE Instance #9931 – Middle Tier / ARK implementation 08/16</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is available</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle, Rimma, Dmitrii, Prasanth</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to bps_rep for queries</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle, Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to ARK PRO for view only</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle, Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who has access to IMPACT PRO </span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Kyle, Dmitrii</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who is validating the workbook #9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Daniel – </span>
+<span style="font-family:Calibri; font-weight:bold">08/11 before QA approval!!! DONE</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is in the workbook #9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">EE Middle Tier version</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>When are we testing</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">08/16 night</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who (dev/qe) is creating the production test plan # 9931 – Shubham </span>
+<span style="font-weight:bold">DONE</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span style="font-weight:bold">Internal pro ppt URL</span>
+</p>
+<p style="margin-top:0pt; margin-bottom:0pt; font-size:10pt">
+<span style="font-family:'Segoe UI'">http://bpstrees/IntPartSite/logon.cfm</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span style="font-weight:bold">Internal pro sponsor URL</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<a href="https://internal.sponsorinsight.com/Ascensus/SignIn?returnUrl=%2FAscensus" style="text-decoration:none">
+<span style="color:#000000">https://internal.sponsorinsight.com/Ascensus/SignIn?returnUrl=%2FAscensus</span>
+</a>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">SubmitHardship,SubmitFiftyNineAndAHalf (from the PPT Site </span>
+<span style="font-family:Calibri; font-weight:bold">DONE</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">GetPendingHardshipRequestsByPlan?, GetPendingFiftyNineAndAHalfByPlan (go to Sponsor Site, find pending requests and approve)</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is new # 9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Nothing</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is changing #9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">NHibernate models</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Connection management</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">CLIFF upload / timing of closing fake BPM instance</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>What is consumed #9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Distributions</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Web Comments</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Who needs to be informed – Karen to publish. </span>
+<span style="font-weight:bold">DONE</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Team Green</span>
+</li>
+<li style="margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Team Red</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">Team Blue</span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span> </span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>PRO deployment:</span>
+</p>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>QA Approval (100% tests pass, TrakIT form) Friday 08/12 4:00 eastern for # 9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">assignment – Kyle (Prasanth) – </span>
+<span style="font-family:Calibri; font-weight:bold">08/11!!! DONE</span>
+</li>
+<li style="margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri">PRO Approval – Karen</span>
+<span style="font-family:Calibri">  </span>
+<span style="font-family:Calibri">(TrakIT form) </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>Implementation begins Tuesday 08/16 8:00PM eastern for ee.MT #9931</span>
+</p>
+<ul type="disc" style="margin:0pt; padding-left:0pt">
+<li style="margin-top:2pt; margin-left:28.06pt; margin-bottom:2pt; padding-left:7.94pt; font-family:serif">
+<span style="font-family:Calibri"> </span>
+</li>
+</ul>
+<p style="margin-top:2pt; margin-bottom:2pt">
+<span>RCA – Rimma - if any</span>
+</p>
+</div>
+</div>
+    </div>
+</div>
+</p>

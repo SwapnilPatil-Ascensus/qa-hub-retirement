@@ -1,0 +1,150 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Fund+Performance | id 16056914 | title: Fund Performance | version 3 | modified 2015-08-11T11:07:23.160-04:00 by Franklin Zabala | created 2015-08-11T10:59:09.570-04:00 by Franklin Zabala -->
+<h1>Fund Performance</h1>
+<p>There is an existing MT service being used by CF to list performance for each fund under:</p><p><a href="http://it2.mt.dev.ascensus.com/Rk.Manager.Common.Fund.Performance.FundPerformanceManager.svc" class="external-link" rel="nofollow">http://it2.mt.dev.ascensus.com/Rk.Manager.Common.Fund.Performance.FundPerformanceManager.svc</a></p><p>It has 2 methods, GetFundPerformanceForPlan and GetFundPerformanceByPlanFund</p><p> </p><p>GetFundPerformanceForPlan sample soap response</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: xml; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">&lt;s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+   &lt;s:Body&gt;
+      &lt;GetFundPerformanceForPlanResponse xmlns="http://tempuri.org/"&gt;
+         &lt;GetFundPerformanceForPlanResult xmlns:a="http://schemas.datacontract.org/2004/07/Rk.Contract.Common.Fund.Performance" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"&gt;
+            &lt;a:FundPerformance&gt;
+               &lt;a:FundPerformance&gt;
+                  &lt;a:AsOfDate&gt;2015-01-31T00:00:00&lt;/a:AsOfDate&gt;
+                  &lt;a:CUSIP&gt;92202E839&lt;/a:CUSIP&gt;
+                  &lt;a:Classification&gt;TargetDate&lt;/a:Classification&gt;
+                  &lt;a:DisplayOrder&gt;1&lt;/a:DisplayOrder&gt;
+                  &lt;a:Dscrptn&gt;Target Date&lt;/a:Dscrptn&gt;
+                  &lt;a:FiveYrPct i:nil="true"/&gt;
+                  &lt;a:FundClass&gt;8&lt;/a:FundClass&gt;
+                  &lt;a:FundCode&gt;03&lt;/a:FundCode&gt;
+                  &lt;a:FundID&gt;VTTSX&lt;/a:FundID&gt;
+                  &lt;a:FundLongName&gt;Vanguard Target Ret 2060 Inv&lt;/a:FundLongName&gt;
+                  &lt;a:FundPerfInd&gt;true&lt;/a:FundPerfInd&gt;
+                  &lt;a:FundStatus&gt;0&lt;/a:FundStatus&gt;
+                  &lt;a:FundType&gt;C&lt;/a:FundType&gt;
+                  &lt;a:GrossOperatingExpensePct&gt;0.18&lt;/a:GrossOperatingExpensePct&gt;
+                  &lt;a:IncepDate&gt;01/19/2012&lt;/a:IncepDate&gt;
+                  &lt;a:MktValueAmt i:nil="true"/&gt;
+                  &lt;a:OneMonthPct&gt;-1.49&lt;/a:OneMonthPct&gt;
+                  &lt;a:OneYrPct&gt;8.9&lt;/a:OneYrPct&gt;
+                  &lt;a:PeriodEndType&gt;RecentMonthEnd&lt;/a:PeriodEndType&gt;
+                  &lt;a:SevenDayYield i:nil="true"/&gt;
+                  &lt;a:ShowGrossOperatingExpenseInd&gt;false&lt;/a:ShowGrossOperatingExpenseInd&gt;
+                  &lt;a:SinceIncpPct&gt;13.1&lt;/a:SinceIncpPct&gt;
+                  &lt;a:Source&gt;NAV&lt;/a:Source&gt;
+                  &lt;a:TenYrPct i:nil="true"/&gt;
+                  &lt;a:ThreeMonthPct&gt;-0.95&lt;/a:ThreeMonthPct&gt;
+                  &lt;a:ThreeYrPct&gt;13.05&lt;/a:ThreeYrPct&gt;
+                  &lt;a:YTDPct&gt;-1.49&lt;/a:YTDPct&gt;
+               &lt;/a:FundPerformance&gt;
+               &lt;a:FundPerformance&gt;
+                  &lt;a:AsOfDate&gt;2015-01-31T00:00:00&lt;/a:AsOfDate&gt;
+                  &lt;a:CUSIP&gt;92202E847&lt;/a:CUSIP&gt;
+                  &lt;a:Classification&gt;TargetDate&lt;/a:Classification&gt;
+                  &lt;a:DisplayOrder&gt;1&lt;/a:DisplayOrder&gt;
+                  &lt;a:Dscrptn&gt;Target Date&lt;/a:Dscrptn&gt;
+                  &lt;a:FiveYrPct i:nil="true"/&gt;
+                  &lt;a:FundClass&gt;8&lt;/a:FundClass&gt;
+                  &lt;a:FundCode&gt;04&lt;/a:FundCode&gt;
+                  &lt;a:FundID&gt;VFFVX&lt;/a:FundID&gt;
+                  &lt;a:FundLongName&gt;Vanguard Target Ret 2055  Inv&lt;/a:FundLongName&gt;
+                  &lt;a:FundPerfInd&gt;true&lt;/a:FundPerfInd&gt;
+                  &lt;a:FundStatus&gt;0&lt;/a:FundStatus&gt;
+                  &lt;a:FundType&gt;C&lt;/a:FundType&gt;
+                  &lt;a:GrossOperatingExpensePct&gt;0.18&lt;/a:GrossOperatingExpensePct&gt;
+                  &lt;a:IncepDate&gt;08/18/2010&lt;/a:IncepDate&gt;
+                  &lt;a:MktValueAmt i:nil="true"/&gt;
+                  &lt;a:OneMonthPct&gt;-1.47&lt;/a:OneMonthPct&gt;
+                  &lt;a:OneYrPct&gt;8.96&lt;/a:OneYrPct&gt;
+                  &lt;a:PeriodEndType&gt;RecentMonthEnd&lt;/a:PeriodEndType&gt;
+                  &lt;a:SevenDayYield i:nil="true"/&gt;
+                  &lt;a:ShowGrossOperatingExpenseInd&gt;false&lt;/a:ShowGrossOperatingExpenseInd&gt;
+                  &lt;a:SinceIncpPct&gt;12.74&lt;/a:SinceIncpPct&gt;
+                  &lt;a:Source&gt;NAV&lt;/a:Source&gt;
+                  &lt;a:TenYrPct i:nil="true"/&gt;
+                  &lt;a:ThreeMonthPct&gt;-0.94&lt;/a:ThreeMonthPct&gt;
+                  &lt;a:ThreeYrPct&gt;12.99&lt;/a:ThreeYrPct&gt;
+                  &lt;a:YTDPct&gt;-1.47&lt;/a:YTDPct&gt;
+               &lt;/a:FundPerformance&gt;
+         &lt;/GetFundPerformanceForPlanResult&gt;
+      &lt;/GetFundPerformanceForPlanResponse&gt;
+   &lt;/s:Body&gt;
+&lt;/s:Envelope&gt;</pre>
+ </div>
+</div><p>GetFundPerformanceByPlanFund sample response</p><p>There were two result for each fund id and I am assuming one is for Month End data and one for Quarter End data</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom">
+  <b class="code-title"></b><span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span><span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar">
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: xml; gutter: false; theme: Confluence; collapse: true" data-theme="Confluence">&lt;s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+   &lt;s:Body&gt;
+      &lt;GetFundPerformanceByPlanFundResponse xmlns="http://tempuri.org/"&gt;
+         &lt;GetFundPerformanceByPlanFundResult xmlns:a="http://schemas.datacontract.org/2004/07/Rk.Contract.Common.Fund.Performance" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"&gt;
+            &lt;a:FundPerformance&gt;
+               &lt;a:FundPerformance&gt;
+                  &lt;a:AsOfDate&gt;2015-03-31T00:00:00&lt;/a:AsOfDate&gt;
+                  &lt;a:CUSIP&gt;921909792&lt;/a:CUSIP&gt;
+                  &lt;a:Classification&gt;Standard&lt;/a:Classification&gt;
+                  &lt;a:DisplayOrder&gt;1&lt;/a:DisplayOrder&gt;
+                  &lt;a:Dscrptn&gt;International Stock&lt;/a:Dscrptn&gt;
+                  &lt;a:FiveYrPct&gt;12.05&lt;/a:FiveYrPct&gt;
+                  &lt;a:FundClass&gt;12&lt;/a:FundClass&gt;
+                  &lt;a:FundCode&gt;26&lt;/a:FundCode&gt;
+                  &lt;a:FundID&gt;VTSGX&lt;/a:FundID&gt;
+                  &lt;a:FundLongName&gt;Vanguard Total Intl Stock Index Signal&lt;/a:FundLongName&gt;
+                  &lt;a:FundPerfInd&gt;true&lt;/a:FundPerfInd&gt;
+                  &lt;a:FundStatus&gt;0&lt;/a:FundStatus&gt;
+                  &lt;a:FundType&gt;C&lt;/a:FundType&gt;
+                  &lt;a:GrossOperatingExpensePct&gt;0.16&lt;/a:GrossOperatingExpensePct&gt;
+                  &lt;a:IncepDate&gt;11/29/2010&lt;/a:IncepDate&gt;
+                  &lt;a:MktValueAmt i:nil="true"/&gt;
+                  &lt;a:OneMonthPct&gt;1.27&lt;/a:OneMonthPct&gt;
+                  &lt;a:OneYrPct&gt;15.14&lt;/a:OneYrPct&gt;
+                  &lt;a:PeriodEndType&gt;RecentMonthEnd&lt;/a:PeriodEndType&gt;
+                  &lt;a:SevenDayYield i:nil="true"/&gt;
+                  &lt;a:ShowGrossOperatingExpenseInd&gt;false&lt;/a:ShowGrossOperatingExpenseInd&gt;
+                  &lt;a:SinceIncpPct&gt;7.38&lt;/a:SinceIncpPct&gt;
+                  &lt;a:Source&gt;NAV&lt;/a:Source&gt;
+                  &lt;a:TenYrPct&gt;7.27&lt;/a:TenYrPct&gt;
+                  &lt;a:ThreeMonthPct&gt;4.87&lt;/a:ThreeMonthPct&gt;
+                  &lt;a:ThreeYrPct&gt;5.17&lt;/a:ThreeYrPct&gt;
+                  &lt;a:YTDPct&gt;15.14&lt;/a:YTDPct&gt;
+               &lt;/a:FundPerformance&gt;
+               &lt;a:FundPerformance&gt;
+                  &lt;a:AsOfDate&gt;2015-03-31T00:00:00&lt;/a:AsOfDate&gt;
+                  &lt;a:CUSIP&gt;921909792&lt;/a:CUSIP&gt;
+                  &lt;a:Classification&gt;Standard&lt;/a:Classification&gt;
+                  &lt;a:DisplayOrder&gt;1&lt;/a:DisplayOrder&gt;
+                  &lt;a:Dscrptn&gt;International Stock&lt;/a:Dscrptn&gt;
+                  &lt;a:FiveYrPct&gt;12.05&lt;/a:FiveYrPct&gt;
+                  &lt;a:FundClass&gt;12&lt;/a:FundClass&gt;
+                  &lt;a:FundCode&gt;26&lt;/a:FundCode&gt;
+                  &lt;a:FundID&gt;VTSGX&lt;/a:FundID&gt;
+                  &lt;a:FundLongName&gt;Vanguard Total Intl Stock Index Signal&lt;/a:FundLongName&gt;
+                  &lt;a:FundPerfInd&gt;true&lt;/a:FundPerfInd&gt;
+                  &lt;a:FundStatus&gt;0&lt;/a:FundStatus&gt;
+                  &lt;a:FundType&gt;C&lt;/a:FundType&gt;
+                  &lt;a:GrossOperatingExpensePct&gt;0.16&lt;/a:GrossOperatingExpensePct&gt;
+                  &lt;a:IncepDate&gt;11/29/2010&lt;/a:IncepDate&gt;
+                  &lt;a:MktValueAmt i:nil="true"/&gt;
+                  &lt;a:OneMonthPct i:nil="true"/&gt;
+                  &lt;a:OneYrPct&gt;15.14&lt;/a:OneYrPct&gt;
+                  &lt;a:PeriodEndType&gt;PriorQuarter&lt;/a:PeriodEndType&gt;
+                  &lt;a:SevenDayYield i:nil="true"/&gt;
+                  &lt;a:ShowGrossOperatingExpenseInd&gt;false&lt;/a:ShowGrossOperatingExpenseInd&gt;
+                  &lt;a:SinceIncpPct&gt;7.38&lt;/a:SinceIncpPct&gt;
+                  &lt;a:Source&gt;NAV&lt;/a:Source&gt;
+                  &lt;a:TenYrPct&gt;7.27&lt;/a:TenYrPct&gt;
+                  &lt;a:ThreeMonthPct&gt;4.87&lt;/a:ThreeMonthPct&gt;
+                  &lt;a:ThreeYrPct&gt;5.17&lt;/a:ThreeYrPct&gt;
+                  &lt;a:YTDPct&gt;15.14&lt;/a:YTDPct&gt;
+               &lt;/a:FundPerformance&gt;
+            &lt;/a:FundPerformance&gt;
+         &lt;/GetFundPerformanceByPlanFundResult&gt;
+      &lt;/GetFundPerformanceByPlanFundResponse&gt;
+   &lt;/s:Body&gt;
+&lt;/s:Envelope&gt;</pre>
+ </div>
+</div>

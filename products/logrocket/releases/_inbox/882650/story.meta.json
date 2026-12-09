@@ -1,0 +1,71 @@
+﻿{
+    "id":  882650,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "[Group 2.2 Advisor Sold] - Revised Advisor Fee options form ",
+    "sprint":  "Sprint 112",
+    "assigned":  "Aashay Bhargava",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/882650",
+    "parent":  {
+                   "id":  809070,
+                   "title":  "Group 2.2"
+               },
+    "children":  [
+                     {
+                         "id":  900860,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Identify the existing forms for replacement"
+                     },
+                     {
+                         "id":  900863,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Check PDFs for signing tags and field mappings"
+                     },
+                     {
+                         "id":  900864,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Replace forms in dev"
+                     },
+                     {
+                         "id":  900865,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Dev testing"
+                     },
+                     {
+                         "id":  900866,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "QA deployment"
+                     },
+                     {
+                         "id":  900867,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing"
+                     },
+                     {
+                         "id":  900869,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Add task to pro deployment"
+                     },
+                     {
+                         "id":  900904,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Work with RPS Pro Serv team to unprotect the pdf and add sign"
+                     }
+                 ]
+}

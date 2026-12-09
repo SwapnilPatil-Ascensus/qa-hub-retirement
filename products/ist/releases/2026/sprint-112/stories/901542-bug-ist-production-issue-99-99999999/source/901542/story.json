@@ -1,0 +1,102 @@
+{
+    "id":  901542,
+    "rev":  10,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CreatedDate":  "2026-12-04T01:08:47.58Z",
+                   "System.CreatedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.ChangedDate":  "2026-12-04T11:37:25.673Z",
+                   "System.ChangedBy":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CommentCount":  3,
+                   "System.Title":  "BUG: IST PRODUCTION ISSUE 99.99999999%",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1332154711.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003ewhy is this cutoff in the digital IST tool and why does it look like one of the models total out to \u0026nbsp;99.99999999%\u003c/span\u003e\u003c/span\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cspan\u003e\u003ca href=\"https://secure.ascensus.com/onboarding/portal/investments?token=REDACTED\" rel=\"noreferrer noopener\" target=_blank title=\"https://secure.ascensus.com/onboarding/portal/investments?token=REDACTED\"\u003e\u003cspan\u003ehttps://secure.ascensus.com/onboarding/portal/investments?token=REDACTED…\u003c/span\u003e\u003c/a\u003e\u003c/span\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cspan\u003e\u003cp\u003e\u003cspan\u003eThey are using the Mercer Advisors Ascensus 3(38) Product.\u003c/span\u003e \u003c/p\u003e\u003cp\u003e\u003cspan\u003eI\u0027ve reviewed the percentages in the command center and I cannot determine why it\u0027s not adding up to 100%.\u003c/span\u003e \u003c/p\u003e\u003cp\u003e\u003cspan\u003eThe horizontal scroll is not appearing - so the user can\u0027t see the last column.\u003c/span\u003e \u003c/p\u003e\u003c/span\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/b1b8e578-a0b0-4eca-afb6-1ddefe85bd42?fileName=image.png\" alt=Image\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e"
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901616",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901615",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901613",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901617",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901614",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901663",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901542"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901542/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901542/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901542/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/901542"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901542"
+}

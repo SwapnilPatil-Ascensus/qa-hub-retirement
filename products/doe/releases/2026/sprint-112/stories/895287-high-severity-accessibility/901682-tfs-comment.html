@@ -1,0 +1,12 @@
+<p><strong>QA Testing 901682 / Story 895287 — PASS (QA)</strong></p>
+<p><strong>Result:</strong> Both High UsableNet findings <strong>AI85</strong> and <strong>AI87</strong> are fixed in QA on Group 2 BAML <strong>Your Business</strong>. (IDs are AI85/AI87 — not AI81.)</p>
+<ol>
+<li><strong>What was wrong.</strong> Header progress bars used <code>role="progressbar"</code> with no accessible name (WCAG 1.3.1). Value attributes were inside CSS and ignored by the browser.</li>
+<li><strong>Where tested.</strong> QA BAML Group → Your Business (<code>sponsor-plan-onboarding-baml/yourbusiness</code>). Entry: <code>Open-QaApp.ps1 -Group 2 -App BamlGroup</code>.</li>
+<li><strong>How checked.</strong> DevTools Inspect on <code>.progress-bar-po</code> / <code>.progress-bar-rs</code> — confirmed <code>aria-labelledby</code> + <code>aria-valuemin/max/now</code> on the elements (QA ARIA presence check per Dev notes; not a UsableNet partner re-audit).</li>
+<li><strong>Plan.</strong> Plan <strong>553430</strong>, onboarding <code>a97a8b2b-949c-4392-a2cc-d45e611be38c</code>, submission <code>6b18612004a2a1493d33cb79</code>. Not final (stopped after DOM check). Do not reuse.</li>
+<li><strong>AI85 PASS.</strong> <code>aria-labelledby="plan-onboarding-title"</code> (Plan onboarding) + value attrs on element.</li>
+<li><strong>AI87 PASS.</strong> <code>aria-labelledby="review-sign-title"</code> (Review &amp; Sign) + value attrs on element.</li>
+<li><strong>Evidence.</strong> Hub report + screenshots: <code>products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/</code>.</li>
+</ol>
+<p>Dev 901680 Done · QA Promotion 901676 Done · PRO promotion task 903207 still To Do.</p>

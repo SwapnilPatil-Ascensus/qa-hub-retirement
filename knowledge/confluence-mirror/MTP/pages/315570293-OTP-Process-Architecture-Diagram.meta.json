@@ -1,0 +1,17 @@
+{
+    "id":  "315570293",
+    "title":  "OTP Process Architecture Diagram",
+    "url":  "https://confluence.ascensus.com/display/MTP/OTP+Process+Architecture+Diagram",
+    "version":  3,
+    "modified":  "2025-04-22T17:48:12.413-04:00",
+    "modifiedBy":  "Max Shakirov",
+    "created":  "2025-04-16T16:48:29.317-04:00",
+    "createdBy":  "Max Shakirov",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Security",
+                      "OTP"
+                  ]
+}

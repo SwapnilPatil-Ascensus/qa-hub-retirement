@@ -1,0 +1,218 @@
+﻿<!-- source: https://confluence.ascensus.com/display/MTP/Elections+-+Get+Funds+Allowed | id 7177558 | title: Elections - Get Funds Allowed | version 4 | modified 2015-05-11T12:17:21.893-04:00 by Unknown User (rgregori) | created 2015-04-28T16:21:06.523-04:00 by Unknown User (rgregori) -->
+<h1>Elections - Get Funds Allowed</h1>
+<h2 id="ElectionsGetFundsAllowed-FeatureProperties">Feature Properties</h2><div class="plugin-tabmeta-details"><p> </p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd">Feature Status</td><td colspan="1" class="confluenceTd"><span class="status-macro aui-lozenge">DRAFT</span></td></tr><tr><td colspan="1" class="confluenceTd">TFS Feature</td><td colspan="1" class="confluenceTd"><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems#_a=edit&amp;id=31776" class="external-link" rel="nofollow">31776</a></td></tr><tr><td colspan="1" class="confluenceTd">Author(s)</td><td colspan="1" class="confluenceTd">rgregorio</td></tr></tbody></table></div><p> </p></div><h2 id="ElectionsGetFundsAllowed-Mock-Ups&amp;OtherDocumentation">Mock-Ups &amp; Other Documentation</h2><p>Exsisting MT<br/><a href="http://it2.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc" class="external-link" rel="nofollow">http://it2.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestElectionsManager.svc</a></p><p><a href="http://it2.mt.dev.ascensus.com/Rk.Manager.Int.Participant.RolloverElectionsManager.svc" class="external-link" rel="nofollow">http://it2.mt.dev.ascensus.com/Rk.Manager.Int.Participant.RolloverElectionsManager.svc</a></p><p><br/><a href="http://it2.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc" class="external-link" rel="nofollow">http://it2.mt.dev.ascensus.com/Rk.Manager.Int.Participant.InvestmentElectionChgManager.svc</a><br/>pretty sure the call is: GetInvestmentElectionInfo<br/>it takes a username and iid and is supposed to return ArrayOfInvestmentElectionInfo</p><p> </p><p><a href="http://bpstrees-qa/IntPartSite/modify_allocationall.cfm" class="external-link" rel="nofollow">http://bpstrees-qa/IntPartSite/modify_allocationall.cfm</a><br/>user uat390545017<br/>user iid 1305667</p><p> </p><p>ColdFusion Code:</p><p>/Custom/custModify_AllocationAll.cfm<br/>/Queries/qryWebParticipantBalance.cfm</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>qryWebParticipantBalance.cfm</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 1; theme: Confluence" data-theme="Confluence">select   FundType, FundCode, FundID, FundShortName, FundLongName, FundClass, 
+   			Dscrptn, Units, GlobFundPrice, MktValueAmt, FundStatus, XfrDirection,
+   			ParticCurrModel, ParticCurrInvPctAmt, FundPerfInd, OnLineTxnsInd, 
+			EnrollFormsInd, AvailFundsInd, GlobFundDecimalPosition, DisplayOrder,
+			NoNewMoneyInd, UpdtUserID, UpdtDateTime
+   from  	BISYS..FundListByPlanWeb B
+   where 	IID = #Session.IID#
+			and CFID = #CFID#
+			and CFTOKEN = #CFTOKEN#
+			and FundType not in (&#39;Q&#39;, &#39;T&#39;, &#39;L&#39;)  
+			and ( FundType &lt;&gt; &#39;P&#39; or ParticCurrModel = 1 )
+ 
+C Core
+F Core Pending Fund
+K Stock Rollup
+L Stock Sub-Funds
+P Portfolio Rollup
+Q Portfolio Sub-Funds
+S SMA Rollup
+T SMA Funds
+W MFW
+ </pre>
+</div></div><p> </p><p>I ran the below query and compared it against the table of allowable elections on the cold fusion page.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>List of Elections by IID</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: true; first-line: 1; theme: Confluence" data-theme="Confluence">select DISTINCT FundID
+from BISYS..FundListByPlanWeb B
+where IID = 1305667
+and FundType not in (&#39;Q&#39;, &#39;T&#39;, &#39;L&#39;)
+and ( FundType &lt;&gt; &#39;P&#39; or ParticCurrModel = 1 )</pre>
+</div></div><p> </p><p>Piles of new stuff</p><p>Actual cf code is:</p><p>\partsharedcode\queries\qryWebParticipantBalance.cfm</p><p>It's calling the same basic query above, but running several checks before building.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Blah</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: coldfusion; gutter: true; first-line: 1; theme: Confluence" data-theme="Confluence">\partsharedcode\queries\qryWebParticipantBalance.cfm
+&lt;!--- 
+    JNus 10/31/2002 created variable for Excluded Fund Types, the Types were
+    Q = Model Portfolio Sub Fund
+    T = Self Directed Sub Fund
+    L = Company Stock Sub Fund
+   ***  also added new Fund Type    to this group.
+    F = Pending Fund 
+    *** NOTE: Must use double quotes in a variable used in a query.
+---&gt;
+&lt;cfset variables.ExcludedFundTypes = &#39;Q,T,L,F&#39;&gt;
+&lt;!--- Check to see if PPT is in a MODEL, following calls Web..GetPPTModels and returns recordset &quot;PPTModels&quot; ---&gt;
+&lt;cfinclude template=&quot;/SharedQueries/qryGetPPTModel.cfm&quot;&gt;
+Web..GetPPTModels
+
+&lt;!--- Moved Web..CheckNoNewMoney call to Shared Query, now utilizing caching.  Resultset is still CheckNoNewMoney ---&gt;
+&lt;cfinclude template=&quot;/SharedQueries/qryCheckNoNewMoney.cfm&quot;&gt;
+Web..CheckNoNewMoney
+&lt;!--- Moved BISYS..CheckForR3Eligibility proc call to Shared Query, utilizing caching. Still returns CheckForR3 recordset ---&gt;
+&lt;cfinclude template=&quot;/SharedQueries/qryCheckForR3Eligibility.cfm&quot;&gt;
+&lt;cfset session.R3EligibleInd = CheckForR3.R3EligibleInd&gt;
+BISYS..CheckForR3Eligibility
+
+&lt;!--- Check balances of ppt. ---&gt;
+&lt;!--- Moved BISYS..CheckNoPPTBalance proc call to Shared Query, utilizing caching. Still returns NoBalance recordset ---&gt;
+&lt;cfinclude template=&quot;/SharedQueries/qryCheckNoPPTBalance.cfm&quot;&gt;
+&lt;cfset session.NoBalanceRecordCount = NoBalance.recordcount&gt;
+BISYS..CheckNoPPTBalance
+&lt;!--- Moved BISYS..CheckNoPPTBalanceR1R2 proc call to Shared Query, utilizing caching. Still returns NoBalanceR1R2 recordset ---&gt;
+&lt;cfinclude template=&quot;/SharedQueries/qryCheckNoPPTBalanceR1R2.cfm&quot;&gt;
+&lt;cfset session.NoBalanceR1R2 = NoBalanceR1R2.recordcount&gt;
+BISYS..CheckNoPPTBalanceR1R2 &lt; Start farm thingy
+&lt;cfquery dbtype=&quot;query&quot; name=&quot;CheckparticipantElections&quot;&gt;
+        SELECT count(*) [count]
+        FROM Session.qryPPTBalances
+        WHERE IID     = &lt;cfqueryparam value=&quot;#Session.IID#&quot;    null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+          AND CFID    = &lt;cfqueryparam value=&quot;#client.CFID#&quot;    null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+          AND CFTOKEN = &lt;cfqueryparam value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+          AND FundType NOT IN (&lt;cfqueryparam value=&quot;#variables.ExcludedFundTypes#&quot; list=&quot;yes&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;)
+          AND ParticCurrInvPctAmt IS NULL
+&lt;/cfquery&gt;
+&lt;!--- Ensure ResultSet contains a row for MX Compatibility ---&gt;
+&lt;cfmodule NAME=&quot;ValidateResultsetCount&quot; ResultSetName=&quot;CheckparticipantElections&quot;&gt;
+&lt;cfstoredproc DATASOURCE=&quot;#Session.Data#&quot; PROCEDURE=&quot;Web..CheckForRestrictedMTG&quot;&gt;
+         &lt;cfprocparam TYPE=&quot;IN&quot; DBVARNAME=&quot;@GenPlanIDSys&quot; CFSQLTYPE=&quot;CF_SQL_CHAR&quot;    VALUE=&quot;#Session.PlanID#&quot;&gt;
+         &lt;cfprocresult NAME=&quot;CheckForRestrictedMTG&quot;&gt;
+&lt;/cfstoredproc&gt;
+&lt;!---     Get MT group name(s) for the individual source elections ---&gt;
+&lt;cfquery DATASOURCE=&quot;#session.data#&quot; name=&quot;getMTGroupName&quot;&gt;
+    SELECT DISTINCT flbp.MTGroupName, flbp.MTGroupNumber
+    FROM BISYS..FundListByPlanWeb flbp, RULES..PRMTG prmtg
+    WHERE flbp.IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND flbp.CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND flbp.CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND flbp.FundType NOT IN (&lt;cfqueryparam value=&quot;#variables.ExcludedFundTypes#&quot; list=&quot;yes&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;)
+        AND prmtg.GenPlanIDSys = &lt;cfqueryparam  value=&quot;#Session.PlanID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;
+        AND flbp.MTGroupNumber = prmtg.MTGroupNumber
+        AND prmtg.MTGroupInvElectOption &lt;&gt; 2
+        &lt;cfif isdefined(&quot;form.MTGnum&quot;)&gt;
+            AND flbp.MTGroupNumber = &lt;cfqueryparam  value=&quot;#form.MTGnum#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        &lt;/cfif&gt;
+&lt;/cfquery&gt;
+&lt;!---   Part one does not get model portfolios-- fund type P (because of the join to RULES..PRFUND for
+        FundLimitPct) -- part two does. FundLimitPct is defaulted to 100 for Models---&gt;
+        
+&lt;cfquery DATASOURCE=&quot;#session.data#&quot; NAME=&quot;ParticipantBalance&quot;&gt;
+    SELECT  B.FundType, B.FundCode, B.FundID, B.FundShortName, B.FundLongName, B.FundClass, 
+            B.Dscrptn, B.Units, B.GlobFundPrice, B.MktValueAmt, B.FundStatus, B.XfrDirection,
+            B.ParticCurrModel, B.ParticCurrInvPctAmt, B.FundPerfInd, B.OnLineTxnsInd, 
+            B.EnrollFormsInd, B.AvailFundsInd, B.GlobFundDecimalPosition, B.DisplayOrder,
+            B.NoNewMoneyInd, B.MTGroupNumber, B.MTGroupName, B.UpdtUserID, B.UpdtDateTime,
+            P.FundLimitPct
+    FROM    BISYS..FundListByPlanWeb B, RULES..PRFUND P, EE..EE_MASTER E &lt;cfif session.R3EligibleInd eq 1&gt;, BISYS..StateFarmShareClassList SF&lt;/cfif&gt;
+    WHERE  B.IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND B.CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND B.CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND B.IID = E.IID 
+        AND E.GenPlanIDSys = P.GenPlanIDSys
+        AND B.FundCode = P.FundCode
+        AND FundType not in (&lt;cfqueryparam value=&quot;#variables.ExcludedFundTypes#&quot; list=&quot;yes&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;)
+        &lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+        and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)                            
+        &lt;!--- RSDB_2004-9360.  Added by ddisimon. ---&gt;
+        &lt;!--- PPT with a balance of zero.  Surpress any R3 funds. ---&gt;
+        &lt;cfif (not session.NoBalanceRecordCount) and (session.R3EligibleInd eq 1)&gt;
+            AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys = &lt;cfqueryparam  value=&quot;#client.GenPlanIDSys#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt; AND SC.FundID = B.FundID AND SC.ShareClassCode in (1,2))
+        &lt;cfelseif (not session.NoBalanceRecordCount) or (not session.R3EligibleInd)&gt;
+            AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys = &lt;cfqueryparam  value=&quot;#client.GenPlanIDSys#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt; AND SC.FundID = B.FundID AND SC.ShareClassCode = 3)
+        &lt;cfelseif (not session.NoBalanceR1R2) and (session.R3EligibleInd eq 1)&gt;
+            AND NOT EXISTS (SELECT 1 FROM BISYS..StateFarmShareClassList SC WHERE GenPlanIDSys = &lt;cfqueryparam  value=&quot;#client.GenPlanIDSys#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt; AND SC.FundID = B.FundID AND SC.ShareClassCode in (1,2)) 
+        &lt;/cfif&gt;
+        &lt;!--- Display only State Farm R3 Plans.  ---&gt;
+        &lt;cfif session.R3EligibleInd eq 1&gt;
+            AND SF.ShareClassCode = 3
+            AND SF.GenPlanIDSys = P.GenPlanIDSys
+            AND SF.FundID = B.FundID 
+        &lt;/cfif&gt; 
+        &lt;!--- END RSDB_2004-9360 ---&gt;
+        &lt;cfif PPTModels.recordcount GT 0 and Session.ModelwFunds GT 0&gt;
+            and exists (select FundCode from BISYS..PlanFund
+                            where GenPlanIDSys = P.GenPlanIDSys
+                            and FundAvailWithModelInd = 0
+                            and FundCode = P.FundCode)
+        &lt;/cfif&gt;
+        &lt;cfif isdefined(&quot;form.MTGnum&quot;)&gt;
+            AND MTGroupNumber = &lt;cfqueryparam  value=&quot;#form.MTGnum#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        &lt;/cfif&gt;
+    UNION       
+    SELECT   B.FundType, B.FundCode, B.FundID, B.FundShortName, B.FundLongName, B.FundClass, 
+            B.Dscrptn, B.Units, B.GlobFundPrice, B.MktValueAmt, B.FundStatus, B.XfrDirection,
+            B.ParticCurrModel, B.ParticCurrInvPctAmt, B.FundPerfInd, B.OnLineTxnsInd, 
+                B.EnrollFormsInd, B.AvailFundsInd, B.GlobFundDecimalPosition, B.DisplayOrder,
+                B.NoNewMoneyInd, B.MTGroupNumber, B.MTGroupName, B.UpdtUserID, B.UpdtDateTime,
+                1.0
+    FROM    BISYS..FundListByPlanWeb B
+    WHERE   B.IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND B.CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND B.CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        AND FundType not in (&lt;cfqueryparam value=&quot;#variables.ExcludedFundTypes#&quot; list=&quot;yes&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;) 
+        &lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+        and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)                                
+        &lt;cfif IsDefined(&quot;Session.ModelOption&quot;) AND Session.ModelOption NEQ 3&gt;
+            AND (FundType = &#39;P&#39; AND ParticCurrModel = 1)
+        &lt;/cfif&gt;
+        &lt;cfif isdefined(&quot;form.MTGnum&quot;)&gt;
+            AND MTGroupNumber = &lt;cfqueryparam  value=&quot;#form.MTGnum#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+        &lt;/cfif&gt;
+        &lt;!--- modified code to prevent dups from appearing on the ppt site to fix the bug that was introduced by the 12/09/2002 change - Mike Walsh (03/10/2003) ---&gt;
+        and not exists (select 1 from RULES..PRFUND where FundID = B.FundID)
+ &lt;/cfquery&gt;
+
+&lt;cfelseif Session.ModelwFunds GT 0 and PPTModels.recordcount GT 0&gt;
+    &lt;cfquery DATASOURCE=&quot;#session.data#&quot; NAME=&quot;ParticipantBalance&quot;&gt;
+       SELECT   FundType, FundCode, FundID, FundShortName, FundLongName, FundClass, 
+                Dscrptn, Units, GlobFundPrice, MktValueAmt, FundStatus, XfrDirection,
+                ParticCurrModel, ParticCurrInvPctAmt, FundPerfInd, OnLineTxnsInd,
+                EnrollFormsInd, AvailFundsInd, GlobFundDecimalPosition, DisplayOrder,
+                NoNewMoneyInd, UpdtUserID, UpdtDateTime
+       FROM     BISYS..FundListByPlanWeb B
+       WHERE    IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+            AND CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+            AND CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+            AND FundType NOT IN (&lt;cfqueryparam value=&quot;#variables.ExcludedFundTypes#&quot; list=&quot;yes&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;)
+            and exists (select FundCode from BISYS..PlanFund P
+                                where P.GenPlanIDSys = &lt;cfqueryparam  value=&quot;#Session.PlanID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;
+                                and FundAvailWithModelInd = 0
+                                and FundCode = B.FundCode)
+            and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)        
+            &lt;cfif NOT IsDefined(&quot;FORM.MTG&quot;)&gt;
+                AND MTGroupNumber = 0
+            &lt;cfelse&gt;
+                AND MTGroupNumber = &lt;cfqueryparam value=&quot;#FORM.MTG#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;  &lt;!--- JMCPH code added to handle txn by MTG ---&gt;
+            &lt;/cfif&gt;
+        UNION       
+        SELECT   FundType, FundCode, FundID, FundShortName, FundLongName, FundClass, 
+            Dscrptn, Units, GlobFundPrice, 
+            MktValueAmt = (select sum(MktValueAmt) from BISYS..FundListByPlanWeb 
+                        where IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt; 
+                        and CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt; 
+                        and CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt; 
+                        and MTGroupNumber = 0 
+                        and exists (select distinct GlobFundID from GLOBAL..GMODELDEF 
+                                    where GlobFundID = BISYS..FundListByPlanWeb.FundID 
+                                    and ModelFundID in (select distinct FundID from BISYS..FundListByPlanWeb
+                                                        where IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt; 
+                                                        and CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt; 
+                                                        and CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+                                                        and FundType = &#39;P&#39; and ParticCurrModel = 1))), 
+            FundStatus, XfrDirection, ParticCurrModel, ParticCurrInvPctAmt, FundPerfInd, OnLineTxnsInd,
+            EnrollFormsInd, AvailFundsInd, GlobFundDecimalPosition, DisplayOrder,
+            NoNewMoneyInd, UpdtUserID, UpdtDateTime
+        FROM    BISYS..FundListByPlanWeb B
+        WHERE   IID = &lt;cfqueryparam  value=&quot;#Session.IID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+            AND CFID = &lt;cfqueryparam  value=&quot;#client.CFID#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+            AND CFTOKEN = &lt;cfqueryparam  value=&quot;#client.CFTOKEN#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;
+            &lt;!--- Herzy 12/12/2007 check for satellite fund ---&gt;
+            and NOT exists (select 1 from Profiles..GFundAddl gf where gf.GlobFundID = B.FundID and gf.SatelliteInd = 1)                                    
+            &lt;cfif IsDefined(&quot;Session.ModelOption&quot;) AND Session.ModelOption NEQ 3&gt;
+                AND (FundType = &#39;P&#39; AND ParticCurrModel = 1)
+            &lt;/cfif&gt;
+            &lt;cfif NOT IsDefined(&quot;FORM.MTG&quot;)&gt;
+                AND MTGroupNumber = 0
+            &lt;cfelse&gt;
+                AND MTGroupNumber = &lt;cfqueryparam  value=&quot;#FORM.MTG#&quot; null=&quot;no&quot; cfsqltype=&quot;cf_sql_integer&quot;&gt;  &lt;!--- JMCPH code added to handle txn by MTG ---&gt;
+            &lt;/cfif&gt;</pre>
+</div></div><p> </p><p> </p><p> </p><p> </p><h2 id="ElectionsGetFundsAllowed-RelatedItems">Related Items</h2><p><a class="external-link" href="http://confluence.ascensus.com/?templateId=5013507&amp;spaceKey=SOP&amp;newSpaceKey=SOP" rel="nofollow">Create New Item</a></p><hr/><p></p><div class="error"><span class="error">The specified label prefix-feature_title does not exist.</span></div><p> </p><p> </p>

@@ -1,0 +1,18 @@
+{
+    "id":  "36308504",
+    "title":  "User Login with MFA Sign-Up with Name Collision",
+    "url":  "https://confluence.ascensus.com/display/MTP/User+Login+with+MFA+Sign-Up+with+Name+Collision",
+    "version":  9,
+    "modified":  "2017-06-14T15:25:32.307-04:00",
+    "modifiedBy":  "Unknown User (dcassar)",
+    "created":  "2017-05-02T12:40:36.717-04:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Archive Pages",
+                      "Archive - Knowledge / How To / Research",
+                      "Product Backlog Research",
+                      "MFA",
+                      "Workflow Diagrams"
+                  ]
+}

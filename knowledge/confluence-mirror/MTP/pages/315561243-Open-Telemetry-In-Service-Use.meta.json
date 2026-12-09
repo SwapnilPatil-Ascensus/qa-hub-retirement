@@ -1,0 +1,17 @@
+{
+    "id":  "315561243",
+    "title":  "Open Telemetry - In Service Use",
+    "url":  "https://confluence.ascensus.com/display/MTP/Open+Telemetry+-+In+Service+Use",
+    "version":  12,
+    "modified":  "2025-04-08T14:28:45.783-04:00",
+    "modifiedBy":  "Max Shakirov",
+    "created":  "2025-04-07T15:14:24.910-04:00",
+    "createdBy":  "Max Shakirov",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Dev information for Onboarding",
+                      "Distributed Tracing"
+                  ]
+}

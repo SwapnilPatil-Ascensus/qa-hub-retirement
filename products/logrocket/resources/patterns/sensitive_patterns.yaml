@@ -1,0 +1,26 @@
+# Patterns that should NOT appear as readable values in session replay if masking works.
+# Adjust per org policy. Uses Python regex syntax.
+
+patterns:
+  - name: email
+    regex: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+    severity: high
+  - name: us_ssn_loose
+    regex: '\b\d{3}-\d{2}-\d{4}\b'
+    severity: high
+  - name: us_phone_loose
+    regex: '\b\(\d{3}\)\s*\d{3}-\d{4}\b'
+    severity: medium
+  - name: long_digit_run
+    # 9+ consecutive digits often PAN/account fragments in UAT
+    regex: '\b\d{9,}\b'
+    severity: low
+
+# Placeholder substrings that indicate masking may be active (reduce false positives)
+allow_substrings:
+  - "••••"
+  - "***"
+  - "masked"
+  - "Lauren"
+  - "Ibsen"
+  - "placeholder"

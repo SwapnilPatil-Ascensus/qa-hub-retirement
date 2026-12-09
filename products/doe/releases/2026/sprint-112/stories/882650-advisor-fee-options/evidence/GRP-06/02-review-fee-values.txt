@@ -1,0 +1,9 @@
+﻿GRP-06 Review Fee Collection (advisor)
+- How will fees be collected: Asset Based Amount
+- Annual fee: 0.5%
+- How should the fees be deducted: Pro rata (VISIBLE — contrast IK-06 Opt1 Review where Pro rata value was blank/hidden)
+- Dealer name: QA River Dealer
+- RIA: Same as the dealer information
+- Advisor account number: 88001358
+- Address: 1 Test Drive / Harrisburg, PA 17110
+- Dealer EIN on Review: check screenshot (label present; confirm numeric 728891359 on DocuSign)

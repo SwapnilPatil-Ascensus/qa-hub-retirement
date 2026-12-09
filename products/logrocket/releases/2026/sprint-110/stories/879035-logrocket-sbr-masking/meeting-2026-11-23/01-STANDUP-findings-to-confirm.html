@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-up — LogRocket findings to confirm</title>
+<style>
+  :root {
+    --brand: #0f3d4c;
+    --brand2: #1a7a6e;
+    --ink: #1a1a1a;
+    --muted: #4a5a63;
+    --line: #c5ced3;
+    --pale: #f4f7f8;
+    --pass: #11632c;
+    --pass-bg: #e8f6ec;
+    --obs: #855500;
+    --obs-bg: #fff7e6;
+    --fail: #9c2823;
+    --fail-bg: #fdeceb;
+    --note: #1b5794;
+    --note-bg: #e8f1fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 14.5px/1.45 Calibri, "Segoe UI", Arial, sans-serif; background: #e8eef1; }
+  main { max-width: 980px; margin: 24px auto; background: #fff; box-shadow: 0 4px 24px #0f3d4c22; }
+  .banner { display: block; width: 100%; height: auto; }
+  .pad { padding: 28px 40px 40px; }
+  h1 { margin: 8px 0 4px; color: var(--brand); font-size: 28px; line-height: 1.2; }
+  h2 { margin: 28px 0 10px; color: var(--brand); font-size: 18px; border-bottom: 2px solid var(--brand); padding-bottom: 6px; }
+  h3 { margin: 18px 0 8px; color: var(--brand2); font-size: 15px; }
+  p { margin: 8px 0 12px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .meta strong { color: var(--brand); }
+  .pill-row { margin: 12px 0 18px; }
+  .pill {
+    display: inline-block; padding: 4px 10px; margin: 0 6px 6px 0;
+    border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em;
+  }
+  .pill-pass { background: var(--pass-bg); color: var(--pass); }
+  .pill-obs { background: var(--obs-bg); color: var(--obs); }
+  .pill-fail { background: var(--fail-bg); color: var(--fail); }
+  .pill-note { background: var(--note-bg); color: var(--note); }
+  .callout {
+    border-left: 6px solid var(--brand2); background: var(--pale);
+    padding: 14px 16px; margin: 14px 0 18px;
+  }
+  .ask {
+    border-left: 6px solid var(--fail); background: var(--fail-bg);
+    padding: 14px 16px; margin: 14px 0 18px;
+  }
+  .good {
+    border-left: 6px solid var(--pass); background: var(--pass-bg);
+    padding: 14px 16px; margin: 14px 0 18px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 13px; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 8px 9px; font-weight: 700; }
+  td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--pale); }
+  a { color: #1b5794; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #f0f3f5; padding: 1px 4px; }
+  figure {
+    margin: 12px 0 20px; padding: 10px; border: 1px solid var(--line);
+    background: #fafbfc; break-inside: avoid; page-break-inside: avoid;
+  }
+  figure img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; margin: 0 auto; }
+  figcaption { margin-top: 8px; color: var(--muted); font-size: 12.5px; text-align: center; }
+  .tag-fail { color: var(--fail); font-weight: 700; }
+  .tag-pass { color: var(--pass); font-weight: 700; }
+  .tag-obs { color: var(--obs); font-weight: 700; }
+  ul { margin: 6px 0 12px 18px; }
+  li { margin: 4px 0; }
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--brand); color: var(--muted); font-size: 12px; }
+  .decision td:first-child { width: 28%; font-weight: 700; color: var(--brand); }
+  @media print {
+    body { background: #fff; }
+    main { margin: 0; box-shadow: none; }
+    .pad { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="banner" src="assets/header-banner.png" alt="LogRocket Masking QA banner">
+  <div class="pad">
+    <h1>Stand-up — findings to confirm</h1>
+    <p class="meta">
+      <strong>Story 879035</strong> · Tasks 887606 / 887607 / 887608 ·
+      Prepared 22 Nov 2026 for <strong>23 Nov</strong> discussion ·
+      Tester: Swapnil Patil · QA project <strong>smallbusinessonboarding-qa</strong> only
+    </p>
+
+    <div class="pill-row">
+      <span class="pill pill-fail">ASK 1 — Feedback cleartext (C7 / Q11)</span>
+      <span class="pill pill-fail">ASK 2 — Network body cleartext (Q7)</span>
+      <span class="pill pill-obs">ASK 3 — Session list business name (Q6/Q10)</span>
+      <span class="pill pill-pass">UI fields mostly masked</span>
+      <span class="pill pill-note">DocuSign out of scope</span>
+    </div>
+
+    <div class="callout">
+      <strong>Why LogRocket:</strong> In production, session replay lets us see what a user clicked when an issue cannot be reproduced from a ticket.
+      Typed values must stay <strong>masked or blank</strong> so we never learn real SSN, bank numbers, or secrets from the video — only enough to rebuild the path in QA/Dev.
+    </div>
+
+    <h2>1. Clarify codes (same topic)</h2>
+    <table>
+      <thead><tr><th>Code</th><th>What it is</th><th>Same as?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>C7</strong></td>
+          <td>Test criterion — free text field (Feedback → Additional Comments) must not be readable in the replay</td>
+          <td rowspan="2"><strong>Same field / same finding</strong> — Additional Comments box</td>
+        </tr>
+        <tr>
+          <td><strong>Q11</strong></td>
+          <td>Product question — should that free-text box be masked for production?</td>
+        </tr>
+        <tr>
+          <td><strong>Q7 / K9</strong></td>
+          <td>Network request/response bodies — in scope; must not expose PII</td>
+          <td>Different from C7 — Network tab, not the UI replay</td>
+        </tr>
+        <tr>
+          <td><strong>Q6 / Q10</strong></td>
+          <td>Session list display name showing business name (+ onboarding id)</td>
+          <td>Same question asked two ways</td>
+        </tr>
+        <tr>
+          <td><strong>Q8 / Q12</strong></td>
+          <td>DocuSign in LogRocket</td>
+          <td><strong>Out of scope</strong> (confirmed) — no further ask</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Decision needed — Feedback Additional Comments (C7 / Q11)</h2>
+    <div class="ask">
+      <strong>Feedback modal → Additional Comments is recorded in cleartext in the session replay.</strong><br>
+      A user could type an SSN, account number, or other personal data into that box. Same pattern on Group 1, BAML, ShareBuilder, and Group 2.2.
+      Paul: treat as <em>observation</em> (does not fail the combo). <strong>Team must confirm if that is OK for production go-live.</strong>
+    </div>
+
+    <table class="decision">
+      <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>A — Accept for go-live</td><td>Document the risk; users should not paste PII into feedback. No blocking defect.</td></tr>
+        <tr><td>B — Must mask before prod</td><td>Open a dev ticket to mask / block the free-text field in LogRocket.</td></tr>
+        <tr><td>C — Defer</td><td>Revisit after other privacy fixes (e.g. Network).</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Evidence — feedback cleartext</h3>
+    <table>
+      <thead><tr><th>Product</th><th>Plan</th><th>LogRocket session (video)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Group 1 · Ascensus BF Transfer</td>
+          <td><strong>542636</strong></td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1faab-56e7-7c3e-9fd3-641e9b1ef17d/0">Open session</a> (~12:27)</td>
+        </tr>
+        <tr>
+          <td>Group 2 · BAML IK restart</td>
+          <td><strong>542646</strong></td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a1fb92-f651-7385-836d-9ea736122cec/0">Open session</a> (~30:31)</td>
+        </tr>
+        <tr>
+          <td>Group 2 · ShareBuilder</td>
+          <td><strong>542647+</strong></td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a20433-433c-72df-9c01-756c7ddca054/0">Open session</a></td>
+        </tr>
+        <tr>
+          <td>Group 2.2 · Sales Portal Ascensus</td>
+          <td><strong>542650</strong></td>
+          <td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a204e8-a6aa-747b-b150-2296e17e2002/0">Open session</a> (~10:59)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="assets/feedback-g1-CLEARTEXT.png" alt="Group 1 feedback Additional Comments cleartext">
+      <figcaption><span class="tag-fail">CLEARTEXT</span> — Group 1 Ascensus BF · Feedback Additional Comments readable in LogRocket (typed value not repeated here)</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/feedback-g22-CLEARTEXT.png" alt="Group 2.2 feedback Additional Comments cleartext">
+      <figcaption><span class="tag-fail">CLEARTEXT</span> — Group 2.2 Sales Portal · same feedback field pattern</figcaption>
+    </figure>
+
+    <h2>3. Decision needed — Network body sanitization (Q7 / K9) — IN SCOPE</h2>
+    <div class="ask">
+      <strong>Expanded <code>blobData</code> (22 Nov) — this is real submission data, not empty keys.</strong>
+      On Group 2.2 plan <strong>542650</strong>, POST <code>createplancontactpage</code> Request Body has
+      <code>data.blobData</code> with <strong>48 keys</strong> in cleartext. UI can show lorem/hatch while Network still holds the typed values.
+      Judge Network against the <strong>same mask checklist</strong> (K1 · K2 · K9 / C11), not only the video.
+      Values are <strong>not transcribed</strong> below — screenshots only.
+    </div>
+
+    <h3>Clients checked (Network)</h3>
+    <table>
+      <thead><tr><th>Client / task</th><th>Plan</th><th>What we opened</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Group 2.2 Sales Portal Ascensus</td>
+          <td><strong>542650</strong></td>
+          <td><code>createplancontact</code> → expand <code>blobData</code> (48 keys) + <code>firstParticipant</code></td>
+          <td><span class="tag-fail">Fail</span> — DOB, account, names, email, phone, address, EIN, NAICS, planName</td>
+        </tr>
+        <tr>
+          <td>Group 1 Ascensus BF Transfer</td>
+          <td><strong>542636</strong></td>
+          <td>PUT submission body → expand <code>data</code> (same field names; not always labeled <code>blobData</code>)</td>
+          <td><span class="tag-fail">Fail</span> — EIN, plan/business names, successor name cleartext while UI shows Lorem</td>
+        </tr>
+        <tr>
+          <td>Group 2 BAML</td>
+          <td><strong>542646</strong></td>
+          <td>Same <code>createplancontactpage</code> POSTs present; banking POST also recorded</td>
+          <td><span class="tag-fail">Same pattern</span> — workflow Network captures submissions (UI routing/account hatched)</td>
+        </tr>
+        <tr>
+          <td>Group 2 ShareBuilder</td>
+          <td><strong>542647+</strong></td>
+          <td>Same Unqork workflow Network model as other DOE paths</td>
+          <td><span class="tag-obs">Same risk</span> — treat as in-scope with G1/G22 evidence; deep blob expand optional recheck</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3><code>blobData</code> keys vs mask checklist (G22 createplancontact)</h3>
+    <table>
+      <thead><tr><th>Keys seen readable in <code>blobData</code> / sibling participant</th><th>Checklist</th><th>QA call</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>participantDOB</code></td>
+          <td>K1 / C2</td>
+          <td><span class="tag-fail">Must sanitize</span> — primary</td>
+        </tr>
+        <tr>
+          <td><code>participantAcctNum</code></td>
+          <td>K2 / C3</td>
+          <td><span class="tag-fail">Must sanitize</span></td>
+        </tr>
+        <tr>
+          <td><code>planContactFirstName</code> · <code>LastName</code> · <code>Email</code> · <code>Phone</code></td>
+          <td>K1 / C1</td>
+          <td><span class="tag-fail">Must sanitize</span></td>
+        </tr>
+        <tr>
+          <td><code>businessAddress*</code> · <code>businessEIN</code> · <code>businessNAICSCode</code></td>
+          <td>K1 / C2</td>
+          <td><span class="tag-fail">Must sanitize</span></td>
+        </tr>
+        <tr>
+          <td><code>salesEmail</code> · <code>salesPhoneNumber</code></td>
+          <td>K1</td>
+          <td><span class="tag-fail">Must sanitize</span></td>
+        </tr>
+        <tr>
+          <td><code>businessName</code> · <code>planName</code> · <code>legalPlanName</code></td>
+          <td>Business labels</td>
+          <td><span class="tag-obs">Confirm</span> — lower than DOB/account</td>
+        </tr>
+        <tr>
+          <td><code>planId</code> · onboarding / submission / form / owner ids</td>
+          <td>Operational ids</td>
+          <td><span class="tag-pass">OK to keep</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Also present on the same Request Body (collapsed): <code>unsetData</code> (~151 keys) and <code>nonPersistedData</code> (~200 keys) — same sanitization bar if they hold PII.</p>
+
+    <table class="decision">
+      <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>A — Sanitize to mask checklist</td>
+          <td><strong>Preferred.</strong> Redact Network fields that would Fail in the UI (DOB, account, SSN, address, EIN, names, email, phone, bank, …).
+            Leave plan / onboarding / submission ids readable.</td>
+        </tr>
+        <tr>
+          <td>B — Accept risk</td>
+          <td>Document that Network may hold submission PII; limit who can open QA/prod LR. Not preferred while K9 is in scope.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Evidence — expanded <code>blobData</code> (G22 plan 542650)</h3>
+    <p>Session:
+      <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/s/6-01a204e8-a6aa-747b-b150-2296e17e2002/0">6-01a204e8…</a>
+      · Network · filter <code>createplancontact</code> · expand <code>data</code> → <code>blobData</code></p>
+    <figure>
+      <img src="assets/Q7-G22-blobData-createplancontact-CLEARTEXT-top.png" alt="G22 blobData expanded names and email">
+      <figcaption><span class="tag-fail">blobData CLEARTEXT</span> — G22 · planContact first/last/email (+ product/channel) inside 48-key <code>blobData</code></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/Q7-G22-blobData-createplancontact-CLEARTEXT-address-ein.png" alt="G22 blobData address and EIN">
+      <figcaption><span class="tag-fail">blobData CLEARTEXT</span> — G22 · business address + EIN (+ planName) in <code>blobData</code></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/Q7-G22-blobData-firstParticipant-DOB-acct-CLEARTEXT.png" alt="G22 firstParticipant DOB and account">
+      <figcaption><span class="tag-fail">MUST SANITIZE</span> — G22 · <code>firstParticipant.participantDOB</code> + <code>participantAcctNum</code> (K1 / K2)</figcaption>
+    </figure>
+
+    <h3>Evidence — Group 1 same Network gap (plan 542636)</h3>
+    <figure>
+      <img src="assets/Q7-G1-network-data-EIN-successor-CLEARTEXT.png" alt="G1 Network EIN cleartext while UI masked">
+      <figcaption><span class="tag-fail">UI masked · Network cleartext</span> — G1 Aspen Forge · UI address/accounts Lorem; Network shows EIN + successor name</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/Q7-network-yourBusiness-planName-CLEARTEXT.png" alt="Network yourBusiness planName cleartext">
+      <figcaption><span class="tag-obs">CONFIRM</span> — G22 yourBusiness · <code>blobData.planName</code>; plan/onboarding ids OK to keep</figcaption>
+    </figure>
+
+    <h2>4. Confirm — Session list business name (Q6 / Q10)</h2>
+    <div class="callout">
+      On the LogRocket <strong>Sessions</strong> list, some rows show the <strong>client business name</strong> as the display name
+      (example: <em>QA Iris Cove Partners</em>) with the onboarding id underneath.
+      Other rows show partner labels (<em>Ascensus User</em>, <em>ShareBuilder User</em>, <em>baml User</em>) or even an email (<em>Unqork Refer</em> / sponsor mailbox).
+      <strong>Ask:</strong> Is business name (and email) acceptable as the session list identifier, or must it be masked / replaced by onboarding id only?
+    </div>
+    <figure>
+      <img src="assets/Q6-Q10-session-list-business-names.png" alt="LogRocket session list showing business names">
+      <figcaption><span class="tag-obs">Q6 / Q10</span> — Sessions list · business name rows (e.g. QA Iris Cove Partners) + onboarding id; also partner labels and email on Unqork Refer</figcaption>
+    </figure>
+
+    <h2>5. Closed / notes</h2>
+    <table>
+      <thead><tr><th>#</th><th>Topic</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>DocuSign (Q8 / Q12)</td>
+          <td>DocuSign UI not in Unqork LogRocket recording</td>
+          <td><span class="tag-pass">Out of scope</span> — no further ask</td>
+        </tr>
+        <tr>
+          <td>SSN empty on Ascensus BF UI</td>
+          <td>Typed but blank in replay</td>
+          <td><span class="tag-obs">Note</span> — accepted blank; still ask if lorem preferred</td>
+        </tr>
+        <tr>
+          <td>OTP last-four (Q5)</td>
+          <td>Phone destination may show last four</td>
+          <td>Optional confirm if time</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="assets/empty-g22-ssn.png" alt="SSN empty in Ascensus BF LogRocket">
+      <figcaption><span class="tag-obs">NOTE</span> — Group 2.2 contact screen: SSN empty in replay after typing; DOB/address hatched</figcaption>
+    </figure>
+
+    <h2>6. What already looks good (UI replay)</h2>
+    <div class="good">
+      Across Group 1 samples, BAML funding, ShareBuilder, and Group 2.2 Sales Portal:
+      typed <strong>SSN / DOB / EIN / NAICS / address / bank routing &amp; account</strong> (where the screen exists) show as
+      <strong>masked or blank</strong>. ShareBuilder successor / employee roster PII masked or hatched.
+      No OTP codes stored in QA story docs.
+    </div>
+
+    <figure>
+      <img src="assets/masked-g22-ein.png" alt="EIN and NAICS masked">
+      <figcaption><span class="tag-pass">MASKED</span> — Group 2.2 business EIN / NAICS / dates in LogRocket</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/masked-sb-banking.png" alt="Banking routing account hatched">
+      <figcaption><span class="tag-pass">HATCHED</span> — ShareBuilder banking routing / account in LogRocket</figcaption>
+    </figure>
+
+    <h2>7. Coverage snapshot</h2>
+    <table>
+      <thead><tr><th>Task</th><th>Scope</th><th>Overall</th></tr></thead>
+      <tbody>
+        <tr><td>887606 Group 1</td><td>Partners · Transfer/Startup · Daily</td><td><span class="tag-obs">Pass w/ observation</span></td></tr>
+        <tr><td>887607 Group 2</td><td>BAML + ShareBuilder</td><td><span class="tag-obs">Pass w/ observation</span></td></tr>
+        <tr><td>887608 Group 2.2</td><td>Sales Portal Ascensus IK Direct BF Startup</td><td><span class="tag-obs">Pass w/ observation</span> · Welcome A OK</td></tr>
+        <tr><td>889913 IST</td><td>12 shapes · Download PDF · Network</td><td><span class="tag-fail">Network Fail</span> — see <strong>03-IST-findings-for-meeting.docx</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Full plan ids, onboarding ids, and every LogRocket link:
+      <strong>02-QA-REVIEW-coverage-matrix.docx</strong>. IST deep dive:
+      <strong>03-IST-findings-for-meeting.docx</strong> + <code>retest-2026-11-22-ist/deliverables/</code>.</p>
+
+    <h2>8. Quick glossary</h2>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LR / LogRocket</strong></td><td>Session replay product — the recording / video</td></tr>
+        <tr><td><strong>BF</strong></td><td>Balance Forward valuation</td></tr>
+        <tr><td><strong>Masked</strong></td><td>Lorem / hatch — Pass (UI replay)</td></tr>
+        <tr><td><strong>Blank / empty</strong></td><td>Typed but nothing shown — Pass with note</td></tr>
+        <tr><td><strong>Cleartext</strong></td><td>Readable typed value — Fail for PII</td></tr>
+        <tr><td><strong>C7 / Q11</strong></td><td>Same topic — Feedback Additional Comments</td></tr>
+        <tr><td><strong>Q7</strong></td><td>Network body sanitization (in scope)</td></tr>
+        <tr><td><strong>Q6 / Q10</strong></td><td>Session list business name</td></tr>
+      </tbody>
+    </table>
+
+    <footer>
+      QA only · Do not update TFS from this file · Detailed packages with more screenshots:
+      retest-2026-11-20 · retest-2026-11-22-sharebuilder · retest-2026-11-22-group22 · retest-2026-11-22-ist ·
+      Sessions: <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">smallbusinessonboarding-qa</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

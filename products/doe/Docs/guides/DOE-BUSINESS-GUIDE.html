@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOE in pictures</title>
+<style>
+  :root {
+    --bg: #fbf8ef; --ink: #1f2430; --muted: #4a5160; --card: #ffffff; --line: #d9d2bf;
+    --g1: #2f6fb3; --g1-bg: #e3eefa;
+    --g2: #b9770e; --g2-bg: #fdf0d5;
+    --g22: #2b8a5a; --g22-bg: #dff3e8;
+    --bad: #b3261e; --bad-bg: #fde7e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif; font-size: 19px; line-height: 1.85;
+         letter-spacing: 0.02em; word-spacing: 0.08em; text-align: left; }
+  header { background: #22304a; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 30px; }
+  header p { margin: 4px 0 0; color: #cfd8ea; font-size: 17px; }
+  nav { position: sticky; top: 0; z-index: 5; background: #efe9d6; border-bottom: 2px solid var(--line);
+        padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav button { font: inherit; font-size: 17px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 10px;
+               background: #fff; color: var(--ink); cursor: pointer; }
+  @media (max-width: 1250px) { nav { position: static; } }
+  nav button:hover { border-color: #22304a; }
+  nav button.active { background: #22304a; color: #fff; border-color: #22304a; }
+  main { max-width: 1250px; margin: 0 auto; padding: 22px 24px 80px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  h2 { font-size: 30px; margin: 6px 0 4px; }
+  h3 { font-size: 23px; margin: 28px 0 6px; }
+  p, li { max-width: 62em; }
+  .lead { font-size: 21px; color: var(--muted); margin: 0 0 14px; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 14px 0; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g1  { background: var(--g1-bg);  border-color: var(--g1); }
+  .g2  { background: var(--g2-bg);  border-color: var(--g2); }
+  .g22 { background: var(--g22-bg); border-color: var(--g22); }
+  .bad { background: var(--bad-bg); border-color: var(--bad); }
+  .tag { display: inline-block; padding: 1px 12px; border-radius: 999px; font-weight: bold; color: #fff; font-size: 16px; }
+  .tag.g1 { background: var(--g1); } .tag.g2 { background: var(--g2); } .tag.g22 { background: var(--g22); } .tag.bad { background: var(--bad); }
+  .diagram { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 16px; margin: 14px 0; overflow-x: auto; }
+  .diagram svg { max-width: none !important; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 17px; }
+  th, td { border: 2px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+  th { background: #efe9d6; }
+  .note { border-left: 8px solid var(--g2); background: var(--g2-bg); padding: 10px 16px; border-radius: 6px; margin: 14px 0; }
+  .big { font-size: 24px; font-weight: bold; }
+  code { background: #efe9d6; padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+  a { color: #1b4f9c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DOE in pictures</h1>
+  <p>Digital Onboarding Experience: Group 1, Group 2, Group 2.2. Pictures first, a few words after. QA only. Built 2026-11-20 from the knowledge base, STATE-OF-WORK and the 2026-11-11 to 2026-11-19 QA walks.</p>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<section class="panel" data-title="1 Big picture" id="p1">
+  <h2>What DOE is</h2>
+  <p class="lead">A way for a small business owner to open an Individual(k) (or a group plan) online. Someone starts it. The owner finishes it and signs. Behind the scenes Ascensus builds the plan.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["1 START<br>Advisor, partner site,<br>or Ascensus staff starts it"] --> B["2 PLAN DESIGN<br>Business, fees, funds,<br>transfer or startup"]
+  B --> C["3 SPONSOR<br>The owner gets an email,<br>signs in and fills the rest"]
+  C --> D["4 SIGN<br>DocuSign"]
+  D --> E["5 BEHIND THE SCENES<br>Plan made in ARK,<br>documents in PAS and Cliff"]
+  E --> F["6 WELCOME EMAIL<br>Client number to the owner"]
+  classDef qa fill:#fdf0d5,stroke:#b9770e,stroke-width:3px,color:#1f2430;
+  class C,F qa;
+  </pre></div>
+  <div class="note"><b>Where QA looks hardest:</b> the sponsor steps and the Welcome email. The email is the proof that the whole chain finished.</div>
+
+  <h3>The parts</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph Entry["Where it starts"]
+    L1["Group 1<br>8 partner landing pages"]
+    L2["Group 2<br>BAML and ShareBuilder"]
+    L3["Group 2.2<br>Sales Portal"]
+  end
+  UQ["Unqork screens<br>advisor and sponsor"]
+  API["Team White APIs<br>Onboarding, Sales,<br>Workflow, Messaging,<br>Setup Plan"]
+  DB[("Msvc_Onboarding<br>SQL database")]
+  subgraph After["After signing"]
+    ARK["ARK plan"]
+    PAS["PAS documents"]
+    CLF["Cliff and Chorus"]
+    SF["Salesforce"]
+  end
+  Entry --> UQ --> API --> After
+  API --> DB
+  </pre></div>
+</section>
+
+<section class="panel" data-title="2 Three groups" id="p2">
+  <h2>Group 1, Group 2, Group 2.2</h2>
+  <p class="lead">Same Unqork app family. Different front doors and different people.</p>
+  <div class="grid">
+    <div class="card g1"><span class="tag g1">GROUP 1</span>
+      <p><b>An advisor starts it.</b><br>Eight partner landing pages, one URL pattern. Ameriprise, J.P. Morgan, Pershing, Ascensus (Balance Forward, Daily Level Comp, Daily Fee Based), Victory, State Farm.</p></div>
+    <div class="card g2"><span class="tag g2">GROUP 2</span>
+      <p><b>The owner starts it from a partner site.</b><br>Merrill Edge (BAML) and ShareBuilder. One-time passcode sign-in. Individual(k) and Group plans.</p></div>
+    <div class="card g22"><span class="tag g22">GROUP 2.2</span>
+      <p><b>Ascensus staff start it.</b><br>The Sales Portal makes a plan and sends the Welcome email link. Startup or Transfer. Ascensus Essentials, One Digital, Vanguard and others.</p></div>
+  </div>
+
+  <h3>What changes by partner (Group 1)</h3>
+  <table>
+    <tr><th>Offering key</th><th>Who</th><th>What the advisor types</th></tr>
+    <tr><td><code>AmeripriseBalFwdIk</code></td><td>Ameriprise Balance Forward</td><td>Firm is locked. Advisor CRD</td></tr>
+    <tr><td><code>PershingBalFwdIk</code></td><td>Pershing Balance Forward</td><td>Firm typed. Dealer CRD required. At least one account number on participants</td></tr>
+    <tr><td><code>JPMorganBalFwdIk</code></td><td>J.P. Morgan Balance Forward</td><td>Firm typed</td></tr>
+    <tr><td><code>AscensusBalFwdIk</code></td><td>Ascensus Balance Forward</td><td>Firm typed</td></tr>
+    <tr><td><code>AscensusDailyLCIk</code></td><td>Ascensus Daily Level Comp</td><td>Dealer CRD and Rep ID. Participant fee 0.07 %</td></tr>
+    <tr><td><code>AscensusDailyFBIk</code></td><td>Ascensus Daily Fee Based</td><td>Advisor CRD and Dealer CRD. Advisor fee options</td></tr>
+    <tr><td><code>AmundiDailyIk</code></td><td>Victory (was Amundi)</td><td>Dealer CRD and Rep ID. Fund restriction option</td></tr>
+    <tr><td><code>StateFarmDailyIk</code></td><td>State Farm Daily</td><td><b>Agent number</b>, no CRD. Share class I or R6</td></tr>
+  </table>
+  <p>Group 2 keys: <code>BAMLDailyIKNoAdv</code>, <code>BAMLDailyGroup</code>, <code>ShareBuilderDailyIKNoAdv</code>, <code>ShareBuilderDailyGroup</code>. Group 2.2 keys are not exported yet (they live in the Archers "Group 2.2 offering keys" page).</p>
+</section>
+
+<section class="panel" data-title="3 Group 1 screens" id="p3">
+  <h2>Group 1: screen order (Balance Forward)</h2>
+  <p class="lead">Walked on Ameriprise, plan 536668, in QA on 2026-11-11. J.P. Morgan, Pershing and Ascensus use the same app. Partner name, style and Welcome template change.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  land["Advisor landing"] --> firm["Advisor firm"]
+  firm --> client["Client business<br>name, address, email, phone"]
+  client --> transfer{"Already transferring<br>an Individual(k)?"}
+  transfer -->|No| advDone["You're all set<br>advisor clicks Finish"]
+  transfer -->|Yes| seq["Effective date and<br>3-digit sequence"] --> advDone
+  advDone --> setupMail["Mail to the sponsor<br>and a notice to the advisor"]
+  setupMail --> ready["Sponsor: I'm ready to get started"]
+  ready --> reviewBiz["Review business<br>(prefilled from the advisor)"]
+  reviewBiz --> moreBiz["EIN, NAICS, tax year end,<br>dates, business type"]
+  moreBiz --> einDup{"EIN already<br>in QA?"}
+  einDup -->|Yes| stop["Is this the right EIN?<br>Go Back. Do not submit."]
+  stop --> moreBiz
+  einDup -->|No| prior{"Ever had a non-IRA<br>retirement plan?"}
+  prior --> rules["Eligibility, owner SSN and birth date"]
+  rules --> successor["Successor administrator<br>(optional)"]
+  successor --> ack["Employer acknowledgment"]
+  ack --> sign["DocuSign"]
+  sign --> done["You're all set"]
+  done --> welcome["Welcome email<br>client number"]
+  classDef stopc fill:#fde7e5,stroke:#b3261e,stroke-width:3px;
+  class stop stopc;
+  </pre></div>
+
+  <h3>What the advisor's answers carry forward</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  advisor["Advisor types<br>firm CRD, business, address,<br>email, phone"] --> ids["Unqork stores<br>onboarding id and<br>6-digit plan id"]
+  ids --> link["Sponsor link<br>partner key and<br>submission id"]
+  link --> prefill["Sponsor screen<br>already filled"]
+  prefill --> sponsor["Sponsor adds<br>EIN, NAICS, SSN, dates"]
+  sponsor --> envelope["DocuSign envelope<br>business, EIN, plan name,<br>sequence 001, client number"]
+  envelope --> mail["Welcome email<br>business IK Plan: client number"]
+  </pre></div>
+  <div class="note"><b>Back and change applies here too.</b> The advisor can go Back and change the transfer answer, the partner data or the EIN. Nothing written for DOE yet covers that. The IST regression plan has the pattern to copy (IST nav matrix).</div>
+</section>
+
+<section class="panel" data-title="4 Emails" id="p4">
+  <h2>Which email, when</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  F["Advisor clicks Finish"] --> M1["Set-up your Individual(k) plan<br>to the sponsor"]
+  F --> M2["Individual(k) onboarding link sent<br>to the advisor"]
+  S["Sponsor finishes DocuSign"] --> M3["WELCOME email<br>THIS IS THE STORY"]
+  S --> M4["Confirmation: onboarding complete"]
+  S --> M5["Completed: documents ready<br>(DocuSign copy)"]
+  classDef story fill:#dff3e8,stroke:#2b8a5a,stroke-width:4px;
+  class M3 story;
+  </pre></div>
+
+  <h3>Template A and template B (story 867081)</h3>
+  <div class="grid">
+    <div class="card g1"><span class="tag g1">TEMPLATE B: Group 1</span>
+      <ul>
+        <li>Subject: <code>Welcome to your Individual(k) plan</code></li>
+        <li><code>Dear {name}</code></li>
+        <li><code>{business} IK Plan: {client number}</code></li>
+        <li>No Next Steps section</li>
+        <li>Fax <code>218-855-6010</code></li>
+        <li>Ameriprise, J.P. Morgan, Pershing name themselves. Group 1 Ascensus says "your investment provider"</li>
+      </ul></div>
+    <div class="card g22"><span class="tag g22">TEMPLATE A: Group 2.2</span>
+      <ul>
+        <li>Subject: <code>Welcome to your Ascensus Individual(k) Plan</code></li>
+        <li>Has Next Steps with both Fort Washington addresses</li>
+        <li>Says "your investment provider"</li>
+        <li>No fax</li>
+      </ul></div>
+  </div>
+  <div class="note">Erik Youdal confirmed on 2026-11-12 that Group 1 sends B and Group 2.2 sends A. The written case <code>889305-04</code> still says A for Group 1 Ascensus. That case is wrong.</div>
+</section>
+
+<section class="panel" data-title="5 Group 2" id="p5">
+  <h2>Group 2: BAML (Merrill Edge) and ShareBuilder</h2>
+  <p class="lead">The owner starts it from a partner site. No advisor.</p>
+  <h3>BAML</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  U["Business owner on Merrill Edge"] --> P["Portal link<br>/baml/initialize?plandesigntype=ik or group"]
+  P --> C["Onboarding is created<br>(onboarding id returned)"]
+  C --> L["Unqork landing in the BAML style"]
+  L --> N["Name, email, phone"]
+  N --> O["One-time passcode (OTP)"]
+  O --> V{"Code correct?"}
+  V -->|Yes| S["Sponsor steps,<br>plan design, funding"]
+  V -->|No| E["Error, try again<br>unknown id or blocked account is a 400"]
+  </pre></div>
+  <h3>ShareBuilder</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  U["Owner buys SoloK Plus<br>on ShareBuilder"] --> PL["Purchase payload<br>contact, EIN, business, plan type,<br>transfer, bank, model, fees"]
+  PL --> API["Onboarding API"]
+  API --> R["Redirect to Unqork"]
+  R --> S["Sponsor completes onboarding"]
+  SIM["In QA, the Purchase Site Simulator<br>replaces the real ShareBuilder call"] -.-> PL
+  </pre></div>
+  <div class="note"><b>Not known:</b> what a finished BAML or ShareBuilder plan looks like in the database. BAML plan 540563 stopped at Funding on 2026-11-17, so "not final" is right for that plan only.</div>
+</section>
+
+<section class="panel" data-title="6 Group 2.2" id="p6">
+  <h2>Group 2.2: Sales Portal</h2>
+  <p class="lead">Ascensus staff create the plan. The owner gets the Welcome email link.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["Sales Portal<br>(Unqork login for staff)"] --> B["Pick plan type"]
+  B --> C["Pick partner"]
+  C --> D{"Installation type"}
+  D -->|Startup| E["Generate welcome email"]
+  D -->|Transfer| E
+  E --> F["Owner opens the email link"]
+  F --> G["Sponsor steps and DocuSign"]
+  G --> H["Welcome email: template A"]
+  classDef g22 fill:#dff3e8,stroke:#2b8a5a,stroke-width:3px;
+  class A,H g22;
+  </pre></div>
+  <h3>Facts to remember</h3>
+  <ul>
+    <li>Group 2.2 plans use offering <code>Dynamic:Ascensus</code>. The database shows a blank <code>CurrentState</code> and blank <code>ArkPlanId</code>. The plan id is in <code>Onboarding.PlanId</code>.</li>
+    <li>A finished Group 2.2 plan still has 4 documents (plan 536878).</li>
+    <li>Story 875477: <code>recordkeepingEffectiveDate</code> must be filled. In QA, task 890361 says it was right for five plans. The field is in the Unqork submission, <b>not</b> in the database.</li>
+    <li>The Sales Portal loaded with no sign-in on 2026-11-11, and redirected to a login on 2026-11-19. Current behaviour not settled.</li>
+  </ul>
+</section>
+
+<section class="panel" data-title="7 Behind the scenes" id="p7">
+  <h2>What happens after the advisor or owner is done</h2>
+  <p class="lead">A chain of steps (a saga). If one step fails, the plan stops there. That is why the database shows an "early state" for plans that did not finish.</p>
+  <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+    [*] --> InitializePlanDesign
+    InitializePlanDesign --> SavePlanDesignData
+    SavePlanDesignData --> CreatePlanInArk
+    CreatePlanInArk --> InitializePlanEstablishment
+    InitializePlanEstablishment --> EstablishPlan
+    EstablishPlan --> InitializePlanInPAS
+    InitializePlanInPAS --> ComplianceCheckFailed: compliance fails
+    InitializePlanInPAS --> GeneratePASDocuments
+    GeneratePASDocuments --> UpdatePASDocumentsStatus
+    UpdatePASDocumentsStatus --> InitiatePlanInstallation
+    InitiatePlanInstallation --> InitiatePlanTransfer: transfer plan
+    InitiatePlanInstallation --> InitiateStartupPlan: startup plan
+    InitiatePlanTransfer --> [*]
+    InitiateStartupPlan --> [*]
+    ComplianceCheckFailed --> [*]
+  </pre></div>
+  <p>Every step also has a "submitted" waiting state and a "failed" state. This is simplified. The full list is in the KB workflow page.</p>
+  <h3>States seen in the QA database</h3>
+  <table>
+    <tr><th>State</th><th>Meaning</th><th>Documents</th></tr>
+    <tr><td><code>Final</code></td><td>Finished</td><td>4 (State Farm 5)</td></tr>
+    <tr><td><code>PlanIdInArkCreated</code></td><td>Stopped early</td><td>0</td></tr>
+    <tr><td><code>OpportunityCreatedInSalesforce</code></td><td>Stopped at Salesforce (plan 541168)</td><td>0</td></tr>
+    <tr><td><code>SponsorDataSaved</code></td><td>Stopped early</td><td>0</td></tr>
+  </table>
+  <div class="note">Rule used so far: <b>Final + 4 documents = finished.</b> Checked on Group 1, State Farm and Group 2.2 only. Run <code>Get-QaPlanStates.ps1</code> before you trust a plan. A plan that stopped early is not a pass and not a defect until the story says what the end should be.</div>
+</section>
+
+<section class="panel" data-title="8 Where to check" id="p8">
+  <h2>What to check where</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  UI["The screens (QA)"] --> A["Plan Setup Dashboard<br>step status"]
+  UI --> B[("Msvc_Onboarding<br>SQL QA")]
+  UI --> G["LogRocket session<br>(needs sign-in)"]
+  A --> C["ARK QA tables"]
+  A --> D["PAS documents<br>then Cliff QA"]
+  B --> E["Chorus work item"]
+  B --> F["Salesforce"]
+  UI --> M["Outlook<br>Welcome email"]
+  </pre></div>
+  <table>
+    <tr><th>Question</th><th>Look here</th></tr>
+    <tr><td>Did the plan finish?</td><td>SQL: <code>OnboardingState.CurrentState</code>, count of <code>Document</code> rows. Script <code>Get-QaPlanStates.ps1</code></td></tr>
+    <tr><td>Which email went out?</td><td>Outlook on the web (agent reads it, not PRO)</td></tr>
+    <tr><td>What did the owner type?</td><td>The Unqork submission (needs Unqork sign-in)</td></tr>
+    <tr><td>Where is every link?</td><td><a href="../DOE-LINKS-DEV-QA-PRO.md">DOE links Dev, QA, Prod</a></td></tr>
+    <tr><td>Which plans did we create?</td><td><a href="../PLAN-LEDGER.md">Plan ledger</a></td></tr>
+  </table>
+</section>
+
+<section class="panel" data-title="9 Production day" id="p9">
+  <h2>Production checkout day (Trakit 29415, 2026-11-20)</h2>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  R["Release 11:00 AM EST"] --> P1["Anita Moturi runs Group 1<br>Ameriprise Transfer in PRO<br>emails to swapnil.patil@ascensus.com"]
+  R --> P2["Swapnil runs Group 2.2<br>Sales Portal Startup in PRO"]
+  P1 --> MAIL["Agent reads the Welcome mails<br>in Outlook on the web"]
+  P2 --> MAIL
+  MAIL --> CMP["Compare with template B and A"]
+  CMP --> NUM["Group 1 client number<br>goes to Milind"]
+  NUM --> CLEAN["List of test plans<br>emailed to Operations<br>(Rebecca Wichner)<br>who inactivate them in PRO"]
+  </pre></div>
+  <div class="card bad"><b>Rules:</b> the agent never opens PRO. The agent never updates TFS. Test data follows the <a href="../PROD-TEST-DATA-STANDARD.md">production test data standard</a>: advisor CRD <code>009211</code>, SSN starts <code>999</code>, dates <code>01/01/xxxx</code>, addresses <code>n Fake Drive</code>, business names <code>QA SWP 1120 Partner PlanType</code>.</div>
+  <p>Open at the time of writing: how to read <code>recordkeepingEffectiveDate</code> in PRO, who owns rollback, the time zone for "today", and whether the Trakit start is 11:00 AM or later. Details in the release folder.</p>
+</section>
+
+<section class="panel" data-title="10 Not verified" id="p10">
+  <h2>What this guide does not claim</h2>
+  <ul>
+    <li>Nothing here is verified in <b>PRO</b>.</li>
+    <li>The <b>status model</b> (Started, In progress, Follow up, Expired, Cancelled, Completed) in the KB is a guess from dashboard labels. It is not drawn here.</li>
+    <li>The <b>Figma</b> for DOE is not read yet. Files in the Onboarding project: DOE B #1, DOE Builder Project Summary, Group 2 Dashboard, Group 3 Onboarding, Onboarding.Experience, Onboarding Workflows. Figma's call limit for our seat ran out on 2026-11-20.</li>
+    <li>Group 2.2 offering keys and the exact Sales Portal screens are not documented from the screens yet.</li>
+    <li>Regression levels for DOE (smoke, sanity, regression) and the Back-and-change matrix for DOE are <b>proposed</b> in the sprint cycle document and not written yet.</li>
+  </ul>
+</section>
+
+</main>
+<script src="assets/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'loose',
+    flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis' },
+    themeVariables: { fontFamily: 'Verdana, Tahoma, sans-serif', fontSize: '17px',
+      primaryColor: '#ffffff', primaryBorderColor: '#4a5160', lineColor: '#4a5160', primaryTextColor: '#1f2430' } });
+  const panels = [...document.querySelectorAll('section.panel')];
+  const nav = document.getElementById('tabs');
+  function show(i) {
+    panels.forEach((p, k) => p.classList.toggle('active', k === i));
+    [...nav.children].forEach((b, k) => b.classList.toggle('active', k === i));
+    const nodes = [...panels[i].querySelectorAll('pre.mermaid:not([data-processed])')];
+    if (nodes.length) mermaid.run({ nodes });
+    history.replaceState(null, '', '#' + panels[i].id);
+    window.scrollTo(0, 0);
+  }
+  panels.forEach((p, i) => {
+    const b = document.createElement('button'); b.textContent = p.dataset.title; b.onclick = () => show(i); nav.appendChild(b);
+  });
+  const start = Math.max(0, panels.findIndex(p => '#' + p.id === location.hash));
+  show(start);
+</script>
+</body>
+</html>

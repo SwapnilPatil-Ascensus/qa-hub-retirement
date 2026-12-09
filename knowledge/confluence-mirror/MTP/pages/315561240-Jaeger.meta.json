@@ -1,0 +1,17 @@
+{
+    "id":  "315561240",
+    "title":  "Jaeger",
+    "url":  "https://confluence.ascensus.com/display/MTP/Jaeger",
+    "version":  5,
+    "modified":  "2025-04-08T12:17:47.777-04:00",
+    "modifiedBy":  "Max Shakirov",
+    "created":  "2025-04-07T15:13:30.223-04:00",
+    "createdBy":  "Max Shakirov",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Onboarding",
+                      "Dev information for Onboarding",
+                      "Distributed Tracing"
+                  ]
+}

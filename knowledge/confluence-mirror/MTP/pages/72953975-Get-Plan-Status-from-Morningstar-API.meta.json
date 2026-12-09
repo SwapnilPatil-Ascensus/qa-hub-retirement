@@ -1,0 +1,17 @@
+{
+    "id":  "72953975",
+    "title":  "Get Plan Status from Morningstar API",
+    "url":  "https://confluence.ascensus.com/display/MTP/Get+Plan+Status+from+Morningstar+API",
+    "version":  3,
+    "modified":  "2019-08-23T15:07:25.093-04:00",
+    "modifiedBy":  "Unknown User (hethapu)",
+    "created":  "2019-02-21T13:00:24.890-05:00",
+    "createdBy":  "Unknown User (dcassar)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Completed Projects",
+                      "3(38) Parking Lot",
+                      "3(38) Eligible Fund List Synchronization Process Design"
+                  ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream" data-scale="m">
+<head>
+  <meta charset="utf-8">
+  <title>QA Hub — Retirement QA Unified Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/ui/assets/app.css?v=3">
+  <script src="/ui/assets/mermaid.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#hub-article">Skip to main content</a>
+
+  <aside id="side" aria-label="Primary navigation">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">QA</div>
+      <div>
+        <div class="brand-title">QA Hub</div>
+        <div class="brand-sub">Retirement · QA Only</div>
+      </div>
+    </div>
+
+    <div class="search-box" role="search">
+      <label class="sr-only" for="q">Search all docs, stories, and Confluence</label>
+      <input id="q" type="search" placeholder="Search docs & KB (Ctrl+K)" autocomplete="off">
+    </div>
+
+    <div id="navlinks" class="nav-groups"></div>
+
+    <div class="side-footer" aria-hidden="true">
+      <div class="guard-badge">QA Only · Never Open PRO · Never Touch TFS</div>
+    </div>
+  </aside>
+
+  <div class="shell-main">
+    <header id="topbar" aria-label="Reading and environment controls">
+      <div class="top-left">
+        <button id="btn-sidebar" class="icon-btn" type="button" title="Toggle sidebar (Reader width)" aria-hidden="true">&#9776; Menu</button>
+        <div id="env-status" class="env-strip" aria-hidden="true"></div>
+      </div>
+      <div class="top-controls" aria-label="Accessibility and Read Aloud controls">
+        <div class="ctrl-group" title="Color theme">
+          <button type="button" class="chip-btn" data-theme-set="cream">Warm Cream</button>
+          <button type="button" class="chip-btn" data-theme-set="slate">Crisp Slate</button>
+        </div>
+        <div class="ctrl-group" title="Text size">
+          <button type="button" class="chip-btn" data-scale-set="s">A-</button>
+          <button type="button" class="chip-btn" data-scale-set="m">A</button>
+          <button type="button" class="chip-btn" data-scale-set="l">A+</button>
+        </div>
+        <button id="btn-reader" class="chip-btn" type="button" title="Distraction-free Reader Mode">Reader Mode</button>
+        <button id="btn-listen-toggle" class="chip-btn pri-outline" type="button" title="Built-in Read Aloud (or press Ctrl+Shift+U in Microsoft Edge)">Listen</button>
+      </div>
+    </header>
+
+    <div id="listen-bar" class="listen-bar hidden" role="region" aria-label="Read aloud player">
+      <div class="listen-controls">
+        <button id="tts-play" type="button" class="btn pri">Play Section</button>
+        <button id="tts-pause" type="button" class="btn">Pause</button>
+        <button id="tts-stop" type="button" class="btn">Stop</button>
+        <label class="rate-lbl">Voice
+          <select id="tts-voice" title="Prefer Microsoft Natural / Neural voices when listed">
+            <option value="">Auto (smoothest)</option>
+          </select>
+        </label>
+        <label class="rate-lbl">Speed
+          <select id="tts-rate">
+            <option value="0.85">0.85x Calm</option>
+            <option value="1" selected>1.0x Normal</option>
+            <option value="1.15">1.15x Brisk</option>
+          </select>
+        </label>
+        <span id="tts-status" class="tts-status">Ready · Tip: Edge Read Aloud <strong>Ctrl+Shift+U</strong> is the smoothest voice</span>
+      </div>
+      <button id="tts-close" type="button" class="btn" aria-label="Close listen bar">Close</button>
+    </div>
+
+    <main id="main">
+      <article id="hub-article" class="hub-article">
+        <p class="loading">Loading QA Hub...</p>
+      </article>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lb-inner">
+      <div class="lb-bar">
+        <span id="lb-caption" class="lb-cap"></span>
+        <div class="lb-actions">
+          <a id="lb-open" class="btn" target="_blank" rel="noopener">Open Full Image</a>
+          <button id="lb-close" type="button" class="btn pri">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lb-img-wrap"><img id="lb-img" alt=""></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/ui/assets/app.js?v=3"></script>
+</body>
+</html>

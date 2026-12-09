@@ -1,0 +1,19 @@
+{
+    "id":  "204113177",
+    "title":  "Money Transfer Acknowledgment File Control-M Jobs",
+    "url":  "https://confluence.ascensus.com/display/MTP/Money+Transfer+Acknowledgment+File+Control-M+Jobs",
+    "version":  4,
+    "modified":  "2023-05-02T09:07:05.117-04:00",
+    "modifiedBy":  "Chris Reynolds",
+    "created":  "2023-05-01T15:35:12.047-04:00",
+    "createdBy":  "Unknown User (zilchenk)",
+    "ancestors":  [
+                      "Team White",
+                      "Projects",
+                      "Self-Directed Brokerage",
+                      "Schwab/Matrix PCRA",
+                      "Schwab/Matrix Documentation",
+                      "Matrix Files in Scope",
+                      "Money Transfer Acknowledgement File"
+                  ]
+}

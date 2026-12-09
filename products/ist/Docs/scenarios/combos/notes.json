@@ -1,0 +1,39 @@
+{
+  "about": "Edit by hand. Each note attaches to every combo that contains one of its CC ids. status: bug | issues | ok | partial. A combo with no note is 'not tested'. Worst status wins: bug > issues > partial > ok. No links, tokens or SSNs here.",
+  "notes": [
+    {
+      "cc": [42, 249],
+      "status": "bug",
+      "date": "2026-11-20",
+      "text": "PickOne model set: changing the set on 'Select your model portfolios' then Review wipes Ticker and Percentage ('Dynamic Grid is not configured as editable'). Model names show None. Back + Save and continue without a change keeps the data.",
+      "finding": "releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/FINDING-pickone-model-change-wipes-review-tables.md"
+    },
+    {
+      "cc": [107, 112],
+      "status": "partial",
+      "date": "2026-11-20",
+      "text": "Same PickOne model screen as CC 42 (Focus Partners). Not tested. Test the change-the-set path for the same bug."
+    },
+    {
+      "cc": [23],
+      "status": "issues",
+      "date": "2026-11-20",
+      "text": "891374 retest: Review headers fixed (header row shows, same style). Open: 'Download a copy' PDF model tables have no header row. Fund Name alignment differs between Fund Lineup (centre) and model tables (left). Models 7 columns, plus S1-S5/B1/C23 for 893804.",
+      "finding": "releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/RETEST-RESULT-2026-11-20-PM.md"
+    },
+    {
+      "cc": [160],
+      "status": "ok",
+      "date": "2026-11-20",
+      "text": "893804 rule (CC 160, ML 3(21)): Startup skips models and hides Edit at any size. Takeover under 1,000,000 skips. S1 pass, S4 shows the models question. Use M3 / S1-S5 payloads for this one.",
+      "finding": "releases/2026/sprint-111/stories/893804-ist-hide-models-portfolio-edit-on-review-screen/PAYLOADS-AND-STEPS.md"
+    },
+    {
+      "cc": [189],
+      "status": "issues",
+      "date": "2026-11-20",
+      "text": "890148 retest: Hybrid QDIA table on Review has headers except Ticker (the story text mentions Ticker).",
+      "finding": "releases/2026/sprint-111/stories/891374-ist-css-confirm-review-table-headers/RETEST-RESULT-2026-11-20-PM.md"
+    }
+  ]
+}
