@@ -69,6 +69,11 @@ flowchart TB
 | [Day-one onboarding](../00-getting-started/day-one-onboarding-checklist.md) | Access checklist |
 | [Access verification page](/onboarding-access) | Live QA Hub access matrix |
 
+## Career portfolio
+
+- [Retirement QA portfolio](../../docs/RETIREMENT-QA-PORTFOLIO.md) — applications, technologies, participation, story list, resume bullets
+- [Agent portfolio brief](../../docs/AGENT-PORTFOLIO-BRIEF.md) — paste-ready handoff for the next agent
+
 ## Session notes
 
 - [Overnight build log](SESSION-LOG.md)

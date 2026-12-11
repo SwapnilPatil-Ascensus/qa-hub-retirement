@@ -21,6 +21,8 @@ To open the standalone Stories Homepage offline anytime: open **`stories-home.ht
 
 - `RUN.md` — Running QA Hub, IST Studio, `qahub.localhost` domain setup, and troubleshooting.
 - `docs/ARCHITECTURE-AND-NAVIGATION.md` — Application features, keyboard shortcuts, and troubleshooting.
+- `docs/RETIREMENT-QA-PORTFOLIO.md` — Career portfolio: applications, technologies, participation, story list, and resume bullets.
+- `docs/AGENT-PORTFOLIO-BRIEF.md` — Paste-ready brief so the next agent knows the Retirement portfolios and rules.
 - `docs/SYSTEMS-AND-INTEGRATIONS.md` — Complete technical/business reference (Unqork, Kong, APIs, Sagas, SQL `Msvc_Onboarding`, Sybase ARK, EDB, PAS, DocuSign, Cliff, Chorus, Salesforce, Test BOSS, TrakIT).
 - `docs/AI-REBUILD-BLUEPRINT.md` — Disaster-recovery specification to rebuild the entire platform from scratch.
 - `templates/REPORT-STANDARD.md` — Unified HTML + Word (running header & `Page X of Y` footer) report standard.

@@ -33,22 +33,23 @@ $hubReport = 'http://qahub.localhost/f/hub/products/doe/releases/2026/sprint-112
 
 $hdr = ''
 $hdr += H3 'Links (TFS · Hub · playbook · evidence)'
-$hdr += Para ("<a href=`"$tfsStory`">TFS Story 895865</a> · <a href=`"$tfsQa`">QA task 901235</a> · <a href=`"$tfsDev`">Dev Testing 901230</a> · <a href=`"$tfsPromo`">QA Promotion 901232</a><br>" +
-  "<a href=`"$hubReport`">Hub report (this file)</a> · <a href=`"$manual`">PROD-ready manual steps</a> · <a href=`"901235-tfs-comment.html`">Paste-ready ADO comment</a><br>" +
-  "Evidence: <a href=`"evidence/qa-g22-group/`">G2.2 Essentials</a> · <a href=`"evidence/qa-g22-rj/`">G2.2 Raymond James</a> · <a href=`"evidence/qa-g22-onedigital/`">G2.2 One Digital</a> · <a href=`"evidence/qa-g2-baml/`">Group 2 BAML</a> · <a href=`"evidence/dev-testing/`">Dev Testing</a> · <a href=`"evidence/teams/`">Teams</a>")
+$hdr += "<p style=`"margin:4px 0 8px 0;font-size:10pt`">" +
+  (Link 'TFS Story 895865' $tfsStory) + ' · ' + (Link 'QA task 901235' $tfsQa) + ' · ' + (Link 'Dev Testing 901230' $tfsDev) + ' · ' + (Link 'QA Promotion 901232' $tfsPromo) + '<br>' +
+  (Link 'Hub report (this file)' $hubReport) + ' · ' + (Link 'PROD-ready manual steps' $manual) + ' · ' + (Link 'Paste-ready ADO comment' '901235-tfs-comment.html') + '<br>' +
+  'Evidence: ' + (Link 'G2.2 Essentials' 'evidence/qa-g22-group/01-doh-before-establishment-error.png') + ' · ' + (Link 'G2.2 Raymond James' 'evidence/qa-g22-rj/00-sales-portal-filled-rj.png') + ' · G2.2 One Digital · ' + (Link 'Group 2 BAML' 'evidence/qa-g2-baml/00-establishment-date-E.png') + ' · ' + (Link 'Dev Testing' 'evidence/dev-testing/01-tfs-comment-doh-before-error.png') + ' · ' + (Link 'Teams' 'evidence/teams/03-teams-erik-ian-confirm-H-lt-E.png') + '</p>'
 
 $hdr += Tbl $null @(
-  @((V 'Story' 'info'), "<a href=`"$tfsStory`">895865</a> — Allow participant date of hire equal to business establishment date (all products)"),
-  @((V 'Tasks' 'info'), "<a href=`"$tfsDev`">Dev Testing 901230</a> (Done) · <a href=`"$tfsQa`">QA Testing 901235</a> (In Progress) · <a href=`"$tfsPromo`">QA Promotion 901232</a> (Done)"),
-  @((V 'Rule' 'info'), 'Error <b>only</b> when hire date <b>H &lt; E</b> (business establishment). <b>H = E</b> and <b>H &gt; E</b> allowed. Message: <code>Date of hire cannot be before business establishment date.</code>'),
-  @((V 'Where tested' 'info'), 'Sponsor → <b>Employees</b> → Add employee → Employment information → <b>Date of hire</b> vs Business more info → <b>Establishment date</b>.'),
+  @((V 'Story' 'info'), @{ t = ((Link '895865' $tfsStory) + ' — Allow participant date of hire equal to business establishment date (all products)'); raw = $true }),
+  @((V 'Tasks' 'info'), @{ t = ((Link 'Dev Testing 901230' $tfsDev) + ' (Done) · ' + (Link 'QA Testing 901235' $tfsQa) + ' (In Progress) · ' + (Link 'QA Promotion 901232' $tfsPromo) + ' (Done)'); raw = $true }),
+  @((V 'Rule' 'info'), @{ t = 'Error <b>only</b> when hire date <b>H &lt; E</b> (business establishment). <b>H = E</b> and <b>H &gt; E</b> allowed. Message: <code>Date of hire cannot be before business establishment date.</code>'; raw = $true }),
+  @((V 'Where tested' 'info'), @{ t = 'Sponsor → <b>Employees</b> → Add employee → Employment information → <b>Date of hire</b> vs Business more info → <b>Establishment date</b>.'; raw = $true }),
   @((V 'Dates' 'info'), 'E = establishment (Business more info). H = Date of hire (Employees). Ignore birth/pay/effective/eligibility dates for this story.'),
-  @((V 'Teams' 'info'), 'Erik Youdal + Ian Macphail: change H&lt;=E → H&lt;E. <a href=`"evidence/teams/03-teams-erik-ian-confirm-H-lt-E.png`">Teams shot</a>.'),
+  @((V 'Teams' 'info'), @{ t = ('Erik Youdal + Ian Macphail: change H&lt;=E → H&lt;E. ' + (Link 'Teams shot' 'evidence/teams/03-teams-erik-ian-confirm-H-lt-E.png') + '.'); raw = $true }),
   @((V 'Scope' 'info'), 'Startup / new applications only. AC: all Group 2 and Group 2.2. Three G2.2 Group fiduciary products: Essentials (Newport/None), Raymond James, One Digital 3(38).')
 ) '16%,84%'
 
 $hdr += H3 'Verdict at a glance'
-$hdr += Tbl @('Product', 'Plan', 'Path', 'H&lt;E', 'H=E', 'H&gt;E', 'Overall') @(
+$hdr += Tbl @('Product', 'Plan', 'Path', 'H<E', 'H=E', 'H>E', 'Overall') @(
   @('G2.2 Essentials Group', '551242', 'Direct Sold · None · Startup', (Pf 'Pass'), (Pf 'Pass'), (Pf 'Pass'), (Pf 'Pass')),
   @('G2.2 Raymond James', '—', 'Advisor Sold · Fee Based · RJ · Startup', (Nr 'Pending'), (Nr 'Pending'), (Nr 'Pending'), (Nr 'Pending')),
   @('G2.2 One Digital 3(38)', '—', 'Advisor Sold · Fee Based · One Digital · Startup', (Nr 'Pending'), (Nr 'Pending'), (Nr 'Pending'), (Nr 'Pending')),
@@ -57,11 +58,11 @@ $hdr += Tbl @('Product', 'Plan', 'Path', 'H&lt;E', 'H=E', 'H&gt;E', 'Overall') @
 ) '20%,10%,24%,10%,10%,10%,16%'
 
 $hdr += H3 'PROD / QA playbook (short)'
-$hdr += Para 'Full detail with Sales Portal selections, email subjects, advisor→sponsor handoff, and test-data patterns: <b><a href="MANUAL-STEPS-PROD-READY.md">MANUAL-STEPS-PROD-READY.md</a></b> (repeat the same steps in PRO on checkout day — Swapnil only opens PRO).'
+$hdr += "<p style=`"margin:4px 0 8px 0;font-size:10pt`">Full detail with Sales Portal selections, email subjects, advisor→sponsor handoff, and test-data patterns: <b>" + (Link 'MANUAL-STEPS-PROD-READY.md' 'MANUAL-STEPS-PROD-READY.md') + "</b> (repeat the same steps in PRO on checkout day — Swapnil only opens PRO).</p>"
 $hdr += Numbered @(
-  '<b>Sales Portal</b> (QA: Dynamic:Ascensus) → Group Plan → Advisor Sold → Fee Based → fiduciary <b>Newport</b> / <b>Raymond James</b> / <b>One Digital 3(38)</b> → Startup → turnover/seasonal/3(16) = No → CRD 6249274 (retype email after lookup) → unique business name → <b>Generate welcome email</b>.',
-  'Open start mail → <b>Get started</b> → Advisor OTP → advisor spine (+ DocuSign if Fee Based) → sponsor start mail.',
-  'Sponsor: Business more info → set <b>E</b> (screenshot) → Contacts/Payroll → Employees → Enter manually.',
+  '**Sales Portal** (QA: Dynamic:Ascensus) → Group Plan → Advisor Sold → Fee Based → fiduciary **Newport** / **Raymond James** / **One Digital 3(38)** → Startup → turnover/seasonal/3(16) = No → CRD 6249274 (retype email after lookup) → unique business name → **Generate welcome email**.',
+  'Open start mail → **Get started** → Advisor OTP → advisor spine (+ DocuSign if Fee Based) → sponsor start mail.',
+  'Sponsor: Business more info → set **E** (screenshot) → Contacts/Payroll → Employees → Enter manually.',
   'On Date of hire: H=E−1 (error shot) · H=E (allow shot) · H=E+1 (allow shot). Stop before Review Submit unless told. Log plan in PLAN-LEDGER. Do not reuse Not final.'
 )
 
@@ -85,7 +86,7 @@ function MakeG22 {
     @('ADDR', '991 Hire Date Way, Harrisburg PA 17110', 'New ADDR each plan'),
     @('EIN', '72-8891322', 'Do not reuse'),
     @('E (establishment)', '12/02/2026', 'Business more info'),
-    @('H &lt; E / H = E / H &gt; E', '12/01 · 12/02 · 12/03', 'Employees modal only')
+    @('H < E / H = E / H > E', '12/01 · 12/02 · 12/03', 'Employees modal only')
   ) '22%,28%,50%'
 
   $steps = Numbered @(
@@ -93,7 +94,7 @@ function MakeG22 {
     'For Essentials Direct Sold smoke: Group Plan → Direct Sold → fiduciary None → Startup → Generate (or open existing) → reach sponsor Employees.',
     'For advisor Group products: Group Plan → Advisor Sold → Fee Based → Newport / Raymond James / One Digital 3(38) → Startup → No/No/No → CRD 6249274 → retype swapnil.patil@ascensus.com → business name → Generate welcome email.',
     'Advisor start mail → Get started → phone (714) 307-4266 → OTPs (chat only) → Dealer CRD ≠ advisor (7310482) → fees/DocuSign as required → sponsor mail.',
-    'Sponsor: set establishment <b>E</b> on Business more info (screenshot 00). Employees → Date of hire tests (screenshots 01–03).',
+    'Sponsor: set establishment **E** on Business more info (screenshot 00). Employees → Date of hire tests (screenshots 01–03).',
     'See MANUAL-STEPS-PROD-READY.md for the PROD-repeatable version of every selection.'
   )
 
@@ -103,7 +104,7 @@ function MakeG22 {
   $gallery += Fig 'evidence/qa-g22-group/03-doh-after-establishment-allowed.png' 'G2.2 Essentials 551242: H=12/03 after E — allowed.' 720
   $gallery += Fig 'evidence/dev-testing/01-tfs-comment-doh-before-error.png' 'Dev Testing 901230 (DEVX): before = error.' 720
   $gallery += Fig 'evidence/dev-testing/02-tfs-comment-doh-equals-allowed.png' 'Dev Testing 901230 (DEVX): equal = allowed.' 720
-  $gallery += Fig 'evidence/teams/03-teams-erik-ian-confirm-H-lt-E.png' 'Teams: Erik + Ian confirm H&lt;E.' 720
+  $gallery += Fig 'evidence/teams/03-teams-erik-ian-confirm-H-lt-E.png' 'Teams: Erik + Ian confirm H<E.' 720
   if (Test-Path (Join-Path $story 'evidence/qa-g22-rj/00-sales-portal-filled-rj.png')) {
     $gallery += Fig 'evidence/qa-g22-rj/00-sales-portal-filled-rj.png' 'Sales Portal filled for Raymond James Advisor Sold (email generate in progress / pending Outlook).' 720
   }
@@ -112,11 +113,11 @@ function MakeG22 {
     @{ Id = 's1'; Title = '1 Traceability'; Html = $trace },
     @{ Id = 's2'; Title = '2 Execution verdict'; Html = $verdict },
     @{ Id = 's3'; Title = '3 Date fixture'; Html = $fixture },
-    @{ Id = 's4'; Title = '4 Rule (Teams / AC)'; Html = (Para 'Error only when participantDOH &lt; businessEstablishmentDate. Equal and after allowed. Message text unchanged for the before case.') },
+    @{ Id = 's4'; Title = '4 Rule (Teams / AC)'; Html = (Para 'Error only when participantDOH < businessEstablishmentDate. Equal and after allowed. Message text unchanged for the before case.') },
     @{ Id = 's5'; Title = '5 Manual steps (detail)'; Html = $steps },
-    @{ Id = 's6'; Title = '6 PROD-ready playbook'; Html = (Para 'Open <a href="MANUAL-STEPS-PROD-READY.md">MANUAL-STEPS-PROD-READY.md</a> — Sales Portal cascade, email subjects, advisor→sponsor, where E and H are entered, evidence file names.') },
+    @{ Id = 's6'; Title = '6 PROD-ready playbook'; Html = ("<p style=`"margin:4px 0 8px 0;font-size:10pt`">Open " + (Link 'MANUAL-STEPS-PROD-READY.md' 'MANUAL-STEPS-PROD-READY.md') + " — Sales Portal cascade, email subjects, advisor→sponsor, where E and H are entered, evidence file names.</p>") },
     @{ Id = 's11'; Title = '11 Evidence gallery'; Html = $gallery },
-    @{ Id = 's12'; Title = '12 Links'; Html = (Para "<a href=`"$tfsStory`">895865</a> · <a href=`"$tfsQa`">901235</a> · run-log.md · test-cases.md · observations.md") }
+    @{ Id = 's12'; Title = '12 Links'; Html = ("<p style=`"margin:4px 0 8px 0;font-size:10pt`">" + (Link '895865' $tfsStory) + ' · ' + (Link '901235' $tfsQa) + ' · ' + (Link 'run-log.md' 'run-log.md') + ' · ' + (Link 'test-cases.md' 'test-cases.md') + ' · ' + (Link 'observations.md' 'observations.md') + '</p>') }
   )
 }
 
@@ -136,12 +137,12 @@ function MakeG2 {
     @('ADDR', '100 Merrill Way, Charlotte NC 28202', 'New ADDR each plan'),
     @('EIN', '72-8891330', 'Do not reuse'),
     @('E (establishment)', '12/02/2026', 'Tell us more about the business'),
-    @('H &lt; E / H = E / H &gt; E', '12/01 · 12/02 · 12/03', 'Employees modal only')
+    @('H < E / H = E / H > E', '12/01 · 12/02 · 12/03', 'Employees modal only')
   ) '22%,28%,50%'
   $cases = Tbl @('Case', 'Scenario', 'Expected', 'Result') @(
     @('TC-895865-009', 'H = E on Group 2 Startup', 'Allowed', (Pf 'Pass')),
-    @('TC-895865-010', 'H &lt; E on Group 2 Startup', 'Error message', (Pf 'Pass')),
-    @('TC-895865-011', 'H &gt; E on Group 2 Startup', 'Allowed', (Pf 'Pass'))
+    @('TC-895865-010', 'H < E on Group 2 Startup', 'Error message', (Pf 'Pass')),
+    @('TC-895865-011', 'H > E on Group 2 Startup', 'Allowed', (Pf 'Pass'))
   ) '16%,34%,30%,20%'
   $steps = Numbered @(
     'QA: `Open-QaApp.ps1 -Group 2 -App BamlGroup` → landing → phone OTP → pre-onboarding: Transferring = No; SIMPLE IRA = never sponsored; related groups No / No / Non-union.',
@@ -160,12 +161,12 @@ function MakeG2 {
     @{ Id = 's3'; Title = '3 Date fixture'; Html = $fixture },
     @{ Id = 's7'; Title = '7 Test cases'; Html = $cases },
     @{ Id = 's8'; Title = '8 Manual steps'; Html = $steps },
-    @{ Id = 's6'; Title = '6 PROD-ready playbook'; Html = (Para '<a href="MANUAL-STEPS-PROD-READY.md">MANUAL-STEPS-PROD-READY.md</a> section B — Group 2 Startup.') },
+    @{ Id = 's6'; Title = '6 PROD-ready playbook'; Html = ("<p style=`"margin:4px 0 8px 0;font-size:10pt`">" + (Link 'MANUAL-STEPS-PROD-READY.md' 'MANUAL-STEPS-PROD-READY.md') + " section B — Group 2 Startup.</p>") },
     @{ Id = 's11'; Title = '11 Evidence gallery'; Html = $gallery }
   )
 }
 
-$commentHtml = Get-Content (Join-Path $story '901235-tfs-comment.html') -Raw
+$commentHtml = Get-Content (Join-Path $story '901235-tfs-comment.html') -Raw -Encoding UTF8
 
 $howWeTested = @{
   Id = 'steps'
@@ -175,8 +176,8 @@ $howWeTested = @{
       Id = 'setup'
       Title = 'Setup'
       Html = (Bullets @(
-                'Environment: **QA only**. Full playbook: ``MANUAL-STEPS-PROD-READY.md``.',
-                'Rule: error **only** when hire date **H &lt; E**. **H = E** and **H &gt; E** allowed.',
+                'Environment: **QA only**. Full playbook: `MANUAL-STEPS-PROD-READY.md`.',
+                'Rule: error **only** when hire date **H < E**. **H = E** and **H > E** allowed.',
                 'E = Business → more info → establishment date. H = Employees → Add employee → Date of hire.',
                 'Fixture used in QA: **E = 12/02/2026**; H = 12/01 (fail) / 12/02 (pass) / 12/03 (pass).',
                 'Startup / new applications only. No portal tokens stored.'
@@ -208,7 +209,7 @@ $howWeTested = @{
              )) +
              (Numbered @(
                'BAML Group Startup; set establishment **E = 12/02/2026**.',
-               'Repeat H &lt; E / H = E / H &gt; E on Employees — same expected outcomes as Walk A.'
+               'Repeat H < E / H = E / H > E on Employees — same expected outcomes as Walk A.'
              )) +
              (Fig 'evidence/qa-g2-baml/00-establishment-date-E.png' 'Walk B: establishment E set.' 720) +
              (Fig 'evidence/qa-g2-baml/01-doh-before-establishment-error.png' 'Walk B: H before E — error.' 720) +
@@ -225,7 +226,7 @@ $rollToPro = @{
     @{
       Id = 'pro-guard'
       Title = 'Before you start (PRO — Swapnil only)'
-      Html = (Callout 'warn' '**ROLL TO PRO — manual.** Agent never opens PRO. Follow ``MANUAL-STEPS-PROD-READY.md``. One DOE tab. No tokens/OTP in files.') +
+      Html = (Callout 'warn' '**ROLL TO PRO — manual.** Agent never opens PRO. Follow `MANUAL-STEPS-PROD-READY.md`. One DOE tab. No tokens/OTP in files.') +
              (Bullets @(
                'QA Pass: G2.2 Essentials 551242 + G2 BAML 551283.',
                'Still pending in QA (optional PRO smoke if time): G2.2 Raymond James + One Digital Advisor Sold.',
@@ -246,9 +247,9 @@ $rollToPro = @{
       Id = 'pro-matrix'
       Title = 'Expected behaviour matrix'
       Html = (Tbl @('Case','What you do','Expected','QA','PRO') @(
-                @('1 — H &lt; E', 'E fixed; hire = E−1 day', 'Error: Date of hire cannot be before business establishment date', (Pf 'PASS'), (Nr 'Not run')),
+                @('1 — H < E', 'E fixed; hire = E−1 day', 'Error: Date of hire cannot be before business establishment date', (Pf 'PASS'), (Nr 'Not run')),
                 @('2 — H = E', 'hire = same calendar day as E', 'No hire-date error; can continue', (Pf 'PASS'), (Nr 'Not run')),
-                @('3 — H &gt; E', 'hire = E+1 day', 'No hire-date error', (Pf 'PASS'), (Nr 'Not run'))
+                @('3 — H > E', 'hire = E+1 day', 'No hire-date error', (Pf 'PASS'), (Nr 'Not run'))
              ) '14%,28%,30%,14%,14%')
     }
     @{
@@ -266,9 +267,9 @@ $rollToPro = @{
       Id = 'pro-checklist'
       Title = 'PRO sign-off checklist'
       Html = (RollToProChecklist '895865' @(
-                @{ Id = 'hlt'; Label = 'Case 1 — H &lt; E shows error in PRO' }
+                @{ Id = 'hlt'; Label = 'Case 1 — H < E shows error in PRO' }
                 @{ Id = 'heq'; Label = 'Case 2 — H = E allowed in PRO' }
-                @{ Id = 'hgt'; Label = 'Case 3 — H &gt; E allowed in PRO' }
+                @{ Id = 'hgt'; Label = 'Case 3 — H > E allowed in PRO' }
                 @{ Id = 'g2'; Label = 'Group 2 and/or G2.2 product covered in PRO' }
                 @{ Id = 'close'; Label = 'PO OK → close QA task 901235' }
              ))
@@ -289,7 +290,7 @@ $model = @{
     $howWeTested,
     $rollToPro
   )
-  Footer          = $commentHtml
+  Footer          = "<details class=`"card`"><summary>Paste-ready TFS comment (draft only, not posted)</summary>$commentHtml</details>"
 }
 
 $a = @{ Model = $model; Dir = $story; Name = '895865-DOH-Equals-Establishment-QA-Report' }

@@ -96,6 +96,7 @@
       "env": "PRO",
       "note": "STRICT GUARDRAIL: Agents NEVER open PRO URLs. Only Swapnil opens these on release day using PROD-TEST-DATA-STANDARD (CRD 009211, 999 SSN) and sends cleanup list to Rebecca Wichner afterward.",
       "links": [
+        { "name": "ROLL TO PRO · December 10, 2026", "url": "http://localhost:5090/products/doe/releases/2026/sprint-112/roll-to-pro/index.html", "auth": "Local hub", "note": "Noon checkout page for 895287, 895865, 882650, and 904337" },
         { "name": "PRO DOE G1 — Ameriprise", "url": "https://retsupport.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ameriprise&product=AmeripriseBalFwdIk", "auth": "Swapnil Only", "note": "Release checkout P1" },
         { "name": "PRO DOE G2.2 — Sales Portal", "url": "https://retsupport.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74", "auth": "Swapnil Only", "note": "Release checkout P2" },
         { "name": "PRO DOE G2 — BAML IK", "url": "https://secure.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik", "auth": "Swapnil Only", "note": "PRO BAML IK" },

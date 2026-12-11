@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>904404 - QA Testing column headers</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .obs { background: #fef3c7; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 904404.</strong> Paste into Discussion on the QA task. Nothing here has been posted to TFS.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>904404 — QA Testing: Fix misaligned column headers on Build a Fund Lineup</strong></p>
+    <p><strong>Verdict: Pass. Ready for ROLL TO PRO.</strong> Parent <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904337">904337</a>. Development <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904402">904402</a>. Promote to QA <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904403">904403</a>. Submit was <strong>not</strong> clicked. QA only, 2026-12-10.</p>
+    <p>On Build a Fund Lineup, long fund names and categories wrap inside their columns, and each header stays aligned with the values under it, including when the header label wraps.</p>
+    <p><strong>Link used</strong> (no portal token stored)</p>
+    <table>
+      <tr><th>CC</th><th>Proposal</th><th>Investment</th><th>Business</th><th>Funds</th></tr>
+      <tr>
+        <td>23 Custom</td>
+        <td>261210105221</td>
+        <td>bed14572-0187-4804-986b-69f189ec7043</td>
+        <td>QA 904337 C23 261210105221</td>
+        <td>Fund lineup template.xlsx — 40 funds added</td>
+      </tr>
+    </table>
+    <p><strong>What we tested</strong></p>
+    <table>
+      <tr><th>Case</th><th>What we did</th><th>Result</th><th>Notes</th></tr>
+      <tr>
+        <td>Long fund names</td>
+        <td>ZGFAX and ZGFIX, American Beacon Ninety One Gl Franc Y / R5</td>
+        <td class="pass">Pass</td>
+        <td>Names wrap inside FUND NAME. Ticker stays under TICKER.</td>
+      </tr>
+      <tr>
+        <td>Long categories</td>
+        <td>Global Large-Stock Growth, Global Moderately Aggressive Allocation, Moderately Conservative Allocation</td>
+        <td class="pass">Pass</td>
+        <td>Category wraps inside MSTAR CATEGORY.</td>
+      </tr>
+      <tr>
+        <td>Wrapped headers</td>
+        <td>MSTAR RATING, MIN. INVEST., SHARE CLASS</td>
+        <td class="pass">Pass</td>
+        <td>Header text wraps to two lines. Values stay under that header.</td>
+      </tr>
+      <tr>
+        <td>Header and column alignment</td>
+        <td>Measured header left edge and width against the cells under them</td>
+        <td class="pass">Pass</td>
+        <td>15 columns. Difference 0 px on the measured rows.</td>
+      </tr>
+      <tr>
+        <td>Vanguard names on page 2</td>
+        <td>VTIAX, VBIAX, VBTLX, VSIAX, VSGAX, VTMGX, VTAPX, VTINX, VTWNX</td>
+        <td class="pass">Pass</td>
+        <td>Names wrap. Columns stay aligned with the headers.</td>
+      </tr>
+      <tr>
+        <td>Restriction text</td>
+        <td>XSAF3 and similar funds with long restriction text</td>
+        <td class="pass">Pass</td>
+        <td>Restriction text wraps inside FUND NAME.</td>
+      </tr>
+      <tr>
+        <td>Pages and page size</td>
+        <td>Page 2 of 4, then 25 and 50 funds per page</td>
+        <td class="pass">Pass</td>
+        <td>Alignment holds. At 50 per page all 40 rows matched.</td>
+      </tr>
+      <tr>
+        <td>Horizontal scroll</td>
+        <td>Scroll to expense ratio, returns, and 12B-1 CURRENT</td>
+        <td class="pass">Pass</td>
+        <td>Later columns stay under their headers.</td>
+      </tr>
+      <tr>
+        <td>Sort</td>
+        <td>Sort by FUND NAME</td>
+        <td class="pass">Pass</td>
+        <td>Alignment holds after sort.</td>
+      </tr>
+      <tr>
+        <td>Delete and add</td>
+        <td>Delete WTRIX, then add WTRIX back by ticker search</td>
+        <td class="pass">Pass</td>
+        <td>39 funds, then 40 funds. Alignment holds.</td>
+      </tr>
+      <tr>
+        <td>Narrow width</td>
+        <td>Resize to 768 px</td>
+        <td class="pass">Pass</td>
+        <td>Columns still align.</td>
+      </tr>
+      <tr>
+        <td>Back and re-upload</td>
+        <td>Back before save, return, upload the template again</td>
+        <td class="pass">Pass</td>
+        <td>Unsaved lineup returns empty. Re-upload restores 40 aligned funds.</td>
+      </tr>
+      <tr>
+        <td>Save and continue</td>
+        <td>Continue with WWIAX minimum investment</td>
+        <td class="pass">Pass</td>
+        <td>Minimum-investment dialog appears. Returning keeps 40 aligned funds. Submit not clicked.</td>
+      </tr>
+      <tr>
+        <td>Toolbar at 768 px</td>
+        <td>Check the fund count next to Upload new file</td>
+        <td class="obs">Observation</td>
+        <td>At 768 px the fund count overlaps Upload new file. Columns still align. At 980 px and 1100 px the toolbar is clear. Outside this story.</td>
+      </tr>
+    </table>
+    <p><strong>Funds loaded</strong></p>
+    <p>ZGFAX, ZGFIX, XSAF3, XSAF2, XSAF1, XCEM, XGRF1, WWIAX, WTRIX, 00210Y226, VTIAX, VBIAX, VBTLX, VSIAX, VSGAX, VTMGX, VTAPX, VTINX, VTWNX, VTTVX, VTHRX, VTTHX, VFORX, VTIVX, VFIFX, VFFVX, VTTSX, VLXVX, VSVNX, VEMAX, VMFXX, VIGAX, VVIAX, VSMAX, VEXAX, VFIAX, VTSAX, VTABX, 41023L878, 67074T437.</p>
+    <p><strong>Thinking</strong></p>
+    <ul>
+      <li>The defect was that a long name or category did not wrap, so the cell content moved right while the headers stayed still.</li>
+      <li>After the fix, long text wraps inside its column, so the header and the value stay in the same column.</li>
+      <li>Alignment was checked visually and by comparing header and cell left edge and width.</li>
+    </ul>
+    <p><strong>Evidence</strong></p>
+    <ul>
+      <li>ZGFAX / ZGFIX wrap and alignment.</li>
+      <li>Page 2 Vanguard names under the headers.</li>
+      <li>Horizontal scroll of the later columns.</li>
+      <li>Sort, delete, add, and re-upload.</li>
+      <li>Full HTML report includes How we tested and ROLL TO PRO.</li>
+    </ul>
+  </article>
+  <script>
+    document.getElementById('copy').addEventListener('click', async () => {
+      const el = document.getElementById('comment');
+      const status = document.getElementById('status');
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+          'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+        })]);
+        status.textContent = 'Copied';
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        status.textContent = 'Selected — press Ctrl+C';
+      }
+    });
+  </script>
+</body>
+</html>

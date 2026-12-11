@@ -32,6 +32,21 @@ Last refreshed 2026-12-07 ~1:55 PM from the DB (`Get-QaPlanStates.ps1 -SinceHour
 | 553436 | Dynamic:Ascensus G2.2 IK CoPilot Daily Advisor Sold Fee Based Startup | QA SWP 1208 G22 FeeForm IK6 | Not final (sponsor phone OTP) | 0 | 12/8 ~7:45 PM | 882650 | `037b2ba6-9d74-46fa-8415-5d9be4bd7513` | **IK-06** Option 1 flat **$2500** advisor PASS (Opt1 checkbox + amount + Section A). Sponsor still blocked on synthetic phone `7175551356` SMS OTP (no code issued); resume shows only Text/Call to `***-***-1356`. ADDR-32. Evidence `.../evidence/IK-06/`. Do not reuse. |
 | 553437 | Dynamic:Ascensus G2.2 Essentials Group Newport Daily Advisor Sold Fee Based Startup | QA SWP 1208 G22 FeeForm GRP6 | Complete | 13 | 12/8 ~9:26 PM | 882650 | `f27b3326-5d7b-4768-a258-3f6367666464` | **GRP-06** Opt2 **0.50%** advisor+sponsor Complete. Advisor PDF: Opt2 checkbox PASS; Firm EIN blank FAIL (expected `728891359`). Welcome 9:26 PM. Envelope `53CE2172-…`. ADDR-33; phone `4435644600`. Evidence `.../evidence/GRP-06/`. Do not reuse. |
 
+## 2026-12-10 (story 901461 / task 904935)
+
+| Plan | Product | Business | State | Docs | Updated (DB) | Story | Onboarding id | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 562224 | BAMLDailyGroup Startup | QA SWP 1210 DualDoc Match | Not final | 0 | 12/10 9:41 AM | 901461 | `775c0d60-8e92-46cd-9267-c81afa35b7c7` | Walk A Safe Harbor Match. Submission `6b1ab9cd0c394d744324e05b`. EIN reserved `72-8891380`. ADDR `120 Dual Doc Way`. Do not reuse. |
+| 562228 | BAMLDailyGroup Startup | QA SWP 1210 DualDoc NE | Not final | 0 | 12/10 9:56 AM | 901461 | `3e3a3ee9-68f7-4613-bd45-7c8be3d9e3cf` | Walk B Safe Harbor NonElective. Submission `6b1abd550c394d744324e7d0`. EIN reserved `72-8891381`. ADDR `121 Dual Doc Way`. Do not reuse. |
+| 562229 | BAMLDailyGroup Startup | QA SWP 1210 DualDoc NoSH | Not final | 0 | 12/10 10:08 AM | 901461 | `d7ed4647-40bc-41cf-9f07-11c9e1a3e488` | Walk C Safe Harbor No. Recordkeeping date choices missing. Submission `6b1ac0320422a96352e7f589`. EIN reserved `72-8891382`. ADDR `122 Dual Doc Way`. Do not reuse. |
+| 562240 | BAMLDailyGroup Startup | QA SWP 1210 DualDoc Match2 | Not final | 0 | 12/10 1:18 PM | 901461 | `03ea575b-26a1-4652-8bce-a2cb6b3c7cb7` | Retest after Erik fix. Safe Harbor Yes Basic Match. Submission `6b1aecba04a2a1493d35613f`. EIN `72-8891401`. ADDR `130 Dual Doc Way`. Do not reuse. |
+| 562244 | BAMLDailyGroup Startup | QA SWP 1210 DualDoc NE2 | Not final | 0 | 12/10 ~3:07 PM | 901461 | `4293accb-e3ed-44d0-86e3-43705aeb57fb` | Fresh NonElective confirmation after retest. Submission `6b1af43e0422a96352e82a18`. EIN `72-8891402`. ADDR `131 Dual Doc Way`. Do not reuse. |
+| 562245 | BAMLDailyGroup Startup | QA SWP 1210 DualDoc NoSH2 | Not final | 0 | 12/10 ~3:20 PM | 901461 | `1aac4c45-d8ca-4486-9652-314025848d8a` | Fresh Safe Harbor No first-arrival check. Submission `6b1b072d0c394d744325350b`. EIN `72-8891403`. ADDR `132 Dual Doc Way`. Do not reuse. |
+| 562247 | BAMLDailyIKNoAdv Startup | QA SWP 1210 DualDoc IK | Not final | 0 | 12/10 ~3:50 PM | 901461 | `45643ca1-ccb6-456b-8b4d-481825e34d68` | BAML Individual(k) regression after Dual Doc fix. Submission `6b1b0feeedf0c0f7e511ce35`. EIN `72-8891404`. ADDR `140 Dual Doc Way`. Do not reuse. |
+| 562248 | Dynamic:Ascensus G2.2 Group Direct Sold None Startup | QA SWP 1210 DualDoc G22 Match | Not final | 0 | 12/10 ~4:02 PM | 901461 | `0c28b183-8e77-4b37-a27b-247622a0837d` | Group 2.2 regular Dual Document walk. Submission `6b1b120f0422a96352e8469d`. EIN `72-8891405`. ADDR `141 Dual Doc Way`. Do not reuse. |
+| 562249 | Dynamic:Ascensus G2.2 Group Direct Sold None Startup | QA SWP 1210 DualDoc G22 NoSH | Not final | 0 | 12/10 ~4:15 PM | 901461 | `c9ef9f32-a918-4cc7-9417-0bb94b46cda0` | Fresh Group 2.2 Safe Harbor No first-visit walk. Submission `6b1b15aeedf0c0f7e511d600`. EIN `72-8891406`. ADDR `142 Dual Doc Way`. Do not reuse. |
+| 562250 | Dynamic:Ascensus G2.2 Group Direct Sold None Startup | QA SWP 1210 DualDoc G22 NE | Not final | 0 | 12/10 ~4:38 PM | 901461 | `903c3f98-7309-4060-ae8b-06a7244fa0bf` | Fresh Group 2.2 NonElective walk. Submission `6b1b1a8404a2a1493d358e20`. EIN `72-8891407`. ADDR `143 Dual Doc Way`. Do not reuse. |
+
 ## 2026-12-09 (story 882650 / task 900867)
 
 | Plan | Product | Business | State | Docs | Updated (DB) | Story | Onboarding id | Notes |

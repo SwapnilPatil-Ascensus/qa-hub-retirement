@@ -4,50 +4,30 @@
 | --- | --- |
 | Environment | **QA only** |
 | Created | 2026-12-08 |
+| Last tested | 2026-12-11 |
 | Tester | Swapnil Patil |
-| Status | Draft — story created in TFS; fix not walked yet |
-| Overall verdict | Pending (discovery evidence captured; cases Not run until fix is in QA) |
+| Status | Retested after the fix |
+| Overall verdict | Pass with observations |
 | TFS | http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902978 |
+| QA task | 903437 |
 
-## 1. Scope
-
-| Id | Type | State | Sprint | Title | Verdict |
-| --- | --- | --- | --- | --- | --- |
-| [902978](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902978) | Product Backlog Item | New | Sprint 112 | IST Create Model Portfolios — Limit percentage entry to two decimal places | Pending |
-
-Source of truth is TFS. Raw pull: `source/902978/`. Nothing in this folder updates TFS.
-
-## 2. Documents
+## Documents
 
 | Document | What it is |
 | --- | --- |
-| [story-902978.md](story-902978.md) | Problem, AC, gaps |
-| [00-links-and-criteria.md](00-links-and-criteria.md) | CC 23 vs 288, criteria |
+| [902978-Two-Decimal-Percent-QA-Report.html](902978-Two-Decimal-Percent-QA-Report.html) | HTML report |
+| [902978-Two-Decimal-Percent-QA-Report.docx](902978-Two-Decimal-Percent-QA-Report.docx) | Word report |
 | [test-cases.md](test-cases.md) | TC-902978-001 … 005 |
-| [observations.md](observations.md) | Discovery notes |
-| [evidence-index.md](evidence-index.md) | Screenshot map |
-| [tfs-story-content.html](tfs-story-content.html) | Description / AC paste helpers with story id |
-| `evidence/` | Discovery screenshots (no token) |
+| [observations.md](observations.md) | Lineup and paste notes |
+| [903437-tfs-comment.html](903437-tfs-comment.html) | Paste-ready comment. Not posted. |
+| `evidence/` | Retest screenshots. No token. |
 
-## 3. Results at a glance
+## Results
 
 | Result | Count |
 | --- | --- |
-| Pass | 0 |
+| Pass | 4 |
+| Pass with observation | 1 |
 | Fail | 0 |
-| Blocked | 0 |
-| Not run | 5 |
 
-Discovery already shows the defect: typing `20.12999999` is allowed; on blur it chops to `20.12%`.
-
-## 4. Observations
-
-- OBS-1: Excess decimals accepted, then chopped.
-- OBS-2: Separate from Fixed Review (901542).
-- OBS-3: Jodi Morris — hard stop at two decimals while typing.
-
-## 5. Next
-
-1. Wait for development / QA promotion.
-2. Walk TC-902978-001 … 005 on Custom CC 23 and Mercer Fixed CC 288 for regression.
-3. Build HTML + Word QA report and refresh Stories Home.
+Typing stops at two decimals. 20, 20.1, and 20.12 are accepted. Totals use the two-decimal values, and continue still requires 100%. Mercer Fixed Growth still displays green 100%.

@@ -136,7 +136,7 @@ $howWeTested = @{
       Title = 'Setup'
       Html = (Bullets @(
                 'Environment: **QA only** (`retsupport-qax`, style **baml**).',
-                'Entry: ``Open-QaApp.ps1 -Group 2 -App BamlGroup`` or BAML Group initialize link.',
+                'Entry: `Open-QaApp.ps1 -Group 2 -App BamlGroup` or BAML Group initialize link.',
                 'Stop on **Your Business** (plan Not final — do not reuse). No PRO. No tokens stored.',
                 'UsableNet High map = AI85 + AI87 only for this story.'
              ))
@@ -246,7 +246,7 @@ $model = @{
     $howWeTested,
     $rollToPro
   )
-  Footer          = (Get-Content (Join-Path $story '901682-tfs-comment.html') -Raw -ErrorAction SilentlyContinue)
+  Footer          = ("<details class=`"card`"><summary>Paste-ready TFS comment (draft only, not posted)</summary>" + (Get-Content (Join-Path $story '901682-tfs-comment.html') -Raw -Encoding UTF8 -ErrorAction SilentlyContinue) + "</details>")
 }
 
 $a = @{ Model = $model; Dir = $story; Name = '895287-High-Severity-Accessibility-QA-Report' }

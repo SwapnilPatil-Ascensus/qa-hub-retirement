@@ -1,0 +1,56 @@
+{
+    "id":  904934,
+    "rev":  5,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "Done",
+                   "System.Reason":  "Work finished",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-12-10T13:40:46.687Z",
+                   "System.CreatedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.ChangedDate":  "2026-12-10T13:58:27.96Z",
+                   "System.ChangedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Promotion to QA - Update",
+                   "Microsoft.VSTS.Common.ClosedDate":  "2026-12-10T13:58:27.96Z",
+                   "System.Description":  "\u003cdiv\u003eThe following module needs to be promoted to QA.\u0026nbsp; \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003ctable width=700 style=\"border-collapse:collapse;width:525pt;\"\u003e\n \u003ctbody\u003e\u003ctr height=20 style=\"height:15.0pt;\"\u003e\n\n  \u003ctd height=20 width=200 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:0.5pt solid windowtext;border:1px solid rgb(212, 212, 212);height:15.0pt;width:150pt;\"\u003eSponsor\n  Plan Onboarding \u003c/td\u003e\n  \u003ctd width=275 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;font-size:10pt;font-family:\u0026quot;Segoe UI\u0026quot;, sans-serif;border:0.5pt solid windowtext;border:1px solid rgb(212, 212, 212);border-left:none;width:206pt;\"\u003eAcknowledgement\n  \u0026amp; Signature \u003c/td\u003e\n  \u003ctd width=225 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:0.5pt solid windowtext;border:1px solid rgb(212, 212, 212);border-left:none;width:169pt;\"\u003e6875ffc4e9ff3edc0eda44e7 \u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Parent":  901461
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901461",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904934"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904934/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904934/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904934/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/904934"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904934"
+}

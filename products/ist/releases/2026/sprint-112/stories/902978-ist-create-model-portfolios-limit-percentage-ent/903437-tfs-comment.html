@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>903437 - QA Testing two decimal places</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .obs { background: #fef3c7; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 903437.</strong> This is the comment to paste. Click Copy comment, then paste into the Discussion box on the QA task. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>903437 — QA Testing, Create model portfolios two decimal places</strong></p>
+    <p><strong>Verdict: Pass with observations.</strong> Retest on 2026-12-11. Submit was not clicked. QA only.</p>
+    <p>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/902978">902978</a> limits percentage entry on Create model portfolios to two decimal places. Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/901542">901542</a> was rechecked as part of this pass: Fixed / Review model portfolios Growth still displays green 100% instead of a long float such as 99.99999999%.</p>
+    <p><strong>Investments</strong> (no portal token)</p>
+    <table>
+      <tr><th>Walk</th><th>Command center</th><th>Proposal</th><th>Investment</th><th>Business</th></tr>
+      <tr><td>Custom Create model portfolios</td><td>23</td><td>261211083143</td><td>55f7cb40-ee59-4b9d-ad05-3e2884ac13e1</td><td>QA 902978 C23 261211083143</td></tr>
+      <tr><td>Mercer Fixed Review models</td><td>288</td><td>261211085501</td><td>b3a9197e-d54d-4ed6-83ab-ce7f0e134dcf</td><td>QA 902978 C288 261211085501</td></tr>
+    </table>
+    <p><strong>Results</strong></p>
+    <table>
+      <tr><th>Case</th><th>Result</th><th>What was seen</th></tr>
+      <tr><td>TC-902978-001 More than two decimals cannot be typed</td><td class="pass">Pass</td><td>Typing 20.12999999, and extra digits after 20.12, left the focused value at 20.12. The committed cell showed 20.12%.</td></tr>
+      <tr><td>TC-902978-002 Whole number and one / two decimals</td><td class="pass">Pass</td><td>20, 20.1, and 20.12 were accepted as 20%, 20.1%, and 20.12%.</td></tr>
+      <tr><td>TC-902978-003 Longer entry does not keep extra digits</td><td class="obs">Pass with observation</td><td>Bulk entry of 33.456789 became 33.45 while the cell was focused, then committed as 33.45%. A real clipboard paste was not delivered by the automation.</td></tr>
+      <tr><td>TC-902978-004 Totals and continue</td><td class="pass">Pass</td><td>0.1 + 0.2 + 99.7 displayed green 100%. Three 33.33 cells totaled red 99.99%. 99.19, 98.19, and 110% stayed red. Save and continue stayed blocked while a used column was short of or over 100%, and advanced when the used models totaled 100%.</td></tr>
+      <tr><td>TC-902978-005 Mercer Fixed Growth still green 100%</td><td class="pass">Pass</td><td>Growth 4.8 + 38.4 + 20 + 6.4 + 9.6 + 20.8 displayed green 100%. Page text had no 99.999. Review listed the same Growth percentages.</td></tr>
+    </table>
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>Create model portfolios once showed only one fund row while the lineup had three funds. After the funds were saved again, the grid showed no rows until the page was reloaded.</li>
+      <li>Back from models left the lineup short or empty. A reload restored the last saved fund.</li>
+      <li>These lineup notes did not change the decimal result.</li>
+    </ul>
+    <p>Hard stop at 20.12:</p>
+    <p><img src="evidence/09-hard-stop-20-12.png" alt="Focused percentage stays 20.12"></p>
+    <p>Bulk entry reduced to 33.45:</p>
+    <p><img src="evidence/10-bulk-entry-33-45.png" alt="33.456789 reduced to 33.45"></p>
+    <p>0.1 + 0.2 + 99.7 displays green 100%:</p>
+    <p><img src="evidence/16-total-green-100.png" alt="Conservative total green 100 percent"></p>
+    <p>Continue blocked while totals are not 100%:</p>
+    <p><img src="evidence/22-continue-blocked-over.png" alt="Save and continue blocked"></p>
+    <p>Mercer Growth displays green 100%:</p>
+    <p><img src="evidence/31-c288-growth-green-100.png" alt="Growth total green 100 percent"></p>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const text = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed. Select the comment and copy it.';
+      }
+    };
+  </script>
+</body>
+</html>

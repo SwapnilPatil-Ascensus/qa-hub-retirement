@@ -15,3 +15,9 @@
 2026-12-04 17:44:23  setup window closed, exit code 1
 2026-12-04 17:44:24  stopped hub pid 14472
 2026-12-04 17:44:24  started Start-QaHub.ps1
+2026-12-10 09:18:26  launcher called: uri=qahub://setup-domain/ cmd=setup-domain
+2026-12-10 09:18:26  requesting UAC for Setup-QaHubDomain.ps1
+2026-12-10 17:30:47  launcher called: uri=qahub://stop cmd=stop
+2026-12-10 17:30:48  stopped hub pid 5788
+2026-12-10 17:38:03  setup window closed, exit code 0
+2026-12-10 17:38:05  started Start-QaHub.ps1

@@ -126,7 +126,7 @@ $model = @{
           Html = (Bullets @(
                     'Environment: **QA only**. IST Studio → Create link. Submit **not** clicked.',
                     'Mercer Fixed = command center **288**. Custom near-100 = command center **23**.',
-                    'Portal tokens not stored. Prefer ``loadingpage?investmentId=…&userRole=Advisor``.'
+                    'Portal tokens not stored. Prefer `loadingpage?investmentId=…&userRole=Advisor`.'
                  ))
         }
         @{

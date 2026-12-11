@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>905608 - QA Review favorite model portfolios</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment img { max-width: 720px; height: auto; border: 1px solid #cbd5e1; }
+    .fail { background: #fee2e2; font-weight: 700; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .nr { background: #e5e7eb; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 905608.</strong> Paste into Discussion on the QA Review task. Nothing here has been posted to TFS. Attach the screenshots from the evidence folder if the discussion needs the pictures.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>905608 — QA Review: IST Favorites | Model portfolios are not saved to the investment after Save and Continue</strong></p>
+    <p><strong>Verdict: Fail. The issue reproduces in QA.</strong> Parent <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904412">904412</a>. Analysis <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904504">904504</a>. Fix <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904505">904505</a>. Submit was <strong>not</strong> clicked. QA only, 2026-12-10. Production was not opened.</p>
+    <p>Reusing a favorite that contains model portfolios, then choosing <strong>I'd like to make edits</strong>, shows the allocations on Create model portfolios. <strong>Save and Continue</strong> then clears them from the current investment. <strong>Select model as default</strong> is empty. <strong>Back</strong> shows blank allocations and 0% totals. The saved favorite still shows the model allocations.</p>
+
+    <p><strong>Acceptance criteria</strong></p>
+    <table>
+      <tr><th>Criterion</th><th>Result</th><th>Notes</th></tr>
+      <tr>
+        <td>Save and Continue retains the model portfolios, allocation percentages, and selected default model on the current investment, both when going back and when reopening it.</td>
+        <td class="fail">Fail</td>
+        <td>After Save and Continue, models and modelNames are empty. Back shows blank allocations. The reported investment opened later with models already empty.</td>
+      </tr>
+      <tr>
+        <td>Changes made to an investment are retained on that investment without overwriting the saved Favorite.</td>
+        <td class="fail">Fail</td>
+        <td>The current investment did not keep the model allocations. The favorite itself still showed the original allocations on the next apply.</td>
+      </tr>
+      <tr>
+        <td>Use Favorite as is still displays the expected models on the review screen.</td>
+        <td class="nr">Not run</td>
+        <td>Use this favorite with no changes was not walked to Review. Submit was not clicked.</td>
+      </tr>
+    </table>
+
+    <p><strong>Investments used</strong> (no portal token stored)</p>
+    <table>
+      <tr><th>Walk</th><th>CC</th><th>Proposal</th><th>Investment</th><th>Business</th><th>Favorite</th></tr>
+      <tr>
+        <td>A reported link</td>
+        <td>23 Custom</td>
+        <td>654503</td>
+        <td>77e8ec9b-65bb-41a3-b67c-c8fcb124060a</td>
+        <td>Swapnil Review Models Test 654503</td>
+        <td>JodiModelFav-ReTest (304)</td>
+      </tr>
+      <tr>
+        <td>B fresh reuse</td>
+        <td>23 Custom</td>
+        <td>261210170806</td>
+        <td>4bf20751-4022-4884-9511-cf7aee0cfbc4</td>
+        <td>QA 893804 C23 261210170806</td>
+        <td>JodiModelFav-ReTest (304)</td>
+      </tr>
+    </table>
+
+    <p><strong>Test cases</strong></p>
+    <table>
+      <tr><th>Case</th><th>What we tested</th><th>Expected</th><th>Result</th><th>Comment</th></tr>
+      <tr>
+        <td>TC-904412-001</td>
+        <td>Open the reported QA investment and reach the model flow</td>
+        <td>Investment opens on QA</td>
+        <td class="pass">Pass</td>
+        <td>Landing opened for Swapnil Review Models Test 654503.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-002</td>
+        <td>Favorite preview lists saved model portfolios</td>
+        <td>Model names and percentages are visible</td>
+        <td class="pass">Pass</td>
+        <td>JodiModelFav-ReTest shows Conservative, Growth and Income, Moderately-Conservative, and Moderate models at 100%.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-003</td>
+        <td>Reuse the favorite and choose I'd like to make edits</td>
+        <td>Editing path opens</td>
+        <td class="pass">Pass</td>
+        <td>Fund lineup opened with the seven American Century One Choice funds.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-004</td>
+        <td>Open Create model portfolios without changing allocations</td>
+        <td>Favorite allocations are populated</td>
+        <td class="pass">Pass</td>
+        <td>On the fresh reuse, the grid showed the favorite percentages. The first paint showed no rows; reload showed the allocations.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-005</td>
+        <td>Save and Continue with no further model changes</td>
+        <td>Models and percentages stay on the current investment</td>
+        <td class="fail">Fail</td>
+        <td>After save, investment models and modelNames are empty arrays. Save sent formatedModels as an empty list.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-006</td>
+        <td>Choose Model portfolio and Single model as default</td>
+        <td>Select model as default lists the saved models</td>
+        <td class="fail">Fail</td>
+        <td>The dropdown has only blank options. modelSetNames is empty.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-007</td>
+        <td>Click Back to Create model portfolios</td>
+        <td>Allocations and 100% totals are retained</td>
+        <td class="fail">Fail</td>
+        <td>Allocation inputs are blank and column totals are 0%.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-008</td>
+        <td>Reopen the same investment after the wipe</td>
+        <td>Model portfolios are still on the investment</td>
+        <td class="fail">Fail</td>
+        <td>The reported investment opened later with models already empty. A separate reopen after the fresh walk was not repeated.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-009</td>
+        <td>Apply the same favorite again</td>
+        <td>Favorite still shows its model allocations</td>
+        <td class="pass">Pass</td>
+        <td>The next apply of JodiModelFav-ReTest still listed the four model allocations.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-010</td>
+        <td>Current investment keeps its models without overwriting the favorite</td>
+        <td>Investment keeps the models; favorite stays unchanged</td>
+        <td class="fail">Fail</td>
+        <td>The current investment lost the allocations. The favorite record still had them.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-011</td>
+        <td>Use this favorite with no changes and open Review</td>
+        <td>Review displays the expected models</td>
+        <td class="nr">Not run</td>
+        <td>Not walked. Submit was not clicked.</td>
+      </tr>
+      <tr>
+        <td>TC-904412-012</td>
+        <td>Inspect save and reload network data</td>
+        <td>Save keeps models; reload returns the same allocations</td>
+        <td class="fail">Fail</td>
+        <td>Save sent formatedModels empty. The following investment GET returned models empty. Back already carried empty models.</td>
+      </tr>
+    </table>
+
+    <p><strong>Steps — Walk B, fresh reuse</strong></p>
+    <ol>
+      <li>Create a fresh command center 23 QA investment and open IST.</li>
+      <li>Choose <strong>Use a saved favorite</strong>, select <strong>JodiModelFav-ReTest</strong>, and Save and continue.</li>
+      <li>Confirm the favorite preview lists the fund lineup and the model allocations.</li>
+      <li>Choose <strong>I'd like to make edits</strong>. Save and continue without changing the lineup.</li>
+      <li>On the model question, leave Yes selected and Save and continue.</li>
+      <li>On Create model portfolios, confirm the favorite allocations are populated. Do not change them.</li>
+      <li>Click Save and continue.</li>
+      <li>On the next screen, choose <strong>Model portfolio</strong>, then <strong>Single model as default</strong>. Check <strong>Select model as default</strong>.</li>
+      <li>Click Back and check whether the model allocations are still present.</li>
+    </ol>
+
+    <p><strong>Steps — Walk A, reported investment</strong></p>
+    <ol>
+      <li>Open the QA investment created for this issue.</li>
+      <li>Continue through the fund lineup and the model question.</li>
+      <li>On Create model portfolios, confirm the allocations, then Save and continue.</li>
+      <li>Choose Model portfolio and check the default model list.</li>
+      <li>Click Back and check the model allocations.</li>
+    </ol>
+
+    <p><strong>What the data showed</strong></p>
+    <ul>
+      <li>Favorite apply copies the model rows. modelNames stays empty on the reused investment.</li>
+      <li>The grid can still show the percentages from modelsFormat before save.</li>
+      <li>Save and Continue sends formatedModels as an empty list.</li>
+      <li>After save, the investment GET returns models and modelNames as empty arrays.</li>
+      <li>plugGetSingleModelData returns modelSetNames empty, so the default model dropdown has no names.</li>
+      <li>Back reloads Create model portfolios from those empty saved models.</li>
+    </ul>
+
+    <p><strong>Screenshots</strong></p>
+    <p>Favorite preview still shows the saved lineup.</p>
+    <p><img src="evidence/904412-favorite-preview.png" alt="Favorite preview"></p>
+    <p>Favorite allocations visible on Create model portfolios before Save and Continue.</p>
+    <p><img src="evidence/904412-fresh-models-after-reload.png" alt="Allocations before save"></p>
+    <p>Select model as default is empty after Save and Continue.</p>
+    <p><img src="evidence/904412-fresh-empty-model-dropdown.png" alt="Empty model dropdown"></p>
+    <p>Back clears the allocations.</p>
+    <p><img src="evidence/904412-fresh-models-blank-after-back.png" alt="Blank allocations after Back"></p>
+    <p>Reported empty default model list.</p>
+    <p><img src="evidence/904412-reported-empty-model-dropdown.png" alt="Reported empty dropdown"></p>
+    <p>Reported blank model allocations.</p>
+    <p><img src="evidence/904412-reported-blank-model-grid.png" alt="Reported blank grid"></p>
+
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>On the fresh reuse, the first visit to Create model portfolios showed No Rows To Show. After reload, the model columns and favorite percentages were present.</li>
+      <li>One model lookup returned HTTP 503. The empty dropdown was also seen after the models had already been cleared.</li>
+      <li>Use this favorite with no changes was not walked to Review.</li>
+    </ul>
+  </article>
+  <script>
+    document.getElementById('copy').addEventListener('click', async function () {
+      var html = document.getElementById('comment').innerHTML;
+      var text = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Select the comment and copy it.';
+      }
+    });
+  </script>
+</body>
+</html>

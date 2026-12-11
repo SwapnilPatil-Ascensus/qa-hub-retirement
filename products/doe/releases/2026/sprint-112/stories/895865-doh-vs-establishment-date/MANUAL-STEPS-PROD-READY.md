@@ -146,6 +146,7 @@ Link those from the HTML report header and gallery. Paste `901235-tfs-comment.ht
 | --- | --- | --- | --- |
 | G2.2 Essentials Group Direct Sold None Startup | **551242** | **Pass** H&lt;E / H=E / H&gt;E | `evidence/qa-g22-group/` |
 | G2.2 IK CoPilot Fee Based Startup | 551240 | N/A — no hire-date screen | — |
-| G2.2 Raymond James | — | Pending | — |
+| G2.2 Raymond James | — | Still open in QA (optional PRO smoke) | `evidence/qa-g22-rj/` portal fill only |
 | G2.2 Essentials Advisor Sold (Newport) | — | Pending (optional second Group confirm) | — |
-| Group 2 BAML / ShareBuilder | — | Pending | — |
+| Group 2 BAML Startup | **551283** | **Pass** H&lt;E / H=E / H&gt;E | `evidence/qa-g2-baml/` |
+| Group 2 ShareBuilder | — | Not required after BAML Pass | — |

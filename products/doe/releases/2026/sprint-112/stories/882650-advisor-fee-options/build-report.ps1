@@ -48,9 +48,9 @@ function PdfTable([string]$folder, [string[]]$want) {
       default { Nf 'Library PDF' }
     }
     $sha = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.Substring(0, 12)
-    $rows += , @("``$($f.Name)``", $role, ('{0:N0} B' -f $f.Length), "``$sha``")
+    $rows += , @(('`' + $f.Name + '`'), $role, ('{0:N0} B' -f $f.Length), ('`' + $sha + '`'))
   }
-  (Para "Folder: ``pdf-library/$folder/``. Page renders under ``renders/``.") +
+  (Para ('Folder: `pdf-library/' + $folder + '/`. Page renders under `renders/`.')) +
   (Tbl @('File', 'Role', 'Size', 'SHA-256 (12)') $rows '48%,28%,10%,14%')
 }
 
@@ -67,10 +67,10 @@ $hdr = Tbl $null @(
 $hdr += H3 'What I need to do'
 $hdr += Numbered @(
   "**PRO day ${PRO_DAY}:** Open tab **ROLL TO PRO** — portal link, Dec 10 test data, recreate steps, checklist.",
-  'Run **advisor flow only** for IK → Essentials Group → RJ. After each: **Download Combined PDF** → drop in ``evidence/PRO-checkout/``.',
+  'Run **advisor flow only** for IK → Essentials Group → RJ. After each: **Download Combined PDF** → drop in `evidence/PRO-checkout/`.',
   'Tell agent: *882650 PRO PDFs ready — validate evidence/PRO-checkout* (agent verifies Opt2 + Firm EIN; rebuilds report; drafts TFS — you paste).',
   '**SIGN HERE / dates:** Jodi baseline OK — not a defect.',
-  'Day pack: ``TOMORROW-ROLL-TO-PRO-2026-12-10.md`` · playbook ``PRO-FEE-FORM-PAGE-STEPS.md``.'
+  'Day pack: `TOMORROW-ROLL-TO-PRO-2026-12-10.md` · playbook `PRO-FEE-FORM-PAGE-STEPS.md`.'
 )
 
 $hdr += H3 'CURRENT verdict at a glance'
@@ -85,10 +85,10 @@ $hdr += Callout 'info' "<b>PRO day $PRO_DAY — advisor only.</b> Sales Portal P
 
 $hdr += H3 'Reference sets (every form)'
 $hdr += Tbl @('Set', 'Meaning', 'Where') @(
-  @((Bf 'BEFORE'), 'Old blank template from the story.', '``pdf-library/<form>/1-REFERENCE-BEFORE_...``'),
-  @((Af 'AFTER'), 'New blank template from Dev (Rev. 9/2026).', '``pdf-library/<form>/2-REFERENCE-AFTER_...``'),
-  @((Pr 'PRODUCTION'), 'Live PRO output 2026-12-03 on the **old** template (values masked in images).', '``pdf-library/<form>/3-PRODUCTION-...``'),
-  @((Nf 'CURRENT QA'), 'What we just produced after the Opt2 fix (DocuSign / email / Cliff).', '``4-`` / ``5-`` / ``6-`` / ``7-QA-RETEST4-...`` in the same folders')
+  @((Bf 'BEFORE'), 'Old blank template from the story.', '`pdf-library/<form>/1-REFERENCE-BEFORE_...`'),
+  @((Af 'AFTER'), 'New blank template from Dev (Rev. 9/2026).', '`pdf-library/<form>/2-REFERENCE-AFTER_...`'),
+  @((Pr 'PRODUCTION'), 'Live PRO output 2026-12-03 on the **old** template (values masked in images).', '`pdf-library/<form>/3-PRODUCTION-...`'),
+  @((Nf 'CURRENT QA'), 'What we just produced after the Opt2 fix (DocuSign / email / Cliff).', '`4-` / `5-` / `6-` / `7-QA-RETEST4-...` in the same folders')
 ) '14%,46%,40%'
 
 $hdr += H3 'Colour key'
@@ -98,9 +98,9 @@ $links = Tbl @('What', 'Link') @(
   @('Story / QA task', @{ raw = $true; t = "<a href=`"$($TFS)882650`">882650</a> · <a href=`"$($TFS)900867`">900867</a>" }),
   @('QA Sales Portal', @{ raw = $true; t = '<a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74">retsupport-qax</a>' }),
   @('Cliff QA (EDMS_QA)', @{ raw = $true; t = '<a href="http://cliff.qa.internal.ascensus.com/edms/Main.aspx?DataSource=EDMS_QA">Cliff EDMS_QA</a> — query by Plan ID' }),
-  @('Share for Ian/Jodi', '``share-ian-jodi-2026-12-08/``'),
-  @('CURRENT compare strips', '``evidence/compare/strip-*-option2-CURRENT.png``'),
-  @('Archive (old report)', '``archive/report-pre-current-2026-12-08/``')
+  @('Share for Ian/Jodi', '`share-ian-jodi-2026-12-08/`'),
+  @('CURRENT compare strips', '`evidence/compare/strip-*-option2-CURRENT.png`'),
+  @('Archive (old report)', '`archive/report-pre-current-2026-12-08/`')
 ) '28%,72%'
 
 # =====================================================================
@@ -154,8 +154,8 @@ $ikPics = CompareSection 'evidence/compare/strip-IK-option2-CURRENT.png' @(
   @{ p = 'evidence/IK-04/02-docusign-p1-opt2-checkbox-PASS.png'; c = 'CURRENT IK-04 DocuSign page 1.' }
 ) (Callout 'pass' 'CURRENT IK-04 closes Defect 1 on Individual(k).')
 $ikChan = Tbl @('Channel', 'File', 'Result') @(
-  @('DocuSign advisor pre-sign', '``pdf-library/IK-Individual-k/6-QA-RETEST4-IK-04_plan553421_docusign-advisor-presign.pdf``', (Pf 'Opt2 PASS')),
-  @('Share copy', '``share-ian-jodi-2026-12-08/IK-04_…_Opt2-PASS.pdf``', (Pf 'Ready')),
+  @('DocuSign advisor pre-sign', '`pdf-library/IK-Individual-k/6-QA-RETEST4-IK-04_plan553421_docusign-advisor-presign.pdf`', (Pf 'Opt2 PASS')),
+  @('Share copy', '`share-ian-jodi-2026-12-08/IK-04_…_Opt2-PASS.pdf`', (Pf 'Ready')),
   @('Cliff / completed email', 'Not run to Complete (advisor-only)', (Ob 'N/A for this verdict'))
 ) '22%,55%,23%'
 $ikGallery = FigGrid @(
@@ -194,10 +194,10 @@ $grpPics = CompareSection 'evidence/compare/strip-GRP-option2-CURRENT.png' @(
   @{ p = 'evidence/GRP-04/02-docusign-p1-opt2-PASS-ein-FAIL.png'; c = 'PRIOR GRP-04 same evening: Firm EIN still showed firm name (archived).' }
 ) (Callout 'pass' 'GRP-05 closed name-in-EIN; GRP-07 (2026-12-09) reconfirmed numeric Firm EIN after GRP-06 blank. Prior GRP-04 FAIL retained for history.')
 $grpChan = Tbl @('Channel', 'File', 'Result') @(
-  @('DocuSign GRP-07 (latest)', '``pdf-library/GRP-Essentials-Group/9-QA-RETEST7-GRP-07_plan554532_docusign-advisor-presign.pdf``', (Pf 'Opt2 + EIN PASS')),
-  @('DocuSign GRP-05', '``pdf-library/GRP-Essentials-Group/8-QA-RETEST5-GRP-05_plan553433_docusign-advisor-presign.pdf``', (Pf 'Opt2 + EIN PASS')),
-  @('Share copy (GRP-05)', '``share-ian-jodi-2026-12-08/GRP-05_…_Opt2-PASS_FirmEIN-PASS.pdf``', (Pf 'Ready')),
-  @('Prior FAIL (history)', '``share-ian-jodi-2026-12-08/prior-GRP-04-FirmEIN-FAIL/``', (Ob 'Archived')),
+  @('DocuSign GRP-07 (latest)', '`pdf-library/GRP-Essentials-Group/9-QA-RETEST7-GRP-07_plan554532_docusign-advisor-presign.pdf`', (Pf 'Opt2 + EIN PASS')),
+  @('DocuSign GRP-05', '`pdf-library/GRP-Essentials-Group/8-QA-RETEST5-GRP-05_plan553433_docusign-advisor-presign.pdf`', (Pf 'Opt2 + EIN PASS')),
+  @('Share copy (GRP-05)', '`share-ian-jodi-2026-12-08/GRP-05_…_Opt2-PASS_FirmEIN-PASS.pdf`', (Pf 'Ready')),
+  @('Prior FAIL (history)', '`share-ian-jodi-2026-12-08/prior-GRP-04-FirmEIN-FAIL/`', (Ob 'Archived')),
   @('Cliff', 'Not Complete (advisor-only)', (Ob 'N/A for this verdict'))
 ) '22%,55%,23%'
 $grpGallery = FigGrid @(
@@ -239,9 +239,9 @@ $rjPics = CompareSection 'evidence/compare/strip-RJ-option2-CURRENT.png' @(
   @{ p = 'evidence/RJ-04/10-crop-sectionA.png'; c = 'CURRENT RJ-04 Section A (numeric Firm EIN).' }
 ) (Callout 'pass' 'CURRENT RJ-04 closes Opt2 FAIL from RJ-03. Advisor + sponsor Complete.')
 $rjChan = Tbl @('Channel', 'File', 'Result') @(
-  @('Completed email PDF', '``pdf-library/RJ-Raymond-James/7-QA-RETEST4-RJ-04_plan553425_email-signed.pdf``', (Pf 'Opt2 PASS')),
-  @('Share copy', '``share-ian-jodi-2026-12-08/RJ-04_…_Opt2-PASS.pdf``', (Pf 'Ready')),
-  @('Zip backup (all completed docs)', '``evidence/RJ-04/completed-docs-backup/``', (Pf 'Filed from Downloads')),
+  @('Completed email PDF', '`pdf-library/RJ-Raymond-James/7-QA-RETEST4-RJ-04_plan553425_email-signed.pdf`', (Pf 'Opt2 PASS')),
+  @('Share copy', '`share-ian-jodi-2026-12-08/RJ-04_…_Opt2-PASS.pdf`', (Pf 'Ready')),
+  @('Zip backup (all completed docs)', '`evidence/RJ-04/completed-docs-backup/`', (Pf 'Filed from Downloads')),
   @('Cliff', 'Plan 553425 · Doc [[copy:36731602]] ADVISOR FEE OPTIONS', (Pf 'Complete'))
 ) '22%,55%,23%'
 $rjGallery = FigGrid @(
@@ -294,11 +294,11 @@ $archHtml += FigGrid @(
 ) 2 400
 $archHtml += H3 'Artifact links'
 $archHtml += Tbl @('Artifact', 'Path') @(
-  @('Legacy full report HTML', '``archive/report-pre-current-2026-12-08/882650-Advisor-Fee-Options-QA-Report-BEFORE-CURRENT-slim.html``'),
-  @('Legacy build script', '``archive/report-pre-current-2026-12-08/build-report-legacy-full-history.ps1``'),
-  @('Observations log', '``observations.md``'),
-  @('Prior RJ-03 share PDF', '``share-ian-jodi-2026-12-08/prior-RJ-03-Opt2-FAIL/``'),
-  @('Prior GRP-04 Firm EIN FAIL PDF', '``share-ian-jodi-2026-12-08/prior-GRP-04-FirmEIN-FAIL/``')
+  @('Legacy full report HTML', '`archive/report-pre-current-2026-12-08/882650-Advisor-Fee-Options-QA-Report-BEFORE-CURRENT-slim.html`'),
+  @('Legacy build script', '`archive/report-pre-current-2026-12-08/build-report-legacy-full-history.ps1`'),
+  @('Observations log', '`observations.md`'),
+  @('Prior RJ-03 share PDF', '`share-ian-jodi-2026-12-08/prior-RJ-03-Opt2-FAIL/`'),
+  @('Prior GRP-04 Firm EIN FAIL PDF', '`share-ian-jodi-2026-12-08/prior-GRP-04-FirmEIN-FAIL/`')
 ) '30%,70%'
 $archHtml += $links
 
@@ -325,7 +325,7 @@ $howWeTested = @{
              (Tbl @('Tool','URL / command') @(
                @('Sales Portal QA', @{ raw = $true; t = '<a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74">retsupport-qax Sales Portal</a>' }),
                @('Cliff EDMS_QA', @{ raw = $true; t = '<a href="http://cliff.qa.internal.ascensus.com/edms/Main.aspx?DataSource=EDMS_QA">Cliff EDMS_QA</a>' }),
-               @('Open helper', '``.\products\doe\Open-QaApp.ps1 -Group 2.2 -App SalesPortal``')
+               @('Open helper', '`.\products\doe\Open-QaApp.ps1 -Group 2.2 -App SalesPortal`')
              ) '22%,78%')
     }
     @{
@@ -356,7 +356,7 @@ $howWeTested = @{
              )) +
              (Numbered @(
                'Sales Portal → Group Plan · Newport · Advisor Sold · Fee Based · Startup.',
-               'Fee Collection: Opt2 **0.50%** Pro rata → same-as-dealer → type EIN + account → confirm on Review before Continue (``PRO-FEE-FORM-PAGE-STEPS.md``).',
+               'Fee Collection: Opt2 **0.50%** Pro rata → same-as-dealer → type EIN + account → confirm on Review before Continue (`PRO-FEE-FORM-PAGE-STEPS.md`).',
                'GRP-05 PDF: Firm EIN **`728891353`** PASS (closed GRP-04 name-in-EIN).',
                'GRP-07 retest 2026-12-09: Firm EIN **`728891361`** PASS (closed GRP-06 blank EIN); Opt2 CHECKED + `0.5` held.'
              )) +
@@ -435,7 +435,7 @@ $lockedTab = @{
                'Agent LOCKED-IK-08 (554698) + redo IK-09 (554836) both hung at Preparing documents ~98% then workflow error.',
                'Swapnil re-ran Individual(k) DocuSign manually — packet ready quickly; PDF copied into evidence.',
                'PdfPig verify: Opt1 CHECKED + `$555`; Firm EIN numeric `991234515` PASS; Section A advisor/CRD/account/address merge PASS.',
-               'This sample is <b>Opt1</b>, not locked Opt2 0.50%. Opt2 checkbox PASS for IK stays on CURRENT IK-04. Locked Opt2 PDF evidence: GRP-08 + RJ-08.'
+               'This sample is **Opt1**, not locked Opt2 0.50%. Opt2 checkbox PASS for IK stays on CURRENT IK-04. Locked Opt2 PDF evidence: GRP-08 + RJ-08.'
              )) +
              (Fig 'evidence/LOCKED-IK-09/02-review-fee.png' 'Prior IK-09 agent run: Review Fee Collection Opt2 + EIN bind (before DocuSign hang).' 700) +
              (Fig 'evidence/LOCKED-IK-09/04-preparing-docs-98pct.png' 'Agent hang: Preparing documents ~98% (session).' 700)
@@ -488,7 +488,7 @@ $rollToPro = @{
     @{
       Id = 'pro-guard'
       Title = "1 Before you start — PRO day $PRO_DAY (Swapnil only)"
-      Html = (Callout 'warn' "**ROLL TO PRO — $PRO_DAY.** Agent never opens PRO hosts. You run every click. No portal ``token=`` / OTP in files.") +
+      Html = (Callout 'warn' ("**ROLL TO PRO — $PRO_DAY.** Agent never opens PRO hosts. You run every click. No portal " + '`token=`' + " / OTP in files.")) +
              (Bullets @(
                @{ raw = $true; t = "<b>Day pack:</b> <code>TOMORROW-ROLL-TO-PRO-2026-12-10.md</code> · playbook <code>PRO-FEE-FORM-PAGE-STEPS.md</code> · drop PDFs in <code>evidence/PRO-checkout/</code>." },
                @{ raw = $true; t = '<b>Scope:</b> <b>Advisor flow only</b> for all three forms (stop after DocuSign Finish). No sponsor Complete required.' },
@@ -587,7 +587,7 @@ $rollToPro = @{
       Title = '10 After PRO — what you say / what agent does'
       Html = (Callout 'info' '<b>Cue for agent:</b> <i>882650 PRO PDFs ready — validate evidence/PRO-checkout</i>') +
              (Numbered @(
-               'Save files as ``PRO-882650-IK-Combined.pdf``, ``PRO-882650-GRP-Combined.pdf``, ``PRO-882650-RJ-Combined.pdf`` under ``evidence/PRO-checkout/`` (no token=).',
+               'Save files as `PRO-882650-IK-Combined.pdf`, `PRO-882650-GRP-Combined.pdf`, `PRO-882650-RJ-Combined.pdf` under `evidence/PRO-checkout/` (no token=).',
                'Agent verifies Opt2 CHECKED + 0.5 + Firm EIN digits on each PDF (PdfPig / crops).',
                'Agent updates observations, ROLL TO PRO matrix → Pass/Fail, rebuilds HTML+Word, refreshes Stories Home.',
                'Agent drafts TFS close text only — **you** paste into 900867 and mark Done.',
@@ -602,7 +602,7 @@ $rollToPro = @{
 # =====================================================================
 $tfsComment = Get-Content (Join-Path $story '900867-tfs-comment.html') -Raw
 $footer = "<details class=`"card`"><summary>Paste-ready TFS comment (draft only, not posted)</summary>$tfsComment</details>"
-$footer += Para "Report rebuilt $TODAY for ROLL TO PRO day pack (How we tested + Locked + ROLL TO PRO). Generator ``build-report.ps1``. Day sheet ``TOMORROW-ROLL-TO-PRO-2026-12-10.md``."
+$footer += Para ("Report rebuilt $TODAY for ROLL TO PRO day pack (How we tested + Locked + ROLL TO PRO). Generator " + '`build-report.ps1`' + ". Day sheet " + '`TOMORROW-ROLL-TO-PRO-2026-12-10.md`' + ".")
 
 $model = @{
   Title = 'Story 882650 — Advisor Fee Options (ROLL TO PRO 2026-12-10)'

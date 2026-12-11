@@ -1,6 +1,12 @@
 ﻿# State of work
 
-Updated 2026-11-20. Read this before claiming a screen, a table, or a defect. If a later walk contradicts a line here, the later walk wins and this file should be updated.
+Updated 2026-12-11. Read this before claiming a screen, a table, or a defect. If a later walk contradicts a line here, the later walk wins and this file should be updated.
+
+## Latest
+
+- Story 902978 (QA task 903437), 2026-12-11: **Pass with observations**. Create model portfolios on CC 23 stops percentage entry at two decimals. Typing `20.12999999` stays `20.12`. `20`, `20.1`, and `20.12` are accepted. Bulk entry of `33.456789` becomes `33.45` at input time. A real clipboard paste was not delivered by the automation. Totals use the two-decimal values: `0.1 + 0.2 + 99.7` is green `100%`, three `33.33` cells stay red `99.99%`. Save and continue stays blocked while a used column is not 100%, and advances when the used models total 100%. Story 901542 regression on CC 288: Review model portfolios Growth `4.8 + 38.4 + 20 + 6.4 + 9.6 + 20.8` displays green `100%`, with no `99.999`. Investments `55f7cb40-ee59-4b9d-ad05-3e2884ac13e1` and `b3a9197e-d54d-4ed6-83ab-ce7f0e134dcf`. Submit was not clicked. Record: `releases/2026/sprint-112/stories/902978-ist-create-model-portfolios-limit-percentage-ent/`. Paste comment `903437-tfs-comment.html` has not been posted.
+- Story 904412 (QA Review 905608), 2026-12-10: **Fail**. On CC 23, favorite JodiModelFav-ReTest still shows model allocations. After I'd like to make edits, Create model portfolios shows those allocations, then Save and Continue stores empty models on the current investment. Select model as default is empty. Back shows blank allocations and 0% totals. Investments `77e8ec9b-65bb-41a3-b67c-c8fcb124060a` and `4bf20751-4022-4884-9511-cf7aee0cfbc4`. Use favorite as is was not walked to Review. Submit was not clicked. Record: `releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/`. Paste comment `905608-tfs-comment.html` has not been posted.
+- Story 904337 (QA task 904404), 2026-12-10: **Pass**, ready for ROLL TO PRO. CC 23 Custom, proposal `261210105221`, investment `bed14572-0187-4804-986b-69f189ec7043`. Upload of the fund lineup template added 40 funds. Long names (ZGFAX / ZGFIX) and categories wrap inside their columns. Header left edge and width match the cells under them (difference 0 px) across pages, page size, horizontal scroll, sort, delete, add, and 768 px width. At 768 px the fund count overlaps Upload new file; that is outside this story. Submit was not clicked. Record: `releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b/`. Paste comment `904404-tfs-comment.html` has not been posted.
 
 ## Verified in QA
 

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>901461 retest after fix</title>
+<style>
+  body { margin:0; background:#f4f7fb; color:#1e2533; font-family:Verdana, Segoe UI, sans-serif; font-size:17px; line-height:1.65; }
+  header { background:#16304b; color:#fff; padding:24px 28px; }
+  main { max-width:1040px; margin:0 auto; padding:22px 18px 70px; }
+  .card { background:#fff; border:2px solid #d5deea; border-radius:14px; padding:18px 20px; margin:0 0 16px; }
+  h1, h2 { color:#16304b; }
+  header h1 { color:#fff; margin:0 0 6px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:15px; }
+  th, td { border:1px solid #c5d0de; padding:7px 8px; vertical-align:top; text-align:left; }
+  th { background:#16304b; color:#fff; }
+  .fail { background:#fee2e2; }
+  .note { border-left:6px solid #d97706; background:#fff7ed; padding:10px 12px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+  .check input { width:20px; height:20px; margin-top:4px; }
+  img { max-width:100%; border:1px solid #d5deea; }
+  code { background:#eef3f9; padding:1px 5px; }
+  a { color:#1d4ed8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>901461 · Retest after the Safe Harbor No fix</h1>
+  <p>Use this page after Erik's fix is in QA. Story is held from the December 10, 2026 ROLL TO PRO.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Bug found on 2026-12-10</h2>
+    <p>Safe Harbor Yes works. Safe Harbor No does not.</p>
+    <table>
+      <thead><tr><th>Case</th><th>Seen</th><th>Expected after the fix</th></tr></thead>
+      <tbody>
+        <tr><td>Safe Harbor Yes, Match</td><td>Works. January 1, 2027 is the earliest Match date inside 35 days of plan year end.</td><td>Same. A date before January 1, 2027 shows “The recordkeeping effective date cannot be before January 1, 2027”.</td></tr>
+        <tr class="fail"><td>Safe Harbor No, fresh plan</td><td>Recordkeeping date choices can be blank.</td><td>Date choices appear. A date before January 1, 2027 is allowed. dualDocument = No.</td></tr>
+        <tr class="fail"><td>Safe Harbor No after Safe Harbor Yes in the same session</td><td>Recordkeeping date stays stuck to 01/01/2027. Dates 12/18/2026 and 12/23/2026 show the Match error.</td><td>The January 1, 2027 floor does not apply. A date before January 1, 2027 is allowed. dualDocument = No.</td></tr>
+      </tbody>
+    </table>
+    <div class="note">The January 1, 2027 floor belongs to Safe Harbor Yes with Match. It must not stay on the screen after contribution elections are set to Safe Harbor No.</div>
+    <p>QA start: <a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group">BAML Group QA</a>. Complete Eligibility before Effective Date. Stop before Submit. Use a new plan. Do not reuse a Not final onboarding.</p>
+  </div>
+
+  <div class="card">
+    <h2>Setup for every retest plan</h2>
+    <ol>
+      <li>Start a Group Startup plan. Tax year end 12/31.</li>
+      <li>Complete Business, including payroll contact and limited trustee.</li>
+      <li>Complete Eligibility: age 21, service 3 months, entry Immediate, current employees Yes.</li>
+      <li>Auto-enrollment No.</li>
+      <li>Profit sharing Salary Proportionate. First year compensation Plan Year Comp. Vesting Immediate.</li>
+      <li>Open Choose the recordkeeping effective date.</li>
+      <li>Record the plan id, the Safe Harbor choice, the dates shown, and any error text.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>R1 · Safe Harbor Yes, Basic Match</h2>
+    <ol>
+      <li>Set Safe Harbor Yes and Basic Match.</li>
+      <li>Confirm the 35-day sentence and January 1, 2027.</li>
+      <li>Choose a different date, enter a date before January 1, 2027, and confirm the error “The recordkeeping effective date cannot be before January 1, 2027”.</li>
+      <li>Select January 1, 2027. dualDocument should be No.</li>
+    </ol>
+    <div class="check"><input type="checkbox" data-check="r1"><span>R1 Pass</span></div>
+  </div>
+
+  <div class="card">
+    <h2>R2 · Safe Harbor Yes, NonElective 3%</h2>
+    <ol>
+      <li>Set Safe Harbor Yes and NonElective 3%.</li>
+      <li>Confirm the 35-day sentence is absent.</li>
+      <li>Confirm the default date is 7 days from the retest date.</li>
+      <li>Select a date before January 1, 2027. dualDocument should be Yes.</li>
+      <li>Select First day of the plan year. planEffectiveDateNew should be 1/1 of the current plan year, not the following year.</li>
+    </ol>
+    <div class="check"><input type="checkbox" data-check="r2"><span>R2 Pass</span></div>
+  </div>
+
+  <div class="card">
+    <h2>R3 · Safe Harbor No, discretionary match Yes</h2>
+    <p>This is the screen that showed 12/23/2026 blocked by the January 1, 2027 error.</p>
+    <ol>
+      <li>On a new plan, set Safe Harbor No.</li>
+      <li>Set discretionary match on a per payroll basis to Yes. Percentage 3. Maximum 5.</li>
+      <li>Open the recordkeeping date. Fail if the date choices are blank.</li>
+      <li>Choose a different date and enter 12/23/2026, or another date before January 1, 2027.</li>
+      <li>Fail if the screen says the date cannot be before January 1, 2027.</li>
+      <li>Fail if the only allowed date is January 1, 2027.</li>
+      <li>Save a date before January 1, 2027. dualDocument should be No.</li>
+    </ol>
+    <div class="check"><input type="checkbox" data-check="r3"><span>R3 Pass · dates appear and 12/23/2026 is allowed</span></div>
+  </div>
+
+  <div class="card">
+    <h2>R4 · Safe Harbor No, discretionary match No</h2>
+    <p>This is the screen that showed 12/18/2026 blocked by the January 1, 2027 error.</p>
+    <ol>
+      <li>On a new plan, set Safe Harbor No and discretionary match No.</li>
+      <li>Open the recordkeeping date. Fail if the date choices are blank.</li>
+      <li>Choose a different date and enter 12/18/2026, or another date before January 1, 2027.</li>
+      <li>Fail if the screen says the date cannot be before January 1, 2027.</li>
+      <li>Save that date. dualDocument should be No.</li>
+    </ol>
+    <div class="check"><input type="checkbox" data-check="r4"><span>R4 Pass · dates appear and 12/18/2026 is allowed</span></div>
+  </div>
+
+  <div class="card">
+    <h2>R5 · Same session, Safe Harbor Yes then No</h2>
+    <ol>
+      <li>On a new plan, set Safe Harbor Yes and Basic Match. Open the recordkeeping date and confirm January 1, 2027.</li>
+      <li>Go back to Contribution elections. Change Safe Harbor to No. Save.</li>
+      <li>Open the recordkeeping date again.</li>
+      <li>Fail if the screen is still stuck to January 1, 2027.</li>
+      <li>Fail if a date before January 1, 2027 shows “The recordkeeping effective date cannot be before January 1, 2027”.</li>
+      <li>Select a date before January 1, 2027. dualDocument should be No.</li>
+    </ol>
+    <div class="check"><input type="checkbox" data-check="r5"><span>R5 Pass · Safe Harbor No is not stuck to 01/01/2027</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Evidence from the failed check</h2>
+    <p><img src="evidence/bug-2026-12-10/02-sh-no-discretionary-match-yes.png" alt="Safe Harbor No with discretionary match Yes"></p>
+    <p>Safe Harbor No, discretionary match Yes, 3% and 5%.</p>
+    <p><img src="evidence/bug-2026-12-10/01-sh-no-discretionary-yes-date-1223-stuck-2027.png" alt="12/23/2026 blocked by January 1, 2027"></p>
+    <p>With that selection, 12/23/2026 is rejected: the recordkeeping effective date cannot be before January 1, 2027.</p>
+    <p><img src="evidence/bug-2026-12-10/03-sh-no-discretionary-match-no.png" alt="Safe Harbor No with discretionary match No"></p>
+    <p>Safe Harbor No, discretionary match No.</p>
+    <p><img src="evidence/bug-2026-12-10/04-sh-no-discretionary-no-date-1218-stuck-2027.png" alt="12/18/2026 blocked by January 1, 2027"></p>
+    <p>With that selection, 12/18/2026 is rejected by the same January 1, 2027 rule.</p>
+    <p><img src="evidence/walk-c/02-rk-screen-no-date-choices.png" alt="Safe Harbor No recordkeeping dates blank"></p>
+    <p>Earlier QA plan 562229, Safe Harbor No: recordkeeping date choices were blank.</p>
+    <p><a href="904935-tfs-comment.html">TFS write-up</a> · <a href="901461-Dual-Document-Issue-QA-Report.html">QA report</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  var key = 'qa-hub-901461-retest';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { state = {}; }
+  document.querySelectorAll('[data-check]').forEach(function (box) {
+    var id = box.getAttribute('data-check');
+    box.checked = !!state[id];
+    box.addEventListener('change', function () {
+      state[id] = box.checked;
+      localStorage.setItem(key, JSON.stringify(state));
+    });
+  });
+})();
+</script>
+</body>
+</html>

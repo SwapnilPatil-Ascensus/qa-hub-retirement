@@ -1,0 +1,12 @@
+<div>
+  <p><strong>QA Review — Dual Document Issue (901461 / 904935)</strong></p>
+  <p>QA only, 2026-12-10. Group 2 BAML Group Startup, plan year end 12/31. Plans were left Not final. Submit was not clicked. Group 2.2 was not walked because Sales Portal requires sign-in.</p>
+  <p><strong>Result: Fail, with two gaps.</strong></p>
+  <ol>
+    <li><strong>Safe Harbor Yes, Basic Match — plan 562224.</strong> The recordkeeping screen shows the 35-day sentence and the default date January 1, 2027. A date earlier than 1/1/2027 (12/18/2026 and 12/28/2026) does not continue, and no error message is shown. January 1, 2027 sets dualDocument to No. Pass for the screen and dualDocument. Observation for the missing error message.</li>
+    <li><strong>Safe Harbor Yes, NonElective 3% — plan 562228.</strong> The 35-day sentence is absent. The default date is December 17, 2026. A date before 1/1/2027 sets dualDocument to Yes. First day of the plan year sets planEffectiveDateNew to 1/1/2026, not 1/1/2027. Pass.</li>
+    <li><strong>Safe Harbor No — plan 562229.</strong> The recordkeeping screen shows no date choices after eligibility and contribution elections are complete, including after the elections are saved again. Save and continue shows “We need more information to help you decide an effective date for the plan. Please complete the business information section and then revisit the effective date.” dualDocument could not be checked. Fail.</li>
+  </ol>
+  <p>Not run: Enhanced Match 4%, 5%, and 6%; a Match date after 1/1/2027; Group 2.2 group plan.</p>
+  <p>Modules promoted to QA: Effective date RK Effective Date 686b4c1e7f0a6af4544f31b3; Acknowledgement &amp; Signature 6875ffc4e9ff3edc0eda44e7.</p>
+</div>

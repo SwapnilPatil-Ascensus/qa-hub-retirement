@@ -1,0 +1,35 @@
+<div>
+<p><strong>QA Review — Dual Doc Issue — Bug Fix Retest (905304) / Story 901461</strong></p>
+<p>QA only. Group 2 BAML Group Startup, BAML Individual(k) regression, and Group 2.2 Group Plan Direct Sold Startup. 2026-12-10. Review Submit was not clicked. Plans left Not final.</p>
+<p><strong>Result: OBS. Not ready to call clean.</strong> The Safe Harbor No blank recordkeeping date, and the stuck 01/01/2027 date after Safe Harbor Yes in the same session, are fixed on Group 2. Default December 17, 2026 can be saved, and dualDocument is No.</p>
+<p><strong>Still open</strong></p>
+<ul>
+<li>Safe Harbor No accepts a custom date, including 12/23/2026 and 12/18/2026, with no rejection message. Save and continue stays on the recordkeeping screen, so a date other than December 17, 2026 cannot be completed. Same result for discretionary match Yes and No. Group 2.2 NonElective also stays after 12/23/2026.</li>
+<li>Match accepts 01/08/2027 and 02/01/2027. Save and continue stays on the recordkeeping screen. January 1, 2027 still continues. Same stay on Group 2.2 for 01/08/2027.</li>
+<li>Match still blocks a date before 1/1/2027. The expected error message is not visible on Group 2. On Group 2.2 the error is visible.</li>
+<li>On reused plan 562240, changing back from Safe Harbor No to NonElective left dualDocument No. Fresh NonElective plan 562244 set dualDocument Yes, and First day of the plan year set planEffectiveDateNew 2026-01-01.</li>
+<li>On Group 2.2 plan 562248, changing Basic Match to Safe Harbor No left January 1, 2027 selected, and 12/23/2026 was rejected with the January 1, 2027 floor.</li>
+</ul>
+<p><strong>Passed on retest</strong></p>
+<ul>
+<li>Basic Match: 35-day sentence and January 1, 2027. dualDocument No. planEffectiveDateNew 2027-01-01.</li>
+<li>Enhanced Match 4%, 5%, and 6%: same 35-day sentence and January 1, 2027.</li>
+<li>Same-session change from Safe Harbor Yes to No on Group 2: December 17, 2026 and Choose a different date. Not blank. Not stuck to 01/01/2027.</li>
+<li>Fresh Safe Harbor No plan 562245 first arrival: December 17, 2026 and Choose a different date. Default date set dualDocument No and planEffectiveDateNew 2026-12-17.</li>
+<li>Fresh NonElective plan 562244: no 35-day sentence, December 17, 2026, dualDocument Yes.</li>
+<li>Fresh Group 2.2 Safe Harbor No plan 562249: after business more-info was saved, December 17, 2026 appeared. Default date set dualDocument No.</li>
+<li>Fresh Group 2.2 NonElective plan 562250: no 35-day sentence, December 17, 2026, dualDocument Yes, First day of the plan year set planEffectiveDateNew 2026-01-01.</li>
+<li>BAML Individual(k) plan 562247: group Safe Harbor and recordkeeping date choices did not appear. dualDocument was not set. Stopped on Employer Acknowledgement.</li>
+</ul>
+<p><strong>Plans</strong></p>
+<ul>
+<li>562240 — QA SWP 1210 DualDoc Match2 — onboarding 03ea575b-26a1-4652-8bce-a2cb6b3c7cb7</li>
+<li>562244 — QA SWP 1210 DualDoc NE2 — onboarding 4293accb-e3ed-44d0-86e3-43705aeb57fb</li>
+<li>562245 — QA SWP 1210 DualDoc NoSH2 — onboarding 1aac4c45-d8ca-4486-9652-314025848d8a</li>
+<li>562247 — QA SWP 1210 DualDoc IK — onboarding 45643ca1-ccb6-456b-8b4d-481825e34d68</li>
+<li>562248 — QA SWP 1210 DualDoc G22 Match — onboarding 0c28b183-8e77-4b37-a27b-247622a0837d</li>
+<li>562249 — QA SWP 1210 DualDoc G22 NoSH — onboarding c9ef9f32-a918-4cc7-9417-0bb94b46cda0</li>
+<li>562250 — QA SWP 1210 DualDoc G22 NE — onboarding 903c3f98-7309-4060-ae8b-06a7244fa0bf</li>
+</ul>
+<p>Report: products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.html</p>
+</div>

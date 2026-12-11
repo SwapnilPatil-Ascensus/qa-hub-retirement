@@ -1,0 +1,89 @@
+﻿{
+    "id":  904337,
+    "rev":  9,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Nish Arya \u003cRSD\\narya\u003e",
+                   "System.CreatedDate":  "2026-12-09T18:06:43.947Z",
+                   "System.CreatedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.ChangedDate":  "2026-12-10T14:16:30.94Z",
+                   "System.ChangedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.CommentCount":  1,
+                   "System.Title":  "IST Favorites | Fix misaligned column headers on Build a Fund Lineup",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1344212334.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  3.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003e\u003cp dir=ltr\u003e\u003cspan\u003eDuring Team Ravens’ production validation for TrakIT #29509, the column headers on \u003c/span\u003e\u003cb\u003e\u003cstrong\u003eBuild a Fund Lineup\u003c/strong\u003e\u003c/b\u003e\u003cspan\u003e did not line up with the fund values beneath them when header labels wrapped differently. This made it difficult to tell which column each value belonged to.\u003c/span\u003e \u003c/p\u003e\u003cp dir=ltr\u003e\u003cspan\u003eNish reported applying a fix in \u003c/span\u003e\u003cb\u003e\u003cstrong\u003eDev\u003c/strong\u003e\u003c/b\u003e\u003cspan\u003e during the call. Validation and promotion were not confirmed.\u0026nbsp;\u003c/span\u003e \u003c/p\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/62118b82-422d-4b4b-8d85-e4b51152396c?fileName=image.png\" alt=Image\u003e\u003cbr\u003e\u003cspan\u003e\u003cspan\u003e\u003cspan style=\"font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;\"\u003e\u003cp\u003eaeca8097-4e2b-4dd9-8f7d-246e54255b9 \u003c/p\u003e\u0026nbsp;\u003c/span\u003e\u003c/span\u003e\u003cspan\u003e\u003cspan style=\"font-family:-apple-system, BlinkMacSystemFont, \u0026quot;Segoe UI\u0026quot;, system-ui, \u0026quot;Apple Color Emoji\u0026quot;, \u0026quot;Segoe UI Emoji\u0026quot;, \u0026quot;Segoe UI Web\u0026quot;, sans-serif;\"\u003e\u003cp\u003eaeca8097-4e2b-4dd9-8f7d-246e54255b9c \u003c/p\u003e\u0026nbsp;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003cbr\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003e\u003cul\u003e\u003cli value=1 dir=ltr\u003e\u003cspan\u003eOn \u003c/span\u003e\u003cb\u003e\u003cstrong\u003eBuild a Fund Lineup\u003c/strong\u003e\u003c/b\u003e\u003cspan\u003e, each column header aligns with its fund values, including when header text wraps.\u003c/span\u003e \u003c/li\u003e\u003cli value=2 dir=ltr\u003e\u003cspan\u003eValidate the fix in \u003c/span\u003e\u003cb\u003e\u003cstrong\u003eDev\u003c/strong\u003e\u003c/b\u003e\u003cspan\u003e using the scenario shown during the rollout, then verify it in \u003c/span\u003e\u003cb\u003e\u003cstrong\u003eQA\u003c/strong\u003e\u003c/b\u003e\u003cspan\u003e before promotion.\u003c/span\u003e \u003c/li\u003e\u003cli value=3 dir=ltr\u003e\u003cspan\u003eAttach a screenshot of the corrected table to the story.\u003c/span\u003e \u003c/li\u003e \u003c/ul\u003e\u003cp dir=ltr\u003e\u003cbr\u003e \u003c/p\u003e \u003c/div\u003e",
+                   "System.Tags":  "IST; Onboarding; Team Ravens"
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904951",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904403",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904404",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904402",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904337"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904337/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904337/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904337/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/904337"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904337"
+}

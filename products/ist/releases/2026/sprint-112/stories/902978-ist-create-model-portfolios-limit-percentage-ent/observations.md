@@ -1,15 +1,19 @@
 ﻿# Observations — 902978
 
-Story created 2026-12-08. Development not started in this folder. Discovery evidence is already attached locally.
+Retest 2026-12-11. Submit was not clicked.
 
-## OBS-1 — Excess decimals are accepted, then chopped
+## OBS-1 — Model grid can show fewer funds than the lineup
 
-On Create model portfolios, typing `20.12999999` is allowed while the cell is focused. After blur the display is `20.12%`. That is truncate / chop, not a hard stop at entry and not an explicit round from a longer fraction.
+Create model portfolios once showed only one fund row while the saved lineup had three funds. After the three funds were saved again, the grid showed no rows until the page was reloaded. The decimal checks were then run on VBTLX, VTSAX, and VFIAX.
 
-## OBS-2 — Separate from Fixed Review rounding (901542)
+## OBS-2 — Back from models can drop lineup funds
 
-Fixed Mercer Review model portfolios is read-only and was covered by 901542 / 901663. This story is only for the Custom Create grid where advisors type percentages.
+Back from Create model portfolios, then Back to the lineup, left the saved funds short. One return showed only VBTLX. A later return showed no funds. A reload restored the last saved fund, VFIAX. This is outside the two-decimal rule.
 
-## OBS-3 — Product rule from Jodi Morris
+## OBS-3 — Clipboard paste was not delivered
 
-Hard stop at two decimal places while typing. After `20.12`, further digit keypresses must not change the value.
+Keyboard paste of `33.456789` and of `33.45` did not change the open cell. Bulk entry of `33.456789` was reduced to `33.45` at input time, which is the longer-entry check.
+
+## OBS-4 — Minimum investment warning on Mercer Review
+
+Review on command center 288 shows that one or more funds require a minimum investment. The plan was not submitted. The warning is outside this story.

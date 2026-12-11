@@ -1,0 +1,55 @@
+{
+    "id":  904935,
+    "rev":  4,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 112",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "In Progress",
+                   "System.Reason":  "Work started",
+                   "System.AssignedTo":  "Swapnil Patil \u003cRSD\\swpatil\u003e",
+                   "System.CreatedDate":  "2026-12-10T13:44:10.253Z",
+                   "System.CreatedBy":  "Erik Youdal \u003cRSD\\Erik.Youdal\u003e",
+                   "System.ChangedDate":  "2026-12-10T14:05:32.95Z",
+                   "System.ChangedBy":  "Emanuel Pedraza \u003cRSD\\epedraza\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "QA Review - Dual Document Issue",
+                   "System.Description":  "\u003col\u003e\u003cli\u003eCreate a Group Plan with a 12/31 PYE, on the contribution election screen choose Safe Harbor and one of the Match selections. When you get to the Recordkeeping Election Screen, it should include the section circled below.\u0026nbsp; The date selection default should be the first of the year, and when you choose a different date, it should give an error message if you choose a date earlier than 1/1/2027. After making a date selection, dualDocument should equal \u0026quot;No\u0026quot;\u0026nbsp;\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/b369b8b8-da3a-414a-95bf-67f3ced60e8d?fileName=image.png\" alt=Image\u003e \u003c/li\u003e\u003cli\u003e\u003cspan style=\"display:inline !important;\"\u003eCreate a Group Plan with a 12/31 PYE, on the contribution election screen choose Safe Harbor and one of the nonElective selections.\u003cspan\u003e\u0026nbsp;\u003cspan style=\"display:inline !important;\"\u003eWhen you get to the Recordkeeping Election Screen, it should not include the section circled above. The default date should be 7 days from today. If a date is selected before 1/1/2027, dualDocument should equal \u0026quot;Yes\u0026quot;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003cbr\u003e \u003c/li\u003e\u003cli\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan\u003e\u003cspan style=\"display:inline !important;\"\u003e\u003cspan style=\"box-sizing:border-box;outline:none;display:inline !important;\"\u003eCreate a Group Plan with a 12/31 PYE, on the contribution election screen choose no on Safe Harbor. \u003cspan style=\"box-sizing:border-box;\"\u003e\u003cspan style=\"box-sizing:border-box;display:inline !important;\"\u003eWhen you get to the Recordkeeping Election Screen, it should look the same as for number 2. When you select a date, dualDocument should equal \u0026quot;No\u0026quot;\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e \u003c/li\u003e \u003c/ol\u003e",
+                   "System.Parent":  901461
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/901461",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904935"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904935/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904935/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904935/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/904935"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/904935"
+}

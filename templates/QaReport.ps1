@@ -21,6 +21,7 @@ $script:Colors = @{
   new  = @{ bg = '#dcfce7'; fg = '#166534' }
   old  = @{ bg = '#e2e8f0'; fg = '#334155' }
   prod = @{ bg = '#ccfbf1'; fg = '#115e59' }
+  warn = @{ bg = '#fef3c7'; fg = '#92400e' }
 }
 $script:Print = $false
 
@@ -67,7 +68,7 @@ function Tbl($headers, $rows, [string]$widths = '') {
 function Callout([string]$kind, [string]$html) {
   $html = $html.Replace('{X}', [string][char]0x2612).Replace('{O}', [string][char]0x2610)
   $html = [regex]::Replace([regex]::Replace($html, '\*\*(.+?)\*\*', '<b>$1</b>'), '`(.+?)`', '<code>$1</code>')
-  $k = $script:Colors[$kind]; $bd = @{ pass = '#16a34a'; fail = '#dc2626'; obs = '#d97706'; info = '#2563eb'; nr = '#6b7280'; prod = '#0d9488'; old = '#64748b'; new = '#16a34a' }[$kind]
+  $k = $script:Colors[$kind]; $bd = @{ pass = '#16a34a'; fail = '#dc2626'; obs = '#d97706'; warn = '#d97706'; info = '#2563eb'; nr = '#6b7280'; prod = '#0d9488'; old = '#64748b'; new = '#16a34a' }[$kind]
   "<table border=`"0`" cellspacing=`"0`" cellpadding=`"8`" width=`"100%`" style=`"width:100%;margin:6px 0 10px 0;border-left:6px solid $bd;background:$($k.bg)`"><tr><td bgcolor=`"$($k.bg)`" style=`"background:$($k.bg);border-left:6px solid $bd;font-size:10pt;color:#111827`">$html</td></tr></table>"
 }
 function Para([string]$t) { "<p style=`"margin:4px 0 8px 0;font-size:10pt`">$(Fmt $t)</p>" }

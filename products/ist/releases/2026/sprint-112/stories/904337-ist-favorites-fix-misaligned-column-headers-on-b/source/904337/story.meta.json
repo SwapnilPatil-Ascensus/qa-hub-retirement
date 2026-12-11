@@ -1,0 +1,40 @@
+﻿{
+    "id":  904337,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "IST Favorites | Fix misaligned column headers on Build a Fund Lineup",
+    "sprint":  "Sprint 112",
+    "assigned":  "Nish Arya",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904337",
+    "parent":  null,
+    "children":  [
+                     {
+                         "id":  904402,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Nish Arya",
+                         "title":  "Development"
+                     },
+                     {
+                         "id":  904403,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote to QA"
+                     },
+                     {
+                         "id":  904404,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing"
+                     },
+                     {
+                         "id":  904951,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "",
+                         "title":  "Add to Production Move"
+                     }
+                 ]
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROLL TO PRO · December 10, 2026</title>
+<style>
+  :root { --navy:#16304b; --ink:#1e2533; --line:#d5deea; --bg:#f4f7fb; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Verdana, Segoe UI, sans-serif; font-size:17px; line-height:1.65; }
+  header { background:var(--navy); color:#fff; padding:26px 28px 20px; }
+  header h1 { margin:0 0 6px; font-size:28px; }
+  header p { margin:0; color:#d8e5f3; }
+  nav.tabs { display:flex; flex-wrap:wrap; gap:8px; padding:14px 22px; background:#fff; border-bottom:2px solid var(--line); position:sticky; top:0; z-index:2; }
+  nav.tabs button { font:inherit; font-weight:700; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:10px; padding:8px 12px; cursor:pointer; }
+  nav.tabs button.active { background:var(--navy); color:#fff; }
+  main { max-width:1100px; margin:0 auto; padding:22px 18px 80px; }
+  section.panel { display:none; }
+  section.panel.active { display:block; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:14px; padding:18px 20px; margin:0 0 16px; }
+  h2 { margin:0 0 10px; font-size:22px; color:var(--navy); }
+  h3 { margin:16px 0 8px; font-size:18px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 14px; font-size:15px; }
+  th, td { border:1px solid #c5d0de; padding:7px 8px; vertical-align:top; text-align:left; }
+  th { background:var(--navy); color:#fff; }
+  .pass { background:#dcfce7; }
+  .fail { background:#fee2e2; }
+  .obs { background:#fef3c7; }
+  .nr { background:#e5e7eb; }
+  code, .copy { font-family:Consolas, monospace; background:#eef3f9; padding:1px 5px; border-radius:4px; cursor:pointer; }
+  .note { border-left:6px solid #d97706; background:#fff7ed; padding:10px 12px; margin:10px 0; }
+  .ok { border-left:6px solid #16a34a; background:#f0fdf4; padding:10px 12px; margin:10px 0; }
+  .warn { border-left:6px solid #dc2626; background:#fef2f2; padding:10px 12px; margin:10px 0; }
+  a { color:#1d4ed8; scroll-margin-top: 130px; }
+  html { scroll-padding-top: 130px; }
+  ol li, ul li { margin-bottom:6px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+  .check input { width:20px; height:20px; margin-top:4px; }
+  .muted { color:#475569; font-size:14px; }
+  #toast { position:fixed; bottom:16px; right:16px; background:#16304b; color:#fff; padding:8px 12px; border-radius:8px; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ROLL TO PRO · Thursday, December 10, 2026</h1>
+  <p>Noon production checkout. Swapnil runs production. Click a boxed value to copy it. Checklist ticks stay in this browser.</p>
+</header>
+<nav class="tabs" aria-label="Release sections">
+  <button type="button" class="active" data-tab="today">Today</button>
+  <button type="button" data-tab="flow">Shared flow</button>
+  <button type="button" data-tab="s895287">895287</button>
+  <button type="button" data-tab="s895865">895865</button>
+  <button type="button" data-tab="s882650">882650</button>
+  <button type="button" data-tab="s904337">904337</button>
+  <button type="button" data-tab="after">After checkout</button>
+</nav>
+<main>
+  <section class="panel active" id="today">
+    <div class="card">
+      <h2>Stories on this release</h2>
+      <p>Walk them in this order. Record the production plan or investment id in the box on each story tab.</p>
+      <table>
+        <thead><tr><th>Order</th><th>Story</th><th>What</th><th>Where</th><th>QA result</th><th>Open</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895287">895287</a></td>
+            <td>Fix 2 High Severity Accessibility Issues</td>
+            <td>BAML Group · Your Business</td>
+            <td class="pass">PASS · plan 553430</td>
+            <td><a href="../stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html">QA report</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895865">895865</a></td>
+            <td>Allow participant date of hire equal to business establishment date</td>
+            <td>Same BAML Group plan, then optional G2.2</td>
+            <td class="pass">PASS · 551242 and 551283</td>
+            <td><a href="../stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html">QA report</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/882650">882650</a></td>
+            <td>Revised Advisor Fee options form</td>
+            <td>Group 2.2 Sales Portal · IK, Group, RJ</td>
+            <td class="pass">PASS · advisor-only Opt2</td>
+            <td><a href="../stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.html">QA report</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904337">904337</a></td>
+            <td>IST Favorites · misaligned column headers</td>
+            <td>IST · Build a fund lineup · Custom</td>
+            <td class="pass">PASS · 40-fund upload</td>
+            <td><a href="../../../../../ist/releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b/904337-Fund-Lineup-Column-Headers-QA-Report.html">QA report</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="warn">Production hosts are for Swapnil only. Confirm the host has no <code>-qa</code> or <code>-qax</code>. Do not paste portal tokens or one-time codes into files or chat notes.</div>
+      <h3>Production links to open</h3>
+      <table>
+        <thead><tr><th>Use</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr><td>BAML Group</td><td><a href="https://secure.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group">https://secure.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group</a></td></tr>
+          <tr><td>Group 2.2 Sales Portal</td><td><a href="https://retsupport.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74">https://retsupport.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74</a></td></tr>
+          <tr><td>IST Partner Dashboard</td><td><a href="https://secure.ascensus.com/onboarding/partner">https://secure.ascensus.com/onboarding/partner</a> · DIGITAL IST PLANS</td></tr>
+          <tr><td>Outlook for start mail and OTP</td><td><a href="https://outlook.cloud.microsoft/mail/inbox">https://outlook.cloud.microsoft/mail/inbox</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="flow">
+    <div class="card">
+      <h2>One flow that covers the most stories</h2>
+      <div class="ok"><strong>Shared flow: BAML Group Startup.</strong> One plan covers 895287 on Your Business and 895865 on Employees.</div>
+      <p>882650 is Group 2.2 advisor fee forms. 904337 is IST. Those stay separate.</p>
+      <h3>Shared BAML Group plan</h3>
+      <table>
+        <tbody>
+          <tr><th>Business name</th><td><span class="copy">PRO SWP 1210 A11y DOH</span></td></tr>
+          <tr><th>Street</th><td><span class="copy">10 Fake Drive</span></td></tr>
+          <tr><th>City / state / ZIP</th><td><span class="copy">Harrisburg</span> · <span class="copy">PA</span> · <span class="copy">17110</span></td></tr>
+          <tr><th>EIN</th><td><span class="copy">72-9991210</span></td></tr>
+          <tr><th>Establishment date E</th><td><span class="copy">01/01/2018</span></td></tr>
+          <tr><th>Tax year end</th><td><span class="copy">12/31</span></td></tr>
+          <tr><th>NAICS</th><td><span class="copy">541511</span></td></tr>
+          <tr><th>Business type</th><td><span class="copy">LLC</span></td></tr>
+          <tr><th>Name</th><td><span class="copy">Swapnil</span> <span class="copy">Patil</span></td></tr>
+          <tr><th>Email</th><td><span class="copy">swapnil.patil@ascensus.com</span></td></tr>
+          <tr><th>Phone</th><td><span class="copy">(714) 307-4266</span></td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>Open the BAML Group production link.</li>
+        <li>Get started with the name, email, and phone above. Complete email OTP and SMS OTP from Outlook.</li>
+        <li>Pre-onboarding: transferring No; never sponsored a SIMPLE IRA; controlled group No; other plan No; Non-union.</li>
+        <li>Welcome → Let's get started.</li>
+        <li>On <strong>Your Business</strong>, do the 895287 Inspect checks before filling the form.</li>
+        <li>Fill Your Business and Tell us more about the business. Set establishment date <span class="copy">01/01/2018</span>. Save.</li>
+        <li>Finish contacts, payroll, and banking as the screen requires. Continue to Employees.</li>
+        <li>On Employees, do the 895865 hire-date checks.</li>
+        <li>Stop before Submit. Write down the production plan id.</li>
+      </ol>
+      <div class="note"><strong>DevTools.</strong> None of these stories needs the Network tab. 895287 uses Elements / Inspect.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="s895287">
+    <div class="card">
+      <h2>895287 · Accessibility AI85 and AI87</h2>
+      <p>QA task 901682. PRO promotion task 903207. QA Pass on BAML Group plan 553430.</p>
+      <p><a href="../stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html">Open the story report ROLL TO PRO tab</a></p>
+      <p>Use the shared BAML Group plan. Check this on <strong>Your Business</strong>, before leaving that page.</p>
+      <h3>What to select</h3>
+      <p>Right-click the thin bar under <strong>Plan onboarding</strong> → Inspect → element with class <code>progress-bar-po</code>.</p>
+      <p>Right-click the thin bar under <strong>Review &amp; Sign</strong> → Inspect → element with class <code>progress-bar-rs</code>.</p>
+      <table>
+        <thead><tr><th>Check</th><th>Pass when</th><th>QA</th></tr></thead>
+        <tbody>
+          <tr><td>AI85 Plan onboarding</td><td><code>role="progressbar"</code>, <code>aria-labelledby="plan-onboarding-title"</code>, and <code>aria-valuemin</code>, <code>aria-valuemax</code>, <code>aria-valuenow</code> on that same element</td><td class="pass">PASS</td></tr>
+          <tr><td>AI87 Review &amp; Sign</td><td><code>aria-labelledby="review-sign-title"</code> and the same value attributes on that same element</td><td class="pass">PASS</td></tr>
+        </tbody>
+      </table>
+      <p>Fail if either bar has no accessible name, or the value attributes are missing from the element. UsableNet is not required for this check.</p>
+      <p>QA values on 553430 were name Plan onboarding / Review &amp; Sign, and 0 / 100 / 0 at the start of the plan.</p>
+      <label>Production plan id <input data-note="895287-plan" type="text" style="font:inherit;padding:6px;width:220px"></label>
+      <div class="check"><input type="checkbox" data-check="895287-ai85"><span>AI85 Plan onboarding bar Pass in production</span></div>
+      <div class="check"><input type="checkbox" data-check="895287-ai87"><span>AI87 Review &amp; Sign bar Pass in production</span></div>
+      <div class="check"><input type="checkbox" data-check="895287-promo"><span>PRO promotion task 903207 acknowledged</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="s895865">
+    <div class="card">
+      <h2>895865 · Hire date equal to establishment date</h2>
+      <p>QA task 901235. Error only when hire date H is before establishment date E. H = E and H &gt; E must be allowed.</p>
+      <p>Error text: <span class="copy">Date of hire cannot be before business establishment date.</span></p>
+      <div class="ok">Do this on the same BAML Group plan after 895287, once Employees is reached. G2.2 Essentials Group is the second product if time allows.</div>
+      <h3>Dates for the shared plan</h3>
+      <table>
+        <thead><tr><th>Check</th><th>Date of hire</th><th>Expected</th><th>QA</th></tr></thead>
+        <tbody>
+          <tr><td>H before E</td><td><span class="copy">12/31/2017</span></td><td>Red error. Cannot keep that hire date.</td><td class="pass">PASS</td></tr>
+          <tr><td>H equal E</td><td><span class="copy">01/01/2018</span></td><td>No hire-date error.</td><td class="pass">PASS</td></tr>
+          <tr><td>H after E</td><td><span class="copy">01/02/2018</span></td><td>No hire-date error.</td><td class="pass">PASS</td></tr>
+        </tbody>
+      </table>
+      <p>Do not compare hire date with birth date, pay dates, plan year end, tax year end, or effective date.</p>
+      <p>Optional console check with H equal E: <code>businessEstablishmentDate</code> or <code>hiddenEstablishmentDate</code> should be the same calendar day as the establishment date on screen. ISO form <code>2018-01-01</code> is fine. This check does not use the Network tab.</p>
+      <h3>Steps</h3>
+      <ol>
+        <li>Confirm establishment date on Tell us more about the business is <span class="copy">01/01/2018</span>. Screenshot that page.</li>
+        <li>Employees → Add employees → Enter manually.</li>
+        <li>On Employment information, set Date of hire to <span class="copy">12/31/2017</span>, leave the field, and screenshot the error.</li>
+        <li>Set Date of hire to <span class="copy">01/01/2018</span> and screenshot that no hire-date error appears.</li>
+        <li>Set Date of hire to <span class="copy">01/02/2018</span> and screenshot that no hire-date error appears.</li>
+        <li>Stop before Review Submit. If an employee must be saved to continue, use the production test SSN for plan slot 01 and birth date <span class="copy">01/01/1980</span>. Do not write that SSN into a file.</li>
+      </ol>
+      <h3>Optional Group 2.2</h3>
+      <p>Sales Portal: Group Plan · Direct Sold · fiduciary None · Startup. Business <span class="copy">PRO SWP 1210 DOH Essentials</span>, street <span class="copy">11 Fake Drive</span>, EIN <span class="copy">73-9991210</span>. Same three hire dates. Individual(k) CoPilot has no hire-date screen.</p>
+      <p>QA still has Raymond James and One Digital 3(38) Advisor Sold open. Treat those as an optional production smoke only if time allows.</p>
+      <p>Story report: <a href="../stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html">ROLL TO PRO tab</a> · <a href="../stories/895865-doh-vs-establishment-date/MANUAL-STEPS-PROD-READY.md">manual steps</a></p>
+      <label>Production plan id <input data-note="895865-plan" type="text" style="font:inherit;padding:6px;width:220px"></label>
+      <div class="check"><input type="checkbox" data-check="895865-lt"><span>H before E shows the error</span></div>
+      <div class="check"><input type="checkbox" data-check="895865-eq"><span>H equal E is allowed</span></div>
+      <div class="check"><input type="checkbox" data-check="895865-gt"><span>H after E is allowed</span></div>
+      <div class="check"><input type="checkbox" data-check="895865-g22"><span>Optional G2.2 Essentials checked, or skipped</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="s882650">
+    <div class="card">
+      <h2>882650 · Advisor Fee options form</h2>
+      <p>QA task 900867. Advisor flow only. Download Combined PDF. Sponsor Complete is not required.</p>
+      <p>Open <a href="../stories/882650-advisor-fee-options/TOMORROW-ROLL-TO-PRO-2026-12-10.md">day pack</a> and <a href="../stories/882650-advisor-fee-options/PRO-FEE-FORM-PAGE-STEPS.md">page-by-page steps</a> · <a href="../stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.html">ROLL TO PRO tab</a>.</p>
+      <div class="note">After CRD lookup, retype <span class="copy">swapnil.patil@ascensus.com</span> before Continue or Generate. Dealer CRD cannot equal advisor CRD.</div>
+      <h3>Pass on the PDF</h3>
+      <ul>
+        <li>Option 2 checkbox is checked.</li>
+        <li>Annual rate is 0.5 or 0.50.</li>
+        <li>Advisor's Firm EIN is digits only, not blank, and not the firm name.</li>
+        <li>Firm name, advisor CRD, and RIA account are filled.</li>
+      </ul>
+      <p>Yellow SIGN HERE arrows and the date under the signature are baseline. Do not fail for those. Firm phone may show advisor CRD phone 4435644600. That is a known observation.</p>
+      <h3>Copy values for December 10</h3>
+      <table>
+        <thead><tr><th>Field</th><th>IK</th><th>Group</th><th>Raymond James</th></tr></thead>
+        <tbody>
+          <tr><td>Sales Portal</td><td>Individual(k) · Daily · Advisor Sold · Fee Based · Startup</td><td>Group · Newport or None · Advisor Sold · Fee Based · Startup</td><td>Group · Raymond James · Advisor Sold · Fee Based · Startup</td></tr>
+          <tr><td>Business</td><td><span class="copy">PRO 882650 IK 1210</span></td><td><span class="copy">PRO 882650 GRP 1210</span></td><td><span class="copy">PRO 882650 RJ 1210</span></td></tr>
+          <tr><td>Street</td><td><span class="copy">1 Fake Drive</span></td><td><span class="copy">2 Fake Drive</span></td><td><span class="copy">3 Fake Drive</span></td></tr>
+          <tr><td>Firm EIN</td><td><span class="copy">27-9991210</span></td><td><span class="copy">36-9991210</span></td><td><span class="copy">45-9991210</span></td></tr>
+          <tr><td>Account</td><td><span class="copy">99912101</span></td><td><span class="copy">99912102</span></td><td><span class="copy">99912103</span></td></tr>
+          <tr><td>PDF name</td><td><span class="copy">PRO-882650-IK-Combined.pdf</span></td><td><span class="copy">PRO-882650-GRP-Combined.pdf</span></td><td><span class="copy">PRO-882650-RJ-Combined.pdf</span></td></tr>
+        </tbody>
+      </table>
+      <table>
+        <tbody>
+          <tr><th>Fee</th><td>Option 2 · asset-based · <span class="copy">0.50</span> · Pro rata</td></tr>
+          <tr><th>Advisor CRD</th><td><span class="copy">6249274</span></td></tr>
+          <tr><th>Dealer CRD</th><td><span class="copy">7310482</span></td></tr>
+          <tr><th>Dealer name if blank</th><td><span class="copy">QA River Dealer</span></td></tr>
+          <tr><th>Dealer address</th><td><span class="copy">1 Test Drive</span>, Harrisburg PA 17110</td></tr>
+          <tr><th>OTP phone</th><td><span class="copy">4435644600</span>, or <span class="copy">(714) 307-4266</span> if that receives SMS in production</td></tr>
+          <tr><th>City</th><td>Harrisburg PA 17110</td></tr>
+        </tbody>
+      </table>
+      <h3>Steps for each form</h3>
+      <ol>
+        <li>Open the production Sales Portal. Sign in if asked.</li>
+        <li>Pick the case row. Advisor CRD <span class="copy">6249274</span>. Retype the email. Unique business name. Generate welcome email once.</li>
+        <li>Open the Outlook start mail. Get started. Email OTP, then SMS OTP.</li>
+        <li>Welcome → Continue twice. IRA No / never SIMPLE. Related groups No / No / Non-union.</li>
+        <li>Advisor Information. Dealer CRD <span class="copy">7310482</span>. Fund lineup Hybrid.</li>
+        <li>Fee Collection: Collect an asset-based amount from the plan assets. Annual fee <span class="copy">0.50</span>. Deduction Pro rata.</li>
+        <li>RIA: check same as dealer. Type Firm EIN and Account. Tab out. Save. If the fields clear, type them again.</li>
+        <li>Review → Fee Collection must show EIN digits and account before Continue. If either is blank, Edit and re-enter.</li>
+        <li>Client business minimum. Additional information No. Confirm.</li>
+        <li>Let's do it. DocuSign → More Options → Download Combined PDF before Finish. Sign. Finish.</li>
+        <li>Save the PDF in <code>products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/evidence/PRO-checkout/</code>.</li>
+      </ol>
+      <p>After the three PDFs are saved, say: 882650 PRO PDFs ready — validate evidence/PRO-checkout.</p>
+      <label>IK plan id <input data-note="882650-ik" type="text" style="font:inherit;padding:6px;width:180px"></label>
+      <label>Group plan id <input data-note="882650-grp" type="text" style="font:inherit;padding:6px;width:180px"></label>
+      <label>RJ plan id <input data-note="882650-rj" type="text" style="font:inherit;padding:6px;width:180px"></label>
+      <div class="check"><input type="checkbox" data-check="882650-ik"><span>IK Combined PDF: Option 2 checked, rate 0.50, Firm EIN digits</span></div>
+      <div class="check"><input type="checkbox" data-check="882650-grp"><span>Group Combined PDF: Option 2 checked, rate 0.50, Firm EIN digits</span></div>
+      <div class="check"><input type="checkbox" data-check="882650-rj"><span>RJ Combined PDF: Option 2 checked, rate 0.50, Firm EIN digits</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="s904337">
+    <div class="card">
+      <h2>904337 · Build a fund lineup column headers</h2>
+      <p>QA task 904404. QA Pass on command center 23, Custom fund list. Proposal 261210105221. Investment bed14572-0187-4804-986b-69f189ec7043.</p>
+      <p><a href="../../../../../ist/releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b/904337-Fund-Lineup-Column-Headers-QA-Report.html">Open the story report ROLL TO PRO tab</a></p>
+      <p>Create a new production investment. Do not reuse a spent link. Stop before Submit on Review.</p>
+      <h3>Create criteria</h3>
+      <table>
+        <tbody>
+          <tr><th>Name</th><td><span class="copy">PRO 904337 C23 1210</span></td></tr>
+          <tr><th>Proposal ID</th><td><span class="copy">261210121001</span> · use a new id if this one is already used</td></tr>
+          <tr><th>Product</th><td>Ascensus</td></tr>
+          <tr><th>Plan Type</th><td>401(k)</td></tr>
+          <tr><th>Installation Type</th><td>Startup</td></tr>
+          <tr><th>Channel</th><td>Advisor Sold</td></tr>
+          <tr><th>Fiduciary Service Type</th><td>None</td></tr>
+          <tr><th>Managed Account</th><td>None</td></tr>
+          <tr><th>Compensation Type</th><td>Fee Based</td></tr>
+          <tr><th>Fund List</th><td>Ascensus Fee Based, and the lineup experience must be Custom</td></tr>
+        </tbody>
+      </table>
+      <p>Fund file used in QA: <a href="../../../../../ist/releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b/evidence/Fund-lineup-template-swapnil.xlsx">Fund-lineup-template-swapnil.xlsx</a></p>
+      <h3>Steps</h3>
+      <ol>
+        <li>Open the production Partner Dashboard → DIGITAL IST PLANS → Create New IST Record For Plan. Enter the criteria above.</li>
+        <li>Open the IST advisor link for that investment. Landing → Let's do it.</li>
+        <li>Choose Start with a blank fund list → Save and continue.</li>
+        <li>On Build a fund lineup, upload the template, or add ZGFAX, ZGFIX, VTIAX, and VTINX.</li>
+        <li>Confirm long fund names wrap inside FUND NAME.</li>
+        <li>Confirm each value sits under its header: TICKER, FUND NAME, MSTAR CATEGORY, MSTAR RATING, MIN. INVEST., SHARE CLASS.</li>
+        <li>Scroll right and confirm YTD, 1-YR, 5-YR, and 12B-1 CURRENT stay over their values.</li>
+        <li>If there are more than 10 funds, open page 2 and check the same alignment.</li>
+        <li>Optional: sort by FUND NAME, delete one fund, add it back.</li>
+        <li>Screenshot the table. Do not click Submit unless the release requires it.</li>
+      </ol>
+      <p><strong>Pass</strong> if wrapped text stays in its column and headers line up with the values. <strong>Fail</strong> if a long name stays on one line and pushes later values away from their headers.</p>
+      <div class="note">QA observation, outside this story: at 768 px width, the fund count overlaps Upload new file. Alignment still held. At 980 px and 1100 px the labels stay separate.</div>
+      <label>Production investment or proposal id <input data-note="904337-id" type="text" style="font:inherit;padding:6px;width:260px"></label>
+      <div class="check"><input type="checkbox" data-check="904337-wrap"><span>Long fund names wrap inside FUND NAME</span></div>
+      <div class="check"><input type="checkbox" data-check="904337-align"><span>Wrapped headers stay aligned with values</span></div>
+      <div class="check"><input type="checkbox" data-check="904337-cat"><span>Long categories wrap inside MSTAR CATEGORY</span></div>
+      <div class="check"><input type="checkbox" data-check="904337-page"><span>Page change and horizontal scroll keep alignment</span></div>
+      <div class="check"><input type="checkbox" data-check="904337-grid"><span>Sort, delete, and add keep alignment</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="after">
+    <div class="card">
+      <h2>After checkout</h2>
+      <ol>
+        <li>Write down every production plan id, offering, and whether it is IK or Group.</li>
+        <li>Drop 882650 Combined PDFs in the PRO-checkout folder.</li>
+        <li>Paste the draft TFS comments yourself. This workspace does not update TFS.</li>
+        <li>Later, send the production test-plan list to Operations for cleanup.</li>
+      </ol>
+      <p>QA findings stay on each story report. Production results can be written back after the walk.</p>
+      <div class="check"><input type="checkbox" data-check="after-ids"><span>Production plan ids recorded</span></div>
+      <div class="check"><input type="checkbox" data-check="after-pdfs"><span>882650 PDFs saved</span></div>
+    </div>
+  </section>
+</main>
+<div id="toast">Copied</div>
+<script>
+(function () {
+  var key = 'qa-hub-roll-to-pro-day-2026-12-10';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { state = {}; }
+  function save() { localStorage.setItem(key, JSON.stringify(state)); }
+  document.querySelectorAll('nav.tabs button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('nav.tabs button').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('section.panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+  document.querySelectorAll('[data-check]').forEach(function (box) {
+    var id = box.getAttribute('data-check');
+    box.checked = !!state[id];
+    box.addEventListener('change', function () { state[id] = box.checked; save(); });
+  });
+  document.querySelectorAll('[data-note]').forEach(function (input) {
+    var id = input.getAttribute('data-note');
+    input.value = state[id] || '';
+    input.addEventListener('input', function () { state[id] = input.value; save(); });
+  });
+  var toast = document.getElementById('toast');
+  document.querySelectorAll('.copy').forEach(function (el) {
+    el.title = 'Click to copy';
+    el.addEventListener('click', function () {
+      var text = el.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      }
+      toast.style.display = 'block';
+      setTimeout(function () { toast.style.display = 'none'; }, 900);
+    });
+  });
+})();
+</script>
+</body>
+</html>
