@@ -1,5 +1,41 @@
 [
     {
+        "key":  "roll-to-pro-2026-12-11",
+        "taskId":  "905304",
+        "folder":  "roll-to-pro-2026-12-11",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "ROLL TO PRO · December 11, 2026 (~3 PM)",
+        "summary":  "Completed release: 901461 Dual Document. In Production.",
+        "created":  "2026-12-11",
+        "lastTested":  "2026-12-11",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "3 PM Dual Document release 2026-12-11 completed.",
+        "archived":  true,
+        "archivedAt":  "2026-12-11",
+        "archiveNote":  "Release completed 2026-12-11.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-11",
+        "path":  "products/doe/releases/2026/sprint-112/roll-to-pro-2026-12-11",
+        "prodRelPath":  "releases/2026/sprint-112/roll-to-pro-2026-12-11",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/roll-to-pro-2026-12-11/index.html",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/doe/releases/2026/sprint-112/roll-to-pro-2026-12-11/README.md",
+        "evidence":  0,
+        "allHtmls":  [
+                         {
+                             "name":  "index.html",
+                             "path":  "products/doe/releases/2026/sprint-112/roll-to-pro-2026-12-11/index.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
         "key":  "902978",
         "taskId":  "903437",
         "folder":  "902978-ist-create-model-portfolios-limit-percentage-ent",
@@ -51,6 +87,65 @@
                      ]
     },
     {
+        "key":  "901461",
+        "taskId":  "905304",
+        "folder":  "901461-dual-document-issue",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "Dual Document Issue",
+        "summary":  "In PRO 2026-12-11. Dual Document Effective Date matrix (BAML + G2.2 walked).",
+        "created":  "2026-12-10",
+        "lastTested":  "2026-12-11",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-11. QA Pass plan 563325; OBS documented.",
+        "archived":  true,
+        "archivedAt":  "2026-12-11",
+        "archiveNote":  "Rolled to PRO 2026-12-11.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-11",
+        "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue",
+        "prodRelPath":  "releases/2026/sprint-112/stories/901461-dual-document-issue",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/905304-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/README.md",
+        "evidence":  124,
+        "allHtmls":  [
+                         {
+                             "name":  "901461-Dual-Document-Issue-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.html"
+                         },
+                         {
+                             "name":  "901461-retest-after-fix.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-retest-after-fix.html"
+                         },
+                         {
+                             "name":  "901461-tfs-comment-roll-to-pro.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-tfs-comment-roll-to-pro.html"
+                         },
+                         {
+                             "name":  "904935-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/904935-tfs-comment.html"
+                         },
+                         {
+                             "name":  "905304-tfs-comment-pass-close.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/905304-tfs-comment-pass-close.html"
+                         },
+                         {
+                             "name":  "905304-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/905304-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "901461-Dual-Document-Issue-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
         "key":  "roll-to-pro",
         "taskId":  "",
         "folder":  "roll-to-pro",
@@ -58,17 +153,17 @@
         "prodId":  "doe",
         "year":  "2026",
         "sprint":  "Sprint 112",
-        "title":  "ROLL TO PRO · December 10, 2026",
-        "summary":  "Open the checkout page: http://localhost:5090/products/doe/releases/2026/sprint-112/roll-to-pro/index.html Stories: 895287, 895865, 882650, and 904337. 901461 is held from this release.",
+        "title":  "ROLL TO PRO · December 10, 2026 (noon)",
+        "summary":  "Completed release: 895287, 895865, 882650, 904337. In Production.",
         "created":  "2026-12-10",
         "lastTested":  "2026-12-10",
-        "verdict":  "IN PROGRESS",
-        "verdictNote":  "",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Noon release 2026-12-10 completed.",
+        "archived":  true,
+        "archivedAt":  "2026-12-10",
+        "archiveNote":  "Release completed 2026-12-10.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-10",
         "path":  "products/doe/releases/2026/sprint-112/roll-to-pro",
         "prodRelPath":  "releases/2026/sprint-112/roll-to-pro",
         "reportHtml":  "products/doe/releases/2026/sprint-112/roll-to-pro/index.html",
@@ -138,16 +233,16 @@
         "year":  "2026",
         "sprint":  "Sprint 112",
         "title":  "IST Favorites | Fix misaligned column headers on Build a Fund Lineup",
-        "summary":  "QA Pass. Long names wrap; headers align with columns.",
+        "summary":  "In PRO 2026-12-10. IST fund-lineup column header alignment.",
         "created":  "2026-12-10",
         "lastTested":  "2026-12-10",
-        "verdict":  "PASS",
-        "verdictNote":  "Ready for ROLL TO PRO. 40-fund upload. Headers align.",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-10 noon release.",
+        "archived":  true,
+        "archivedAt":  "2026-12-10",
+        "archiveNote":  "Rolled to PRO 2026-12-10.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-10",
         "path":  "products/ist/releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b",
         "prodRelPath":  "releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b",
         "reportHtml":  "products/ist/releases/2026/sprint-112/stories/904337-ist-favorites-fix-misaligned-column-headers-on-b/904337-Fund-Lineup-Column-Headers-QA-Report.html",
@@ -177,53 +272,88 @@
                      ]
     },
     {
-        "key":  "901461",
-        "taskId":  "904935",
-        "folder":  "901461-dual-document-issue",
+        "key":  "895865",
+        "taskId":  "901235",
+        "folder":  "895865-doh-vs-establishment-date",
         "product":  "DOE",
         "prodId":  "doe",
         "year":  "2026",
         "sprint":  "Sprint 112",
-        "title":  "Dual Document Issue",
-        "summary":  "Retest after fix: OBS. Group 2.2 and BAML Individual(k) walked. Custom date Save stays. Group 2.2 Match to Safe Harbor No stays on January 1, 2027.",
-        "created":  "2026-12-10",
+        "title":  "Allow hire date equal to business establishment date (G2 / G2.2)",
+        "summary":  "In PRO 2026-12-10. Hire date may equal establishment date (Startup).",
+        "created":  "2026-12-07",
         "lastTested":  "2026-12-10",
-        "verdict":  "OBS",
-        "verdictNote":  "Retest after Erik fix · G2.2 OBS · IK regression pass · custom date continue stays",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue",
-        "prodRelPath":  "releases/2026/sprint-112/stories/901461-dual-document-issue",
-        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.html",
-        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.docx",
-        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/905304-tfs-comment.html",
-        "readme":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/README.md",
-        "evidence":  91,
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-10 noon release.",
+        "archived":  true,
+        "archivedAt":  "2026-12-10",
+        "archiveNote":  "Rolled to PRO 2026-12-10.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-10",
+        "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date",
+        "prodRelPath":  "releases/2026/sprint-112/stories/895865-doh-vs-establishment-date",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/901235-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/README.md",
+        "evidence":  17,
         "allHtmls":  [
                          {
-                             "name":  "901461-Dual-Document-Issue-QA-Report.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.html"
+                             "name":  "895865-DOH-Equals-Establishment-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html"
                          },
                          {
-                             "name":  "901461-retest-after-fix.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-retest-after-fix.html"
-                         },
-                         {
-                             "name":  "904935-tfs-comment.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/904935-tfs-comment.html"
-                         },
-                         {
-                             "name":  "905304-tfs-comment.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/905304-tfs-comment.html"
+                             "name":  "901235-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/901235-tfs-comment.html"
                          }
                      ],
         "allDocxs":  [
                          {
-                             "name":  "901461-Dual-Document-Issue-QA-Report.docx",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.docx"
+                             "name":  "895865-DOH-Equals-Establishment-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "895287",
+        "taskId":  "901682",
+        "folder":  "895287-high-severity-accessibility",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "Fix 2 High Severity Accessibility Issues (AI85 / AI87)",
+        "summary":  "In PRO 2026-12-10. AI85/AI87 accessibility on BAML Your Business.",
+        "created":  "2026-12-08",
+        "lastTested":  "2026-12-10",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-10 noon release.",
+        "archived":  true,
+        "archivedAt":  "2026-12-10",
+        "archiveNote":  "Rolled to PRO 2026-12-10.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-10",
+        "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility",
+        "prodRelPath":  "releases/2026/sprint-112/stories/895287-high-severity-accessibility",
+        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/901682-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/README.md",
+        "evidence":  9,
+        "allHtmls":  [
+                         {
+                             "name":  "895287-High-Severity-Accessibility-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html"
+                         },
+                         {
+                             "name":  "901682-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/901682-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895287-High-Severity-Accessibility-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.docx"
                          }
                      ]
     },
@@ -236,16 +366,16 @@
         "year":  "2026",
         "sprint":  "Sprint 112",
         "title":  "Revised Advisor Fee Options forms (Group 2.2)",
-        "summary":  "ROLL TO PRO 2026-12-10. Day pack + portal + Dec 10 data in report. Drop Combined PDFs in evidence/PRO-checkout.",
+        "summary":  "In PRO 2026-12-10. Advisor Fee Options forms (Group 2.2).",
         "created":  "2026-12-03",
         "lastTested":  "2026-12-10",
-        "verdict":  "PASS",
-        "verdictNote":  "PRO day 12/10 · advisor-only Opt2+EIN · checklist in ROLL TO PRO tab",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
+        "verdict":  "IN PRODUCTION",
+        "verdictNote":  "Rolled to PRO 2026-12-10 noon release.",
+        "archived":  true,
+        "archivedAt":  "2026-12-10",
+        "archiveNote":  "Rolled to PRO 2026-12-10.",
+        "inProduction":  true,
+        "inProductionAt":  "2026-12-10",
         "path":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options",
         "prodRelPath":  "releases/2026/sprint-112/stories/882650-advisor-fee-options",
         "reportHtml":  "products/doe/releases/2026/sprint-112/stories/882650-advisor-fee-options/882650-Advisor-Fee-Options-QA-Report.html",
@@ -427,92 +557,6 @@
                      ],
         "allDocxs":  [
 
-                     ]
-    },
-    {
-        "key":  "895865",
-        "taskId":  "901235",
-        "folder":  "895865-doh-vs-establishment-date",
-        "product":  "DOE",
-        "prodId":  "doe",
-        "year":  "2026",
-        "sprint":  "Sprint 112",
-        "title":  "Allow hire date equal to business establishment date (G2 / G2.2)",
-        "summary":  "ROLL TO PRO ready. G2.2 Essentials 551242 + G2 BAML 551283 PASS (H\u003cE error; H=E/H\u003eE allowed). How we tested + ROLL TO PRO tabs.",
-        "created":  "2026-12-07",
-        "lastTested":  "2026-12-09",
-        "verdict":  "PASS",
-        "verdictNote":  "ROLL TO PRO · G2.2+G2 PASS · RJ/OD optional",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date",
-        "prodRelPath":  "releases/2026/sprint-112/stories/895865-doh-vs-establishment-date",
-        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html",
-        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.docx",
-        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/901235-tfs-comment.html",
-        "readme":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/README.md",
-        "evidence":  17,
-        "allHtmls":  [
-                         {
-                             "name":  "895865-DOH-Equals-Establishment-QA-Report.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.html"
-                         },
-                         {
-                             "name":  "901235-tfs-comment.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/901235-tfs-comment.html"
-                         }
-                     ],
-        "allDocxs":  [
-                         {
-                             "name":  "895865-DOH-Equals-Establishment-QA-Report.docx",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/895865-doh-vs-establishment-date/895865-DOH-Equals-Establishment-QA-Report.docx"
-                         }
-                     ]
-    },
-    {
-        "key":  "895287",
-        "taskId":  "901682",
-        "folder":  "895287-high-severity-accessibility",
-        "product":  "DOE",
-        "prodId":  "doe",
-        "year":  "2026",
-        "sprint":  "Sprint 112",
-        "title":  "Fix 2 High Severity Accessibility Issues (AI85 / AI87)",
-        "summary":  "ROLL TO PRO ready. AI85+AI87 PASS on BAML Your Business 553430. How we tested + ROLL TO PRO checklist (PRO task 903207).",
-        "created":  "2026-12-08",
-        "lastTested":  "2026-12-09",
-        "verdict":  "PASS",
-        "verdictNote":  "ROLL TO PRO · AI85/AI87 PASS",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility",
-        "prodRelPath":  "releases/2026/sprint-112/stories/895287-high-severity-accessibility",
-        "reportHtml":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html",
-        "reportDocx":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.docx",
-        "commentHtml":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/901682-tfs-comment.html",
-        "readme":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/README.md",
-        "evidence":  9,
-        "allHtmls":  [
-                         {
-                             "name":  "895287-High-Severity-Accessibility-QA-Report.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.html"
-                         },
-                         {
-                             "name":  "901682-tfs-comment.html",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/901682-tfs-comment.html"
-                         }
-                     ],
-        "allDocxs":  [
-                         {
-                             "name":  "895287-High-Severity-Accessibility-QA-Report.docx",
-                             "path":  "products/doe/releases/2026/sprint-112/stories/895287-high-severity-accessibility/895287-High-Severity-Accessibility-QA-Report.docx"
-                         }
                      ]
     },
     {

@@ -83,6 +83,24 @@ Scope: Group 2 and Group 2.2 **group** 401(k) Startup plans. PYE **12/31**. Toda
 | TC-901461-014 | 562248 | FAIL | 01/08/2027 accepted and stored. Save and continue stayed. |
 | G2.2 group | 562248 / 562249 / 562250 | OBS | Regular Group 2.2 Dual Document walks completed. Story stays off ROLL TO PRO. |
 
+## Results — 2026-12-11 after promotion (905858 / 905757)
+
+Demo plan **563325** BAML Group. Default NonElective / NoSH date on this day = **December 18, 2026**.
+
+| ID | Plan | Result | Actual |
+| --- | --- | --- | --- |
+| TC-901461-001 | 563325 | PASS | 35-day sentence. Earliest / default January 1, 2027. |
+| TC-901461-002 | 563325 | OBS | Before-2027 blocked. Error still not visible on Group 2. |
+| TC-901461-003 | 563325 | PASS | January 1, 2027 → dualDocument No. |
+| TC-901461-004 | 563325 | PASS | NonElective 3/4/5/6: no 35-day sentence; default December 18, 2026. |
+| TC-901461-005 | 563325 | PASS | NonElective December 18 → dualDocument Yes. |
+| TC-901461-006 | 563325 | PASS | Safe Harbor No after Match: not stuck to 01/01/2027; December 18 advances; dualDocument No. |
+| TC-901461-007 / 008 / 009 | 563325 | PASS | Enhanced Match 4/5/6 same 35-day floor as Basic Match. |
+| TC-901461-011 | 563325 | PASS / OBS | First day after Match → 2027-01-01. After fresh NoSH path → 2026-01-01. After NE then NoSH reuse → can leave 2027-01-01 / stale dualDocument Yes. |
+| TC-901461-014 | 563325 | PASS | Custom Match 01/08/2027 stored and **Save and continue advanced** (905757 fix). Custom NoSH / NE 12/23/2026 also advanced. |
+| SIMPLE priorSimple | 563327 | OBS | Replace-with-SH stored correctly. Contribution Elections still allowed Safe Harbor **No** (Ian expected required / no opt-out). Effective Date not finished — session error. |
+| PRO checkout | — | NOT RUN | Swapnil manual PRO ~3 PM 2026-12-11. See MANUAL-STEPS-PROD-READY.md + ROLL TO PRO tab. |
+
 ## dualDocument original rule (story AC)
 
 After **10/1**, if `safeHarborContribution` = Yes **and** `recordkeepingEffectiveDateStartup` is between **10/2 and 12/31** of the same year, `dualDocument` = Yes. Defect: `planEffectiveDateNew` was set to **1/1/2027** instead of **1/1/2026**, which produced a Traditional 401(k) (not Safe Harbor) document dated 2027.

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8" /><title>901461 ROLL TO PRO — paste into ADO (do not post from agent)</title></head>
+<body>
+<p><b>901461 Dual Document Issue — ROLL TO PRO ready (2026-12-11 ~3 PM ET)</b></p>
+<p>QA retest after promotion (905858) and Save-and-continue fix (905757). Dual Document Effective Date matrix on <b>BAML Group</b> plan <b>563325</b> Pass with documented OBS. Group 2.2 walked Dec 10 (562248 / 562249 / 562250). BAML Individual(k) 562247 regression Pass (group Dual Doc UI stayed off).</p>
+<p><b>PRO checkout (Swapnil only — agent never opens PRO):</b></p>
+<ul>
+  <li><b>Primary:</b> one BAML Group plan — Case A: Match → NonElective 3% → Safe Harbor No on the same plan.</li>
+  <li><b>Optional:</b> Group 2.2 Case B (fresh NoSH + NonElective).</li>
+  <li>Fixtures (NAICS <code>541511</code>, EIN <code>27-9991211</code>, etc.) + steps: story folder <code>MANUAL-STEPS-PROD-READY.md</code> and HTML report tab <b>ROLL TO PRO</b>.</li>
+  <li>priorSimple = never sponsored for Dual Doc matrix. Stop before Review Submit unless documents needed.</li>
+</ul>
+<p><b>Pass criteria in PRO:</b> Match 35-day + Jan 1 2027 + dualDocument No; custom date continue advances; NonElective no 35-day + dualDocument Yes + First day 1/1/2026; Safe Harbor No dates shown / not stuck to 01/01/2027 / dualDocument No.</p>
+<p><b>OBS to watch (not Dual Doc blockers if Pass criteria hold):</b> Group 2 Match before-2027 may block without visible error; reused-plan dualDocument can stay Yes after NE→NoSH; SIMPLE priorSimple SH-required path still allowed Safe Harbor No in QA (separate OBS — out of Case A scope).</p>
+<p>HTML + Word: <code>901461-Dual-Document-Issue-QA-Report</code>. Paste this comment only — do not post from workspace.</p>
+</body>
+</html>

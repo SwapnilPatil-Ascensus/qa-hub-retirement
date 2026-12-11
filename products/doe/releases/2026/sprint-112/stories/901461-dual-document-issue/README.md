@@ -1,19 +1,38 @@
 # 901461 — Dual Document Issue
 
+**Status:** IN PRODUCTION · rolled **2026-12-11 ~3 PM ET**  
 **Story:** [901461](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/901461) Dual Document Issue  
-**QA task:** [904935](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/904935) QA Review — Dual Document Issue  
-**Retest task:** [905304](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905304) QA Review — Dual Doc Issue — Bug Fix Retest  
-**Sprint:** 112 · Team Ravens · **Retest 2026-12-10: OBS.** Safe Harbor No default date works on Group 2 and on a fresh Group 2.2 first visit. Custom date Save and continue stays on the recordkeeping screen. BAML Individual(k) regression did not show the group date screen.
+**QA task:** [905304](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905304) · Promotion [905858](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905858) · Continue fix [905757](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905757)  
+**Sprint:** 112 · Team Ravens
 
-Open the HTML report: `901461-Dual-Document-Issue-QA-Report.html`
+QA Pass on BAML Group plan **563325** (Match / Enhanced / NonElective / Safe Harbor No). Custom-date Save and continue fixed. PRO checkout completed. OBS documented (G2 before-2027 error text; reused-plan dualDocument; SIMPLE SH opt-out separate).
+
+## Open first
 
 | File | Purpose |
 | --- | --- |
-| `test-cases.md` | Cases from 904935 + extras, morning and retest results |
-| `observations.md` | Retest findings |
-| `run-log.md` | Walk log |
-| `MANUAL-STEPS-PROD-READY.md` | QA + PRO recreate steps |
-| `901461-retest-after-fix.html` | Retest checklist used after the fix |
-| `905304-tfs-comment.html` | Paste-ready ADO comment for the retest (not posted) |
-| `904935-tfs-comment.html` | Morning fail write-up (not posted) |
-| `evidence/retest-2026-12-10/` | Retest screenshots |
+| `901461-Dual-Document-Issue-QA-Report.html` | Full HTML report — **How we tested** + **ROLL TO PRO** |
+| `901461-Dual-Document-Issue-QA-Report.docx` | Word copy |
+| `MANUAL-STEPS-PROD-READY.md` | PRO fixtures + Case A/B steps |
+| `905304-tfs-comment-pass-close.html` | Paste-ready PASS close comment (images embedded) |
+| `901461-tfs-comment-roll-to-pro.html` | ROLL TO PRO day paste draft |
+
+## Release pages
+
+| Date | Page |
+| --- | --- |
+| 2026-12-11 ~3 PM | [roll-to-pro-2026-12-11](../../roll-to-pro-2026-12-11/index.html) — this story |
+| 2026-12-10 noon | [roll-to-pro](../../roll-to-pro/index.html) — 895287 / 895865 / 882650 / 904337 |
+
+## Evidence & notes
+
+| Path | Purpose |
+| --- | --- |
+| `evidence/retest-2026-12-11/` | Dec 11 screenshots + progress notes |
+| `evidence/retest-2026-12-10/` | Dec 10 retest screenshots |
+| `observations.md` | Findings / OBS |
+| `test-cases.md` | Cases + Dec 11 results |
+| `905304-tfs-comment.html` | Earlier OBS retest draft (superseded by pass-close) |
+| `904935-tfs-comment.html` | Morning fail write-up |
+
+Stories Home → **In Production** tab after `Build-StoriesHome.ps1`.

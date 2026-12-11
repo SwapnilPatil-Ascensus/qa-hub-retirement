@@ -26,29 +26,30 @@ function Nr($t) { V $t 'nr' }
 
 $tfs = 'http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit'
 $ev = 'evidence/retest-2026-12-10'
+$ev11 = 'evidence/retest-2026-12-11'
 
 $hdr  = Tbl $null @(
-  @((V 'Story' 'info'), '901461 - Dual Document Issue. Group 2 and Group 2.2 group 401(k). Retest after the Safe Harbor No fix.'),
-  @((V 'Tasks' 'info'), '904935 QA Review Done (Swapnil Patil). 905304 QA Review - Dual Doc Issue - Bug Fix Retest To Do (Swapnil Patil). Story Committed, assigned Erik Youdal.'),
-  @((V 'Scope' 'info'), 'Erik asked QA to review the Dual Doc issue again and check that the fix did not break something else. Retest covers Group 2 BAML Group, Group 2.2 group plans, and a BAML Individual(k) regression because that path shares code with the group flow.')
+  @((V 'Story' 'info'), '901461 - Dual Document Issue. Group 2 and Group 2.2 group 401(k). **IN PRODUCTION** 2026-12-11 ~3 PM.'),
+  @((V 'Tasks' 'info'), '904935 QA Done. 905304 Bug Fix Retest Done. 905757 Save and Continue fix. 905858 Promotion to QA. Rolled to PRO · Erik Youdal.'),
+  @((V 'Scope' 'info'), 'Dual Document Effective Date matrix on BAML Group + Group 2.2. QA Pass plan 563325. PRO checkout completed 2026-12-11. Release page: roll-to-pro-2026-12-11.')
 ) '14%,86%'
-$hdr += H3 'What I need to do'
+$hdr += H3 'Status'
 $hdr += Numbered @(
-  '**OBS on QA for 905304.** The Safe Harbor No blank date and the stuck 01/01/2027 date are fixed on Group 2 BAML Group for the default date. Default December 17, 2026 can be saved, and dualDocument is No.',
-  'Custom dates on Safe Harbor No and NonElective are accepted, including 12/23/2026, but Save and continue stays on the recordkeeping screen. Match dates after 1/1/2027 can be selected and also stay on that screen.',
-  'Group 2 Match still blocks a date before 1/1/2027. The error message is not visible on Group 2. On Group 2.2 the same error is visible.',
-  'Fresh NonElective still sets dualDocument Yes, and First day of the plan year still sets planEffectiveDateNew 2026-01-01, on Group 2 and Group 2.2.',
-  'On Group 2.2 plan 562248, changing Safe Harbor Yes Match to Safe Harbor No left January 1, 2027 selected and rejected 12/23/2026 with the January 1, 2027 floor. Fresh Safe Harbor No plan 562249 shows December 17, 2026 after business more-info is saved.',
-  'BAML Individual(k) plan 562247 does not show the group Safe Harbor or recordkeeping date choices. Shared Dual Document fields stayed hidden. Walk stopped on Employer Acknowledgement.',
-  'Paste 905304-tfs-comment.html when ready. Do not post from this workspace. Story is not marked ready for ROLL TO PRO.'
+  '**In Production** as of 2026-12-11. PRO testing completed and marked done.',
+  'QA baseline: BAML plan [[copy:563325]] Pass. G2.2 walked Dec 10 ([[copy:562248,562249,562250]]).',
+  'Release pack: `products/doe/releases/2026/sprint-112/roll-to-pro-2026-12-11/`. Prior noon release: `roll-to-pro/` (Dec 10).',
+  'OBS remain documented (not blockers): G2 Match before-2027 error text; reused-plan dualDocument; SIMPLE SH opt-out separate.',
+  'Paste close comment if needed: `905304-tfs-comment-pass-close.html`. Do not post from this workspace.'
 )
 $hdr += H3 'Verdict at a glance'
-$hdr += Tbl @('Tab', 'Plan IDs', 'Screen', 'Date rule', 'dualDocument', 'Effective date', 'Overall') @(
-  @('**G2 BAML Group**', '[[copy:562240,562244,562245]]', (Pf 'PASS'), (Ob 'OBS'), (Pf 'PASS'), (Ob 'OBS'), (Ob 'OBS')),
+$hdr += Tbl @('Tab', 'Plan IDs', 'Screen', 'Date rule', 'dualDocument', 'Continue', 'Overall') @(
+  @('**G2 BAML Group (Dec 11)**', '[[copy:563325]]', (Pf 'PASS'), (Ob 'OBS'), (Pf 'PASS'), (Pf 'PASS'), (Pf 'PASS')),
+  @('**G2 BAML (Dec 10)**', '[[copy:562240,562244,562245]]', (Pf 'PASS'), (Ob 'OBS'), (Pf 'PASS'), (Ob 'OBS'), (Ob 'OBS')),
   @('**BAML Individual(k)**', '[[copy:562247]]', (Pf 'PASS'), (Pf 'PASS'), (Pf 'PASS'), (Pf 'PASS'), (Pf 'PASS')),
-  @('**G2.2 Group**', '[[copy:562248,562249,562250]]', (Ob 'OBS'), (Ob 'OBS'), (Pf 'PASS'), (Ob 'OBS'), (Ob 'OBS'))
-) '16%,18%,12%,14%,14%,14%,12%'
-$hdr += Callout 'warn' 'QA retest result is OBS. The original Safe Harbor No defect is fixed for the default date on a first visit. Custom date Save and continue does not advance, so a date other than the default cannot be completed. Match dates after January 1, 2027 also stay. On Group 2.2, changing Match to Safe Harbor No still keeps the January 1, 2027 floor. Keep this story off ROLL TO PRO until that continue behavior is accepted or fixed.'
+  @('**G2.2 Group**', '[[copy:562248,562249,562250]]', (Ob 'OBS'), (Pf 'PASS'), (Pf 'PASS'), (Ob 'OBS'), (Ob 'OBS'))
+) '18%,20%,12%,12%,12%,12%,14%'
+$hdr += Callout 'ok' '**IN PRODUCTION 2026-12-11.** Dec 11 QA on plan 563325 Pass. Safe Harbor No blank/stuck fixed. Custom-date Save and continue advances (905757). Match / Enhanced / NonElective / Safe Harbor No matrix Pass with documented OBS. PRO checkout completed. Release: roll-to-pro-2026-12-11.'
+$hdr += Callout 'warn' 'OBS to watch in PRO: (1) Match before-2027 may block without visible error on Group 2. (2) After NonElective, switching to Safe Harbor No can leave stale dualDocument Yes on a reused plan. (3) SIMPLE priorSimple replace-with-SH still allowed Safe Harbor No in QA — separate from Dual Doc matrix; use never sponsored for PRO Case A.'
 
 $g2 = @{
   Id = 'g2'
@@ -197,12 +198,84 @@ $howWeTested = @{
   Title = 'How we tested'
   Sections = @(
     @{ Id = 'setup'; Title = 'Setup'; Html = (Bullets @(
-      'Environment: **QA only**. Group 2 BAML Group Startup, BAML Individual(k) Startup, and Group 2.2 Group Plan Direct Sold Startup.',
-      'Plan year end 12/31. Auto-enrollment No. Eligibility completed.',
-      'Submit not clicked. Plans left Not final.',
-      'No portal tokens stored. Morning plans were not reused.'
+      'Environment: **QA only**. Latest matrix **2026-12-11** on BAML Group plan [[copy:563325]] after promotion (905858 / 905757).',
+      'Also: Dec 10 Group 2 BAML (562240/562244/562245), Group 2.2 (562248/562249/562250), BAML Individual(k) 562247.',
+      'Plan year end 12/31. Auto-enrollment No. Eligibility completed. priorSimple never sponsored for Dual Doc matrix.',
+      'Submit not clicked. Plans left Not final. No portal tokens stored.'
     )) }
-    @{ Id = 'walk-a'; Title = 'Walk A — Safe Harbor Yes, Basic Match, then Enhanced Match'; Html = (
+    @{ Id = 'walk-dec11-match'; Title = 'Walk Dec11-A — BAML Match + Enhanced (plan 563325)'; Html = (
+      (Tbl @('Field', 'Value') @(
+        @('Plan', '[[copy:563325]]'),
+        @('Business', 'QA SWP 1211 DualDoc'),
+        @('Onboarding', '[[copy:0209d2f0-15af-4083-9f06-517cef0712db]]'),
+        @('Submission', '[[copy:6b1c378aedf0c0f7e5126d69]]')
+      )) +
+      (Numbered @(
+        'Open Contribution Elections → Safe Harbor Yes · Basic Match. Reach Effective Date / recordkeeping.',
+        'Expect 35-day sentence and January 1, 2027. Try 12/23/2026 — blocked (often no visible error on Group 2).',
+        'Try 01/08/2027 — accepted. Save and continue should advance after 905757.',
+        'Save January 1, 2027. dualDocument = No. First day of the plan year → planEffectiveDateNew 2027-01-01.',
+        'Change to Enhanced Match 4%, 5%, 6%. Same 35-day screen each time.'
+      )) +
+      (Fig "$ev11/walk-match/01-match-screen.png" 'Dec 11 Basic Match — 35-day sentence and January 1, 2027.' 640) +
+      (Fig "$ev11/walk-match/02-match-before-2027-no-visible-error.png" 'Dec 11 Match before 2027 — blocked, no visible error on Group 2.' 640) +
+      (Fig "$ev11/walk-match/03-match-custom-0108-stays.png" 'Dec 11 Match custom 01/08/2027 accepted.' 640) +
+      (Fig "$ev11/walk-match/04-match-jan1-plan-effective.png" 'Dec 11 Match January 1, 2027 — plan effective date.' 640) +
+      (Fig "$ev11/walk-match/05-match-review-stop.png" 'Dec 11 Match Review — stop before Submit.' 640) +
+      (Fig "$ev11/walk-enhanced/01-enhanced-match-4.png" 'Dec 11 Enhanced Match 4% — same 35-day rule.' 640) +
+      (Fig "$ev11/walk-enhanced/04-enhanced-match-5.png" 'Dec 11 Enhanced Match 5%.' 640) +
+      (Fig "$ev11/walk-enhanced/05-enhanced-match-6.png" 'Dec 11 Enhanced Match 6%.' 640)
+    ) }
+    @{ Id = 'walk-dec11-nosh'; Title = 'Walk Dec11-B — Safe Harbor No after Match (563325)'; Html = (
+      (Tbl @('Field', 'Value') @(
+        @('Plan', '[[copy:563325]]'),
+        @('Path', 'After Match → Safe Harbor No, discretionary match Yes')
+      )) +
+      (Numbered @(
+        'Contribution Elections → Safe Harbor No. Return to recordkeeping.',
+        'Expect December 18, 2026 (≈+7 days) and Choose a different date. Not blank. Not stuck to 01/01/2027.',
+        'Custom 12/23/2026 accepted. Default December 18 advances. dualDocument = No.',
+        'First day of the plan year → planEffectiveDateNew 2026-01-01 on the clean NoSH path.'
+      )) +
+      (Fig "$ev11/walk-nosh/01-nosh-after-match-dec18.png" 'Dec 11 Safe Harbor No after Match — December 18 default.' 640) +
+      (Fig "$ev11/walk-nosh/02-nosh-custom-1223-stays.png" 'Dec 11 NoSH custom 12/23/2026 accepted.' 640) +
+      (Fig "$ev11/walk-nosh/03-nosh-dec18-plan-effective.png" 'Dec 11 NoSH plan effective after December 18.' 640)
+    ) }
+    @{ Id = 'walk-dec11-ne'; Title = 'Walk Dec11-C — NonElective + return to Match (563325)'; Html = (
+      (Tbl @('Field', 'Value') @(
+        @('Plan', '[[copy:563325]]'),
+        @('Path', 'NonElective 3–6% then return to Basic Match')
+      )) +
+      (Numbered @(
+        'Safe Harbor Yes · NonElective 3%. Expect no 35-day sentence. Default December 18, 2026.',
+        'Custom 12/23/2026 accepted. Default advances. dualDocument = Yes. First day → 2026-01-01 on clean path.',
+        'Repeat NonElective 4%, 5%, 6% — same NonElective screen. Timing modal may appear; Escape if Close sticks.',
+        'OBS: after NonElective, switching to Safe Harbor No can leave dualDocument Yes / First day 2027-01-01 on the reused plan.',
+        'Return to Basic Match: 35-day returns. Saving January 1, 2027 sets dualDocument No again.'
+      )) +
+      (Fig "$ev11/walk-ne/01-ne-after-nosh-dec18.png" 'Dec 11 NonElective — December 18, no 35-day sentence.' 640) +
+      (Fig "$ev11/walk-ne/02-ne-custom-1223-stays.png" 'Dec 11 NonElective custom 12/23/2026.' 640) +
+      (Fig "$ev11/walk-ne/03-ne-timing-modal.png" 'Dec 11 Safe harbor timing rules modal.' 640) +
+      (Fig "$ev11/walk-ne/04-ne-dec18-plan-effective.png" 'Dec 11 NonElective plan effective after December 18.' 640) +
+      (Fig "$ev11/walk-match/07-match-return-from-ne.png" 'Dec 11 return to Match after NonElective — 35-day restored.' 640)
+    ) }
+    @{ Id = 'walk-dec11-simple'; Title = 'Walk Dec11-D — SIMPLE priorSimple (563327, OBS / incomplete)'; Html = (
+      (Tbl @('Field', 'Value') @(
+        @('Plan', '[[copy:563327]]'),
+        @('Business', 'QA SWP 1211 DualDoc Simple'),
+        @('Onboarding', '[[copy:2845154e-7d81-40e8-95aa-3061bf2c5e98]]')
+      )) +
+      (Callout 'warn' 'Separate from Dual Doc PRO Case A. Use priorSimple never sponsored for PRO Dual Document matrix.') +
+      (Numbered @(
+        'priorSimple = Yes, SIMPLE IRA being terminated to be replaced with this safe harbor — stored correctly.',
+        'Ian expectation: Safe Harbor required / cannot opt out. QA: Safe Harbor No still selectable.',
+        'Session error blocked Effective Date / DocuSign. Off-calendar PYE window not walked.'
+      )) +
+      (Fig "$ev11/walk-simple/01-simple-options.png" 'Dec 11 SIMPLE priorSimple options.' 640) +
+      (Fig "$ev11/walk-simple/02-simple-replace-selected.png" 'Dec 11 replace-with-SH selected.' 640) +
+      (Fig "$ev11/conversation/ian-priorsimple-hard-stop.png" 'Ian note — SH required / hard stop expectation.' 640)
+    ) }
+    @{ Id = 'walk-a'; Title = 'Walk A (Dec 10) — Safe Harbor Yes, Basic Match, then Enhanced Match'; Html = (
       (Tbl @('Field', 'Value') @(
         @('Plan', '[[copy:562240]]'),
         @('Business', 'QA SWP 1210 DualDoc Match2'),
@@ -380,15 +453,160 @@ $howWeTested = @{
   )
 }
 
+$rollToPro = @{
+  Id = 'rollpro'
+  Title = 'ROLL TO PRO'
+  Sections = @(
+    @{
+      Id = 'pro-guard'
+      Title = 'Before you start (PRO — Swapnil only)'
+      Html = (Callout 'warn' '**ROLL TO PRO — 2026-12-11 ~3 PM ET.** Agent never opens PRO hosts. One DOE tab. No portal `token=` / OTP in files. Full sheet: `MANUAL-STEPS-PROD-READY.md`.') +
+             (Bullets @(
+               'Primary: **one BAML Group** plan — Case A Match → NonElective → Safe Harbor No.',
+               'Optional if time: **Group 2.2** Case B (fresh NoSH + NonElective).',
+               'priorSimple = never sponsored for Dual Doc matrix. Stop before Review Submit unless documents needed.',
+               'QA Pass reference: plan [[copy:563325]] (Dec 11). G2.2 walked Dec 10: [[copy:562248,562249,562250]].'
+             ))
+    }
+    @{
+      Id = 'pro-fixture'
+      Title = 'Copy-paste fixture — BAML Group (P1)'
+      Html = (Para 'Release code **1211**. New business / EIN every PRO run.') +
+             (Tbl @('Field', 'Value') @(
+               @('Business name', '[[copy:PRO SWP 1211 DualDoc BAML]]'),
+               @('Street / City / State / ZIP', '[[copy:11 Fake Drive]] / [[copy:Harrisburg]] / PA / [[copy:17110]]'),
+               @('Phone / Email', '[[copy:(714) 307-4266]] / swapnil.patil@ascensus.com'),
+               @('Establishment / Tax year end', '[[copy:01/01/2018]] / [[copy:12/31]]'),
+               @('EIN', '[[copy:27-9991211]]'),
+               @('NAICS', '[[copy:541511]]'),
+               @('Business type', 'LLC'),
+               @('SIMPLE IRA (priorSimple)', 'No, the business has never sponsored a SIMPLE IRA'),
+               @('Payroll', 'Bi-Weekly · pay dates [[copy:12/18/2026]] + [[copy:01/01/2027]]'),
+               @('Banking', 'PRO banking fixture (not QA 011000138). Account [[copy:99912111]] Checking'),
+               @('Employee', 'Alex Rivera · DOB [[copy:05/14/1988]] · hire [[copy:06/01/2020]] · SSN [[copy:999-01-1211]]'),
+               @('Eligibility', 'Age 21 · service 3 months · Immediate · waiver No'),
+               @('Auto-enrollment / Profit sharing', 'No / Salary Proportionate · Plan Year Comp · Immediate vesting')
+             ) '28%,72%') +
+             (Para 'Spare EIN: [[copy:36-9991211]], [[copy:45-9991211]]. Spare street: [[copy:12 Fake Drive]].')
+    }
+    @{
+      Id = 'pro-fixture-g22'
+      Title = 'Copy-paste fixture — Group 2.2 (P2, optional)'
+      Html = (Tbl @('Field', 'Value') @(
+               @('Business name', '[[copy:PRO SWP 1211 DualDoc G22]]'),
+               @('Street / City / State / ZIP', '[[copy:22 Fake Drive]] / [[copy:Portland]] / OR / [[copy:97201]]'),
+               @('EIN / NAICS', '[[copy:36-9991211]] / [[copy:541511]]'),
+               @('SSN / Account', '[[copy:999-02-1211]] / [[copy:99912112]]'),
+               @('Create', 'Group Plan · Direct Sold · fiduciary None · Startup')
+             ) '28%,72%')
+    }
+    @{
+      Id = 'pro-create'
+      Title = 'How to create the PRO plan'
+      Html = (Tbl @('Product', 'Link / create') @(
+               @('BAML Group (P1)', 'https://secure.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group'),
+               @('Group 2.2 (P2)', 'https://retsupport.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74'),
+               @('OTP', 'Outlook inbox — never paste OTP into files')
+             ) '28%,72%') +
+             (Numbered @(
+               'Open BAML Group PRO link. Get started with Swapnil / email / phone. Complete email + SMS OTP.',
+               'Pre-onboarding: transferring No; priorSimple never sponsored; controlled group No; other plan No; Non-union.',
+               'Fill Business + more-info with P1 fixture (EIN, NAICS 541511, establishment 01/01/2018, tax year end 12/31).',
+               'Contacts: payroll + limited trustee (Select existing → Assign yourself).',
+               'Payroll / banking / one employee / Eligibility per fixture. Auto-enrollment No.'
+             ))
+    }
+    @{
+      Id = 'pro-matrix'
+      Title = 'Expected behaviour matrix'
+      Html = (Tbl @('Case', 'What you do', 'Expected', 'QA', 'PRO') @(
+               @('A1 — Match', 'Safe Harbor Yes · Basic Match → recordkeeping', '35-day sentence + Jan 1, 2027; before-2027 blocked; dualDocument No', (Pf 'PASS'), (Nr 'Not run')),
+               @('A1b — Match custom', 'Valid custom date e.g. 01/08/2027 → Save and continue', 'Advances off recordkeeping (905757)', (Pf 'PASS'), (Nr 'Not run')),
+               @('A2 — NonElective', 'Same plan → NonElective 3% → recordkeeping', 'No 35-day; default ~+7 days; dualDocument Yes; First day → 1/1/2026', (Pf 'PASS'), (Nr 'Not run')),
+               @('A3 — Safe Harbor No', 'Same plan → Safe Harbor No → recordkeeping', 'Dates shown; not stuck to 01/01/2027; dualDocument No after default', (Pf 'PASS'), (Nr 'Not run')),
+               @('B — G2.2 (optional)', 'Fresh NoSH + fresh NonElective', 'Same Dual Doc rules; Match before-2027 shows visible error in QA', (Ob 'OBS'), (Nr 'Not run'))
+             ) '14%,26%,30%,14%,16%') +
+             (Callout 'warn' 'Watch OBS: Group 2 Match before-2027 may block with no visible error. After NonElective, NoSH can leave stale dualDocument Yes on a reused plan.')
+    }
+    @{
+      Id = 'pro-steps-a'
+      Title = 'Exact PRO steps — Case A (BAML)'
+      Html = (H3 'A1 — Basic Match') +
+             (Numbered @(
+               'Contribution Elections: Safe Harbor Yes · Basic Match. Save through Plan Options / Plan Design Review to Effective Date.',
+               'Open Choose the recordkeeping effective date.',
+               'Confirm 35-day sentence and January 1, 2027.',
+               'Choose a different date → try 12/23/2026. Expect blocked (note if error text visible).',
+               'Optionally try 01/08/2027. Expect accepted and Save and continue advances.',
+               'Select January 1, 2027 → Save and continue. dualDocument = No. Screenshot.'
+             )) +
+             (H3 'A2 — NonElective 3%') +
+             (Numbered @(
+               'Back to Contribution Elections → Safe Harbor Yes · NonElective 3%. Return to recordkeeping.',
+               'Expect no 35-day sentence. Default ≈ 7 days from today.',
+               'Select default. Timing modal may appear — Close / Escape.',
+               'Save and continue. dualDocument = Yes.',
+               'Plan effective date → First day of the plan year. Expect planEffectiveDateNew = 01/01/2026. Screenshot.'
+             )) +
+             (H3 'A3 — Safe Harbor No') +
+             (Numbered @(
+               'Contribution Elections → Safe Harbor No (discretionary match Yes OK). Return to recordkeeping.',
+               'Expect date choices (not blank). Not stuck to 01/01/2027. Default like NonElective (~+7 days).',
+               'Save default. dualDocument = No. Screenshot. Stop before Review Submit unless docs needed.'
+             )) +
+             (Fig "$ev11/walk-match/01-match-screen.png" 'QA expect — Match 35-day + January 1, 2027 (plan 563325).' 560) +
+             (Fig "$ev11/walk-nosh/01-nosh-after-match-dec18.png" 'QA expect — Safe Harbor No ~+7 days, not stuck to 2027 (plan 563325).' 560) +
+             (Fig "$ev11/walk-ne/01-ne-after-nosh-dec18.png" 'QA expect — NonElective default ~+7 days, no 35-day sentence (plan 563325).' 560)
+    }
+    @{
+      Id = 'pro-steps-b'
+      Title = 'Exact PRO steps — Case B (G2.2, optional)'
+      Html = (Numbered @(
+               'Create Group 2.2 Group Startup with P2 fixture. Complete Business more-info before trusting Effective Date.',
+               'Fresh Safe Harbor No: expect ~+7 days (not blank, not stuck to 01/01/2027); Save advances; dualDocument No.',
+               'Fresh NonElective 3%: no 35-day; default ~+7 days; dualDocument Yes; First day → 1/1/2026.',
+               'If time — Match: 35-day + 1/1/2027; before-2027 shows visible error on G2.2 in QA.'
+             )) +
+             (Fig "$ev/walk-g22-group/g22-nosh-fresh-dates-shown.png" 'QA G2.2 fresh NoSH dates after business more-info (562249).' 560) +
+             (Fig "$ev/walk-g22-group/g22-ne-fresh-default.png" 'QA G2.2 fresh NonElective default (562250).' 560) +
+             (Fig "$ev/walk-g22-group/g22-match-before-2027.png" 'QA G2.2 Match before-2027 — visible error (562248).' 560)
+    }
+    @{
+      Id = 'pro-findings'
+      Title = 'QA findings to carry into PRO'
+      Html = (Tbl @('Finding', 'Detail', 'PRO action') @(
+               @('Safe Harbor No blank / stuck 01/01/2027', 'Fixed on Dec 11 G2 BAML', 'Confirm dates appear and are not stuck'),
+               @('Custom-date Save and continue', 'Fixed after 905757 on 563325', 'Confirm continue advances after valid custom date'),
+               @('Match before-2027 error text', 'Often invisible on G2; visible on G2.2', 'Confirm date blocked; note if text shows'),
+               @('Reused-plan dualDocument after NE→NoSH', 'Can stay Yes until Match saved again', 'Prefer clean path or re-check after Match'),
+               @('SIMPLE priorSimple SH required', 'No still selectable in QA (OBS)', 'Out of Dual Doc Case A scope — never sponsored')
+             ) '22%,40%,38%')
+    }
+    @{
+      Id = 'pro-checklist'
+      Title = 'PRO sign-off checklist'
+      Html = (RollToProChecklist '901461' @(
+                @{ Id = 'a1'; Label = 'Case A1 — BAML Match 35-day + dualDocument No Pass in PRO' }
+                @{ Id = 'a1b'; Label = 'Case A1b — custom date Save and continue advances in PRO' }
+                @{ Id = 'a2'; Label = 'Case A2 — NonElective dualDocument Yes + First day 1/1/2026 Pass in PRO' }
+                @{ Id = 'a3'; Label = 'Case A3 — Safe Harbor No dates / not stuck / dualDocument No Pass in PRO' }
+                @{ Id = 'b'; Label = 'Case B — G2.2 optional Dual Doc smoke (or skipped)' }
+                @{ Id = 'planid'; Label = 'PRO plan id written down + cleanup list for Ops' }
+                @{ Id = 'close'; Label = 'PO OK → close QA task 905304 / story comment pasted' }
+             ))
+    }
+  )
+}
+
 $model = @{
   Title           = 'Story 901461 - Dual Document Issue'
-  DocxHeader      = 'Story 901461 - Dual Document Issue'
+  DocxHeader      = 'Story 901461 - Dual Document Issue — ROLL TO PRO 2026-12-11'
   DocxHeaderRight = 'QA Only (Non-PROD)'
-  Subtitle        = '905304 retest | Sprint 112 | DOE | QA only | Run 2026-12-10'
-  Badges          = @(@{ t = 'OBS'; c = 'obs' }, @{ t = 'NOT READY FOR ROLL TO PRO'; c = 'fail' })
+  Subtitle        = '905304 / 905757 / 905858 | Sprint 112 | DOE G2 + G2.2 | IN PRODUCTION 2026-12-11'
+  Badges          = @(@{ t = 'IN PRODUCTION'; c = 'info' }, @{ t = 'G2 BAML PASS'; c = 'pass' }, @{ t = 'G2.2 WALKED'; c = 'obs' }, @{ t = 'PRO COMPLETE 12/11'; c = 'pass' })
   Header          = $hdr
-  Tabs            = @($g2, $ik, $g22, $howWeTested)
-  Footer          = 'QA only. Production checkout is manual. Paste comment: 905304-tfs-comment.html'
+  Tabs            = @($g2, $ik, $g22, $howWeTested, $rollToPro)
+  Footer          = 'In Production 2026-12-11. Day sheet: MANUAL-STEPS-PROD-READY.md. Release page: ../../roll-to-pro-2026-12-11/index.html. Paste close: 905304-tfs-comment-pass-close.html'
 }
 $a = @{ Model = $model; Dir = $story; Name = '901461-Dual-Document-Issue-QA-Report' }
 if (-not $NoDocx) { $a.Docx = $true }

@@ -47,6 +47,12 @@ Last refreshed 2026-12-07 ~1:55 PM from the DB (`Get-QaPlanStates.ps1 -SinceHour
 | 562249 | Dynamic:Ascensus G2.2 Group Direct Sold None Startup | QA SWP 1210 DualDoc G22 NoSH | Not final | 0 | 12/10 ~4:15 PM | 901461 | `c9ef9f32-a918-4cc7-9417-0bb94b46cda0` | Fresh Group 2.2 Safe Harbor No first-visit walk. Submission `6b1b15aeedf0c0f7e511d600`. EIN `72-8891406`. ADDR `142 Dual Doc Way`. Do not reuse. |
 | 562250 | Dynamic:Ascensus G2.2 Group Direct Sold None Startup | QA SWP 1210 DualDoc G22 NE | Not final | 0 | 12/10 ~4:38 PM | 901461 | `903c3f98-7309-4060-ae8b-06a7244fa0bf` | Fresh Group 2.2 NonElective walk. Submission `6b1b1a8404a2a1493d358e20`. EIN `72-8891407`. ADDR `143 Dual Doc Way`. Do not reuse. |
 
+## 2026-12-11 (story 901461 / task 905304)
+
+| Plan | Product | Business | State | Docs | Updated (DB) | Story | Onboarding id | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 563325 | BAMLDailyGroup Startup | QA SWP 1211 DualDoc Match | Not final | 0 | 12/11 ~1:00 PM | 901461 | `0209d2f0-15af-4083-9f06-517cef0712db` | Dec 11 regular Match walk after Dual Document update. Submission `6b1c378aedf0c0f7e5126d69`. EIN `72-8891408`. ADDR `144 Dual Doc Way`. Tax year end 12/31. Do not reuse. |
+
 ## 2026-12-09 (story 882650 / task 900867)
 
 | Plan | Product | Business | State | Docs | Updated (DB) | Story | Onboarding id | Notes |
@@ -155,3 +161,5 @@ Counts at 11:30 AM on 2026-11-19, for plans from 541160 through 541359: 12 Compl
 
 
 
+
+| 563327 | BAMLDailyGroup Startup | QA SWP 1211 DualDoc Simple | Not final | 0 | 12/11 ~1:30 PM | 901461 | `2845154e-7d81-40e8-95aa-3061bf2c5e98` | Dec 11 SIMPLE IRA replace-with-SH regression. Submission `6b1c40ac0422a96352e8f205`. EIN `72-8891409`. ADDR `145 Dual Doc Way`. priorSimple replace with SH. Do not reuse. |

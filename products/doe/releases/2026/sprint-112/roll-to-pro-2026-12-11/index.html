@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROLL TO PRO · December 11, 2026 — COMPLETED</title>
+<style>
+  :root { --navy:#16304b; --ink:#1e2533; --line:#d5deea; --bg:#f4f7fb; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Verdana, Segoe UI, sans-serif; font-size:17px; line-height:1.65; }
+  header { background:var(--navy); color:#fff; padding:26px 28px 20px; }
+  header h1 { margin:0 0 6px; font-size:28px; }
+  header p { margin:0; color:#d8e5f3; }
+  .badge { display:inline-block; background:#b45309; color:#fff; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+  main { max-width:980px; margin:0 auto; padding:22px 18px 80px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:14px; padding:18px 20px; margin:0 0 16px; }
+  h2 { margin:0 0 10px; font-size:22px; color:var(--navy); }
+  h3 { margin:16px 0 8px; font-size:18px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 14px; font-size:15px; }
+  th, td { border:1px solid #c5d0de; padding:7px 8px; vertical-align:top; text-align:left; }
+  th { background:var(--navy); color:#fff; }
+  .pass { background:#dcfce7; }
+  .obs { background:#fef3c7; }
+  .ok { border-left:6px solid #16a34a; background:#f0fdf4; padding:10px 12px; margin:10px 0; }
+  .note { border-left:6px solid #d97706; background:#fff7ed; padding:10px 12px; margin:10px 0; }
+  code, .copy { font-family:Consolas, monospace; background:#eef3f9; padding:1px 5px; border-radius:4px; cursor:pointer; }
+  a { color:#1d4ed8; }
+  ol li, ul li { margin-bottom:6px; }
+  #toast { position:fixed; bottom:16px; right:16px; background:#16304b; color:#fff; padding:8px 12px; border-radius:8px; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ROLL TO PRO · Friday, December 11, 2026 <span class="badge">IN PRODUCTION</span></h1>
+  <p>~3 PM ET Dual Document release. Completed. Swapnil ran production. Artifacts stay in the story folder.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="ok"><strong>Completed and in production.</strong> Dual Document Effective Date fix shipped. QA Pass on BAML plan 563325. PRO checkout confirmed good.</div>
+    <h2>Stories on this release</h2>
+    <table>
+      <thead><tr><th>Order</th><th>Story</th><th>What</th><th>Where</th><th>QA / PRO</th><th>Open</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/901461">901461</a></td>
+          <td>Dual Document Issue — Effective Date matrix</td>
+          <td>BAML Group (primary) · optional G2.2</td>
+          <td class="pass">PASS · QA 563325 · In PRO 2026-12-11</td>
+          <td><a href="../stories/901461-dual-document-issue/901461-Dual-Document-Issue-QA-Report.html">QA report</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Related tasks: <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905304">905304</a> QA retest · <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905757">905757</a> Save and continue · <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905858">905858</a> Promotion to QA.</p>
+  </div>
+
+  <div class="card">
+    <h2>What was verified</h2>
+    <ul>
+      <li>Safe Harbor Yes · Basic / Enhanced Match: 35-day sentence + January 1, 2027 · dualDocument No</li>
+      <li>Safe Harbor Yes · NonElective: no 35-day · default ~+7 days · dualDocument Yes · First day → 1/1/2026</li>
+      <li>Safe Harbor No: dates shown · not stuck to 01/01/2027 · dualDocument No</li>
+      <li>Custom-date Save and continue advances (905757)</li>
+      <li>Group 2.2 Dual Doc rules walked in QA (Dec 10 reference plans 562248–562250)</li>
+    </ul>
+    <h3>Documented OBS (not blockers)</h3>
+    <ul>
+      <li class="obs">Group 2 Match before-2027 may block with no visible error text (G2.2 shows the text)</li>
+      <li>Reused plan after NonElective → Safe Harbor No can leave stale dualDocument Yes</li>
+      <li>SIMPLE priorSimple SH-required path — separate OBS; out of Dual Doc Case A scope</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>PRO fixture (reference)</h2>
+    <table>
+      <tbody>
+        <tr><th>Business</th><td><span class="copy">PRO SWP 1211 DualDoc BAML</span></td></tr>
+        <tr><th>EIN / NAICS</th><td><span class="copy">27-9991211</span> / <span class="copy">541511</span></td></tr>
+        <tr><th>Street</th><td><span class="copy">11 Fake Drive</span>, Harrisburg PA <span class="copy">17110</span></td></tr>
+        <tr><th>SSN / Account</th><td><span class="copy">999-01-1211</span> / <span class="copy">99912111</span></td></tr>
+        <tr><th>priorSimple</th><td>Never sponsored (for Dual Doc matrix)</td></tr>
+      </tbody>
+    </table>
+    <p>Full steps: <a href="../stories/901461-dual-document-issue/MANUAL-STEPS-PROD-READY.md">MANUAL-STEPS-PROD-READY.md</a> · report tab <strong>ROLL TO PRO</strong>.</p>
+    <p>Paste-ready close comment (with screenshots): <a href="../stories/901461-dual-document-issue/905304-tfs-comment-pass-close.html">905304-tfs-comment-pass-close.html</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Sprint 112 release history</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Release</th><th>Stories</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-12-11 ~3 PM</td>
+          <td>This page</td>
+          <td>901461 Dual Document</td>
+          <td class="pass">In Production</td>
+        </tr>
+        <tr>
+          <td>2026-12-10 noon</td>
+          <td><a href="../roll-to-pro/index.html">roll-to-pro (Dec 10)</a></td>
+          <td>895287 · 895865 · 882650 · 904337</td>
+          <td class="pass">In Production</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Stories Home: <a href="../../../../../stories-home.html">stories-home.html</a> → tab <strong>In Production</strong>.</p>
+  </div>
+</main>
+<div id="toast">Copied</div>
+<script>
+(function () {
+  var toast = document.getElementById('toast');
+  document.querySelectorAll('.copy').forEach(function (el) {
+    el.title = 'Click to copy';
+    el.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.textContent);
+      }
+      toast.style.display = 'block';
+      setTimeout(function () { toast.style.display = 'none'; }, 900);
+    });
+  });
+})();
+</script>
+</body>
+</html>
