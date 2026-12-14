@@ -1,0 +1,64 @@
+﻿{
+    "id":  895581,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "IST — Hide Models Portfolio Review section on Review Screen when ML skips Models-Prod Issue",
+    "sprint":  "Sprint 112",
+    "assigned":  "Erik Youdal",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581",
+    "parent":  {
+                   "id":  873254,
+                   "title":  "Maintenance/ Enhancements"
+               },
+    "children":  [
+                     {
+                         "id":  895615,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Development"
+                     },
+                     {
+                         "id":  895616,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote to Dev 2 and QA"
+                     },
+                     {
+                         "id":  895617,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Review - IST — Hide Models Portfolio Review section on Review Screen when ML skips Models"
+                     },
+                     {
+                         "id":  895618,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Add Task to Promotion List"
+                     },
+                     {
+                         "id":  899984,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Erik Youdal",
+                         "title":  "Do not allow saving of favorites when ML has a model selection as special exception"
+                     },
+                     {
+                         "id":  901362,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote to QA"
+                     },
+                     {
+                         "id":  904493,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Review - IST — ML Hide Models Portfolio Review"
+                     }
+                 ]
+}

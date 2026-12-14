@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>904493 - QA results</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .obs { background: #fef3c7; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 904493 — Comment 2 of 2 (results).</strong> Paste after the plan comment. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>904493 — QA Testing results (2026-12-14)</strong></p>
+    <p><strong>Verdict: Pass with observations.</strong> QA only. Submit was not clicked. Download a copy PDF was not opened.</p>
+    <p>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581">895581</a>. Beyond <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/893804">893804</a> (Edit hidden): the <strong>entire Model Portfolios section</strong> is hidden on Review when ML skips models (CC 160). When Transfer assets are ≥ $1M, the section remains visible with Complete + Edit.</p>
+
+    <p><strong>Investments</strong> (no portal token)</p>
+    <table>
+      <tr><th>Walk</th><th>Key</th><th>CC</th><th>Install</th><th>Assets</th><th>Proposal</th><th>Investment</th></tr>
+      <tr><td>A hide</td><td>H1</td><td>160</td><td>Startup</td><td>500,000</td><td>261214133039</td><td>c1401838-1fa5-456f-a79f-75ddf7a973cf</td></tr>
+      <tr><td>B hide</td><td>H3</td><td>160</td><td>Transfer</td><td>500,000</td><td>261214133043</td><td>bc55f86a-6541-4f4f-ab51-4d7a40fe8821</td></tr>
+      <tr><td>C show</td><td>H4</td><td>160</td><td>Transfer</td><td>2,000,000</td><td>261214133047</td><td>02a4f542-2fe6-4ed1-8e27-14f36a8d439b</td></tr>
+    </table>
+
+    <p><strong>Results</strong></p>
+    <table>
+      <tr><th>Case</th><th>Result</th><th>What was seen</th></tr>
+      <tr><td>TC-895581-001 Startup 500k Review section hidden</td><td class="pass">Pass</td><td>Visible Review cards: Fund Lineup, Plan Default, Designated Investment Account(s). Model Portfolios heading is in DOM under <code>ng-hide</code> (not visible). No Complete/Edit card for Model Portfolios. Models steps were not in the runtime workflow after lineup (Fund Lineup → Plan Default).</td></tr>
+      <tr><td>TC-895581-002 Transfer 500k Review section hidden</td><td class="pass">Pass</td><td>Same: Model Portfolios card absent on Review. Transfer Plan Details present. Liquidate &amp; re-enroll used. Models steps skipped after lineup.</td></tr>
+      <tr><td>TC-895581-003 Transfer 2M Review section shown</td><td class="pass">Pass</td><td>Models question appeared (“Do you want to include model portfolios…”). Chose No. Review shows Model Portfolios Complete + Edit along with Fund Lineup, Plan Default, Designated, Transfer Plan Details.</td></tr>
+    </table>
+
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>Unqork workflow preview on Landing can still list Model Portfolios steps before the runtime skip rewrites the path (seen on Transfer 500k). After lineup, skip cases go Fund Lineup → Plan Default with Models steps dropped.</li>
+      <li>On skip Reviews, a Model Portfolios heading can remain in the DOM inside <code>ng-hide</code>. It is not visible and has no Complete/Edit card — meets “section hidden,” not the old Edit-only hide.</li>
+      <li>Plan Default still uses “model portfolio default” wording when models are skipped. Outside Review-section AC; noted only.</li>
+      <li>Save Favorite collapsed summary can still show a Model Portfolios label when models were skipped. Outside this story’s Review AC.</li>
+    </ul>
+    <p>Walk A Review (Startup — no Model Portfolios card):</p>
+    <p><img src="evidence/01-h1-review-no-models.png" alt="H1 Review without Model Portfolios"></p>
+    <p>Walk B Review (Transfer 500k — no Model Portfolios card):</p>
+    <p><img src="evidence/02-h3-review-no-models.png" alt="H3 Review without Model Portfolios"></p>
+    <p>Walk C Review (Transfer 2M — Model Portfolios present):</p>
+    <p><img src="evidence/03-h4-review-models-shown.png" alt="H4 Review with Model Portfolios"></p>
+    <p>Local HTML + Word: <code>895581-Hide-Models-Review-Section-QA-Report</code> in the story folder. Plan comment: <code>904493-tfs-comment-plan.html</code>.</p>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const text = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed. Select the comment and copy it.';
+      }
+    };
+  </script>
+</body>
+</html>

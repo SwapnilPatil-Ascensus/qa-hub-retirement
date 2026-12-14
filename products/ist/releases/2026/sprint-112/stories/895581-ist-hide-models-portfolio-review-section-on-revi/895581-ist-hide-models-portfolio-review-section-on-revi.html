@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>895581 - IST — Hide Models Portfolio Review section on Review Screen when ML skips Models-Prod Issue</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 760px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 760px; }
+    #comment p { margin: 0 0 12px; }
+    #comment ol, #comment ul { margin: 0 0 12px; padding-left: 22px; }
+    #comment li { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 895581.</strong> Click Copy comment, then paste into the Discussion box. Headings and bullets stay formatted. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>895581 - IST — Hide Models Portfolio Review section on Review Screen when ML skips Models-Prod Issue</strong></p>
+    <p><strong>Summary</strong></p>
+    <p></p>
+    <p><strong>Steps performed</strong></p>
+    <ol>
+      <li></li>
+    </ol>
+    <p><strong>Results</strong></p>
+    <ul>
+      <li></li>
+    </ul>
+    <p><strong>Defects</strong></p>
+    <ul>
+      <li>None found.</li>
+    </ul>
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li></li>
+    </ul>
+    <p><strong>Verdict: </strong></p>
+  </article>
+  <script>
+    document.getElementById("copy").addEventListener("click", function () {
+      var el = document.getElementById("comment");
+      var html = "<html><body>" + el.innerHTML + "</body></html>";
+      var text = el.innerText;
+      var done = function () {
+        document.getElementById("status").textContent = "Copied. Paste it into the work item.";
+      };
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          })
+        ]).then(done).catch(function () {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand("copy");
+          done();
+        });
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        done();
+      }
+    });
+  </script>
+</body>
+</html>
+

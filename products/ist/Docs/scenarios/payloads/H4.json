@@ -1,0 +1,16 @@
+{
+    "businessName":  "QA 895581 H4",
+    "salesProposalId":  "261214130004",
+    "productName":  "ML",
+    "planType":  "401(k)",
+    "installationType":  "Transfer",
+    "estimatedAssets":  2000000,
+    "channel":  "Advisor Sold",
+    "advisorCompensationModel":  "Fee Based",
+    "fiduciaryServiceType":  "3(21)",
+    "fiduciaryServiceProvider":  "Merrill Lynch",
+    "managedAccountProvider":  null,
+    "advisorFirstName":  "Swapnil",
+    "advisorLastName":  "Patil",
+    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+}

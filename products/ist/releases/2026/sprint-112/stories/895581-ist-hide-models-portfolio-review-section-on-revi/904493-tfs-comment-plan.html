@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>904493 - Plan, criteria, links, cases</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment code { font-size: 90%; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 904493 — Comment 1 of 2 (plan).</strong> Criteria, steps, links, and test cases. Results come in a second comment. Nothing posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>904493 — QA Review plan (ML hide Model Portfolios section on Review)</strong></p>
+    <p>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581">895581</a>. Builds on <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/893804">893804</a> (Edit hidden). This story removes the <strong>whole Model Portfolios section</strong> when ML skips models. QA only. Submit not clicked. PDF out of scope unless asked.</p>
+
+    <p><strong>Acceptance criteria</strong></p>
+    <table>
+      <tr><th>#</th><th>Criterion</th></tr>
+      <tr><td>AC1</td><td>CC 160 Startup: Model Portfolios section absent on Review (not merely Edit removed).</td></tr>
+      <tr><td>AC2</td><td>CC 160 Transfer under $1M assets: Model Portfolios section absent on Review.</td></tr>
+      <tr><td>AC3</td><td>CC 160 Transfer ≥ $1M assets: Model Portfolios section present on Review.</td></tr>
+      <tr><td>AC4</td><td>When skipped, Models steps are not offered earlier in the flow.</td></tr>
+    </table>
+
+    <p><strong>Steps to create scenarios (CC 160, ML 3(21) Merrill Lynch)</strong></p>
+    <ol>
+      <li>POST QA investments from payloads <code>H1</code> / <code>H3</code> / <code>H4</code> (<code>Docs/scenarios/payloads/</code>) with a fresh <code>salesProposalId</code>. Transfer requires <code>planType</code> = <code>401(k)</code>.</li>
+      <li>Open portal link (token not stored). One IST tab.</li>
+      <li>Walk to Review. For Transfer, use Liquidate and re-enroll on Plan Asset Conversion when available to reach Review faster.</li>
+      <li>On Review, confirm whether the Model Portfolios accordion/section exists. Stop before Submit.</li>
+    </ol>
+
+    <p><strong>Investments / links</strong> (no portal token)</p>
+    <table>
+      <tr><th>Walk</th><th>Key</th><th>CC</th><th>Install</th><th>Assets</th><th>Expect</th><th>Proposal</th><th>Investment</th></tr>
+      <tr><td>A</td><td>H1</td><td>160</td><td>Startup</td><td>500,000</td><td>Section hidden</td><td>261214133039</td><td>c1401838-1fa5-456f-a79f-75ddf7a973cf</td></tr>
+      <tr><td>B</td><td>H3</td><td>160</td><td>Transfer</td><td>500,000</td><td>Section hidden</td><td>261214133043</td><td>bc55f86a-6541-4f4f-ab51-4d7a40fe8821</td></tr>
+      <tr><td>C</td><td>H4</td><td>160</td><td>Transfer</td><td>2,000,000</td><td>Section shown</td><td>261214133047</td><td>02a4f542-2fe6-4ed1-8e27-14f36a8d439b</td></tr>
+    </table>
+    <p>Unqork QA: <code>https://retsupport-qax.unqork.io/app/ist?style=ist-ascensus#/workflow/ist/loadingpage?investmentId={id}&amp;userRole=Advisor</code></p>
+
+    <p><strong>Test cases</strong></p>
+    <table>
+      <tr><th>Case</th><th>Walk</th><th>Check</th><th>AC</th><th>Result</th></tr>
+      <tr><td>TC-895581-001</td><td>A</td><td>Startup 500k Review — no Model Portfolios section</td><td>AC1, AC4</td><td>Pending walk</td></tr>
+      <tr><td>TC-895581-002</td><td>B</td><td>Transfer 500k Review — no Model Portfolios section</td><td>AC2, AC4</td><td>Pending walk</td></tr>
+      <tr><td>TC-895581-003</td><td>C</td><td>Transfer 2M Review — Model Portfolios section present</td><td>AC3</td><td>Pending walk</td></tr>
+    </table>
+
+    <p>Related: Development 895615 Done; prior QA 895617 Done; Promote to QA 901362 In Progress. Local folder: <code>products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/</code>.</p>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const text = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed. Select the comment and copy it.';
+      }
+    };
+  </script>
+</body>
+</html>

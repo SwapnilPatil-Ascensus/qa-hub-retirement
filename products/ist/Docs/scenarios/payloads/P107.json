@@ -1,0 +1,16 @@
+{
+    "businessName":  "QA 895582 P107",
+    "salesProposalId":  "261214000002",
+    "productName":  "DBCB Fund Account (Ascensus)",
+    "planType":  "Cash Balance",
+    "installationType":  "Startup",
+    "estimatedAssets":  500000,
+    "channel":  "Advisor Sold",
+    "advisorCompensationModel":  "Fee Based",
+    "fiduciaryServiceType":  "3(38)",
+    "fiduciaryServiceProvider":  "Focus Partners",
+    "managedAccountProvider":  "None",
+    "advisorFirstName":  "Swapnil",
+    "advisorLastName":  "Patil",
+    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+}

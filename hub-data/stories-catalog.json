@@ -1,5 +1,179 @@
 [
     {
+        "key":  "spike-plan-default-election-flags",
+        "taskId":  "research",
+        "folder":  "spike-plan-default-election-flags",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "SPIKE: Plan Default election flags (Deleted / Editable / errorDisplay)",
+        "summary":  "Research spike. Empty/empty valid (flags not at create). Error when Deleted=true. Aashay review pack: RESEARCH.md + HTML.",
+        "created":  "2026-12-14",
+        "lastTested":  "2026-12-14",
+        "verdict":  "OBS",
+        "verdictNote":  "Research complete · needs Aashay confirm on matrix",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-112/stories/spike-plan-default-election-flags",
+        "prodRelPath":  "releases/2026/sprint-112/stories/spike-plan-default-election-flags",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/spike-plan-default-election-flags/SPIKE-Plan-Default-Election-Flags-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/spike-plan-default-election-flags/SPIKE-Plan-Default-Election-Flags-QA-Report.docx",
+        "commentHtml":  "",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/spike-plan-default-election-flags/README.md",
+        "evidence":  0,
+        "allHtmls":  [
+                         {
+                             "name":  "SPIKE-Plan-Default-Election-Flags-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/spike-plan-default-election-flags/SPIKE-Plan-Default-Election-Flags-QA-Report.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "SPIKE-Plan-Default-Election-Flags-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/spike-plan-default-election-flags/SPIKE-Plan-Default-Election-Flags-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "prod-issue-target-date-save-blocked-errorDisplay",
+        "taskId":  "",
+        "folder":  "prod-issue-target-date-save-blocked-errorDisplay",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "PROD issue — Target Date save blocked (`errorDisplayTargetDateSeries`)",
+        "summary":  "- Advisor cannot **Save and continue** on **Create target date series**. - Screen looks filled; button does nothing; no visible error. - Diego: Unqork validation blocks save; Back still works.",
+        "created":  "2026-12-14",
+        "lastTested":  "2026-12-14",
+        "verdict":  "IN PROGRESS",
+        "verdictNote":  "",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-112/stories/prod-issue-target-date-save-blocked-errorDisplay",
+        "prodRelPath":  "releases/2026/sprint-112/stories/prod-issue-target-date-save-blocked-errorDisplay",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/prod-issue-target-date-save-blocked-errorDisplay/README.md",
+        "evidence":  5,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "895582",
+        "taskId":  "899280",
+        "folder":  "895582-ist-pick-one-custom-model-review-screen-display",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "2026 sprint 112 / 895582 — Pick One Review Model Portfolios (Focus Partners)",
+        "summary":  "QA Pass with observations. CC 42 PickOne Review titles/allocations OK after Edit and set change. CC 107 ICR titles OK on models screen; Review+PDF for Swapnil.",
+        "created":  "2026-12-14",
+        "lastTested":  "2026-12-14",
+        "verdict":  "PASS",
+        "verdictNote":  "",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display",
+        "prodRelPath":  "releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-plan.html",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/README.md",
+        "evidence":  13,
+        "allHtmls":  [
+                         {
+                             "name":  "895582-ist-pick-one-custom-model-review-screen-display.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-ist-pick-one-custom-model-review-screen-display.html"
+                         },
+                         {
+                             "name":  "895582-PickOne-Review-Models-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html"
+                         },
+                         {
+                             "name":  "899280-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "899280-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-results.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895582-PickOne-Review-Models-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "895581",
+        "taskId":  "904493",
+        "folder":  "895581-ist-hide-models-portfolio-review-section-on-revi",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "2026 sprint 112 / 895581-ist-hide-models-portfolio-review-section-on-revi - IST QA release record",
+        "summary":  "QA Pass with observations. CC 160 ML skip: Model Portfolios section hidden on Review for Startup and Transfer under $1M; shown for Transfer $2M. Beyond 893804 Edit-only hide.",
+        "created":  "2026-12-14",
+        "lastTested":  "2026-12-14",
+        "verdict":  "PASS",
+        "verdictNote":  "",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi",
+        "prodRelPath":  "releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/README.md",
+        "evidence":  5,
+        "allHtmls":  [
+                         {
+                             "name":  "895581-Hide-Models-Review-Section-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html"
+                         },
+                         {
+                             "name":  "895581-ist-hide-models-portfolio-review-section-on-revi.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-ist-hide-models-portfolio-review-section-on-revi.html"
+                         },
+                         {
+                             "name":  "904493-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "904493-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-tfs-comment-results.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895581-Hide-Models-Review-Section-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
         "key":  "roll-to-pro-2026-12-11",
         "taskId":  "905304",
         "folder":  "roll-to-pro-2026-12-11",

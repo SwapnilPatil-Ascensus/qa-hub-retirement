@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>899280 - QA results</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; }
+    .pass { background: #dcfce7; font-weight: 700; }
+    .obs { background: #fef3c7; font-weight: 700; }
+    .nr { background: #e2e8f0; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Work item 899280 — Comment 2 of 2 (results).</strong> Paste after the plan comment. Nothing here has been posted.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>899280 — QA Testing results (2026-12-14)</strong></p>
+    <p><strong>Verdict: Pass with observations.</strong> QA only. Submit was not clicked. Download a copy PDF was not opened (Swapnil will cover PDF).</p>
+    <p>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895582">895582</a>. Prior issue (None titles / empty Dynamic Grid after changing the Pick One set) was <strong>not</strong> reproduced on CC 42.</p>
+
+    <p><strong>Investments</strong> (no portal token)</p>
+    <table>
+      <tr><th>Walk</th><th>CC</th><th>Proposal</th><th>Investment</th><th>Business</th></tr>
+      <tr><td>A primary</td><td>42</td><td>261214113852</td><td>2b859808-083f-485d-a96a-6c0415cc0651</td><td>QA 895582 P42 261214113852</td></tr>
+      <tr><td>B regression</td><td>107</td><td>261214120518</td><td>35aa1e2f-8bda-4a96-a49a-20643adab1ea</td><td>QA 895582 P107 261214120518</td></tr>
+      <tr><td>C regression</td><td>111/112 matched</td><td>261214113910</td><td>55a1e7e7-b8b1-4cbe-94a5-a9108c6a3541</td><td>QA 895582 P112 261214113910</td></tr>
+    </table>
+
+    <p><strong>Results</strong></p>
+    <table>
+      <tr><th>Case</th><th>Result</th><th>What was seen</th></tr>
+      <tr><td>TC-895582-001 First Review titles + allocations (CC 42)</td><td class="pass">Pass</td><td>Global Tilt. Model titles Defensive, Conservative, Moderate, Aggressive, Highly Aggressive (not None). Fund rows with Ticker / Fund Name / Percentage.</td></tr>
+      <tr><td>TC-895582-002 Back / continue same set (CC 42)</td><td class="pass">Pass</td><td>After Back from Review and Save and continue, Global Tilt Plus still showed with tables.</td></tr>
+      <tr><td>TC-895582-003 Change model set → Review (CC 42)</td><td class="pass">Pass</td><td>Global Tilt → Global Tilt Plus via Edit. Review shows Global Tilt Plus and updated Defensive % (e.g. VTSAX 7%). No “Dynamic Grid is not configured as editable”.</td></tr>
+      <tr><td>TC-895582-004 Edit from Review → return (CC 42)</td><td class="pass">Pass</td><td>Edit opened Pick One. After change and continue, Review correct.</td></tr>
+      <tr><td>TC-895582-005 Regression CC 107</td><td class="obs">Pass with observation</td><td>Sets are 3% / 4% / 5% ICR Portfolio. Column title “4% ICR PORTFOLIO” (not None). Cash Balance investment-allocation step sits before Review; agent stopped there. Link ready for Swapnil to finish Review + PDF.</td></tr>
+      <tr><td>TC-895582-006 Regression CC 112</td><td class="nr">Not run</td><td>Investment created. Not walked this session.</td></tr>
+    </table>
+
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>CC 42 set names remain Global Market / Global Tilt / Global Tilt Plus. CC 107 uses ICR Portfolio names.</li>
+      <li>Review may show a minimum-investment warning. Outside this story.</li>
+      <li>Promote to QA (899279) was In Progress when pulled; walk used QA Unqork.</li>
+    </ul>
+    <p>First Review Defensive (titles correct):</p>
+    <p><img src="evidence/04-p42-review-defensive.png" alt="Defensive table with titles"></p>
+    <p>After set change to Global Tilt Plus:</p>
+    <p><img src="evidence/06-p42-review-tilt-plus-defensive.png" alt="Global Tilt Plus Defensive"></p>
+    <p>CC 107 ICR model sets:</p>
+    <p><img src="evidence/08-p107-models-3icr.png" alt="CC 107 ICR portfolios"></p>
+    <p>Local HTML + Word: <code>895582-PickOne-Review-Models-QA-Report</code> in the story folder. Plan comment: <code>899280-tfs-comment-plan.html</code>.</p>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const text = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed. Select the comment and copy it.';
+      }
+    };
+  </script>
+</body>
+</html>

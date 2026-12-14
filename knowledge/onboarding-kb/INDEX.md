@@ -54,6 +54,7 @@ flowchart TB
 | [Group 2 ShareBuilder fields](doe/group2/FIELDS-SHAREBUILDER.md) | Purchase simulator fields + redirect quirk |
 | [Group 2.2](doe/group2.2/README.md) | Sales Portal Dynamic:Ascensus, Template A · plan **550730** atlas + [`FIELDS`](doe/group2.2/FIELDS-IK-DAILY-FEE.md) + [`WALKTHROUGH`](doe/group2.2/WALKTHROUGH.md) |
 | [Sample test data](test-data/doe-sample-pack.md) | Synthetic people, unique EIN rules |
+| [**OneNote test-data pack**](test-data/ONENOTE-TEST-DATA-PACK.md) | Copy-paste tabs: banks, SSN, EIN, CRD, NAICS, addresses, IST |
 | [**Road to PRO test data (DOE)**](../../products/doe/Docs/ROAD-TO-PRO-TEST-DATA.md) | Click-to-copy G1 / G2 / G2.2 release pack + team paste block |
 | [**Road to PRO test data (IST)**](../../products/ist/Docs/ROAD-TO-PRO-TEST-DATA.md) | Click-to-copy IST naming, funds, CC cases + team paste block |
 | [Plan ledger habit](../products/doe/Docs/PLAN-LEDGER.md) | How we prove a plan finished |

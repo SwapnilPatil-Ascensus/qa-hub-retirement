@@ -1,0 +1,16 @@
+{
+    "businessName":  "QA 895582 P42",
+    "salesProposalId":  "261214000001",
+    "productName":  "Ascensus",
+    "planType":  "401(k)",
+    "installationType":  "Startup",
+    "estimatedAssets":  500000,
+    "channel":  "Advisor Sold",
+    "advisorCompensationModel":  "Fee Based",
+    "fiduciaryServiceType":  "3(38)",
+    "fiduciaryServiceProvider":  "Focus Partners",
+    "managedAccountProvider":  null,
+    "advisorFirstName":  "Swapnil",
+    "advisorLastName":  "Patil",
+    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+}

@@ -1,0 +1,16 @@
+{
+    "businessName":  "QA 895582 P112",
+    "salesProposalId":  "261214000003",
+    "productName":  "DBCB Fund Account (Vanguard Advisor)",
+    "planType":  "Cash Balance",
+    "installationType":  "Startup",
+    "estimatedAssets":  500000,
+    "channel":  "Institutional",
+    "advisorCompensationModel":  "Fee Based",
+    "fiduciaryServiceType":  "3(38)",
+    "fiduciaryServiceProvider":  "Focus Partners",
+    "managedAccountProvider":  "None",
+    "advisorFirstName":  "Swapnil",
+    "advisorLastName":  "Patil",
+    "advisorEmailAddress":  "swapnil.patil@ascensus.com"
+}
