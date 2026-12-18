@@ -8,59 +8,64 @@
 | **Priority** | P0 |
 | **Type** | Smoke / regression (read-only) |
 | **Environment** | QA — `retsupport-qax.unqork.io` |
-| **Automated twin** | `Onboarding/Onboarding.UI.AutomationTest/.../Tests/DOE/AmundiSponsorFlowTests.cs` (full sponsor path; this case covers **landing only**) |
-| **Source** | [Partner matrix](../../../../../knowledge/team-ravens/02-doe-product/02-qa-links-and-partner-matrix.md) row 1 |
+| **Automated twin** | `Onboarding.UI.AutomationTest/Tests/DOE/AmundiSponsorFlowTests.cs` |
+| **Field atlas** | [FIELDS-VICTORY.md](../../../../../knowledge/onboarding-kb/doe/group1/FIELDS-VICTORY.md) |
+| **QA URL** | [Victory QA landing](https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&product=AmundiDailyIk) |
 | **Last run** | _not run_ |
+
+## Reference
+
+- [_shared/QA-LINKS.md](../../_shared/QA-LINKS.md) · [_shared/TEST-DATA-EXAMPLES.md](../../_shared/TEST-DATA-EXAMPLES.md)
+
+## Reference screenshot
+
+Save first QA capture to `../../_shared/reference-screens/g1/g1-victory-landing.png`. Expected layout matches atlas screenshot list in [FIELDS-VICTORY.md](../../../../../knowledge/onboarding-kb/doe/group1/FIELDS-VICTORY.md) (`01-landing.png`).
 
 ## Preconditions
 
-- Corporate network / VPN as required to reach QA Unqork.
-- Use a supported browser (Chrome or Edge).
-- **Do not open PRO** (`retsupport.unqork.io` without `-qax`).
-- This case stops on the **landing / get started** screen. Do not complete advisor or sponsor enrollment unless a separate case says so.
+- Corporate network / VPN as required for QA Unqork.
+- Chrome or Edge. **Do not open PRO.**
+- Read-only on landing — do not start enrollment unless running a separate disposable onboarding case.
 
 ## Test data
 
 | Item | Value |
 | --- | --- |
 | QA landing URL | https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&product=AmundiDailyIk |
+| `product` | `AmundiDailyIk` |
+| Expected fees (employer) | $125 setup · $150 first participant · $150 each additional |
+| Expected participant fee | **0%** asset-based |
+
+If Unqork redirects to **login**, sign in with the team QA Unqork user (password not in repo), then reopen the landing URL.
 
 ## Steps
 
-1. **Action:** Open the QA landing URL in a new browser tab.  
-   **Expected:** Page loads without a hard error page (no persistent “Application error” or blank document). Unqork app `eapp-1737642567136` is used.
+1. **Action:** Open the QA landing URL.  
+   **Expected:** G1 app loads; no persistent application error.
 
-2. **Action:** Observe the main heading / page title area.  
-   **Expected:** Copy matches Victory Individual(k) onboarding, e.g. **“Get started with Victory - Individual(k)”** (minor punctuation differences are acceptable if product copy changed).
+2. **Action:** Read the main heading.  
+   **Expected:** **“Get started with Victory - Individual(k)”** (minor punctuation OK).
 
-3. **Action:** Confirm Victory / Amundi branding is visible (logo or partner name on the landing).  
-   **Expected:** Victory branding is shown. The address bar may rewrite `style=amundi` to `victory` after load — that is expected.
+3. **Action:** Confirm Victory branding; note URL may rewrite `style=amundi` → `victory`.  
+   **Expected:** Victory / Amundi partner presentation on landing.
 
-4. **Action:** Locate **employer / plan setup fee** information on the landing (labels may say setup, first participant, or additional participant).  
-   **Expected:**  
-   - Setup fee: **$125**  
-   - First participant: **$150**  
-   - Each additional participant: **$150**
+4. **Action:** Verify employer fee block.  
+   **Expected:** **$125** setup · **$150** first participant · **$150** each additional participant.
 
-5. **Action:** Locate **participant** fee information.  
-   **Expected:** **0%** asset-based fee (or equivalent wording such as “0% asset based” with no non-zero participant asset charge shown on the landing).
+5. **Action:** Verify participant fee.  
+   **Expected:** **0%** asset-based (no non-zero participant asset charge on landing).
 
-6. **Action:** Find the primary call to action to begin the plan (e.g. **Get started**, **Get Started**, or equivalent).  
-   **Expected:** Control is visible and enabled. **Do not click through** for this test case unless you are intentionally starting a disposable onboarding in a follow-up case.
+6. **Action:** Locate **Get started** (or equivalent).  
+   **Expected:** Visible and enabled. **Stop here** for this case.
 
 ## Pass criteria
 
-All expected results in steps 1–6 are met.
+All steps 1–6 met.
 
-## Fail / notes
+## Related advisor data (next case — not executed here)
 
-| Observation | What to record |
-| --- | --- |
-| Wrong fee amounts | Screenshot + note which label differs |
-| Wrong or missing title | Screenshot of heading |
-| Landing does not load | Note HTTP/blocker; check VPN |
-| Copy change only | Pass if fees and branding are still correct; note new title in **Last run** |
+Victory advisor smoke uses **QA KB Iris Cove Press** (not the word “Victory” in business name), fund **AOBLX**, ADDR-21 — see field atlas.
 
 ## After run
 
-Update **Last run** in the table above: date, tester initials, **Pass** or **Fail**, and link to screenshot under `evidence/` if captured (`step-04-fees.png`).
+Update **Last run**; add `evidence/step-04-fees.png` or shared `g1-victory-landing.png`.

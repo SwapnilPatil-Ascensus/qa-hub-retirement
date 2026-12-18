@@ -11,7 +11,9 @@
 
 | Folder | TFS suite (future) | Status |
 | --- | --- | --- |
-| [01-doe-group-1](01-doe-group-1/README.md) | DOE Group 1 | **Active** — G1 P0 authoring |
-| [02-doe-group-2](02-doe-group-2/README.md) | DOE Group 2 | Scaffold |
-| [03-doe-group-2-2-sales-portal](03-doe-group-2-2-sales-portal/README.md) | DOE Group 2.2 | Scaffold |
-| [04-ist-advisor-app](04-ist-advisor-app/README.md) | IST advisor app | Scaffold |
+| [CASE-INDEX.md](CASE-INDEX.md) | All **22** P0 cases | Draft in git |
+| [01-doe-group-1](01-doe-group-1/README.md) | DOE Group 1 | 11 cases |
+| [02-doe-group-2](02-doe-group-2/README.md) | DOE Group 2 | 4 cases |
+| [03-doe-group-2-2-sales-portal](03-doe-group-2-2-sales-portal/README.md) | DOE Group 2.2 | 3 cases |
+| [04-ist-advisor-app](04-ist-advisor-app/README.md) | IST advisor app | 4 cases |
+| [_shared](_shared/QA-LINKS.md) | Links, test data, screenshots | |
