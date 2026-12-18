@@ -5,10 +5,10 @@ Legend: **Auto** = existing automation · **Manual** = person in QA Unqork · **
 | Application | Layer | Auto today | Manual today | Gap / next |
 | --- | --- | --- | --- | --- |
 | **DOE Group 1** (8 partners) | Unqork QA | C# Playwright: sponsor flows per partner, advisor flows, CRD/EIN/routing | [22 P0 cases in git](../manual/team-ravens-unqork/CASE-INDEX.md) | TFS filing pending |
-| **DOE Group 2** BAML IK/Group | Unqork + portal SSO | C# Playwright: `BamlDoeExperienceTests`, `BamlPortalLinkTests` | None in TFS | Manual P0: IK + Group happy path; **JS suite** in Onboarding.AutomationTest adds hard stops |
-| **DOE Group 2** ShareBuilder IK | Unqork | C# Playwright: ShareBuilder experience + portal link | None | Manual P0; align with JS `sb_*` specs |
-| **DOE Group 2.2** Sales Portal | Unqork | None | Email vs options (sheet note) | **Manual P0:** 3 email variants; no TFS |
-| **IST advisor app** | Unqork via portal link | None standing | Per-story QA tasks | **Manual P0:** CC23 startup, favorites, target date, Review (stop Submit) |
+| **DOE Group 2** BAML IK/Group | Unqork + portal SSO | C# Playwright: `BamlDoeExperienceTests`, `BamlPortalLinkTests` | G2-* in [CASE-INDEX](../manual/team-ravens-unqork/CASE-INDEX.md) | Portal landings |
+| **DOE Group 2** ShareBuilder IK | Unqork | C# Playwright: ShareBuilder experience + portal link | G2-SB-* in CASE-INDEX | Simulator + no-submit guard |
+| **DOE Group 2.2** Sales Portal | Unqork | None | G22-EMAIL-* in CASE-INDEX | Welcome email matrix |
+| **IST advisor app** | Unqork via portal link | None standing | IST-* in CASE-INDEX + story packs | CC23 Custom; stop before Submit |
 | **Onboarding API** | REST | Plan 647787 + `Onboarding.Api.AutomationTest` | N/A White | Ravens consume; do not duplicate |
 | **IST investments API** | REST | Plan 909465 + API feature tests | N/A | Not advisor UI; your sheet row documents API plan |
 | **Partner dashboard IST** | MFE | `IstPlanManagementTests.cs` | N/A White | Different from advisor IST |
