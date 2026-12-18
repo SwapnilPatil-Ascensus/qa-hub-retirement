@@ -6,7 +6,7 @@ Research and plans for **manual TFS cases** and **automation coverage**. Nothing
 
 | Area | Doc |
 | --- | --- |
-| **Manual authoring (G1 first)** | **[MANUAL-TEST-AUTHORING-PLAN.md](MANUAL-TEST-AUTHORING-PLAN.md)** · [manual/](manual/README.md) |
+| **Manual cases (22 P0)** | **[CASE-INDEX](manual/team-ravens-unqork/CASE-INDEX.md)** · [MANUAL-TEST-AUTHORING-PLAN.md](MANUAL-TEST-AUTHORING-PLAN.md) |
 | Cloned git repos | [inventory/CLONES.md](inventory/CLONES.md) |
 | Friday sheet vs Team White | [inventory/REGRESSION-SHEET-MIRROR.md](inventory/REGRESSION-SHEET-MIRROR.md) |
 | TFS test plans (read-only pull) | [inventory/TFS-TEST-PLANS.md](inventory/TFS-TEST-PLANS.md) |
