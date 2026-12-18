@@ -15,7 +15,15 @@ Never open production Unqork or production secure hosts. OTPs and portal tokens 
 
 ## TFS filing
 
-Team members **do not** have this repository. Use **Export for TFS** (hub button) or `test\scripts\Export-TfsManualCase.ps1` to produce paste-ready steps with **no git paths**.
+The agent **cannot** create work items in TFS — **you** create the plan in ADO, then paste cases.
+
+| Action | Where |
+| --- | --- |
+| **Filing pack (30 cases)** | [#/manual/tfs-pack](http://localhost:5090/#/manual/tfs-pack) |
+| TFS create plan | https://tfs.ascensus.com/tfs/PSG/Portfolio/_testManagement?_a=plans |
+| Guide | Open **File in TFS** tab in hub |
+
+Re-export after edits: `.\test\scripts\Export-AllTfsManualCases.ps1`
 
 ## Combination coverage (2.2)
 

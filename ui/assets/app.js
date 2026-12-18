@@ -554,8 +554,8 @@
       '<div class="card tone-blue"><h3>Manual regression (Team Ravens)</h3>' +
       '<p>Group 1 landings, G2 portals, Sales Portal combination matrix, IST CC23 — browse cases, QA links, reference screenshots. TFS paste copies strip private-repo paths.</p>' +
       '<div class="row no-read"><a class="btn pri sm" href="#/manual/overview">Open manual suite</a>' +
-      '<a class="btn sm" href="#/manual/index">All cases</a>' +
-      '<a class="btn sm" href="#/manual/g22-matrix">2.2 matrix</a></div></div>' +
+      '<a class="btn sm" href="#/manual/tfs-pack">File in TFS (30 exports)</a>' +
+      '<a class="btn sm" href="#/manual/index">All cases</a></div></div>' +
     '</div>';
 
     // Quick Environment Bookmarks Accordion
@@ -1370,7 +1370,8 @@
       ['g22', 'Group 2.2'],
       ['g22-matrix', '2.2 matrix'],
       ['ist', 'IST'],
-      ['tfs', 'TFS export']
+      ['tfs', 'TFS export rules'],
+      ['tfs-pack', 'File in TFS (30)']
     ];
     $('#hub-article').innerHTML = '<div class="hero"><h1>Manual regression — Team Ravens Unqork</h1>' +
       '<p>Group 1 landings and flows, Group 2 portals (when secure-qa works), Sales Portal <strong>combination matrix</strong>, IST CC23. Browse here; paste into TFS using <strong>Copy for TFS</strong> (no private-repo links).</p></div>' +
@@ -1392,6 +1393,52 @@
             return '<div class="kpi"><div class="val">' + g.count + '</div><div class="lbl">' + esc(g.label) + '</div></div>';
           }).join('') + '</div>';
         $('#manual-landing').insertAdjacentHTML('beforebegin', extra);
+      });
+    } else if (tab === 'tfs-pack') {
+      sub.innerHTML = '<p>Loading TFS filing pack...</p>';
+      Promise.all([
+        jget('/f/test/manual/team-ravens-unqork/_tfs-export/tfs-filing-manifest.json'),
+        tget('/f/test/manual/team-ravens-unqork/_tfs-export/TFS-FILING-GUIDE.md')
+      ]).then(function (res) {
+        var m = res[0];
+        var guideHtml = mdToHtml(res[1], { root: 'test', dir: 'manual/team-ravens-unqork/_tfs-export' });
+        var links = '<div class="callout info"><strong>You create the plan in TFS</strong> (agent cannot POST to ADO). ' +
+          'Use the exports below — each step is self-contained, no private git paths. ' +
+          '<a href="' + esc(m.tfsNewPlan) + '" target="_blank" rel="noopener">Open TFS — new test plan</a> · ' +
+          '<a href="' + esc(m.tfsTestHub) + '" target="_blank" rel="noopener">Test plans hub</a></div>' +
+          '<div class="kpi-strip"><div class="kpi"><div class="val">' + m.caseCount + '</div><div class="lbl">Cases to file</div></div>' +
+          '<div class="kpi"><div class="val">' + esc(m.planName) + '</div><div class="lbl">Plan name</div></div></div>';
+        var bySuite = {};
+        (m.cases || []).forEach(function (c) {
+          if (!bySuite[c.suite]) bySuite[c.suite] = [];
+          bySuite[c.suite].push(c);
+        });
+        var tbl = '<h2>Paste-ready exports by suite</h2>';
+        Object.keys(bySuite).sort().forEach(function (suite) {
+          tbl += '<h3>' + esc(suite) + '</h3><div class="tw"><table><thead><tr><th>Case id</th><th>Open</th><th>Copy</th></tr></thead><tbody>';
+          bySuite[suite].forEach(function (c) {
+            tbl += '<tr><td><code>' + esc(c.id) + '</code></td>' +
+              '<td class="no-read"><a class="btn sm" href="#/view/test/' + enc(c.tfsExport) + '">View</a> ' +
+              '<a class="btn sm" href="' + esc(c.tfsUrl) + '" target="_blank" rel="noopener">Raw</a></td>' +
+              '<td class="no-read"><button type="button" class="btn pri sm" data-tfs-url="' + esc(c.tfsUrl) + '">Copy for TFS</button></td></tr>';
+          });
+          tbl += '</tbody></table></div>';
+        });
+        tbl += '<h2>Shared steps (create once in TFS)</h2><ul>';
+        (m.sharedSteps || []).forEach(function (s) {
+          tbl += '<li><strong>' + esc(s.title) + '</strong> — <a href="#/view/test/' + enc(s.file) + '">Open module</a></li>';
+        });
+        tbl += '</ul>';
+        sub.innerHTML = links + '<div class="panel">' + guideHtml + '</div>' + tbl;
+        $$('[data-tfs-url]', sub).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var u = btn.getAttribute('data-tfs-url');
+            tget(u).then(function (txt) { copyText(stripTextForTfs(txt), 'Copied for TFS'); });
+          });
+        });
+        wireArticleInteractions(sub);
+      }).catch(function (err) {
+        sub.innerHTML = '<div class="callout bad">Could not load filing pack. Run .\\test\\scripts\\Export-AllTfsManualCases.ps1 — ' + esc(err.message) + '</div>';
       });
     } else if (tab === 'tfs' || tab === 'g22-matrix') {
       var rel = tab === 'tfs'
