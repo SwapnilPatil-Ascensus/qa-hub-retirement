@@ -9,7 +9,7 @@
 | **Type** | Smoke / regression (read-only) |
 | **Environment** | QA — `retsupport-qax.unqork.io` |
 | **Automated twin** | `Onboarding/Onboarding.UI.AutomationTest/.../Tests/DOE/AmundiSponsorFlowTests.cs` (full sponsor path; this case covers **landing only**) |
-| **Source** | [Partner matrix](../../../../../../knowledge/team-ravens/02-doe-product/02-qa-links-and-partner-matrix.md) row 1 |
+| **Source** | [Partner matrix](../../../../../knowledge/team-ravens/02-doe-product/02-qa-links-and-partner-matrix.md) row 1 |
 | **Last run** | _not run_ |
 
 ## Preconditions
