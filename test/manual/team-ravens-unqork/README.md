@@ -11,7 +11,7 @@
 
 | Folder | TFS suite (future) | Status |
 | --- | --- | --- |
-| [CASE-INDEX.md](CASE-INDEX.md) | All **22** P0 cases | Draft in git |
+| [CASE-INDEX.md](CASE-INDEX.md) | **30+** cases (incl. G2.2 combos) | Draft in git |
 | [01-doe-group-1](01-doe-group-1/README.md) | DOE Group 1 | 11 cases |
 | [02-doe-group-2](02-doe-group-2/README.md) | DOE Group 2 | 4 cases |
 | [03-doe-group-2-2-sales-portal](03-doe-group-2-2-sales-portal/README.md) | DOE Group 2.2 | 3 cases |

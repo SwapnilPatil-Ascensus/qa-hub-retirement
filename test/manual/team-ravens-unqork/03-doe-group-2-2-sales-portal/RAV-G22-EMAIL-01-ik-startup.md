@@ -5,7 +5,7 @@
 | **Suite (local)** | `03-doe-group-2-2-sales-portal` |
 | **TFS case id** | _pending_ |
 | **Automated twin** | none (JS CoPilot reference only) |
-| **Atlas** | [FIELDS-IK-DAILY-FEE.md](../../../../knowledge/onboarding-kb/doe/group2.2/FIELDS-IK-DAILY-FEE.md) |
+| **Combination** | IK · Daily · Advisor Sold · Fee Based · Startup (see matrix) |
 | **Sales Portal QA** | https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74 |
 | **Last run** | _not run_ |
 
@@ -33,7 +33,7 @@ Sign in with team test user (password not in repo).
    **Expected:** Success confirmation in UI.
 
 3. **Action:** Open Outlook; find generated mail.  
-   **Expected:** Subject/body match **IK + Startup** combination (compare prior Template A/B examples in [qa-tester-profile.md](../../../../knowledge/team-ravens/02-doe-product/qa-tester-profile.md)).
+   **Expected:** Subject/body match **IK + Startup** (Template A — Next Steps, Fort Washington addresses; not Group 1 Template B fax line).
 
 4. **Action:** Do not forward mail with tokens to git/SharePoint.
 

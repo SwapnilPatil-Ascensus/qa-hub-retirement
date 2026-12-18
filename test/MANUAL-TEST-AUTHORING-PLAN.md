@@ -111,6 +111,10 @@ Copy this block at the top of each new case:
 
 ## 5. TFS workflow (later — human or paste)
 
+**TFS copies must be self-contained** — no paths into this private repo. See [team-ravens-unqork/_tfs-export/TFS-EXPORT-STANDARD.md](manual/team-ravens-unqork/_tfs-export/TFS-EXPORT-STANDARD.md). Use QA Hub **Copy for TFS** on a case or `test\scripts\Export-TfsManualCase.ps1`. Shared steps live in `_tfs-export/modules/`.
+
+## 5b. TFS workflow detail (paste)
+
 | Step | Who | Action |
 | --- | --- | --- |
 | 1 | Emanuel / Anitha | Approve new plan name and ownership. |

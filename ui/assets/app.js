@@ -428,6 +428,7 @@
       navLink('#/doe/overview', 'DOE Hub', 'doe') +
       navLink('#/ist/overview', 'IST Hub', 'ist') +
       navLink('#/logrocket/overview', 'LogRocket Hub', 'lr') +
+      navLink('#/manual/overview', 'Manual regression (Ravens)', 'tpl') +
       '<div class="nav-sec">Architecture & KB</div>' +
       navLink('#/systems', 'Systems, APIs & DBs', 'sys') +
       navLink('#/recordings', 'Recordings & Gaps', 'kb') +
@@ -451,7 +452,8 @@
       var on = (hash === target) || (top === '#/doe' && target.indexOf('#/doe') === 0) ||
         (top === '#/ist' && target.indexOf('#/ist') === 0) ||
         (top === '#/logrocket' && target.indexOf('#/logrocket') === 0) ||
-        (top === '#/explorer' && target.indexOf('#/explorer') === 0);
+        (top === '#/explorer' && target.indexOf('#/explorer') === 0) ||
+        (top === '#/manual' && target.indexOf('#/manual') === 0);
       a.classList.toggle('on', on);
     });
   }
@@ -548,6 +550,12 @@
       '<p>Picture-first onboarding KB: why the apps exist, IST then DOE atlases, glossary, Road to PRO packs. One page at a time with Next links.</p>' +
       '<div class="row no-read"><a class="btn pri sm" href="#/view/kb/onboarding-kb/LEARN.md">Start Learn path</a>' +
       '<a class="btn sm" href="#/view/kb/onboarding-kb/INDEX.md">Full KB index</a></div></div>' +
+
+      '<div class="card tone-blue"><h3>Manual regression (Team Ravens)</h3>' +
+      '<p>Group 1 landings, G2 portals, Sales Portal combination matrix, IST CC23 — browse cases, QA links, reference screenshots. TFS paste copies strip private-repo paths.</p>' +
+      '<div class="row no-read"><a class="btn pri sm" href="#/manual/overview">Open manual suite</a>' +
+      '<a class="btn sm" href="#/manual/index">All cases</a>' +
+      '<a class="btn sm" href="#/manual/g22-matrix">2.2 matrix</a></div></div>' +
     '</div>';
 
     // Quick Environment Bookmarks Accordion
@@ -1305,12 +1313,128 @@
     });
   }
 
+  /* ---------- MANUAL REGRESSION (RAVENS) ---------- */
+  function getManualManifest() {
+    if (state.manualManifest) return Promise.resolve(state.manualManifest);
+    return jget('/f/test/manual/manifest.json').then(function (m) {
+      state.manualManifest = m;
+      return m;
+    });
+  }
+
+  function stripTextForTfs(text) {
+    var t = String(text || '');
+    t = t.replace(/\[([^\]]+)\]\((?:\.\.\/)+[^)]+\)/g, '$1');
+    t = t.replace(/\[([^\]]+)\]\(\/?f\/(?:test|hub|kb|ist|doe)\/[^)]+\)/g, '$1');
+    t = t.replace(/!\[[^\]]*\]\((?:\.\./)+[^)]+\)\s*/g, '');
+    t = t.replace(/^.*_shared\/reference-screens.*$/gm, '');
+    t = t.replace(/^.*knowledge\/(?:team-ravens|onboarding-kb).*$/gm, '');
+    t = t.replace(/^.*products\/ist.*$/gm, '');
+    return t.trim();
+  }
+
+  function renderManualGroupCards(sub, groupId, manifest) {
+    var g = (manifest.groups || []).filter(function (x) { return x.id === groupId; })[0];
+    if (!g || !g.cases.length) {
+      sub.innerHTML = '<div class="callout">No cases in this group yet.</div>';
+      return;
+    }
+    var h = '<p class="note">' + g.cases.length + ' cases · <a href="#/manual/index">All groups</a></p><div class="cards">';
+    g.cases.forEach(function (c) {
+      h += '<div class="card"><h3>' + esc(c.id) + '</h3>' +
+        '<p class="note">' + esc(c.path) + '</p>' +
+        '<div class="row no-read">' +
+        '<a class="btn pri sm" href="#/view/test/' + enc(c.path) + '">Open case</a>' +
+        '<button type="button" class="btn sm" data-tfs-case="test/' + enc(c.path) + '">Copy for TFS</button>' +
+        '</div></div>';
+    });
+    h += '</div>';
+    sub.innerHTML = h;
+    $$('[data-tfs-case]', sub).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = decodeURIComponent(btn.getAttribute('data-tfs-case').replace(/^test\//, ''));
+        tget('/f/test/' + enc(p)).then(function (txt) {
+          copyText(stripTextForTfs(txt), 'TFS-safe steps copied (no repo paths)');
+        });
+      });
+    });
+  }
+
+  function renderManual(tab) {
+    tab = tab || 'overview';
+    var tabs = [
+      ['overview', 'Start here'],
+      ['index', 'All cases'],
+      ['g1', 'Group 1'],
+      ['g2', 'Group 2'],
+      ['g22', 'Group 2.2'],
+      ['g22-matrix', '2.2 matrix'],
+      ['ist', 'IST'],
+      ['tfs', 'TFS export']
+    ];
+    $('#hub-article').innerHTML = '<div class="hero"><h1>Manual regression — Team Ravens Unqork</h1>' +
+      '<p>Group 1 landings and flows, Group 2 portals (when secure-qa works), Sales Portal <strong>combination matrix</strong>, IST CC23. Browse here; paste into TFS using <strong>Copy for TFS</strong> (no private-repo links).</p></div>' +
+      '<div class="tabs no-read">' + tabs.map(function (t) {
+        return '<a class="tab-btn ' + (tab === t[0] ? 'on' : '') + '" href="#/manual/' + t[0] + '">' + esc(t[1]) + '</a>';
+      }).join('') + '</div><div id="manual-body"></div>';
+    var sub = $('#manual-body');
+
+    if (tab === 'overview') {
+      sub.innerHTML = '<div class="panel" id="manual-landing">Loading...</div>';
+      tget('/f/test/manual/HUB-LANDING.md').then(function (txt) {
+        $('#manual-landing').innerHTML = mdToHtml(txt, { root: 'test', dir: 'manual' });
+        wireArticleInteractions($('#manual-landing'));
+      });
+      getManualManifest().then(function (m) {
+        var extra = '<div class="kpi-strip">' +
+          '<div class="kpi"><div class="val">' + (m.total || 0) + '</div><div class="lbl">Total cases</div></div>' +
+          (m.groups || []).map(function (g) {
+            return '<div class="kpi"><div class="val">' + g.count + '</div><div class="lbl">' + esc(g.label) + '</div></div>';
+          }).join('') + '</div>';
+        $('#manual-landing').insertAdjacentHTML('beforebegin', extra);
+      });
+    } else if (tab === 'tfs' || tab === 'g22-matrix') {
+      var rel = tab === 'tfs'
+        ? 'manual/team-ravens-unqork/_tfs-export/TFS-EXPORT-STANDARD.md'
+        : 'manual/team-ravens-unqork/03-doe-group-2-2-sales-portal/G22-SALES-PORTAL-MATRIX.md';
+      sub.innerHTML = '<div class="panel" id="manual-md">Loading...</div>';
+      tget('/f/test/' + enc(rel)).then(function (txt) {
+        var dir = rel.split('/').slice(0, -1).join('/');
+        $('#manual-md').innerHTML = mdToHtml(txt, { root: 'test', dir: dir });
+        wireArticleInteractions($('#manual-md'));
+      });
+    } else if (tab === 'index') {
+      sub.innerHTML = '<p>Loading catalog...</p>';
+      getManualManifest().then(function (m) {
+        var h = '<div class="cards">';
+        (m.groups || []).forEach(function (g) {
+          h += '<div class="card"><h3>' + esc(g.label) + '</h3><p>' + g.count + ' cases</p>' +
+            '<a class="btn pri sm" href="#/manual/' + esc(g.id === 'g22' ? 'g22-matrix' : g.id) + '">Open group</a></div>';
+        });
+        h += '</div><h2>Every case</h2><div class="tw"><table><thead><tr><th>Id</th><th>Open</th></tr></thead><tbody>';
+        (m.groups || []).forEach(function (g) {
+          g.cases.forEach(function (c) {
+            h += '<tr><td><code>' + esc(c.id) + '</code></td><td><a href="#/view/test/' + enc(c.path) + '">Open</a></td></tr>';
+          });
+        });
+        h += '</tbody></table></div>';
+        sub.innerHTML = h;
+      });
+    } else if (tab === 'g1' || tab === 'g2' || tab === 'g22' || tab === 'ist') {
+      sub.innerHTML = '<p>Loading...</p>';
+      getManualManifest().then(function (m) { renderManualGroupCards(sub, tab, m); });
+    } else {
+      renderManual('overview');
+    }
+  }
+
   /* ---------- FILE EXPLORER & VIEWER ---------- */
   function renderExplorer(rootId, relPath) {
     rootId = rootId || 'kb';
     relPath = relPath || '';
     var roots = [
       ['hub', 'Hub Root (Docs & Templates)'],
+      ['test', 'Manual regression (Ravens)'],
       ['doe', 'DOE Product'],
       ['ist', 'IST Product'],
       ['logrocket', 'LogRocket Product'],
@@ -1360,10 +1484,18 @@
     }
 
     tget('/f/' + rootId + '/' + enc(relPath)).then(function (txt) {
+      var tfsBtn = (rootId === 'test' && /RAV-/.test(relPath))
+        ? '<button type="button" class="btn pri sm" id="btn-copy-tfs">Copy for TFS (no repo links)</button>'
+        : '';
       if (/\.md$/i.test(relPath)) {
-        $('#file-panel').innerHTML = mdToHtml(txt, { root: rootId, dir: dir });
+        $('#file-panel').innerHTML = tfsBtn + mdToHtml(txt, { root: rootId, dir: dir });
       } else {
         $('#file-panel').innerHTML = '<pre><code>' + esc(txt) + '</code></pre>';
+      }
+      if ($('#btn-copy-tfs')) {
+        $('#btn-copy-tfs').addEventListener('click', function () {
+          copyText(stripTextForTfs(txt), 'TFS-safe steps copied');
+        });
       }
       wireArticleInteractions($('#file-panel'));
     }).catch(function (err) {
@@ -1414,6 +1546,7 @@
     else if (head === 'doe') renderDoe(parts[1] || 'overview');
     else if (head === 'ist') renderIst(parts[1] || 'overview');
     else if (head === 'logrocket') renderLogRocket(parts[1] || 'overview');
+    else if (head === 'manual') renderManual(parts[1] || 'overview');
     else if (head === 'systems') renderSystems();
     else if (head === 'recordings') renderRecordings();
     else if (head === 'access') renderAccess();

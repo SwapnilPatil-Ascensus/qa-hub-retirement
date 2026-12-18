@@ -68,6 +68,24 @@
       ]
     },
     {
+      "id": "test",
+      "name": "Team Ravens manual regression",
+      "short": "Manual QA",
+      "root": "test",
+      "intro": "Unqork manual test cases for Group 1, Group 2, Sales Portal combinations, and IST. QA only. TFS export strips private-repo links.",
+      "apps": [],
+      "tabs": [
+        { "id": "landing", "label": "Start here", "type": "md", "paths": [ { "root": "test", "path": "manual/HUB-LANDING.md" } ] },
+        { "id": "index", "label": "All cases", "type": "manual-index" },
+        { "id": "g1", "label": "Group 1", "type": "manual-group", "group": "g1" },
+        { "id": "g2", "label": "Group 2", "type": "manual-group", "group": "g2" },
+        { "id": "g22", "label": "Group 2.2 matrix", "type": "md", "paths": [ { "root": "test", "path": "manual/team-ravens-unqork/03-doe-group-2-2-sales-portal/G22-SALES-PORTAL-MATRIX.md" } ] },
+        { "id": "ist", "label": "IST", "type": "manual-group", "group": "ist" },
+        { "id": "tfs", "label": "TFS export rules", "type": "md", "paths": [ { "root": "test", "path": "manual/team-ravens-unqork/_tfs-export/TFS-EXPORT-STANDARD.md" } ] },
+        { "id": "files", "label": "All files", "type": "dir", "path": "manual" }
+      ]
+    },
+    {
       "id": "kb",
       "name": "Knowledge base",
       "short": "KB",

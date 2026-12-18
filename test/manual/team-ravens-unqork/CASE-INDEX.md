@@ -21,9 +21,8 @@
 | G2-SB-01 | ShareBuilder simulator load | [02-doe-group-2/RAV-G2-SB-01-purchase-simulator.md](02-doe-group-2/RAV-G2-SB-01-purchase-simulator.md) | Draft |
 | G2-SB-02 | ShareBuilder no submit | [02-doe-group-2/RAV-G2-SB-02-no-submit-purchase.md](02-doe-group-2/RAV-G2-SB-02-no-submit-purchase.md) | Draft |
 | **G2.2** |
-| G22-EMAIL-01 | Welcome email IK Startup | [03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-01-ik-startup.md](03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-01-ik-startup.md) | Draft |
-| G22-EMAIL-02 | Welcome email Group | [03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-02-group.md](03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-02-group.md) | Draft |
-| G22-EMAIL-03 | Welcome email Transfer | [03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-03-transfer.md](03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-03-transfer.md) | Draft |
+| G22-EMAIL-01 … 03 | Welcome email smokes | `03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-*.md` | Draft |
+| G22-COMBO-01 … 08 | Portal combinations | [G22-SALES-PORTAL-MATRIX.md](03-doe-group-2-2-sales-portal/G22-SALES-PORTAL-MATRIX.md) · `combos/` | Draft |
 | **IST** |
 | IST-C23-01 | CC23 fund lineup + models | [04-ist-advisor-app/RAV-IST-C23-01-fund-lineup-models.md](04-ist-advisor-app/RAV-IST-C23-01-fund-lineup-models.md) | Draft |
 | IST-C23-02 | CC23 target date default | [04-ist-advisor-app/RAV-IST-C23-02-target-date-default.md](04-ist-advisor-app/RAV-IST-C23-02-target-date-default.md) | Draft |
