@@ -4,7 +4,7 @@ Legend: **Auto** = existing automation · **Manual** = person in QA Unqork · **
 
 | Application | Layer | Auto today | Manual today | Gap / next |
 | --- | --- | --- | --- | --- |
-| **DOE Group 1** (8 partners) | Unqork QA | C# Playwright: sponsor flows per partner, advisor flows, CRD/EIN/routing | None in TFS | **Manual P0:** landing + fees per partner; trace Playwright |
+| **DOE Group 1** (8 partners) | Unqork QA | C# Playwright: sponsor flows per partner, advisor flows, CRD/EIN/routing | [22 P0 cases in git](../manual/team-ravens-unqork/CASE-INDEX.md) | TFS filing pending |
 | **DOE Group 2** BAML IK/Group | Unqork + portal SSO | C# Playwright: `BamlDoeExperienceTests`, `BamlPortalLinkTests` | None in TFS | Manual P0: IK + Group happy path; **JS suite** in Onboarding.AutomationTest adds hard stops |
 | **DOE Group 2** ShareBuilder IK | Unqork | C# Playwright: ShareBuilder experience + portal link | None | Manual P0; align with JS `sb_*` specs |
 | **DOE Group 2.2** Sales Portal | Unqork | None | Email vs options (sheet note) | **Manual P0:** 3 email variants; no TFS |
