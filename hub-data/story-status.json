@@ -454,6 +454,22 @@
                         "inProduction":  true,
                         "inProductionAt":  "2026-12-10"
                     },
+    "905777":  {
+                   "id":  "905777",
+                   "taskId":  "909063,909067",
+                   "product":  "DOE",
+                   "title":  "Glidepath Update - QDIA Age Band Update",
+                   "summary":  "Research complete: QDIA screens (advisor+sponsor), 10 PDF templates, product matrix. Await QA promote 909066.",
+                   "sprint":  "Sprint 113",
+                   "year":  "2026",
+                   "created":  "2026-12-18",
+                   "lastTested":  "2026-12-18",
+                   "verdict":  "RESEARCH",
+                   "verdictNote":  "Pre-QA analysis for Aashay. No app walk until promote.",
+                   "archived":  false,
+                   "archivedAt":  "",
+                   "archiveNote":  ""
+               },
     "roll-to-pro-2026-12-11":  {
                                    "id":  "roll-to-pro-2026-12-11",
                                    "taskId":  "905304",
@@ -473,23 +489,27 @@
                                    "inProductionAt":  "2026-12-11"
                                },
     "895582":  {
-                   "taskId":  "899280",
-                   "verdict":  "PASS",
+                   "taskId":  "908622",
+                   "sprint":  "Sprint 113",
+                   "verdict":  "IN PROGRESS",
+                   "verdictNote":  "Parked. Screen pass closed on 899280. Follow-up 908622 is To Do in Sprint 113. Wait until Investment Selection QA is up. Do not Submit.",
                    "lastTested":  "2026-12-14",
-                   "summary":  "QA Pass with observations. CC 42 PickOne Review titles/allocations OK after Edit and set change. CC 107 ICR titles OK on models screen; Review+PDF for Swapnil.",
+                   "summary":  "Parked in Sprint 113. 401(k) Pick One Review passed on 899280. Task 908622 still open: Cash Balance Review, PDF, regression, and negative.",
                    "folder":  "895582-ist-pick-one-custom-model-review-screen-display",
-                   "html":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html",
-                   "docx":  "products/ist/releases/2026/sprint-112/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx",
+                   "html":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html",
+                   "docx":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx",
                    "archived":  false
                },
     "895581":  {
-                   "taskId":  "904493",
-                   "verdict":  "PASS",
+                   "taskId":  "908623",
+                   "sprint":  "Sprint 113",
+                   "verdict":  "IN PROGRESS",
+                   "verdictNote":  "Parked. Screen pass closed on 904493. Follow-up 908623 is To Do in Sprint 113. Wait until Investment Selection QA is up. Do not Submit.",
                    "lastTested":  "2026-12-14",
-                   "summary":  "QA Pass with observations. CC 160 ML skip: Model Portfolios section hidden on Review for Startup and Transfer under $1M; shown for Transfer $2M. Beyond 893804 Edit-only hide.",
+                   "summary":  "Parked in Sprint 113. Review section hide passed on 904493. Task 908623 still open: regression, asset boundaries, refresh, and Edit.",
                    "folder":  "895581-ist-hide-models-portfolio-review-section-on-revi",
-                   "html":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
-                   "docx":  "products/ist/releases/2026/sprint-112/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx",
+                   "html":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
+                   "docx":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx",
                    "archived":  false
                }
 }

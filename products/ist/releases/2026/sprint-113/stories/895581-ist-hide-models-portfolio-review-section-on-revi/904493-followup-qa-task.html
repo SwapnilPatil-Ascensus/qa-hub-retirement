@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>895581 follow-up QA task</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin: 8px 8px 0 0; cursor: pointer; }
+    #status { margin-left: 8px; }
+    .box { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; margin-bottom: 16px; }
+    .box p { margin: 0 0 12px; }
+    .box table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    .box th, .box td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    .box th { background: #0f2942; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>New Task under story 895581.</strong> Copy the title into Title. Copy the description into Description. Assign to Swapnil Patil. Do not start until Investment Selection is up in QA. Nothing here is posted.
+    <div>
+      <button type="button" id="copyTitle">Copy title</button>
+      <button type="button" id="copyDesc">Copy description</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <article class="box" id="title">QA Review - ML hide Model Portfolios regression and negative</article>
+
+  <article class="box" id="description">
+    <p><strong>Follow-up QA for story 895581.</strong> Task 904493 is closed: Startup 500,000 and Transfer 500,000 hid the Model Portfolios card on Review, and Transfer 2,000,000 still showed it. Investment Selection in QA was down before regression and the negative cases. Run this when QA Investment Selection is up. QA only. Do not click Submit.</p>
+    <p>Parent story: <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581">895581</a>. Story 893804 only removed Edit. This story removes the whole section when models are skipped.</p>
+
+    <p><strong>What good looks like</strong></p>
+    <p>Product ML, fiduciary 3(21) Merrill Lynch, Advisor Sold, Fee Based.</p>
+    <ul>
+      <li>Startup, any assets: no models question. On Review there is no Model Portfolios card. Fund Lineup, Plan Default, and Designated Investment Account(s) stay, with Edit.</li>
+      <li>Transfer under $1,000,000: same, plus Transfer Plan Details. No Model Portfolios card.</li>
+      <li>Transfer at $1,000,000 or more: the models question is shown. Review has a Model Portfolios card with Complete and Edit.</li>
+      <li>A hidden heading that the user cannot see is not a failure. A visible Model Portfolios card on a skip plan is a failure.</li>
+    </ul>
+
+    <p><strong>Create the investment</strong></p>
+    <p>Use a new proposal id for every new investment. A Transfer must have plan type 401(k). The three investments from 904493 can be used if they still open. Create new ones for the rows marked New.</p>
+    <table>
+      <tr><th>Case</th><th>Installation</th><th>Plan type</th><th>Assets</th><th>Expected on Review</th><th>Existing investment</th></tr>
+      <tr><td>Regression, hide</td><td>Startup</td><td>Blank</td><td>500,000</td><td>No Model Portfolios card</td><td>261214133039 / c1401838-1fa5-456f-a79f-75ddf7a973cf</td></tr>
+      <tr><td>Regression, hide</td><td>Transfer</td><td>401(k)</td><td>500,000</td><td>No Model Portfolios card</td><td>261214133043 / bc55f86a-6541-4f4f-ab51-4d7a40fe8821</td></tr>
+      <tr><td>Regression, show</td><td>Transfer</td><td>401(k)</td><td>2,000,000</td><td>Model Portfolios card with Complete and Edit</td><td>261214133047 / 02a4f542-2fe6-4ed1-8e27-14f36a8d439b</td></tr>
+      <tr><td>Negative, Startup high assets</td><td>Startup</td><td>Blank</td><td>2,000,000</td><td>No Model Portfolios card</td><td>New</td></tr>
+      <tr><td>Negative, just under $1M</td><td>Transfer</td><td>401(k)</td><td>999,999</td><td>No Model Portfolios card</td><td>New</td></tr>
+      <tr><td>Negative, boundary</td><td>Transfer</td><td>401(k)</td><td>1,000,000</td><td>Model Portfolios card is shown</td><td>New</td></tr>
+    </table>
+
+    <p><strong>Steps — every plan</strong></p>
+    <ol>
+      <li>Open the investment in QA Investment Selection. Click Let's do it.</li>
+      <li>On Build a fund lineup, add VFIAX, VTSAX, and VBTLX. Save and continue.</li>
+      <li>If you see "Do you want to include model portfolios in this plan?", models are offered. Choose No and continue. If you land on Plan Default instead, models were skipped.</li>
+      <li>On Plan Default, choose Select individual fund and pick VFIAX. Save and continue.</li>
+      <li>On Forfeiture and Administrative Fee Credit Account, pick VFIAX in both. Save and continue.</li>
+      <li>On save to favorites, choose No. Save and continue.</li>
+      <li>Transfer only: non-liquid assets, choose None of these. On the transfer method, choose Liquidate and re-enroll. Save and continue.</li>
+      <li>On Review, write down the cards you see. A skip plan must not have a Model Portfolios card. A show plan must have that card with Complete and Edit.</li>
+      <li>Refresh Review. The same cards must still be there.</li>
+      <li>Click Edit on Fund Lineup, change nothing, and return to Review. On a skip plan, Model Portfolios must still be absent.</li>
+      <li>Stop. Do not click Submit.</li>
+    </ol>
+
+    <p><strong>Extra step on the $2,000,000 Transfer only</strong></p>
+    <ol>
+      <li>When the models question appears, choose Yes instead of No.</li>
+      <li>Build the models far enough to reach Review.</li>
+      <li>Confirm Model Portfolios is on Review with the models you entered, Complete, and Edit. Choosing Yes must not hide the section.</li>
+    </ol>
+
+    <p><strong>Record, do not fail, unless the card is wrong</strong></p>
+    <ul>
+      <li>The welcome screen may still list Model Portfolios in the step list before you start. After the fund lineup, a skip plan must go to Plan Default and the models screens must be gone.</li>
+      <li>Plan Default may still say "model portfolio default" on a skip plan. Review is the screen that matters.</li>
+      <li>Save to favorites may still show a Model Portfolios label in the summary. We choose No. Review must still hide the card on a skip plan.</li>
+    </ul>
+
+    <p><strong>Done when</strong></p>
+    <ul>
+      <li>The three original plans match the expected column again.</li>
+      <li>Startup at $2,000,000 still hides the card.</li>
+      <li>Transfer at $999,999 hides the card.</li>
+      <li>Transfer at $1,000,000 shows the card. If it does not, that is a fail. Write the exact assets and a screenshot.</li>
+      <li>Refresh and Edit on Fund Lineup do not bring the card back on a skip plan.</li>
+      <li>Yes on the $2,000,000 Transfer still shows the card.</li>
+    </ul>
+  </article>
+  <script>
+    async function copyNode(id) {
+      const node = document.getElementById(id);
+      const html = node.innerHTML;
+      const text = node.innerText;
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' })
+      })]);
+    }
+    document.getElementById('copyTitle').onclick = async function () {
+      try { await copyNode('title'); document.getElementById('status').textContent = 'Title copied.'; }
+      catch (e) { document.getElementById('status').textContent = 'Copy failed.'; }
+    };
+    document.getElementById('copyDesc').onclick = async function () {
+      try { await copyNode('description'); document.getElementById('status').textContent = 'Description copied.'; }
+      catch (e) { document.getElementById('status').textContent = 'Copy failed.'; }
+    };
+  </script>
+</body>
+</html>

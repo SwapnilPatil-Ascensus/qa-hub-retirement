@@ -1,0 +1,114 @@
+﻿{
+    "id":  905777,
+    "rev":  12,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 113",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-12-11T14:07:35.497Z",
+                   "System.CreatedBy":  "Ian Macphail \u003cRSD\\imacphai\u003e",
+                   "System.ChangedDate":  "2026-12-16T14:15:55.083Z",
+                   "System.ChangedBy":  "Ian Macphail \u003cRSD\\imacphai\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Glidepath Update - QDIA Age Band Update",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1332005868.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  5.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eAs a Ravens member \u003c/div\u003e\u003cdiv\u003eThe age bands for the QDIA display and notices need to be moved back one year \u003c/div\u003e\u003cdiv\u003eSo that sponsors and participants receive the accurate default information \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eScope of products \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003ei(k) \u003c/div\u003e\u003cdiv\u003e\u003col\u003e\u003cli\u003e1. Ascensus Essentials Fee Based \u003c/li\u003e\u003col style=\"list-style:lower-alpha;\"\u003e\u003cli\u003ea. Hybrid \u003c/li\u003e\u003cli\u003eb. Passive \u003c/li\u003e \u003c/ol\u003e\u003cli\u003e2. Ascensus Essentials Level Commision \u003c/li\u003e\u003col style=\"list-style:lower-alpha;\"\u003e\u003cli\u003ea. 25bps \u003c/li\u003e\u003cli\u003eb. 50bps \u003c/li\u003e \u003c/ol\u003e\u003cli\u003e3. American Funds \u003c/li\u003e\u003col style=\"list-style:lower-alpha;\"\u003e\u003cli\u003ea. 0bps \u003c/li\u003e\u003cli\u003eb. 25bps \u003c/li\u003e \u003c/ol\u003e \u003c/ol\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eGroup \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003col style=\"box-sizing:border-box;padding-left:40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003e1. Ascensus Essentials Fee Based \u003c/li\u003e\u003col style=\"box-sizing:border-box;padding-left:40px;list-style:lower-alpha;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003ea. Hybrid \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eb. Passive \u003c/li\u003e \u003c/ol\u003e\u003cli style=\"box-sizing:border-box;\"\u003e2. Ascensus Essentials Level Commision \u003c/li\u003e\u003col style=\"box-sizing:border-box;padding-left:40px;list-style:lower-alpha;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003ea. 25bps \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003eb. 50bps \u003c/li\u003e \u003c/ol\u003e \u003c/ol\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eScreen referenced: \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/69229170-8954-4bce-888b-08a270d6db90?fileName=image.png\" alt=Image\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eSub-header should now read as of 1/1/2027 \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eAge bands now read: \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003ctable width=128 style=\"border-collapse:collapse;width:96pt;\"\u003e\n\n \u003ccolgroup\u003e\u003ccol width=64 span=2 style=\"width:48pt;\"\u003e\n \u003c/colgroup\u003e\u003ctbody\u003e\u003ctr height=20 style=\"height:15.0pt;\"\u003e\n  \u003ctd height=20 width=64 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);height:15.0pt;width:48pt;\"\u003eIncome \u003c/td\u003e\n  \u003ctd width=64 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);width:48pt;\"\u003e1900 - 2022 \u003c/td\u003e\n \u003c/tr\u003e\n \u003ctr height=20 style=\"height:15.0pt;\"\u003e\n  \u003ctd height=20 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);height:15.0pt;\"\u003eConservative \u003c/td\u003e\n  \u003ctd style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);\"\u003e2023 - 2031 \u003c/td\u003e\n \u003c/tr\u003e\n \u003ctr height=20 style=\"height:15.0pt;\"\u003e\n  \u003ctd height=20 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);height:15.0pt;\"\u003eModerate \u003c/td\u003e\n  \u003ctd style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);\"\u003e2032 - 2041 \u003c/td\u003e\n \u003c/tr\u003e\n \u003ctr height=80 style=\"height:60.0pt;\"\u003e\n  \u003ctd height=80 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);height:60.0pt;\"\u003eGrowth \u003c/td\u003e\n  \u003ctd style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);\"\u003e2042 - 2051 \u003c/td\u003e\n \u003c/tr\u003e\n \u003ctr height=20 style=\"height:15.0pt;\"\u003e\n  \u003ctd height=20 style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);height:15.0pt;\"\u003eAggressive \u003c/td\u003e\n  \u003ctd style=\"padding-top:1px;padding-right:1px;padding-left:1px;color:black;font-size:11pt;font-family:\u0026quot;Aptos Narrow\u0026quot;, sans-serif;vertical-align:bottom;border-width:medium;border-style:none;border-color:currentcolor;border:1px solid rgb(212, 212, 212);\"\u003e2052 -\u003cspan\u003e\u0026nbsp;\u003c/span\u003e \u003c/td\u003e\n \u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eWe must also ensure the data blob reflects the updated age bands \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eThese changes should also be made to the QDIA notice which has both the sub-header and the table. QDIA Notice does not apply to the i(k) plans \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eThe screen can be found in both the advisor and sponsor workflow \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Tags":  "Group 2.2; Onboarding; Team Ravens",
+                   "System.Parent":  809070
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909065",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909064",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909063",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909069",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909067",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/809070",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909066",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/905777"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/905777/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/905777/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/905777/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/905777"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/905777"
+}

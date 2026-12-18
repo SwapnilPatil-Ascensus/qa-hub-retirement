@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>895582 follow-up QA task</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin: 8px 8px 0 0; cursor: pointer; }
+    #status { margin-left: 8px; }
+    .box { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; margin-bottom: 16px; }
+    .box p { margin: 0 0 12px; }
+    .box table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    .box th, .box td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    .box th { background: #0f2942; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>New Task under story 895582.</strong> Copy the title into Title. Copy the description into Description. Assign to Swapnil Patil. Do not start until Investment Selection is up in QA. Nothing here is posted.
+    <div>
+      <button type="button" id="copyTitle">Copy title</button>
+      <button type="button" id="copyDesc">Copy description</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <article class="box" id="title">QA Review - Pick One Review regression and negative (Cash Balance and PDF)</article>
+
+  <article class="box" id="description">
+    <p><strong>Follow-up QA for story 895582.</strong> Task 899280 is closed: the Ascensus 401(k) Pick One plan passed on screen. Investment Selection in QA was down before the remaining checks. Run this when QA Investment Selection is up. QA only. Do not click Submit.</p>
+    <p>Parent story: <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895582">895582</a>.</p>
+
+    <p><strong>Why this task exists</strong></p>
+    <ul>
+      <li>Download a copy was not opened. The story includes the PDF.</li>
+      <li>Cash Balance Ascensus was stopped on the cash balance allocation screen. Review was not reached.</li>
+      <li>Cash Balance Vanguard Advisor was created and never opened.</li>
+      <li>Regression: confirm the 401(k) pass still holds after QA is back.</li>
+      <li>Negative: Back, Edit, changing the set, and refresh must not bring back the title None or an empty grid.</li>
+    </ul>
+
+    <p><strong>What good looks like</strong></p>
+    <ul>
+      <li>Model Portfolios shows the set you picked.</li>
+      <li>Each model name is real (Defensive, Conservative, Moderate, Aggressive, Highly Aggressive, or the ICR portfolio name on Cash Balance). The name is not None.</li>
+      <li>Each table has Ticker, Fund Name, and Percentage.</li>
+      <li>Back, Edit, a set change, refresh, and the PDF all show that same data. Tables are not empty. You do not see "Dynamic Grid is not configured as editable".</li>
+    </ul>
+
+    <p><strong>Plans</strong></p>
+    <p>If an investment below still opens, use it. If the session is spent, create a new one with the same settings and a new proposal id.</p>
+    <table>
+      <tr><th>Plan</th><th>Settings</th><th>Already created</th></tr>
+      <tr><td>Main regression</td><td>Ascensus, 401(k), Startup, assets 500,000, Advisor Sold, Fee Based, 3(38) Focus Partners, managed account None. Fixed fund lineup. Pick One.</td><td>Proposal 261214113852. Investment 2b859808-083f-485d-a96a-6c0415cc0651. Business QA 895582 P42 261214113852.</td></tr>
+      <tr><td>Cash Balance Ascensus</td><td>DBCB Fund Account (Ascensus), Cash Balance, Startup, assets 500,000, Advisor Sold, Fee Based, 3(38) Focus Partners, managed account None.</td><td>Proposal 261214120518. Investment 35aa1e2f-8bda-4a96-a49a-20643adab1ea. Business QA 895582 P107 261214120518.</td></tr>
+      <tr><td>Cash Balance Vanguard Advisor</td><td>DBCB Fund Account (Vanguard Advisor), Cash Balance, Startup, assets 500,000, Institutional, Fee Based, 3(38) Focus Partners, managed account None.</td><td>Proposal 261214113910. Investment 55a1e7e7-b8b1-4cbe-94a5-a9108c6a3541. Business QA 895582 P112 261214113910.</td></tr>
+    </table>
+
+    <p><strong>Steps — regression on the Ascensus 401(k) plan</strong></p>
+    <ol>
+      <li>Open the investment in QA Investment Selection. Click Let's do it.</li>
+      <li>Fund lineup is fixed. Click Save and continue.</li>
+      <li>On Select your model portfolios, pick Global Tilt. Save and continue.</li>
+      <li>Finish Plan Default. If Forfeiture and Administrative Fee Credit Account are shown, pick a fund in each. Save and continue.</li>
+      <li>On Review, open Model Portfolios. Confirm Global Tilt, model names Defensive through Highly Aggressive, and fund rows. None must not appear.</li>
+      <li>Click Back. Do not change the set. Save and continue to Review. Confirm the same data is still there.</li>
+      <li>Click Edit. Change the set to Global Tilt Plus. Continue back to Review. Confirm the new set name and new percentages. Tables must not be empty.</li>
+      <li>Refresh the Review page. Confirm Model Portfolios is still Global Tilt Plus with the same rows.</li>
+      <li>Click Download a copy. In the PDF, confirm the same set name, model names, and fund rows. This must be checked after the set change, because that was the path that used to wipe the grid.</li>
+      <li>Stop. Do not click Submit.</li>
+    </ol>
+
+    <p><strong>Steps — Cash Balance Ascensus, then Cash Balance Vanguard Advisor</strong></p>
+    <ol>
+      <li>Open the investment. Click Let's do it. Fund lineup is fixed. Save and continue.</li>
+      <li>On Select your model portfolios, the sets are 3% ICR Portfolio, 4% ICR Portfolio, and 5% ICR Portfolio. Pick 4% ICR Portfolio. The column title must be the portfolio name, not None.</li>
+      <li>Finish Plan Default and Forfeiture / Administrative Fee Credit Account if they are shown.</li>
+      <li>On the cash balance allocation screen, enter percentages that total 100%. Save and continue. This screen sits before Review. Do not stop here.</li>
+      <li>On Review, open Model Portfolios. Confirm the ICR set name, the model names, and the fund rows.</li>
+      <li>Click Back, continue without changing the set, and confirm Review is unchanged.</li>
+      <li>Click Edit, pick a different ICR set (5% ICR Portfolio), continue to Review, and confirm the new set and new percentages. Tables must not be empty.</li>
+      <li>Refresh Review. Download a copy and confirm the PDF matches the screen.</li>
+      <li>Repeat this list on the Vanguard Advisor plan.</li>
+      <li>Stop. Do not click Submit.</li>
+    </ol>
+
+    <p><strong>Negative checks</strong></p>
+    <ol>
+      <li>From Review, click Edit, do not change the set, and continue. Review must still show the set you already had. It must not flip to None or an empty grid.</li>
+      <li>Change the set, go back to Review, then Edit and change the set a second time. Each return must show only the set you just picked.</li>
+      <li>If Review shows a minimum-investment warning, confirm the model names and fund rows are still there. The warning is not this story. Record it if the tables disappear.</li>
+    </ol>
+
+    <p><strong>Done when</strong></p>
+    <ul>
+      <li>401(k) regression, including the PDF after a set change, passes.</li>
+      <li>Both Cash Balance plans reach Review, survive Back, Edit, a set change, refresh, and the PDF.</li>
+      <li>None and "Dynamic Grid is not configured as editable" do not appear.</li>
+      <li>Anything that fails is written on this task with the proposal id, investment id, and a screenshot.</li>
+    </ul>
+  </article>
+  <script>
+    async function copyNode(id) {
+      const node = document.getElementById(id);
+      const html = node.innerHTML;
+      const text = node.innerText;
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' })
+      })]);
+    }
+    document.getElementById('copyTitle').onclick = async function () {
+      try { await copyNode('title'); document.getElementById('status').textContent = 'Title copied.'; }
+      catch (e) { document.getElementById('status').textContent = 'Copy failed.'; }
+    };
+    document.getElementById('copyDesc').onclick = async function () {
+      try { await copyNode('description'); document.getElementById('status').textContent = 'Description copied.'; }
+      catch (e) { document.getElementById('status').textContent = 'Copy failed.'; }
+    };
+  </script>
+</body>
+</html>

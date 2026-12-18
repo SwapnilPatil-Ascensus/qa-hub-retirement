@@ -1,4 +1,6 @@
-﻿# 2026 sprint 112 / 895582 — Pick One Review Model Portfolios (Focus Partners)
+﻿# 2026 sprint 113 / 895582 — Pick One Review Model Portfolios (Focus Partners)
+
+Parked 2026-12-16. Screen pass is closed on task 899280. Follow-up QA is task [908622](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908622) in Sprint 113 (To Do, Swapnil Patil): Cash Balance Review, PDF, regression, and negative. Do not start until Investment Selection is up in QA. Do not Submit.
 
 | | |
 | --- | --- |

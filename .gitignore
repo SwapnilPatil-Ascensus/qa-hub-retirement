@@ -1,4 +1,5 @@
 # Secrets & sensitive runtime tokens — NEVER commit
+.local/
 .env
 *.env
 *runs.json

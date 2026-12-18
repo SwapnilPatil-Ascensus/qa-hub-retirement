@@ -1,0 +1,57 @@
+﻿{
+    "id":  905777,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "Glidepath Update - QDIA Age Band Update",
+    "sprint":  "Sprint 113",
+    "assigned":  "Aashay Bhargava",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/905777",
+    "parent":  {
+                   "id":  809070,
+                   "title":  "Group 2.2"
+               },
+    "children":  [
+                     {
+                         "id":  909063,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Analyze the changes required"
+                     },
+                     {
+                         "id":  909064,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Implement changes in Dev"
+                     },
+                     {
+                         "id":  909065,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Dev Testing"
+                     },
+                     {
+                         "id":  909066,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote changes to QA"
+                     },
+                     {
+                         "id":  909067,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing"
+                     },
+                     {
+                         "id":  909069,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Add task to Pro Promotion story"
+                     }
+                 ]
+}

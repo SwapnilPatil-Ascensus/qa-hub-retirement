@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA Home</title>
+  <style>
+    :root {
+      --bg: #fbf8ef;
+      --card: #fffdf8;
+      --ink: #1c2430;
+      --muted: #3e4a5a;
+      --line: #d9d0bc;
+      --nav: #17324d;
+      --blue: #1d4f82;
+      --blue-bg: #e5f0fb;
+      --green: #14633b;
+      --green-bg: #e3f6eb;
+      --amber: #8a4e00;
+      --amber-bg: #fff1d6;
+      --red: #8d221c;
+      --red-bg: #fde8e6;
+      --shadow: 0 1px 0 rgba(23, 50, 77, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Verdana, "Segoe UI", Tahoma, sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    a:focus, button:focus, summary:focus { outline: 3px solid #e0a100; outline-offset: 2px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 64px; }
+    header.top {
+      background: var(--nav);
+      color: #f4f7fb;
+      padding: 22px 18px 18px;
+    }
+    header.top .wrap { padding-top: 0; padding-bottom: 0; }
+    .kicker { font-size: 14px; letter-spacing: 0.04em; color: #c5d4e4; margin: 0 0 6px; }
+    h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; font-weight: 700; }
+    .lead { margin: 0; max-width: 62ch; color: #e7eef6; font-size: 18px; }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 16px;
+    }
+    nav.tabs button {
+      font: inherit;
+      font-size: 16px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    nav.tabs button[aria-selected="true"] {
+      background: var(--nav);
+      color: #fff;
+      border-color: var(--nav);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 8px 0 12px; }
+    h3 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
+    p { max-width: 68ch; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 760px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.green { border-left-color: var(--green); background: var(--green-bg); }
+    .card.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+    .card.red { border-left-color: var(--red); background: var(--red-bg); }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+    .tag.qa { background: var(--green); color: #fff; }
+    .tag.dev { background: var(--blue); color: #fff; }
+    .tag.pro { background: var(--amber); color: #fff; }
+    .tag.stop { background: var(--red); color: #fff; }
+    ul { margin: 0; padding-left: 1.2em; }
+    li { margin: 0 0 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 16px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #efe8d6; font-weight: 700; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 0 0 10px;
+      padding: 8px 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+    summary:hover { color: var(--blue); }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.86em; background: #f3efe4; padding: 1px 4px; border-radius: 4px; }
+    .note { font-size: 15px; color: var(--muted); }
+    footer.note { margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">Team Ravens · QA only · 16 Dec 2026</p>
+      <h1>QA Home</h1>
+      <p class="lead">One page for where to test, how to get access, and the rules. Passwords stay off this page.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="tabs" aria-label="QA Home sections">
+      <button type="button" aria-selected="true" data-tab="start">Start here</button>
+      <button type="button" aria-selected="false" data-tab="links">QA links</button>
+      <button type="button" aria-selected="false" data-tab="hire">New hire</button>
+      <button type="button" aria-selected="false" data-tab="test">How we test</button>
+    </nav>
+
+    <section id="start" class="panel active">
+      <h2>Start here</h2>
+      <div class="grid two">
+        <article class="card green">
+          <span class="tag qa">Use this</span>
+          <h3>QA is the default</h3>
+          <p>Unqork <code>retsupport-qax</code>. Portal <code>secure-qa</code>. API <code>internal-api-qa</code>.</p>
+        </article>
+        <article class="card amber">
+          <span class="tag pro">Hands only</span>
+          <h3>PRO is not for practice</h3>
+          <p>Swapnil opens PRO by hand on release day. Agents and scripts stay on QA.</p>
+        </article>
+        <article class="card red">
+          <span class="tag stop">Blocked</span>
+          <h3>QA sign-in can fail</h3>
+          <p>Portal SSO shows “Error processing request” when the AuthServer / Bamboo SQL plans are down. IST and BAML both hit it. Wait for that plan, then retry.</p>
+        </article>
+        <article class="card">
+          <span class="tag dev">Also here</span>
+          <h3>What this site will hold</h3>
+          <ul>
+            <li>This page — QA Home</li>
+            <li>New hire and access tickets</li>
+            <li>QA links for Group 1, 2, 2.2, and IST</li>
+            <li>How we test, including the manual suite we still need</li>
+          </ul>
+          <p class="note">Existing release notes and Erik’s Excel files stay where they are.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="links" class="panel">
+      <h2>QA links</h2>
+      <p>Open the group you need. The long White page is the backup, not the daily list. <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx">White — DOE Product Links</a></p>
+
+      <details open>
+        <summary>Group 1 — Individual(k)</summary>
+        <table>
+          <thead><tr><th>Partner</th><th>Open</th></tr></thead>
+          <tbody>
+            <tr><td>Victory</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&amp;product=AmundiDailyIk">QA landing</a></td></tr>
+            <tr><td>Ameriprise</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ameriprise&amp;product=AmeripriseBalFwdIk">QA landing</a></td></tr>
+            <tr><td>Pershing</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=bny-pershing#/display/67cf10aae89cad5001b1cdac?partner=pershing&amp;product=PershingBalFwdIk">QA landing</a></td></tr>
+            <tr><td>J.P. Morgan</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=jpm#/display/67cf10aae89cad5001b1cdac?partner=jpmorgan&amp;product=JPMorganBalFwdIk">QA landing</a></td></tr>
+            <tr><td>Ascensus Balance Forward</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusBalFwdIk">QA landing</a></td></tr>
+            <tr><td>Ascensus Daily LC</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusDailyLCIk">QA landing</a></td></tr>
+            <tr><td>Ascensus Daily Fee Based</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusDailyFBIk">QA landing</a></td></tr>
+            <tr><td>State Farm</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=statefarm#/display/67cf10aae89cad5001b1cdac?partner=statefarm&amp;product=StateFarmDailyIk">QA landing</a></td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details>
+        <summary>Group 2 — BAML and ShareBuilder</summary>
+        <ul>
+          <li><a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik">BAML Individual(k)</a></li>
+          <li><a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group">BAML Group</a></li>
+          <li><a href="https://retsupport-qax.unqork.io/app/partner-site">ShareBuilder purchase simulator</a></li>
+        </ul>
+        <p class="note">Partner dashboard: Test Boss, Test environment, Test Sponsor, then open <code>qa.newportgroup.com/partner/dashboard</code>.</p>
+      </details>
+
+      <details>
+        <summary>Group 2.2 — Sales Portal</summary>
+        <p><a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74">Sales Portal QA</a>. Sign in with the team test user. The password is not on this page.</p>
+      </details>
+
+      <details>
+        <summary>IST and APIs</summary>
+        <ul>
+          <li><a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html">Onboarding API, QA Swagger</a></li>
+          <li>IST advisor app: create a QA investment, then open the portal link. Stop before Submit on Review.</li>
+          <li>IST inside the partner dashboard is a different screen. Team White owns that test.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="hire" class="panel">
+      <h2>New hire</h2>
+      <p>File each request yourself in <a href="https://servicedesk.ascensus.com/support/catalog/items/">Freshservice</a>. Put your own email on the ticket. Mirror someone who already has the access.</p>
+      <table>
+        <thead><tr><th>Ask for</th><th>Catalog</th><th>What to name</th></tr></thead>
+        <tbody>
+          <tr><td>SQL QA and SQL DEV</td><td>469</td><td>One ticket per environment. Database <code>Msvc_Onboarding</code>.</td></tr>
+          <tr><td>Test Boss</td><td>214</td><td>Test environment, Test Sponsor.</td></tr>
+          <tr><td>Cliff QA</td><td>368</td><td><code>cliff.qa.internal.ascensus.com</code></td></tr>
+          <tr><td>Chorus BETA</td><td>215</td><td>Clone a teammate.</td></tr>
+          <tr><td>Sybase and ARK</td><td>460</td><td><code>bps_test</code> and <code>ark-qa</code></td></tr>
+          <tr><td>DCA associate</td><td>320</td><td>2FA associate access.</td></tr>
+        </tbody>
+      </table>
+      <p>Full write-ups live on <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Onboarding-Project-Access-and-Application-Testing-References-380127076.aspx">White — Access and testing references</a>.</p>
+      <article class="card">
+        <h3>Already on the Ravens site</h3>
+        <ul>
+          <li>Onboarding and Process Docs — Erik’s three Excel files (framework inventory, IST kickoff, IST modules).</li>
+          <li>Technical Documents — one Word file on password-protecting PDFs.</li>
+          <li>Release-note pages — Palak and Emanuel. Leave them.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="test" class="panel">
+      <h2>How we test</h2>
+      <div class="grid">
+        <article class="card green">
+          <h3>Where regression lives today</h3>
+          <ul>
+            <li>Group 1 and Group 2 UI: Playwright in the Onboarding git repo. Already on the Friday inventory.</li>
+            <li>Group 2.2: check that the welcome email matches the options. No suite yet.</li>
+            <li>IST advisor app: story-by-story. No standing suite. Stop before Submit.</li>
+          </ul>
+        </article>
+        <article class="card amber">
+          <h3>What we still need to build</h3>
+          <p>A new TFS plan, <strong>Team Ravens — Unqork manual regression</strong>. Not under the Onboarding API plan. P0 cases are Group 1 landings, Group 2 BAML and ShareBuilder, three Sales Portal emails, and IST command center 23.</p>
+          <p class="note">Discuss the plan before anyone creates it. Target for the first cases: 8 Jan 2027.</p>
+        </article>
+        <article class="card">
+          <h3>Four rules</h3>
+          <ul>
+            <li>QA hosts for practice and automation.</li>
+            <li>No passwords, OTPs, or portal tokens on SharePoint or in git.</li>
+            <li>IST: stop before Submit unless the case says to finish.</li>
+            <li>TFS comments are pasted by a person. Tools do not update work items.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="note">
+      Template: QA Home. Same type size, left border, and tabs on the next pages. Local copy sits with the Team Ravens notes in QA Hub.
+    </footer>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll("nav.tabs button");
+    const panels = document.querySelectorAll(".panel");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-selected", "false"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

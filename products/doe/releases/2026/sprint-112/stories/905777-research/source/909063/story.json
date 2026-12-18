@@ -1,0 +1,55 @@
+﻿{
+    "id":  909063,
+    "rev":  4,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 113",
+                   "System.WorkItemType":  "Task",
+                   "System.State":  "In Progress",
+                   "System.Reason":  "Work started",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-12-17T16:36:16.11Z",
+                   "System.CreatedBy":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.ChangedDate":  "2026-12-18T13:57:18.16Z",
+                   "System.ChangedBy":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Analyze the changes required",
+                   "System.Description":  "\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eFollowing PDF Templates to be modified: \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003eCoPilot25bpsQDIA.pdf\u003c/span\u003e\u003cdiv\u003eCoPilot50bpsQDIA.pdf \u003c/div\u003e\u003cdiv\u003eCoPilotHybridFeeQDIA.pdf \u003c/div\u003e\u003cdiv\u003eCoPilotPassiveFeeQDIA.pdf \u003c/div\u003e\u003cdiv\u003eCoPilotRaymondJamesQDIA.pdf \u003c/div\u003e\u003cspan\u003eCopilotOneDigitalQDIA.pdf\u003c/span\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cbr\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003eSharebuilderBalancedQDIA.pdf\u003c/span\u003e\u003cdiv\u003eSharebuilderConservativeQDIA.pdf \u003c/div\u003e\u003cdiv\u003eSharebuilderGrowthQDIA.pdf \u003c/div\u003e\u003cspan\u003eSharebuilderModerateQDIA.pdf\u003c/span\u003e\u003cbr\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003e\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003eFollowing Data collection:\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003e\u003cspan\u003eportfoliosmodelid_code\u003cbr\u003e\u003c/span\u003e\u003c/span\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Parent":  905777
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/905777",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909063"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909063/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909063/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909063/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/909063"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Task"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909063"
+}

@@ -1,4 +1,8 @@
-﻿# 2026 sprint 112 / 895581-ist-hide-models-portfolio-review-section-on-revi - IST QA release record
+﻿# 2026 sprint 113 / 895581 — Hide Model Portfolios section on Review
+
+Parked 2026-12-16. Screen pass is closed on task 904493. Follow-up QA is task [908623](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908623) in Sprint 113 (To Do, Swapnil Patil): regression, Startup at $2M, Transfer at $999,999 and exactly $1,000,000, refresh, and Edit. Do not start until Investment Selection is up in QA. Do not Submit.
+
+# 2026 sprint 112 record (moved here with the story)
 
 | | |
 | --- | --- |

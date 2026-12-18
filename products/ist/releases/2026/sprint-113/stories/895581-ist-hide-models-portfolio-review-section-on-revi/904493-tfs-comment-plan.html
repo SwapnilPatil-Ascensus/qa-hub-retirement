@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>904493 - Plan</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Task 904493 — comment 1 of 2 (plan).</strong> Click Copy comment and paste into Discussion. Then paste the results file as the second comment. This yellow box does not paste.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>904493 — Plan. What we are testing</strong></p>
+    <p><strong>Verdict: Plan only.</strong> This comment is the test plan. The result is the next comment.</p>
+    <p>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581">895581</a>. Merrill Lynch custom plan that does not offer models. On Review the plan, the whole Model Portfolios section must be gone. Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/893804">893804</a> only hid the Edit button. This story removes the section. QA only. Do not click Submit.</p>
+
+    <p><strong>What good looks like</strong></p>
+    <p>These plans are Merrill Lynch, 3(21), Advisor Sold, Fee Based. That setup skips models when the plan is a Startup, or a Transfer under $1,000,000. A Transfer at $1,000,000 or more still offers models, so the section must stay.</p>
+    <ul>
+      <li>Startup, any assets: the user never gets a models question. On Review there is no Model Portfolios card. Not a card that says Complete with the Edit button missing. The section is not there.</li>
+      <li>Transfer under $1,000,000: same. No models question. No Model Portfolios card on Review. Transfer Plan Details is still there.</li>
+      <li>Transfer at $1,000,000 or more: the models question is shown. On Review, Model Portfolios is there, with Complete and Edit.</li>
+      <li>Fund Lineup, Plan Default, and Designated Investment Account(s) stay on Review, with Edit, in every case.</li>
+    </ul>
+
+    <p><strong>Create the investment in QA</strong></p>
+    <p>Create a new investment. Use a new proposal id each time. Transfer must have plan type 401(k). Without a plan type, the transfer screens do not load.</p>
+    <table>
+      <tr><th>Field</th><th>Hide, Startup</th><th>Hide, Transfer</th><th>Show, Transfer</th></tr>
+      <tr><td>Product</td><td>ML</td><td>ML</td><td>ML</td></tr>
+      <tr><td>Plan type</td><td>Leave blank</td><td>401(k)</td><td>401(k)</td></tr>
+      <tr><td>Installation</td><td>Startup</td><td>Transfer</td><td>Transfer</td></tr>
+      <tr><td>Estimated assets</td><td>500,000</td><td>500,000</td><td>2,000,000</td></tr>
+      <tr><td>Channel</td><td>Advisor Sold</td><td>Advisor Sold</td><td>Advisor Sold</td></tr>
+      <tr><td>Compensation</td><td>Fee Based</td><td>Fee Based</td><td>Fee Based</td></tr>
+      <tr><td>Fiduciary</td><td>3(21) Merrill Lynch</td><td>3(21) Merrill Lynch</td><td>3(21) Merrill Lynch</td></tr>
+      <tr><td>What Review should do</td><td>No Model Portfolios section</td><td>No Model Portfolios section</td><td>Model Portfolios section is there</td></tr>
+    </table>
+    <p>Investments already created for this pass. Open each one in QA Investment Selection. Do not Submit.</p>
+    <table>
+      <tr><th>Plan</th><th>Proposal</th><th>Investment</th><th>Business name</th></tr>
+      <tr><td>Startup 500,000</td><td>261214133039</td><td>c1401838-1fa5-456f-a79f-75ddf7a973cf</td><td>QA 895581 H1 261214133039</td></tr>
+      <tr><td>Transfer 500,000</td><td>261214133043</td><td>bc55f86a-6541-4f4f-ab51-4d7a40fe8821</td><td>QA 895581 H3 261214133043</td></tr>
+      <tr><td>Transfer 2,000,000</td><td>261214133047</td><td>02a4f542-2fe6-4ed1-8e27-14f36a8d439b</td><td>QA 895581 H4 261214133047</td></tr>
+    </table>
+
+    <p><strong>Steps</strong></p>
+    <ol>
+      <li>Open the investment in QA Investment Selection. On Let's get started, click Let's do it.</li>
+      <li>On Build a fund lineup, search by ticker and add VFIAX, VTSAX, and VBTLX. You need at least 3 funds. Click Save and continue.</li>
+      <li>If the next screen is "Do you want to include model portfolios in this plan?", this is a plan that still offers models. Choose No and continue. If that screen does not appear and you land on Plan Default, models were skipped. That is what we expect for Startup and for Transfer under $1,000,000.</li>
+      <li>On Plan Default, choose Select individual fund. Pick VFIAX. Click Save and continue.</li>
+      <li>On the forfeiture and fee-account screen, pick VFIAX for Forfeiture and for Administrative Fee Credit Account. Click Save and continue.</li>
+      <li>On save to favorites, choose No. Click Save and continue.</li>
+      <li>Transfer only: on non-liquid assets, choose None of these. Click Save and continue.</li>
+      <li>Transfer only: on the transfer method, choose Liquidate and re-enroll. Click Save and continue. That path goes to Review without mapping the old lineup.</li>
+      <li>On Review the plan, look at the cards. For a skip plan there must be no Model Portfolios card at all. For the $2,000,000 Transfer, Model Portfolios must be a card with Complete and Edit.</li>
+      <li>Stop. Do not click Submit. Do not download the PDF unless you are checking the PDF on purpose. The PDF is not part of this check.</li>
+    </ol>
+
+    <p><strong>Test cases</strong></p>
+    <table>
+      <tr><th>Case</th><th>Plan</th><th>What we check</th><th>Expected</th></tr>
+      <tr><td>TC-895581-001</td><td>Startup 500,000</td><td>Path and Review</td><td>No models question. Review has Fund Lineup, Plan Default, and Designated Investment Account(s). No Model Portfolios card.</td></tr>
+      <tr><td>TC-895581-002</td><td>Transfer 500,000</td><td>Path and Review</td><td>Same as Startup. Transfer Plan Details is also on Review. No Model Portfolios card.</td></tr>
+      <tr><td>TC-895581-003</td><td>Transfer 2,000,000</td><td>Path and Review</td><td>Models question is shown. After No, Review still has a Model Portfolios card with Complete and Edit.</td></tr>
+    </table>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const text = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied. Paste into Discussion.';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed. Select the white box and copy it.';
+      }
+    };
+  </script>
+</body>
+</html>
