@@ -23,7 +23,11 @@
 | **G2.2** |
 | G22-EMAIL-01 … 03 | Welcome email smokes | `03-doe-group-2-2-sales-portal/RAV-G22-EMAIL-*.md` | Draft |
 | G22-COMBO-01 … 08 | Portal combinations | [G22-SALES-PORTAL-MATRIX.md](03-doe-group-2-2-sales-portal/G22-SALES-PORTAL-MATRIX.md) · `combos/` | Draft |
-| **IST** |
+| **IST setup** |
+| IST-LINK-01 | Swagger CC23 Custom link | [04-ist-advisor-app/RAV-IST-LINK-01-swagger-cc23-custom.md](04-ist-advisor-app/RAV-IST-LINK-01-swagger-cc23-custom.md) | Draft |
+| IST-LINK-02 | Swagger ML CC160 skip models | [04-ist-advisor-app/RAV-IST-LINK-02-swagger-ml-cc160-skip-models.md](04-ist-advisor-app/RAV-IST-LINK-02-swagger-ml-cc160-skip-models.md) | Draft |
+| IST-LINK-03 | Partner Dashboard CC23 | [04-ist-advisor-app/RAV-IST-LINK-03-partner-dashboard-cc23.md](04-ist-advisor-app/RAV-IST-LINK-03-partner-dashboard-cc23.md) | Draft |
+| **IST wizard** |
 | IST-C23-01 | CC23 fund lineup + models | [04-ist-advisor-app/RAV-IST-C23-01-fund-lineup-models.md](04-ist-advisor-app/RAV-IST-C23-01-fund-lineup-models.md) | Draft |
 | IST-C23-02 | CC23 target date default | [04-ist-advisor-app/RAV-IST-C23-02-target-date-default.md](04-ist-advisor-app/RAV-IST-C23-02-target-date-default.md) | Draft |
 | IST-FAV-01 | Favorites edit path | [04-ist-advisor-app/RAV-IST-FAV-01-favorites-edits.md](04-ist-advisor-app/RAV-IST-FAV-01-favorites-edits.md) | Draft |

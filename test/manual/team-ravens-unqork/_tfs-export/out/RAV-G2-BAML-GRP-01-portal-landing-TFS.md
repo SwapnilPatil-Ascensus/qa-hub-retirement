@@ -3,8 +3,6 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `02-doe-group-2` |
-| **TFS case id** | _pending_ |
-| **Automated twin** | Same as BAML IK |
 | **Portal URL** | https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group |
 | **Last run** | _not run_ |
 

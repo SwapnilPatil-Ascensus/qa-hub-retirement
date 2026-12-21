@@ -3,7 +3,6 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `01-doe-group-1/04-dashboard-shared` |
-| **TFS case id** | _pending_ |
 | **Priority** | P0 |
 | **Environment** | QA |
 | **Last run** | _not run_ |
@@ -12,7 +11,7 @@
 
 | Item | Value |
 | --- | --- |
-| Dashboard entry | Sign in to Unqork G1 app, open **Onboarding Plans** / dashboard (see QA-LINKS.md) |
+
 | Unsigned user | Incognito may show skeleton / “Not found / Page 1 of 0” — expected |
 
 ## Steps
@@ -32,7 +31,3 @@
 ## Pass criteria
 
 Signed-in dashboard shows expected chrome and tabs.
-
-## After run
-
-Update **Last run**; screenshot optional `evidence/dashboard-tabs.png`.

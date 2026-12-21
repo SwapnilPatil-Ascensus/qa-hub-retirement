@@ -8,7 +8,9 @@
 ## Hard Non-Negotiable Rules
 
 1. **QA Only:** NEVER open, query, or automate PRO hosts (`retsupport.unqork.io`, `secure.ascensus.com` without `-qa`, `internal-api.ascensus.com`, PRO SQL). Only Swapnil runs PRO manually.
-2. **Never Modify TFS / ADO:** All TFS calls are strictly read-only `GET`/WIQL (`Invoke-RestMethod -UseDefaultCredentials`). Draft ADO comments as `<taskId>-tfs-comment.html` in the story folder — Swapnil pastes them.
+2. **TFS / ADO scope:**
+   - **Sprint work items:** Read-only (`GET`/WIQL). Draft ADO comments as `<taskId>-tfs-comment.html` in the story folder — Swapnil pastes them. No transitions, comments, or attachments via API.
+   - **Test plans & test cases:** Allowed when Swapnil explicitly approves. Create/update plans, suites, and test case work items (e.g. Team Ravens Unqork manual regression via `test/scripts/Push-TfsManualRegression.ps1` + `.local/tfs-git-credentials.yaml`). Ask first if permission is unclear.
 3. **Zero Secrets Stored:** NEVER write passwords, portal tokens (`token=`), OTP codes, `.env`, `runs.json` (only empty `[]`), `storage_state.json`, or real/999-PRO SSNs in any file. Show OTPs in chat only.
 4. **Stop for Sign-In:** If SSO, Authenticator, or Unqork login is needed, stop and ask Swapnil. Never type a password.
 5. **Story Lifecycle & Standard:**

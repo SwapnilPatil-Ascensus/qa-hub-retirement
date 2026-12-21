@@ -3,14 +3,9 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `04-ist-advisor-app` |
-| **TFS case id** | _pending_ |
 | **Command center** | **23** Custom (favorite-capable) |
 | **Story reference** | 902002 favorites second-run behavior |
 | **Last run** | _not run_ |
-
-## Reference screenshot
-
-!Favorites preview — QA
 
 ## Steps
 

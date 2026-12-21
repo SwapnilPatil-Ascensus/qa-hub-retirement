@@ -3,14 +3,9 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `01-doe-group-1/03-sponsor-flow-shared` |
-| **TFS case id** | _pending_ |
 | **Priority** | P0 |
 | **Prerequisite** | Completed advisor path (e.g. RAV-G1-ADV-01) or existing QA onboarding with sponsor mail |
-| **Automated twin** | Partner `*SponsorFlowTests.cs` |
 | **Last run** | _not run_ |
-
-## Reference
-
 
 ## Stop rule
 
@@ -44,7 +39,3 @@
 ## Pass criteria
 
 Sponsor entry reachable in QA with correct partner behavior at stop point.
-
-## After run
-
-Note partner used; update **Last run**.

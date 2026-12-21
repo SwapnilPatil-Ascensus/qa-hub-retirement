@@ -4,22 +4,18 @@
 | --- | --- |
 | **Suite (local)** | `01-doe-group-1/01-landing-and-fees` |
 | **Suite (TFS)** | _pending — Team Ravens — Unqork manual regression_ |
-| **TFS case id** | _pending_ |
 | **Priority** | P0 |
 | **Type** | Smoke / regression (read-only) |
 | **Environment** | QA — `retsupport-qax.unqork.io` |
-| **Automated twin** | `Onboarding.UI.AutomationTest/Tests/DOE/AmundiSponsorFlowTests.cs` |
-| **Field atlas** | FIELDS-VICTORY.md |
+
 | **QA URL** | [Victory QA landing](https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&product=AmundiDailyIk) |
 | **Last run** | _not run_ |
 
-## Reference
+## Links (QA)
 
-- _shared/QA-LINKS.md · _shared/TEST-DATA-EXAMPLES.md
-
-## Reference screenshot
-
-
+| Resource | URL |
+| --- | --- |
+| Victory QA landing | https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&product=AmundiDailyIk |
 ## Preconditions
 
 - Corporate network / VPN as required for QA Unqork.
@@ -60,11 +56,3 @@ If Unqork redirects to **login**, sign in with the team QA Unqork user (password
 ## Pass criteria
 
 All steps 1–6 met.
-
-## Related advisor data (next case — not executed here)
-
-Victory advisor smoke uses **QA KB Iris Cove Press** (not the word “Victory” in business name), fund **AOBLX**, ADDR-21 — see field atlas.
-
-## After run
-
-Update **Last run**; add `evidence/step-04-fees.png` or shared `g1-victory-landing.png`.

@@ -3,17 +3,10 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `04-ist-advisor-app` |
-| **TFS case id** | _pending_ |
 | **Command center** | **23** — Ascensus · Advisor Sold · Fee Based · all **Custom** experiences |
 | **Screens** | REGRESSION-SCREENS.md rows 1–9 |
 | **Stop** | Before **Submit** on Review |
 | **Last run** | _not run_ |
-
-## Reference screenshots
-
-!IST landing — QA reference
-
-!Fund lineup — QA reference
 
 ## Create investment (QA)
 
@@ -29,8 +22,6 @@ Use Swagger `POST /investments` or partner dashboard with payload shaped like:
   "planElectionExperienceAFCA": "Custom"
 }
 ```
-
-Business name example: `QA SWP {MMDD} IST C23 Startup` — full table in _shared/TEST-DATA-EXAMPLES.md.
 
 Open Unqork (replace `{guid}`):
 

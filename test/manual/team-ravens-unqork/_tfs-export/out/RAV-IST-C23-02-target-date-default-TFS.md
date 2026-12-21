@@ -3,13 +3,9 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `04-ist-advisor-app` |
-| **TFS case id** | _pending_ |
 | **Command center** | **23** Custom |
 | **Related defect watch** | `errorDisplayTargetDateSeries` if Save does nothing |
 | **Last run** | _not run_ |
-
-## Reference
-
 
 ## Steps
 

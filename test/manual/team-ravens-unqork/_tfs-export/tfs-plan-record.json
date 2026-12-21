@@ -1,0 +1,239 @@
+{
+    "updated":  "2026-12-18T13:40:12",
+    "executeUrl":  "https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/execute?planId=910112\u0026suiteId=910113",
+    "planId":  910112,
+    "planUrl":  "https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/define?planId=910112\u0026suiteId=910113",
+    "rootSuiteId":  910113,
+    "planName":  "Team Ravens - Unqork manual regression",
+    "cases":  [
+                  {
+                      "id":  "RAV-G1-LAND-01-victory-amundi",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910133,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-02-ameriprise",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910135,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-03-pershing",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910136,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-04-jpmorgan",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910137,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-05-ascensus-bal-fwd",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910138,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-06-ascensus-daily-lc",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910139,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-07-ascensus-daily-fb",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910140,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-LAND-08-state-farm",
+                      "suite":  "DOE Group 1 — Landing and fees",
+                      "workItemId":  910141,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-ADV-01-advisor-smoke",
+                      "suite":  "DOE Group 1 — Advisor flow",
+                      "workItemId":  910142,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-SPO-01-sponsor-entry",
+                      "suite":  "DOE Group 1 — Sponsor flow",
+                      "workItemId":  910143,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-DASH-01-dashboard-readonly",
+                      "suite":  "DOE Group 1 — Dashboard",
+                      "workItemId":  910145,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-NEG-01-invalid-product-parameter",
+                      "suite":  "DOE Group 1 — Negative and sanity",
+                      "workItemId":  910219,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-NEG-02-pro-hosts-not-in-scope",
+                      "suite":  "DOE Group 1 — Negative and sanity",
+                      "workItemId":  910221,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G1-SAN-01-eight-landings-reachable",
+                      "suite":  "DOE Group 1 — Negative and sanity",
+                      "workItemId":  910222,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G2-BAML-GRP-01-portal-landing",
+                      "suite":  "DOE Group 2",
+                      "workItemId":  910146,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G2-BAML-IK-01-portal-landing",
+                      "suite":  "DOE Group 2",
+                      "workItemId":  910147,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G2-SB-01-purchase-simulator",
+                      "suite":  "DOE Group 2",
+                      "workItemId":  910148,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G2-SB-02-no-submit-purchase",
+                      "suite":  "DOE Group 2",
+                      "workItemId":  910149,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-01-ik-daily-adv-fb-startup",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910150,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-02-ik-daily-adv-fb-transfer",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910151,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-03-ik-daily-adv-lc-startup",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910152,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-04-ik-bf-adv-fb-startup",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910153,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-05-ik-daily-direct-startup",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910154,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-06-grp-daily-adv-fb-startup",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910155,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-07-grp-rj-adv-fb-startup",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910156,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-COMBO-08-grp-daily-adv-fb-transfer",
+                      "suite":  "DOE Group 2.2 — Sales Portal combinations",
+                      "workItemId":  910157,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-EMAIL-01-ik-startup",
+                      "suite":  "DOE Group 2.2 — Welcome email smokes",
+                      "workItemId":  910158,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-EMAIL-02-group",
+                      "suite":  "DOE Group 2.2 — Welcome email smokes",
+                      "workItemId":  910159,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-G22-EMAIL-03-transfer",
+                      "suite":  "DOE Group 2.2 — Welcome email smokes",
+                      "workItemId":  910160,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-C23-01-fund-lineup-models",
+                      "suite":  "IST advisor app",
+                      "workItemId":  910161,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-C23-02-target-date-default",
+                      "suite":  "IST advisor app",
+                      "workItemId":  910162,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-FAV-01-favorites-edits",
+                      "suite":  "IST advisor app",
+                      "workItemId":  910163,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-LINK-01-swagger-cc23-custom",
+                      "suite":  "IST — Create investment link",
+                      "workItemId":  910175,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-LINK-02-swagger-ml-cc160-skip-models",
+                      "suite":  "IST — Create investment link",
+                      "workItemId":  910176,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-LINK-03-partner-dashboard-cc23",
+                      "suite":  "IST — Create investment link",
+                      "workItemId":  910177,
+                      "status":  "updated"
+                  },
+                  {
+                      "id":  "RAV-IST-REV-01-review-download",
+                      "suite":  "IST advisor app",
+                      "workItemId":  910164,
+                      "status":  "updated"
+                  }
+              ],
+    "suites":  {
+                   "DOE Group 2.2 — Welcome email smokes":  910131,
+                   "DOE Group 2.2 — Sales Portal combinations":  910130,
+                   "IST advisor app":  910132,
+                   "DOE Group 1 — Landing and fees":  910115,
+                   "DOE Group 1 — Sponsor flow":  910127,
+                   "DOE Group 1 — Dashboard":  910128,
+                   "IST — Create investment link":  910174,
+                   "DOE Group 2":  910129,
+                   "DOE Group 1 — Negative and sanity":  910216,
+                   "DOE Group 1 — Advisor flow":  910126
+               },
+    "areaPath":  "Portfolio\\Team Ravens"
+}

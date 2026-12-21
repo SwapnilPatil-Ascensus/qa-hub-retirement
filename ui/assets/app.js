@@ -554,7 +554,7 @@
       '<div class="card tone-blue"><h3>Manual regression (Team Ravens)</h3>' +
       '<p>Group 1 landings, G2 portals, Sales Portal combination matrix, IST CC23 — browse cases, QA links, reference screenshots. TFS paste copies strip private-repo paths.</p>' +
       '<div class="row no-read"><a class="btn pri sm" href="#/manual/overview">Open manual suite</a>' +
-      '<a class="btn sm" href="#/manual/tfs-pack">File in TFS (30 exports)</a>' +
+      '<a class="btn sm" href="#/manual/tfs-pack">File in TFS (exports)</a>' +
       '<a class="btn sm" href="#/manual/index">All cases</a></div></div>' +
     '</div>';
 
@@ -1330,6 +1330,8 @@
     t = t.replace(/^.*_shared\/reference-screens.*$/gm, '');
     t = t.replace(/^.*knowledge\/(?:team-ravens|onboarding-kb).*$/gm, '');
     t = t.replace(/^.*products\/ist.*$/gm, '');
+    t = t.replace(/(?s)\r?\n## Reference[^\n]*\r?\n.*?(?=\r?\n## |\z)/g, '');
+    t = t.replace(/(?m)^.*_shared\/.*\.md.*\r?\n/g, '');
     return t.trim();
   }
 
@@ -1371,7 +1373,7 @@
       ['g22-matrix', '2.2 matrix'],
       ['ist', 'IST'],
       ['tfs', 'TFS export rules'],
-      ['tfs-pack', 'File in TFS (30)']
+      ['tfs-pack', 'File in TFS']
     ];
     $('#hub-article').innerHTML = '<div class="hero"><h1>Manual regression — Team Ravens Unqork</h1>' +
       '<p>Group 1 landings and flows, Group 2 portals (when secure-qa works), Sales Portal <strong>combination matrix</strong>, IST CC23. Browse here; paste into TFS using <strong>Copy for TFS</strong> (no private-repo links).</p></div>' +
@@ -1398,14 +1400,20 @@
       sub.innerHTML = '<p>Loading TFS filing pack...</p>';
       Promise.all([
         jget('/f/test/manual/team-ravens-unqork/_tfs-export/tfs-filing-manifest.json'),
-        tget('/f/test/manual/team-ravens-unqork/_tfs-export/TFS-FILING-GUIDE.md')
+        tget('/f/test/manual/team-ravens-unqork/_tfs-export/TFS-FILING-GUIDE.md'),
+        jget('/f/test/manual/team-ravens-unqork/_tfs-export/tfs-plan-record.json').catch(function () { return null; })
       ]).then(function (res) {
         var m = res[0];
+        var rec = res[2];
         var guideHtml = mdToHtml(res[1], { root: 'test', dir: 'manual/team-ravens-unqork/_tfs-export' });
-        var links = '<div class="callout info"><strong>You create the plan in TFS</strong> (agent cannot POST to ADO). ' +
-          'Use the exports below — each step is self-contained, no private git paths. ' +
-          '<a href="' + esc(m.tfsNewPlan) + '" target="_blank" rel="noopener">Open TFS — new test plan</a> · ' +
-          '<a href="' + esc(m.tfsTestHub) + '" target="_blank" rel="noopener">Test plans hub</a></div>' +
+        var planLine = (m.tfsPlanUrl || (rec && rec.planUrl))
+          ? '<a href="' + esc(m.tfsPlanUrl || rec.planUrl) + '" target="_blank" rel="noopener"><strong>Open filed test plan</strong></a> · '
+          : '';
+        var links = '<div class="callout info"><strong>TFS filing</strong> — push via <code>test/scripts/Push-TfsManualRegression.ps1</code> after approval; or paste manually. ' +
+          planLine +
+          'Each export is self-contained, no private git paths. ' +
+          '<a href="' + esc(m.tfsNewPlan) + '" target="_blank" rel="noopener">Test plans</a> · ' +
+          '<a href="' + esc(m.tfsTestHub) + '" target="_blank" rel="noopener">Hub</a></div>' +
           '<div class="kpi-strip"><div class="kpi"><div class="val">' + m.caseCount + '</div><div class="lbl">Cases to file</div></div>' +
           '<div class="kpi"><div class="val">' + esc(m.planName) + '</div><div class="lbl">Plan name</div></div></div>';
         var bySuite = {};

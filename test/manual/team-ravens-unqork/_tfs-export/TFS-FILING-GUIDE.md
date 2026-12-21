@@ -1,6 +1,23 @@
-# File manual cases in TFS (Swapnil — human steps)
+# File manual cases in TFS
 
-The agent **cannot** create plans or test cases in Azure DevOps (read-only TFS rule). This pack is **paste-ready** — you create the plan once, then add cases from exports below.
+**Default automation:** After Swapnil approves, run:
+
+```powershell
+.\test\scripts\Export-AllTfsManualCases.ps1
+.\test\scripts\Push-TfsManualRegression.ps1
+```
+
+That creates or reuses plan **Team Ravens — Unqork manual regression**, static suites, and all **36** test cases from `*-TFS.md` exports. Record: `_tfs-export/tfs-plan-record.json` (plan URL + work item ids).
+
+Refresh steps/description after markdown edits (HTML tables, full URLs, IST reference images):
+
+```powershell
+.\test\scripts\Export-AllTfsManualCases.ps1
+.\test\scripts\Push-TfsManualRegression.ps1 -Update -AttachScreens
+.\test\scripts\Push-TfsManualRegression.ps1 -RenameSuites   # once, if suite titles still have 01/02 prefixes
+```
+
+**Manual paste** (if API blocked): use exports below in the ADO UI.
 
 ## 1. Open Test Plans
 
@@ -16,14 +33,16 @@ The agent **cannot** create plans or test cases in Azure DevOps (read-only TFS r
 
 ```
 Team Ravens — Unqork manual regression
-├── 01 DOE G1 — Landing and fees
-├── 01 DOE G1 — Advisor flow (shared)
-├── 01 DOE G1 — Sponsor flow (shared)
-├── 01 DOE G1 — Dashboard (shared)
-├── 02 DOE Group 2
-├── 03 DOE G2.2 — Welcome email smokes
-├── 03 DOE G2.2 — Sales Portal combinations
-└── 04 IST advisor app
+├── DOE Group 1 — Landing and fees
+├── DOE Group 1 — Advisor flow
+├── DOE Group 1 — Sponsor flow
+├── DOE Group 1 — Dashboard
+├── DOE Group 1 — Negative and sanity
+├── DOE Group 2
+├── DOE Group 2.2 — Welcome email smokes
+├── DOE Group 2.2 — Sales Portal combinations
+├── IST — Create investment link
+└── IST advisor app
 ```
 
 ## 3. Create Shared Steps (optional, recommended)
@@ -49,9 +68,16 @@ Per case in TFS:
 
 ## 5. After filing
 
-Paste the **plan URL** here (local note only): _pending_
+**Filed in TFS (2026-12-18):**
 
-Update local case headers with **TFS case id** when you have them.
+| Item | Value |
+| --- | --- |
+| **Plan id** | 910112 |
+| **Define (edit plan)** | https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/define?planId=910112&suiteId=910113 |
+| **Execute** | https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/execute?planId=910112&suiteId=910113 |
+| **Work item map** | `_tfs-export/tfs-plan-record.json` |
+
+Re-push after case edits: `Export-AllTfsManualCases.ps1` then `Push-TfsManualRegression.ps1` (skips existing titles).
 
 ## Quick links (QA Hub — local)
 

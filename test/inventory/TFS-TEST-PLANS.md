@@ -1,6 +1,6 @@
 # TFS test plans — read-only inventory
 
-Pulled via `/_apis/test/plans` (api-version **5.0**), Windows auth. Do not edit plans from automation.
+Pulled via `/_apis/test/plans` (api-version **5.0**). Sprint work items stay read-only; **Team Ravens manual plan** is maintained via `test/scripts/Push-TfsManualRegression.ps1` when approved.
 
 ## Plans tied to the regression sheet
 
@@ -20,6 +20,10 @@ Create Onboarding Record · Get Advisor CRD · GET Bank Info by Routing Number �
 
 Advisor Favorites · Append and merge IST blob · Business name, disable, reset · Complete investment commands (Cliff and Ark) · Create/read investment records · Documents and PEK export · Dynamics CRM fund lookup · Fund list selection · Fund waivers / model names / non-eligible · Models and target date series · **Operations investments** · Partner Dashboard proxy
 
-## Ravens gap
+## Team Ravens — Unqork manual regression
 
-No TFS plan lists **manual Unqork steps** for Group 1 landings, Group 2 BAML/SB, Group 2.2 Sales Portal emails, or IST advisor **Review** flows. Draft suite tree: [manual plan](../../knowledge/team-ravens/08-manual-test-plan/RAVENS-UNQORK-MANUAL-TEST-PLAN.md) (local only until filed).
+| Plan ID | Name | Cases | Link |
+| --- | --- | --- | --- |
+| **910112** | Team Ravens — Unqork manual regression | **33** (+ suites incl. IST Create link) | [Define](https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/define?planId=910112&suiteId=910113) · [Execute](https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/execute?planId=910112&suiteId=910113) |
+
+Local manifest: `test/manual/team-ravens-unqork/_tfs-export/tfs-plan-record.json`

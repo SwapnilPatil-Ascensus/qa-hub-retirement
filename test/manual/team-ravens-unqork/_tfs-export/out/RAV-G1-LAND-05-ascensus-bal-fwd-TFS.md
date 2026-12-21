@@ -4,21 +4,16 @@
 | --- | --- |
 | **Suite (local)** | `01-doe-group-1/01-landing-and-fees` |
 | **Suite (TFS)** | _pending_ |
-| **TFS case id** | _pending_ |
 | **Priority** | P0 |
 | **Environment** | QA — `retsupport-qax.unqork.io` |
-| **Automated twin** | `Onboarding.UI.AutomationTest/Tests/DOE/AscensusBalFwdSponsorFlowTests.cs` |
 | **QA URL** | [ascensus-bal-fwd QA landing](https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&product=AscensusBalFwdIk) |
 | **Last run** | _not run_ |
 
-## Reference
+## Links (QA)
 
-- Links: _shared/QA-LINKS.md
-- Partner matrix row: 02-qa-links-and-partner-matrix.md
-
-## Reference screenshot
-
-
+| Resource | URL |
+| --- | --- |
+| ascensus-bal-fwd QA landing | https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&product=AscensusBalFwdIk |
 ## Preconditions
 
 - QA network / VPN. Chrome or Edge. **No PRO.**
@@ -52,5 +47,3 @@
 ## Pass criteria
 
 Steps 1–6 pass.
-
-## After run

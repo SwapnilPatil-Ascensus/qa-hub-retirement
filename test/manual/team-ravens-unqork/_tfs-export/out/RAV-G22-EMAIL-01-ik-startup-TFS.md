@@ -3,8 +3,6 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `03-doe-group-2-2-sales-portal` |
-| **TFS case id** | _pending_ |
-| **Automated twin** | none (JS CoPilot reference only) |
 | **Combination** | IK · Daily · Advisor Sold · Fee Based · Startup (see matrix) |
 | **Sales Portal QA** | https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74 |
 | **Last run** | _not run_ |

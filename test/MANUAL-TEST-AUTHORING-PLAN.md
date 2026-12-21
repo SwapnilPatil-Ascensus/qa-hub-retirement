@@ -177,7 +177,8 @@ Landings are **read-only** (no plan submit). Fee expectations are listed in [RAV
 
 ## 9. What we are not doing in this phase
 
-- Creating work items or test cases in TFS via automation.
+- Creating **sprint** work items (stories/tasks) in TFS via automation — comments stay paste-ready for Swapnil.
+- Test plans / test cases: use `test/scripts/Push-TfsManualRegression.ps1` after explicit approval (see `AGENTS.md`).
 - Writing G2 / G2.2 / IST case bodies until G1 P0 is complete (folders may exist empty).
 - Copying `testsettings.json` credentials from the Onboarding clone into any QA Hub file.
 - Replacing Playwright suites — manual cases **complement** automation.

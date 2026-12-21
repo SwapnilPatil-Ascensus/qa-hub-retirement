@@ -3,16 +3,10 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `02-doe-group-2` |
-| **TFS case id** | _pending_ |
 | **Priority** | P0 |
-| **Automated twin** | `BamlPortalLinkTests.cs`, `BamlDoeExperienceTests.cs` |
-| **Field atlas** | FIELDS-BAML-IK.md |
+
 | **Portal URL** | https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik |
 | **Last run** | _not run_ |
-
-## Reference
-
-_shared/QA-LINKS.md
 
 ## Expected fees (landing)
 

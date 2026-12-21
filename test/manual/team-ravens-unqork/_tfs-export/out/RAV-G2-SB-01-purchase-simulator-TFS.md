@@ -3,9 +3,7 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `02-doe-group-2` |
-| **TFS case id** | _pending_ |
-| **Automated twin** | `ShareBuilderPortalLinkTests.cs`, `ShareBuilderDoeExperienceTests.cs` |
-| **Atlas** | FIELDS-SHAREBUILDER.md |
+
 | **URL** | https://retsupport-qax.unqork.io/app/partner-site |
 | **Last run** | _not run_ |
 

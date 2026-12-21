@@ -1,5 +1,5 @@
 ---
-description: Unified QA Hub workspace rules for Retirement QA (DOE, IST, LogRocket, Story Reports, KB). QA only. Never update TFS.
+description: Unified QA Hub workspace rules for Retirement QA (DOE, IST, LogRocket, Story Reports, KB). QA only. TFS sprint WI read-only; test plans/cases when approved.
 alwaysApply: true
 ---
 
@@ -9,7 +9,10 @@ Workspace: `C:\Development\workspace\qa-hub`
 External KB (`C:\Development\workspace\qa-automation-kb`): leave completely untouched; read/update Retirement knowledge inside `knowledge/` here.
 
 - **QA Only:** Never open, hit, or automate PRO hosts (`retsupport.unqork.io`, `secure.ascensus.com` without `-qa`, `internal-api.ascensus.com`, PRO SQL). Swapnil runs PRO manually.
-- **No TFS Mutations:** Never update, comment, transition, or attach on TFS/ADO. Pull read-only; save paste-ready `<taskId>-tfs-comment.html` in the story folder.
+- **TFS / ADO:**
+  - **Sprint work items (default):** Read-only — no comment, transition, attach, or field updates on User Story / Task / Bug. Draft paste-ready `<taskId>-tfs-comment.html` in the story folder for Swapnil.
+  - **Test management (exception):** May **create and update test plans, suites, shared steps, and test cases** when Swapnil explicitly approves (e.g. “file the manual regression in TFS”). Use PAT from `.local/` only; never store tokens in repo. Prefer `test/scripts/Push-TfsManualRegression.ps1` for Team Ravens manual exports.
+  - If unsure which bucket applies, **ask once** before any write.
 - **Zero Secrets:** Never write passwords, portal tokens (`token=`), OTP codes, `.env`, `runs.json` entries, `storage_state.json`, or real/999-PRO SSNs in any file. Show OTPs in chat only.
 - **Stop for Sign-In:** If SSO, Authenticator, or Unqork login is needed, stop and ask Swapnil.
 - **Unified Story Locations:**

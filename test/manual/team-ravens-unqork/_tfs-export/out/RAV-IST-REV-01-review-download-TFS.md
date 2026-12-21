@@ -3,18 +3,9 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `04-ist-advisor-app` |
-| **TFS case id** | _pending_ |
 | **Route** | `istreview` |
 | **Stop** | **Do not Submit** |
 | **Last run** | _not run_ |
-
-## Reference screenshots
-
-!Review — full pass example
-
-!Review — models hidden shape (CC example)
-
-Shape depends on command center — CC23 Custom typically shows **Fund Lineup**, **Models**, **Plan Default** cards.
 
 ## Steps
 

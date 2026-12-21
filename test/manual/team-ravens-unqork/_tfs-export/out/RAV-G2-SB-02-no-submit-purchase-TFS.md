@@ -3,7 +3,6 @@
 | Field | Value |
 | --- | --- |
 | **Suite (local)** | `02-doe-group-2` |
-| **TFS case id** | _pending_ |
 | **Priority** | P0 guard |
 | **Related** | RAV-G2-SB-01 |
 | **Last run** | _not run_ |

@@ -1,5 +1,5 @@
 {
-    "total":  30,
+    "total":  33,
     "groups":  [
                    {
                        "label":  "DOE Group 1",
@@ -156,6 +156,21 @@
                        "label":  "IST advisor app",
                        "cases":  [
                                      {
+                                         "title":  "RAV-IST-LINK-01-swagger-cc23-custom",
+                                         "path":  "manual/team-ravens-unqork/04-ist-advisor-app/RAV-IST-LINK-01-swagger-cc23-custom.md",
+                                         "id":  "RAV-IST-LINK-01-swagger-cc23-custom"
+                                     },
+                                     {
+                                         "title":  "RAV-IST-LINK-02-swagger-ml-cc160-skip-models",
+                                         "path":  "manual/team-ravens-unqork/04-ist-advisor-app/RAV-IST-LINK-02-swagger-ml-cc160-skip-models.md",
+                                         "id":  "RAV-IST-LINK-02-swagger-ml-cc160-skip-models"
+                                     },
+                                     {
+                                         "title":  "RAV-IST-LINK-03-partner-dashboard-cc23",
+                                         "path":  "manual/team-ravens-unqork/04-ist-advisor-app/RAV-IST-LINK-03-partner-dashboard-cc23.md",
+                                         "id":  "RAV-IST-LINK-03-partner-dashboard-cc23"
+                                     },
+                                     {
                                          "title":  "RAV-IST-C23-01-fund-lineup-models",
                                          "path":  "manual/team-ravens-unqork/04-ist-advisor-app/RAV-IST-C23-01-fund-lineup-models.md",
                                          "id":  "RAV-IST-C23-01-fund-lineup-models"
@@ -177,7 +192,7 @@
                                      }
                                  ],
                        "id":  "ist",
-                       "count":  4
+                       "count":  7
                    }
                ],
     "landing":  "manual/HUB-LANDING.md",
