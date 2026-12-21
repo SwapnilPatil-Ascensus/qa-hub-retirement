@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>909117 - Plan</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment td.pass { background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Task 909117 — comment 1 of 2 (plan).</strong> Click Copy comment and paste into Discussion. Yellow box does not paste.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">    <p><strong>909117 — Plan. Fund lineup add-search at 3 characters</strong></p>
+    <p><strong>Verdict: Plan only.</strong> This comment is the test plan. The result is the next comment.</p>
+    <p>Story <a href=""http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/907423"">907423</a>. On <strong>Build a fund lineup</strong>, the inline add-fund search must run after <strong>3</strong> characters (ticker or fund name), not 4. QA only. Do not click Submit.</p>
+
+    <p><strong>What good looks like</strong></p>
+    <ul>
+      <li>After 3 characters in the main add-fund box, the dropdown lists matching funds.</li>
+      <li>After only 2 characters, there is still no search (same as before).</li>
+      <li>Typing 4 or more characters still works as today.</li>
+      <li>If a fund appears in <strong>Available funds</strong> for a 3-character search, it should also appear in the inline add-fund search.</li>
+    </ul>
+
+    <p><strong>Create the investment</strong></p>
+    <p>Use CC 23 Custom (Ascensus, 401(k), Startup, 500,000 assets, Advisor Sold, Fee Based, fiduciary None). Use a new proposal when creating; for this pass we also reused an existing CC 23 investment.</p>
+    <table>
+      <tr><th>Proposal</th><th>Investment</th><th>Business name</th></tr>
+      <tr><td>261221150514</td><td>c193c07d-dfa5-43e0-b71f-00c3cd42672a</td><td>QA 893804 C23 261221150514</td></tr>
+      <tr><td>(existing)</td><td>77e8ec9b-65bb-41a3-b67c-c8fcb124060a</td><td>Swapnil Review Models Test 654503</td></tr>
+    </table>
+
+    <p><strong>How to open IST in QA (when portal is flaky)</strong></p>
+    <table>
+      <tr><th>Method</th><th>Works for lineup QA?</th><th>Notes</th></tr>
+      <tr><td>Unqork deep link to fund lineup (istfundlineupopenarc + investmentId)</td><td>Yes</td><td>Opens Build a fund lineup directly on retsupport-qax.unqork.io.</td></tr>
+      <tr><td>Unqork loadingpage + investmentId</td><td>Yes</td><td>Normal start at Let's get started.</td></tr>
+      <tr><td>secure-qa portal link from investment API</td><td>When SSO is up</td><td>Redirects through onboarding-portal-sso; needs a signed-in browser.</td></tr>
+      <tr><td>Old saved portal bookmarks</td><td>Same as portal</td><td>API still returns portalLink; session or secure-qa outage breaks the hop, not always the investment.</td></tr>
+    </table>
+
+    <p><strong>Steps</strong></p>
+    <ol>
+      <li>Open the investment on <strong>Build a fund lineup</strong> (deep arc or workflow).</li>
+      <li>Under Add individual funds, leave <strong>Search by ticker</strong>. Open the add-fund search box.</li>
+      <li>Type <strong>VF</strong> (2 chars). Confirm no results.</li>
+      <li>Type <strong>VFI</strong> (3 chars). Confirm VFIAX appears without typing a 4th character.</li>
+      <li>Type <strong>VFIAX</strong>. Confirm results still work.</li>
+      <li>Switch to <strong>Search by fund name</strong>. Type <strong>500</strong>. Confirm name results appear.</li>
+      <li>Click <strong>Browse available funds</strong>. Search <strong>VFI</strong> and confirm VFIAX is in the grid.</li>
+      <li>Repeat step 4 on the fresh investment if possible.</li>
+      <li>Stop. Do not Submit.</li>
+    </ol>
+
+    <p><strong>Test cases</strong></p>
+    <table>
+      <tr><th>Case</th><th>What we check</th><th>Expected</th></tr>
+      <tr><td>TC-907423-001</td><td>2 ticker characters</td><td>No lookup</td></tr>
+      <tr><td>TC-907423-002</td><td>3 ticker characters (VFI)</td><td>VFIAX in dropdown</td></tr>
+      <tr><td>TC-907423-003</td><td>4+ characters</td><td>Still works</td></tr>
+      <tr><td>TC-907423-004</td><td>3 fund-name characters (500)</td><td>Name matches</td></tr>
+      <tr><td>TC-907423-005</td><td>Available funds vs inline</td><td>VFIAX in both</td></tr>
+      <tr><td>TC-907423-006</td><td>Fresh investment (VTS)</td><td>VTSAX in dropdown</td></tr>
+    </table>  </article>  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const plain = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied.';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed — select all in the comment box and copy manually.';
+      }
+    };
+  </script></body></html>

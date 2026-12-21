@@ -116,17 +116,94 @@
     code { font-family: Consolas, "Courier New", monospace; font-size: 0.86em; background: #f3efe4; padding: 1px 4px; border-radius: 4px; }
     .note { font-size: 15px; color: var(--muted); }
     footer.note { margin-top: 28px; }
+    .hub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 18px;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .hub-nav a {
+      font-size: 14px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: #efe8d6;
+      color: var(--ink);
+    }
+    .hub-nav a[aria-current="page"] { background: var(--nav); color: #fff; }
+    .hub-nav a.nav-app-home {
+      background: var(--amber);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 14px;
+    }
+    .hub-nav a.nav-app-home:hover { filter: brightness(1.05); }
+    .header-cta {
+      margin: 14px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header-cta a {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #e8a838;
+      color: #1c2430;
+      border: 2px solid #f5d08a;
+    }
+    .header-cta a.secondary {
+      background: transparent;
+      color: #f4f7fb;
+      border-color: #c5d4e4;
+    }
+    .diagram {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .diagram pre.mermaid { margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.45; }
+    .diagram svg { max-width: none !important; height: auto !important; display: block; margin: 0 auto; }
+    .page-meta { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .page-meta .meta { font-size: 15px; color: var(--muted); margin: 0 0 8px; max-width: none; }
+    .seq-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .seq-nav a { font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 8px; background: #efe8d6; color: var(--ink); }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <p class="kicker">Team Ravens · QA only · 16 Dec 2026</p>
+      <p class="kicker">Team Ravens · QA only · 21 Dec 2026</p>
       <h1>QA Home</h1>
       <p class="lead">One page for where to test, how to get access, and the rules. Passwords stay off this page.</p>
+      <p class="header-cta">
+        <a href="Application-Home.html">Learn the application — Application Home</a>
+        <a class="secondary" href="QA-Get-Access-Day-1.html">New here? Get access</a>
+      </p>
     </div>
   </header>
   <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="QA-Home.html" aria-current="page">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html">Get access</a>
+      <a href="QA-Product-Links.html">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="QA-Release-Test-Data.html">Release test data</a>
+      <a href="QA-Production-Readiness.html">Production readiness</a>
+    </nav>
     <nav class="tabs" aria-label="QA Home sections">
       <button type="button" aria-selected="true" data-tab="start">Start here</button>
       <button type="button" aria-selected="false" data-tab="links">QA links</button>
@@ -148,27 +225,50 @@
           <p>Swapnil opens PRO by hand on release day. Agents and scripts stay on QA.</p>
         </article>
         <article class="card red">
-          <span class="tag stop">Blocked</span>
-          <h3>QA sign-in can fail</h3>
-          <p>Portal SSO shows “Error processing request” when the AuthServer / Bamboo SQL plans are down. IST and BAML both hit it. Wait for that plan, then retry.</p>
+          <span class="tag stop">Environment</span>
+          <h3>SecureAuth outage — not your credentials</h3>
+          <p>Several QA flows sign in through <strong>SecureAuth</strong> (QA host <code>mfaqa.ascensus.com/secureauth21</code>) before Unqork loads. That includes <strong>BAML</strong> (Bank of America Merrill Lynch) via <code>secure-qa.ascensus.com</code>, many <strong>Group 2.2</strong> / <strong>Sales Portal</strong> entry paths, and some <strong>IST</strong> portal links. If the SecureAuth server is down, sign-in can fail with messages like “Error processing request.” This happens occasionally; retry after the platform team restores SecureAuth. Pure Group 1 landings on <code>retsupport-qax</code> often still work because they do not use the same portal hop.</p>
+        </article>
+        <article class="card" style="border-left-color:#8a4e00;background:#fff1d6">
+          <span class="tag dev">Product</span>
+          <h3>Application guides</h3>
+          <p>Workflows, personas, and data flow for <strong>DOE</strong> and <strong>IST</strong>. Open <a href="Application-Home.html"><strong>Application Home</strong></a> (gold button above).</p>
         </article>
         <article class="card">
-          <span class="tag dev">Also here</span>
-          <h3>What this site will hold</h3>
+          <span class="tag dev">Pages</span>
+          <h3>Start on these guides</h3>
           <ul>
-            <li>This page — QA Home</li>
-            <li>New hire and access tickets</li>
-            <li>QA links for Group 1, 2, 2.2, and IST</li>
-            <li>How we test, including the manual suite we still need</li>
+            <li><a href="QA-Get-Access-Day-1.html">Get access (Day 1)</a></li>
+            <li><a href="QA-Product-Links.html">Product links</a> (Group 1, 2, 2.2, IST)</li>
+            <li><a href="QA-Manual-Regression-Unqork.html">Manual regression</a> — TFS plan 910112</li>
+            <li><a href="QA-How-We-Test-a-Story.html">How we test a story</a></li>
+            <li><a href="QA-LogRocket-Privacy.html">LogRocket and privacy</a></li>
+            <li><a href="QA-Release-Test-Data.html">Release test data</a></li>
+            <li><a href="QA-Production-Readiness.html">Production readiness</a></li>
           </ul>
-          <p class="note">Existing release notes and Erik’s Excel files stay where they are.</p>
+          <p class="note">Release notes and Erik’s Excel inventories stay on this SharePoint site as today.</p>
         </article>
       </div>
+      <figure class="diagram" aria-label="QA environment map">
+        <pre class="mermaid">
+flowchart LR
+  UQ["Unqork QA<br>retsupport-qax"] --> API["Onboarding API<br>internal-api-qa"]
+  PORT["Portal QA<br>secure-qa + SecureAuth"] --> UQ
+  PORT --> API
+  PRO["PRO hosts<br>manual checkout only"] -.->|never automate| X["Agents stop here"]
+  classDef qa fill:#e3f6eb,stroke:#14633b,stroke-width:2px
+  classDef api fill:#e5f0fb,stroke:#1d4f82,stroke-width:2px
+  classDef pro fill:#fff1d6,stroke:#8a4e00,stroke-width:2px
+  class UQ,PORT qa
+  class API api
+  class PRO pro
+        </pre>
+      </figure>
     </section>
 
     <section id="links" class="panel">
       <h2>QA links</h2>
-      <p>Open the group you need. The long White page is the backup, not the daily list. <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx">White — DOE Product Links</a></p>
+      <p>Use the tabbed guide: <a href="QA-Product-Links.html"><strong>QA Product links</strong></a>. Team White <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx">DOE Product Links</a> remains the full matrix (including PRO).</p>
 
       <details open>
         <summary>Group 1 — Individual(k)</summary>
@@ -214,7 +314,7 @@
 
     <section id="hire" class="panel">
       <h2>New hire</h2>
-      <p>File each request yourself in <a href="https://servicedesk.ascensus.com/support/catalog/items/">Freshservice</a>. Put your own email on the ticket. Mirror someone who already has the access.</p>
+      <p>Follow the full sequence: <a href="QA-Get-Access-Day-1.html"><strong>Get access (Day 1)</strong></a>. Use <a href="https://servicedesk.ascensus.com/support/catalog/items/">Freshservice</a> with your own email on every ticket.</p>
       <table>
         <thead><tr><th>Ask for</th><th>Catalog</th><th>What to name</th></tr></thead>
         <tbody>
@@ -249,9 +349,9 @@
           </ul>
         </article>
         <article class="card amber">
-          <h3>What we still need to build</h3>
-          <p>A new TFS plan, <strong>Team Ravens — Unqork manual regression</strong>. Not under the Onboarding API plan. P0 cases are Group 1 landings, Group 2 BAML and ShareBuilder, three Sales Portal emails, and IST command center 23.</p>
-          <p class="note">Discuss the plan before anyone creates it. Target for the first cases: 8 Jan 2027.</p>
+          <h3>Manual regression (filed)</h3>
+          <p><strong>Team Ravens — Unqork manual regression</strong> — plan <strong>910112</strong>, 36 cases. Separate from White API plan 647787.</p>
+          <p><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/execute?planId=910112&amp;suiteId=910113">Execute in TFS</a> · <a href="QA-Manual-Regression-Unqork.html">Suite guide</a></p>
         </article>
         <article class="card">
           <h3>Four rules</h3>
@@ -265,8 +365,16 @@
       </div>
     </section>
 
-    <footer class="note">
-      Template: QA Home. Same type size, left border, and tabs on the next pages. Local copy sits with the Team Ravens notes in QA Hub.
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <span></span>
+        <a href="QA-Get-Access-Day-1.html">Next: Get access →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta">
+        <a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a> ·
+        <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Architecture-294981599.aspx">Team White Architecture</a>
+      </p>
     </footer>
   </div>
   <script>
@@ -281,5 +389,7 @@
       });
     });
   </script>
+  <script src="assets/mermaid.min.js"></script>
+  <script src="assets/diagram-init.js"></script>
 </body>
 </html>

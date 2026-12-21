@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DOE — Group 1 guide</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .app-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .app-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .app-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    h2{font-size:22px;margin:20px 0 10px} table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{background:#efe8d6}
+    .diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:12px 0}
+    .diagram pre.mermaid{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.45}
+    .diagram svg{max-width:none!important;height:auto!important;display:block;margin:0 auto}
+    .diagram figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--green);background:#e3f6eb;padding:14px 16px;margin:12px 0}
+    .note{font-size:15px;color:var(--muted)} ol li{margin-bottom:8px}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .meta{font-size:15px;color:var(--muted)}
+    .seq-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .seq-nav a{font-size:14px;padding:6px 12px;background:#efe8d6;border-radius:8px;text-decoration:none;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">DOE · Group 1</p>
+    <h1>Partner Individual(k) journeys</h1>
+    <p style="color:#e7eef6;max-width:72ch">Eight branded advisor landings on Unqork QA. Advisor designs the plan; sponsor signs; operations install in ARK. Welcome email uses <strong>template B</strong> when the plan completes.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="app-nav" aria-label="Application guides">
+      <a href="QA-Home.html">← QA Home</a>
+      <a href="Application-Home.html">Application Home</a>
+      <a href="DOE-What-It-Is.html">DOE overview</a>
+      <a href="DOE-Group-1-Guide.html" aria-current="page">DOE Group 1</a>
+      <a href="DOE-Group-2-and-2-2-Guide.html">DOE Group 2 &amp; 2.2</a>
+      <a href="IST-Overview.html">IST overview</a>
+    </nav>
+
+    <h2>Who this is for</h2>
+    <p><strong>Customers:</strong> financial advisors working under partner brands (Victory, Ameriprise, Pershing, J.P. Morgan, Ascensus variants, State Farm). Each advisor brings a <strong>small-business owner</strong> who will sponsor the Solo / Individual(k) plan.</p>
+    <p><strong>Why they come:</strong> partner marketing or rep sends a link — no phone onboarding. <strong>What they get:</strong> a drafted 401(k) package, electronic signatures, and a plan headed for recordkeeping (target about five business days after signatures).</p>
+
+    <h2>Partners in Group 1</h2>
+    <table>
+      <thead><tr><th>Partner (UI)</th><th>Plan type</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Victory (Amundi)</td><td>Individual(k)</td><td>Partner fund lineup constraints on some builds</td></tr>
+        <tr><td>Ameriprise</td><td>Individual(k)</td><td>Balance Forward branding</td></tr>
+        <tr><td>Pershing (BNY)</td><td>Individual(k)</td><td>Balance Forward</td></tr>
+        <tr><td>J.P. Morgan</td><td>Individual(k)</td><td>Balance Forward</td></tr>
+        <tr><td>Ascensus Balance Forward</td><td>Individual(k)</td><td>Direct Ascensus</td></tr>
+        <tr><td>Ascensus Daily Level Comp</td><td>Individual(k)</td><td>Common Remitter Agreement affects SLA wording</td></tr>
+        <tr><td>Ascensus Daily Fee Based</td><td>Individual(k)</td><td>Direct fee-based Individual(k)</td></tr>
+        <tr><td>State Farm</td><td>Individual(k)</td><td>Agent model — landing may omit CRD until later</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Exact QA URLs and <code>product=</code> keys are on <a href="QA-Product-Links.html">QA product links</a> (not repeated here — they change with releases).</p>
+
+    <h2>End-to-end workflow (advisor → live)</h2>
+    <figure class="diagram" aria-label="Group 1 screen order">
+      <pre class="mermaid">
+flowchart TD
+  land["Advisor partner landing<br>fees, FAQs, CRD or agent #"] --> firm["Advisor firm information"]
+  firm --> client["Client business<br>name, address, email, phone"]
+  client --> transfer{"Transferring an<br>existing Individual(k)?"}
+  transfer -->|No| advDone["Advisor: You're all set<br>clicks Finish"]
+  transfer -->|Yes| seq["Effective date +<br>3-digit sequence"] --> advDone
+  advDone --> setupMail["Email to sponsor<br>+ notice to advisor"]
+  setupMail --> ready["Sponsor: I'm ready"]
+  ready --> reviewBiz["Review business<br>prefilled from advisor"]
+  reviewBiz --> moreBiz["EIN, NAICS, tax year,<br>dates, business type"]
+  moreBiz --> einDup{"EIN already<br>in environment?"}
+  einDup -->|Yes| stop["Hardstop: fix EIN<br>do not submit"]
+  stop --> moreBiz
+  einDup -->|No| prior{"Prior non-IRA<br>retirement plan?"}
+  prior --> rules["Eligibility, owner SSN,<br>birth date"]
+  rules --> ack["Employer acknowledgment"]
+  ack --> sign["DocuSign"]
+  sign --> welcome["Welcome email<br>template B + client number"]
+  classDef g1 fill:#e3f6eb,stroke:#14633b,stroke-width:2px
+  classDef risk fill:#fde8e6,stroke:#8d221c,stroke-width:2px
+  class land,welcome g1
+  class stop risk
+      </pre>
+      <figcaption>Diamonds are decision points; labeled arrow paths are Yes / No.</figcaption>
+    </figure>
+
+    <h3>What the advisor enters flows to the sponsor</h3>
+    <figure class="diagram">
+      <pre class="mermaid">
+flowchart LR
+  ADV["Advisor types firm,<br>business, contact"] --> IDS["onboarding id +<br>plan id stored"]
+  IDS --> LINK["Sponsor invite link"]
+  LINK --> PRE["Sponsor screens<br>mostly prefilled"]
+  PRE --> ADD["Sponsor adds EIN,<br>SSN, NAICS"]
+  ADD --> ENV["DocuSign envelope"]
+  ENV --> MAIL["Welcome template B"]
+      </pre>
+    </figure>
+
+    <h2>Data you should know exists</h2>
+    <ul>
+      <li><strong>Onboarding id</strong> and plan id in UI and in SQL <code>Msvc_Onboarding</code> (QA read-only for troubleshooters).</li>
+      <li><strong>Plan Setup Dashboard</strong> shows saga step status when UI and back-end disagree.</li>
+      <li><strong>Duplicate EIN</strong> or sponsor history can move the plan to <strong>Follow up</strong> — not a UI bug by itself.</li>
+      <li>Recordkeeping product behind IK: <strong>P4O</strong> (Plan4One).</li>
+    </ul>
+
+    <h2>Common use cases to expect in maintenance</h2>
+    <table>
+      <thead><tr><th>Theme</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr><td>Partner branding</td><td>Logos, fee tables, disclosure text, fund filters</td></tr>
+        <tr><td>Document generation</td><td>PAS fields, new riders, DocuSign tab order</td></tr>
+        <tr><td>Eligibility / contributions</td><td>Roth, employer match wording, remitter agreements</td></tr>
+        <tr><td>Dashboard / DCA</td><td>Ops visibility, cancel/extend/reactivate, expiration emails</td></tr>
+      </tbody>
+    </table>
+
+    <article class="card">
+      <h3 style="margin-top:0">QA pointers</h3>
+      <p>Use a <strong>fresh synthetic EIN and person</strong> per run (see <a href="QA-Release-Test-Data.html">Release test data</a>). Group 1 usually skips portal SecureAuth — if a story adds portal hop, check <a href="QA-Home.html">QA Home</a> SecureAuth callout. Regression: <a href="QA-Manual-Regression-Unqork.html">manual plan 910112</a>.</p>
+    </article>
+
+    <footer class="page-meta">
+      <nav class="seq-nav"><a href="DOE-What-It-Is.html">← DOE overview</a><a href="DOE-Group-2-and-2-2-Guide.html">Next: Group 2 &amp; 2.2 →</a></nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · 21 Dec 2026</p>
+    </footer>
+  </div>
+  <script src="assets/mermaid.min.js"></script>
+  <script src="assets/diagram-init.js"></script>
+</body>
+</html>

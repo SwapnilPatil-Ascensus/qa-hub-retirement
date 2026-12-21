@@ -511,5 +511,17 @@
                    "html":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
                    "docx":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx",
                    "archived":  false
+               },
+    "907423":  {
+                   "taskId":  "909117",
+                   "sprint":  "Sprint 113",
+                   "verdict":  "PASS",
+                   "verdictNote":  "Fund lineup add-search at 3 chars. Paste 909117 plan + results comments. Submit not clicked.",
+                   "lastTested":  "2026-12-21",
+                   "summary":  "Pass. Inline VFI/VTS and fund name 500 at 3 characters. Link matrix in 00-qa-link-matrix.md.",
+                   "folder":  "907423-ist-fund-lineup-add-search-trigger-fund-lookup-a",
+                   "html":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.html",
+                   "docx":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.docx",
+                   "archived":  false
                }
 }

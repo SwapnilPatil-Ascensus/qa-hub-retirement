@@ -4,6 +4,7 @@ Updated 2026-12-14. Read this before claiming a screen, a table, or a defect. If
 
 ## Latest
 
+- Story **907423** (QA task **909117**), 2026-12-21: **Pass**. Fund lineup inline add-search runs at **3** characters (ticker `VFI`/`VTS`, fund name `500`). Two characters still no lookup. `00-qa-link-matrix.md` in sprint-113 folder explains deep **istfundlineupopenarc** vs portal SSO. Submit not clicked. Paste `909117-tfs-comment-plan.html` then `909117-tfs-comment-results.html`.
 - **Parked 2026-12-16. Sprint 113. Not done.** IST Investment Selection in QA is down. Do not walk until Swapnil says it is up. Do not Submit.
   - Story [895582](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895582). Closed QA task 899280 (screen pass). Open follow-up [908622](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908622) To Do, Swapnil Patil: Cash Balance Review, PDF after a set change, regression, negative. Record: `releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/`.
   - Story [895581](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581). Closed QA task 904493 (screen pass). Open follow-up [908623](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908623) To Do, Swapnil Patil: regression, Startup $2M, Transfer $999,999 and exactly $1,000,000, refresh, Edit. Record: `releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/`.

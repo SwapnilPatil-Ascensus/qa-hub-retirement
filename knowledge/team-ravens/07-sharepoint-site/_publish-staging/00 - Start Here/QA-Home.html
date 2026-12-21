@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA Home</title>
+  <style>
+    :root {
+      --bg: #fbf8ef;
+      --card: #fffdf8;
+      --ink: #1c2430;
+      --muted: #3e4a5a;
+      --line: #d9d0bc;
+      --nav: #17324d;
+      --blue: #1d4f82;
+      --blue-bg: #e5f0fb;
+      --green: #14633b;
+      --green-bg: #e3f6eb;
+      --amber: #8a4e00;
+      --amber-bg: #fff1d6;
+      --red: #8d221c;
+      --red-bg: #fde8e6;
+      --shadow: 0 1px 0 rgba(23, 50, 77, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Verdana, "Segoe UI", Tahoma, sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    a:focus, button:focus, summary:focus { outline: 3px solid #e0a100; outline-offset: 2px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 64px; }
+    header.top {
+      background: var(--nav);
+      color: #f4f7fb;
+      padding: 22px 18px 18px;
+    }
+    header.top .wrap { padding-top: 0; padding-bottom: 0; }
+    .kicker { font-size: 14px; letter-spacing: 0.04em; color: #c5d4e4; margin: 0 0 6px; }
+    h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; font-weight: 700; }
+    .lead { margin: 0; max-width: 62ch; color: #e7eef6; font-size: 18px; }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 16px;
+    }
+    nav.tabs button {
+      font: inherit;
+      font-size: 16px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    nav.tabs button[aria-selected="true"] {
+      background: var(--nav);
+      color: #fff;
+      border-color: var(--nav);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    h2 { font-size: 24px; line-height: 1.3; margin: 8px 0 12px; }
+    h3 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
+    p { max-width: 68ch; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 760px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.green { border-left-color: var(--green); background: var(--green-bg); }
+    .card.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+    .card.red { border-left-color: var(--red); background: var(--red-bg); }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+    .tag.qa { background: var(--green); color: #fff; }
+    .tag.dev { background: var(--blue); color: #fff; }
+    .tag.pro { background: var(--amber); color: #fff; }
+    .tag.stop { background: var(--red); color: #fff; }
+    ul { margin: 0; padding-left: 1.2em; }
+    li { margin: 0 0 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 16px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #efe8d6; font-weight: 700; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 0 0 10px;
+      padding: 8px 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+    summary:hover { color: var(--blue); }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.86em; background: #f3efe4; padding: 1px 4px; border-radius: 4px; }
+    .note { font-size: 15px; color: var(--muted); }
+    footer.note { margin-top: 28px; }
+    .hub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 18px;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .hub-nav a {
+      font-size: 14px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: #efe8d6;
+      color: var(--ink);
+    }
+    .hub-nav a[aria-current="page"] { background: var(--nav); color: #fff; }
+    .hub-nav a.nav-app-home {
+      background: var(--amber);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 14px;
+    }
+    .hub-nav a.nav-app-home:hover { filter: brightness(1.05); }
+    .header-cta {
+      margin: 14px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header-cta a {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #e8a838;
+      color: #1c2430;
+      border: 2px solid #f5d08a;
+    }
+    .header-cta a.secondary {
+      background: transparent;
+      color: #f4f7fb;
+      border-color: #c5d4e4;
+    }
+    .diagram {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .diagram pre.mermaid { margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.45; }
+    .diagram svg { max-width: none !important; height: auto !important; display: block; margin: 0 auto; }
+    .page-meta { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .page-meta .meta { font-size: 15px; color: var(--muted); margin: 0 0 8px; max-width: none; }
+    .seq-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .seq-nav a { font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 8px; background: #efe8d6; color: var(--ink); }
+      .mermaid-baked svg { max-width: none !important; height: auto !important; display: block; margin: 0 auto; }  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">Team Ravens · QA only · 21 Dec 2026</p>
+      <h1>QA Home</h1>
+      <p class="lead">One page for where to test, how to get access, and the rules. Passwords stay off this page.</p>
+      <p class="header-cta">
+        <a href="Application-Home.html">Learn the application — Application Home</a>
+        <a class="secondary" href="../01 - QA Guides/QA-Get-Access-Day-1.html">New here? Get access</a>
+      </p>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="QA-Home.html" aria-current="page">QA Home</a>
+      <a href="../01 - QA Guides/QA-Get-Access-Day-1.html">Get access</a>
+      <a href="../01 - QA Guides/QA-Product-Links.html">Product links</a>
+      <a href="../01 - QA Guides/QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="../01 - QA Guides/QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="../01 - QA Guides/QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="../01 - QA Guides/QA-Release-Test-Data.html">Release test data</a>
+      <a href="../01 - QA Guides/QA-Production-Readiness.html">Production readiness</a>
+    </nav>
+    <nav class="tabs" aria-label="QA Home sections">
+      <button type="button" aria-selected="true" data-tab="start">Start here</button>
+      <button type="button" aria-selected="false" data-tab="links">QA links</button>
+      <button type="button" aria-selected="false" data-tab="hire">New hire</button>
+      <button type="button" aria-selected="false" data-tab="test">How we test</button>
+    </nav>
+
+    <section id="start" class="panel active">
+      <h2>Start here</h2>
+      <div class="grid two">
+        <article class="card green">
+          <span class="tag qa">Use this</span>
+          <h3>QA is the default</h3>
+          <p>Unqork <code>retsupport-qax</code>. Portal <code>secure-qa</code>. API <code>internal-api-qa</code>.</p>
+        </article>
+        <article class="card amber">
+          <span class="tag pro">Hands only</span>
+          <h3>PRO is not for practice</h3>
+          <p>Swapnil opens PRO by hand on release day. Agents and scripts stay on QA.</p>
+        </article>
+        <article class="card red">
+          <span class="tag stop">Environment</span>
+          <h3>SecureAuth outage — not your credentials</h3>
+          <p>Several QA flows sign in through <strong>SecureAuth</strong> (QA host <code>mfaqa.ascensus.com/secureauth21</code>) before Unqork loads. That includes <strong>BAML</strong> (Bank of America Merrill Lynch) via <code>secure-qa.ascensus.com</code>, many <strong>Group 2.2</strong> / <strong>Sales Portal</strong> entry paths, and some <strong>IST</strong> portal links. If the SecureAuth server is down, sign-in can fail with messages like “Error processing request.” This happens occasionally; retry after the platform team restores SecureAuth. Pure Group 1 landings on <code>retsupport-qax</code> often still work because they do not use the same portal hop.</p>
+        </article>
+        <article class="card" style="border-left-color:#8a4e00;background:#fff1d6">
+          <span class="tag dev">Product</span>
+          <h3>Application guides</h3>
+          <p>Workflows, personas, and data flow for <strong>DOE</strong> and <strong>IST</strong>. Open <a href="Application-Home.html"><strong>Application Home</strong></a> (gold button above).</p>
+        </article>
+        <article class="card">
+          <span class="tag dev">Pages</span>
+          <h3>Start on these guides</h3>
+          <ul>
+            <li><a href="../01 - QA Guides/QA-Get-Access-Day-1.html">Get access (Day 1)</a></li>
+            <li><a href="../01 - QA Guides/QA-Product-Links.html">Product links</a> (Group 1, 2, 2.2, IST)</li>
+            <li><a href="../01 - QA Guides/QA-Manual-Regression-Unqork.html">Manual regression</a> — TFS plan 910112</li>
+            <li><a href="../01 - QA Guides/QA-How-We-Test-a-Story.html">How we test a story</a></li>
+            <li><a href="../01 - QA Guides/QA-LogRocket-Privacy.html">LogRocket and privacy</a></li>
+            <li><a href="../01 - QA Guides/QA-Release-Test-Data.html">Release test data</a></li>
+            <li><a href="../01 - QA Guides/QA-Production-Readiness.html">Production readiness</a></li>
+          </ul>
+          <p class="note">Release notes and Erik’s Excel inventories stay on this SharePoint site as today.</p>
+        </article>
+      </div>
+      <figure class="diagram" aria-label="QA environment map">
+        <div class="mermaid-baked" role="img" aria-label="mermaid-diagram-1">
+<svg id="container" width="552" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="264" viewBox="4 4 552 264" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#container{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#container .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#container .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#container .error-icon{fill:#552222;}#container .error-text{fill:#552222;stroke:#552222;}#container .edge-thickness-normal{stroke-width:1px;}#container .edge-thickness-thick{stroke-width:3.5px;}#container .edge-pattern-solid{stroke-dasharray:0;}#container .edge-thickness-invisible{stroke-width:0;fill:none;}#container .edge-pattern-dashed{stroke-dasharray:3;}#container .edge-pattern-dotted{stroke-dasharray:2;}#container .marker{fill:#333333;stroke:#333333;}#container .marker.cross{stroke:#333333;}#container svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#container p{margin:0;}#container .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#container .cluster-label text{fill:#333;}#container .cluster-label span{color:#333;}#container .cluster-label span p{background-color:transparent;}#container .label text,#container span{fill:#333;color:#333;}#container .node rect,#container .node circle,#container .node ellipse,#container .node polygon,#container .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#container .rough-node .label text,#container .node .label text,#container .image-shape .label,#container .icon-shape .label{text-anchor:middle;}#container .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#container .rough-node .label,#container .node .label,#container .image-shape .label,#container .icon-shape .label{text-align:center;}#container .node.clickable{cursor:pointer;}#container .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#container .arrowheadPath{fill:#333333;}#container .edgePaths .path{stroke:#333333;stroke-width:1px;}#container .flowchart-link{stroke:#333333;fill:none;}#container .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#container .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#container .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#container .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#container .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#container .cluster text{fill:#333;}#container .cluster span{color:#333;}#container .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#container .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#container div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#container .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#container rect.text{fill:none;stroke-width:0;}#container .icon-shape,#container .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#container .icon-shape p,#container .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#container .icon-shape .label rect,#container .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#container .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#container .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#container .node .neo-node{stroke:#9370DB;}#container [data-look="neo"].node rect,#container [data-look="neo"].cluster rect,#container [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#container [data-look="neo"].swimlane.cluster rect{filter:none;}#container [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#container [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#container [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#container [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#container [data-look="neo"].node circle .state-start{fill:#000000;}#container [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#container [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#container :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#container .qa&gt;*{fill:rgb(227, 246, 235)!important;stroke:rgb(20, 99, 59)!important;stroke-width:2px!important;}#container .qa span{fill:rgb(227, 246, 235)!important;stroke:rgb(20, 99, 59)!important;stroke-width:2px!important;}#container .api&gt;*{fill:rgb(229, 240, 251)!important;stroke:rgb(29, 79, 130)!important;stroke-width:2px!important;}#container .api span{fill:rgb(229, 240, 251)!important;stroke:rgb(29, 79, 130)!important;stroke-width:2px!important;}#container .pro&gt;*{fill:rgb(255, 241, 214)!important;stroke:rgb(138, 78, 0)!important;stroke-width:2px!important;}#container .pro span{fill:rgb(255, 241, 214)!important;stroke:rgb(138, 78, 0)!important;stroke-width:2px!important;}    .mermaid-baked svg { max-width: none !important; height: auto !important; display: block; margin: 0 auto; }  </style><g><marker id="container_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="container_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="container_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M356,48L368.9289321881345,48Q376,48 376,55.071067811865476L376,60.26226552146787Q376,67.33333333333334 383.0710678118655,67.33333333333334L392,67.33333333333334" id="container-L_UQ_API_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 46.00505828857422 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_UQ_API_0" data-points="W3sieCI6MzU2LCJ5Ijo0OH0seyJ4IjozNzYsInkiOjQ4fSx7IngiOjM3NiwieSI6NjcuMzMzMzMzMzMzMzMzMzR9LHsieCI6Mzk2LCJ5Ijo2Ny4zMzMzMzMzMzMzMzMzNH1d" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M164,63.333333333333336L176.92893218813452,63.333333333333336Q184,63.333333333333336 184,56.26226552146786L184,55.071067811865476Q184,48 191.07106781186548,48L200,48" id="container-L_PORT_UQ_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 42.00498580932617 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_PORT_UQ_0" data-points="W3sieCI6MTY0LCJ5Ijo2My4zMzMzMzMzMzMzMzMzMzZ9LHsieCI6MTg0LCJ5Ijo2My4zMzMzMzMzMzMzMzMzMzZ9LHsieCI6MTg0LCJ5Ijo0OH0seyJ4IjoyMDQsInkiOjQ4fV0=" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M164,88.66666666666666L280,88.66666666666666L374,88.66666666666666Q376,88.66666666666666 376,86.66666666666666L376,86.66666666666666Q376,84.66666666666667 378,84.66666666666667L392,84.66666666666667" id="container-L_PORT_API_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 226.4929656982422 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_PORT_API_0" data-points="W3sieCI6MTY0LCJ5Ijo4OC42NjY2NjY2NjY2NjY2Nn0seyJ4IjoyODAsInkiOjg4LjY2NjY2NjY2NjY2NjY2fSx7IngiOjM3NiwieSI6ODguNjY2NjY2NjY2NjY2NjZ9LHsieCI6Mzc2LCJ5Ijo4NC42NjY2NjY2NjY2NjY2N30seyJ4IjozOTYsInkiOjg0LjY2NjY2NjY2NjY2NjY3fV0=" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M164,212L392,212" id="container-L_PRO_X_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_PRO_X_0" data-points="W3sieCI6MTY0LCJ5IjoyMTJ9LHsieCI6Mzk2LCJ5IjoyMTJ9XQ==" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(280, 211.5)"><g class="label" data-id="L_PRO_X_0" transform="translate(-57.2734375, -12)"><foreignObject width="114.546875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"><p>never automate</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default qa" id="container-flowchart-UQ-0" data-look="neo" transform="translate(280, 48)"><rect class="basic label-container" style="fill:#e3f6eb !important;stroke:#14633b !important;stroke-width:2px !important" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Unqork QA<br/>retsupport-qax</p></span></div></foreignObject></g></g><g class="node default api" id="container-flowchart-API-1" data-look="neo" transform="translate(472, 76)"><rect class="basic label-container" style="fill:#e5f0fb !important;stroke:#1d4f82 !important;stroke-width:2px !important" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Onboarding API<br/>internal-api-qa</p></span></div></foreignObject></g></g><g class="node default qa" id="container-flowchart-PORT-2" data-look="neo" transform="translate(88, 76)"><rect class="basic label-container" style="fill:#e3f6eb !important;stroke:#14633b !important;stroke-width:2px !important" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Portal QA<br/>secure-qa + SecureAuth</p></span></div></foreignObject></g></g><g class="node default pro" id="container-flowchart-PRO-6" data-look="neo" transform="translate(88, 212)"><rect class="basic label-container" style="fill:#fff1d6 !important;stroke:#8a4e00 !important;stroke-width:2px !important" x="-76" y="-48" width="152" height="96"></rect><g class="label" style="" transform="translate(-60, -36)"><rect></rect><foreignObject width="120" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>PRO hosts<br/>manual checkout only</p></span></div></foreignObject></g></g><g class="node default" id="container-flowchart-X-7" data-look="neo" transform="translate(472, 212)"><rect class="basic label-container" style="" x="-76" y="-36" width="152" height="72"></rect><g class="label" style="" transform="translate(-60, -24)"><rect></rect><foreignObject width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Agents stop here</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="container-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="container-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs></svg>
+</div>
+      </figure>
+    </section>
+
+    <section id="links" class="panel">
+      <h2>QA links</h2>
+      <p>Use the tabbed guide: <a href="../01 - QA Guides/QA-Product-Links.html"><strong>QA Product links</strong></a>. Team White <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx">DOE Product Links</a> remains the full matrix (including PRO).</p>
+
+      <details open>
+        <summary>Group 1 — Individual(k)</summary>
+        <table>
+          <thead><tr><th>Partner</th><th>Open</th></tr></thead>
+          <tbody>
+            <tr><td>Victory</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&amp;product=AmundiDailyIk">QA landing</a></td></tr>
+            <tr><td>Ameriprise</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ameriprise&amp;product=AmeripriseBalFwdIk">QA landing</a></td></tr>
+            <tr><td>Pershing</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=bny-pershing#/display/67cf10aae89cad5001b1cdac?partner=pershing&amp;product=PershingBalFwdIk">QA landing</a></td></tr>
+            <tr><td>J.P. Morgan</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=jpm#/display/67cf10aae89cad5001b1cdac?partner=jpmorgan&amp;product=JPMorganBalFwdIk">QA landing</a></td></tr>
+            <tr><td>Ascensus Balance Forward</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusBalFwdIk">QA landing</a></td></tr>
+            <tr><td>Ascensus Daily LC</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusDailyLCIk">QA landing</a></td></tr>
+            <tr><td>Ascensus Daily Fee Based</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusDailyFBIk">QA landing</a></td></tr>
+            <tr><td>State Farm</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=statefarm#/display/67cf10aae89cad5001b1cdac?partner=statefarm&amp;product=StateFarmDailyIk">QA landing</a></td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details>
+        <summary>Group 2 — BAML and ShareBuilder</summary>
+        <ul>
+          <li><a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik">BAML Individual(k)</a></li>
+          <li><a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group">BAML Group</a></li>
+          <li><a href="https://retsupport-qax.unqork.io/app/partner-site">ShareBuilder purchase simulator</a></li>
+        </ul>
+        <p class="note">Partner dashboard: Test Boss, Test environment, Test Sponsor, then open <code>qa.newportgroup.com/partner/dashboard</code>.</p>
+      </details>
+
+      <details>
+        <summary>Group 2.2 — Sales Portal</summary>
+        <p><a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74">Sales Portal QA</a>. Sign in with the team test user. The password is not on this page.</p>
+      </details>
+
+      <details>
+        <summary>IST and APIs</summary>
+        <ul>
+          <li><a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html">Onboarding API, QA Swagger</a></li>
+          <li>IST advisor app: create a QA investment, then open the portal link. Stop before Submit on Review.</li>
+          <li>IST inside the partner dashboard is a different screen. Team White owns that test.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="hire" class="panel">
+      <h2>New hire</h2>
+      <p>Follow the full sequence: <a href="../01 - QA Guides/QA-Get-Access-Day-1.html"><strong>Get access (Day 1)</strong></a>. Use <a href="https://servicedesk.ascensus.com/support/catalog/items/">Freshservice</a> with your own email on every ticket.</p>
+      <table>
+        <thead><tr><th>Ask for</th><th>Catalog</th><th>What to name</th></tr></thead>
+        <tbody>
+          <tr><td>SQL QA and SQL DEV</td><td>469</td><td>One ticket per environment. Database <code>Msvc_Onboarding</code>.</td></tr>
+          <tr><td>Test Boss</td><td>214</td><td>Test environment, Test Sponsor.</td></tr>
+          <tr><td>Cliff QA</td><td>368</td><td><code>cliff.qa.internal.ascensus.com</code></td></tr>
+          <tr><td>Chorus BETA</td><td>215</td><td>Clone a teammate.</td></tr>
+          <tr><td>Sybase and ARK</td><td>460</td><td><code>bps_test</code> and <code>ark-qa</code></td></tr>
+          <tr><td>DCA associate</td><td>320</td><td>2FA associate access.</td></tr>
+        </tbody>
+      </table>
+      <p>Full write-ups live on <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Onboarding-Project-Access-and-Application-Testing-References-380127076.aspx">White — Access and testing references</a>.</p>
+      <article class="card">
+        <h3>Already on the Ravens site</h3>
+        <ul>
+          <li>Onboarding and Process Docs — Erik’s three Excel files (framework inventory, IST kickoff, IST modules).</li>
+          <li>Technical Documents — one Word file on password-protecting PDFs.</li>
+          <li>Release-note pages — Palak and Emanuel. Leave them.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="test" class="panel">
+      <h2>How we test</h2>
+      <div class="grid">
+        <article class="card green">
+          <h3>Where regression lives today</h3>
+          <ul>
+            <li>Group 1 and Group 2 UI: Playwright in the Onboarding git repo. Already on the Friday inventory.</li>
+            <li>Group 2.2: check that the welcome email matches the options. No suite yet.</li>
+            <li>IST advisor app: story-by-story. No standing suite. Stop before Submit.</li>
+          </ul>
+        </article>
+        <article class="card amber">
+          <h3>Manual regression (filed)</h3>
+          <p><strong>Team Ravens — Unqork manual regression</strong> — plan <strong>910112</strong>, 36 cases. Separate from White API plan 647787.</p>
+          <p><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/execute?planId=910112&amp;suiteId=910113">Execute in TFS</a> · <a href="../01 - QA Guides/QA-Manual-Regression-Unqork.html">Suite guide</a></p>
+        </article>
+        <article class="card">
+          <h3>Four rules</h3>
+          <ul>
+            <li>QA hosts for practice and automation.</li>
+            <li>No passwords, OTPs, or portal tokens on SharePoint or in git.</li>
+            <li>IST: stop before Submit unless the case says to finish.</li>
+            <li>TFS comments are pasted by a person. Tools do not update work items.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <span></span>
+        <a href="../01 - QA Guides/QA-Get-Access-Day-1.html">Next: Get access →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta">
+        <a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a> ·
+        <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Architecture-294981599.aspx">Team White Architecture</a>
+      </p>
+    </footer>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll("nav.tabs button");
+    const panels = document.querySelectorAll(".panel");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-selected", "false"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

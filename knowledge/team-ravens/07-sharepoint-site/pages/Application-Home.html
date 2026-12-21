@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — Application Home</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --green:#14633b; --green-bg:#e3f6eb; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .app-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .app-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .app-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .app-nav a.nav-qa-home{background:#14633b;color:#fff;font-weight:700}
+    .grid{display:grid;gap:14px} @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+    .tile{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--blue);border-radius:12px;padding:16px}
+    .tile h2{font-size:20px;margin:0 0 8px} .tile p{margin:0;font-size:16px}
+    .note{font-size:15px;color:var(--muted);margin-top:20px}
+    .diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:16px 0}
+    .diagram pre.mermaid{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.45}
+    .diagram svg{max-width:none!important;height:auto!important;display:block;margin:0 auto}
+    .diagram figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .meta{font-size:15px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Team Ravens · Product knowledge</p>
+    <h1>Application Home</h1>
+    <p style="color:#e7eef6;max-width:72ch">One door for <strong>what DOE and IST are</strong> and how work flows — written for Team Ravens maintenance (Dec 2026). For access, URLs, and test data, use <a style="color:#c5e4ff" href="QA-Home.html">QA Home</a>.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="app-nav" aria-label="Application guides">
+      <a href="QA-Home.html" class="nav-qa-home">QA Home</a>
+      <a href="Application-Home.html" aria-current="page">Application Home</a>
+      <a href="DOE-What-It-Is.html">DOE overview</a>
+      <a href="DOE-Group-1-Guide.html">DOE Group 1</a>
+      <a href="DOE-Group-2-and-2-2-Guide.html">DOE Group 2 &amp; 2.2</a>
+      <a href="IST-Overview.html">IST overview</a>
+    </nav>
+
+    <p><strong>Read in this order:</strong> DOE overview → the group that matches your story → IST if the work item mentions investments or fund lineup.</p>
+
+    <figure class="diagram" aria-label="Maintenance products map">
+      <pre class="mermaid">
+flowchart TB
+  subgraph DOE["Digital Onboarding Experience"]
+    G1["Group 1<br>8 partner IK landings"]
+    G2["Group 2<br>BAML + ShareBuilder"]
+    G22["Group 2.2<br>Sales Portal"]
+  end
+  subgraph IST["Investment Selection Tool"]
+    INV["Portal link wizard<br>funds, models, QDIA"]
+  end
+  DOE --> ARK["ARK + PAS + DocuSign<br>Welcome A or B"]
+  INV --> ARK
+  classDef r fill:#e5f0fb,stroke:#17324d,stroke-width:2px
+  class G1,G2,G22,INV r
+      </pre>
+    </figure>
+
+    <h2>End-to-end maintenance picture (original)</h2>
+    <p class="note">Team Ravens–authored summary — not copied from another machine or deck. Arrows show the usual happy path; diamonds are where you branch in QA or in these guides.</p>
+    <figure class="diagram" aria-label="DOE maintenance swimlanes">
+      <pre class="mermaid">
+flowchart TB
+  subgraph Entry["How the plan starts"]
+    E1["Group 1<br>Advisor opens partner URL"]
+    E2["Group 2<br>Owner from BAML or ShareBuilder"]
+    E3["Group 2.2<br>Staff uses Sales Portal"]
+  end
+  subgraph Experience["Unqork — Ravens screens"]
+    X1["Advisor / sponsor steps<br>fees, business, EIN, sign"]
+  end
+  subgraph Platform["Team White platform"]
+    P1["Onboarding.Api"]
+    P2{"Transfer plan?"}
+    P3["Messaging saga"]
+    P2 -->|Yes| P4["Transfer installation"]
+    P2 -->|No| P5["Startup installation"]
+    P1 --> P3
+    P3 --> P4
+    P3 --> P5
+  end
+  subgraph Back["Recordkeeping and ops"]
+    B1["ARK plan id"]
+    B2["PAS + DocuSign"]
+    B3["Cliff + Chorus + CRM"]
+    B4["Welcome email A or B"]
+  end
+  Entry --> X1 --> P1
+  P4 --> B1
+  P5 --> B1
+  B1 --> B2 --> B3 --> B4
+  classDef ravens fill:#e5f0fb,stroke:#17324d,stroke-width:2px
+  classDef people fill:#e3f6eb,stroke:#14633b,stroke-width:2px
+  classDef outcome fill:#fff1d6,stroke:#8a4e00,stroke-width:2px
+  class E1,E2,E3 people
+  class X1 ravens
+  class B4 outcome
+      </pre>
+      <figcaption>Same spine for all groups after the front door; IST adds a parallel investment wizard — see IST overview.</figcaption>
+    </figure>
+
+    <h2>Which guide first?</h2>
+    <figure class="diagram" aria-label="Guide picker">
+      <pre class="mermaid">
+flowchart TD
+  S["Story or defect assigned"] --> Q1{"Fund lineup,<br>models, or IST?"}
+  Q1 -->|Yes| I["IST overview"]
+  Q1 -->|No| Q2{"Entry path in repro?"}
+  Q2 -->|Partner URL only| G1["DOE Group 1"]
+  Q2 -->|secure-qa / BAML / SB| G2["DOE Group 2 and 2.2"]
+  Q2 -->|Sales Portal| G22["Group 2.2 section"]
+  Q2 -->|Unsure| O["DOE what it is"]
+  classDef pick fill:#efe8d6,stroke:#17324d,stroke-width:2px
+  class I,G1,G2,G22,O pick
+      </pre>
+    </figure>
+
+    <div class="grid">
+      <a class="tile" href="DOE-What-It-Is.html" style="text-decoration:none;color:inherit">
+        <h2>DOE — What it is</h2>
+        <p>Why the app exists, who comes (advisor, sponsor, internal sales), backend systems, four delivery groups, simplified data flow.</p>
+      </a>
+      <a class="tile" href="DOE-Group-1-Guide.html" style="text-decoration:none;color:inherit;border-left-color:var(--green)">
+        <h2>DOE — Group 1</h2>
+        <p>Eight partner Individual(k) landings, advisor → sponsor → DocuSign → welcome mail. What the business gets when done.</p>
+      </a>
+      <a class="tile" href="DOE-Group-2-and-2-2-Guide.html" style="text-decoration:none;color:inherit">
+        <h2>DOE — Group 2 &amp; 2.2</h2>
+        <p>Merrill (BAML) portal, ShareBuilder purchase, Sales Portal welcome-email generator, advisor-sold vs direct paths.</p>
+      </a>
+      <a class="tile" href="IST-Overview.html" style="text-decoration:none;color:inherit">
+        <h2>IST — Overview</h2>
+        <p>Fund lineup, models, target dates, designated accounts — after a plan investment exists. Portal link and screen order.</p>
+      </a>
+    </div>
+
+    <p class="note">Diagrams on this site are <strong>Team Ravens originals</strong> (authored here, baked to SVG on publish). Deeper platform detail: Team White <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Architecture-294981599.aspx">Architecture (Miro)</a> · <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Digital-Onboarding-Experience-Handoff-Document-326731094.aspx">DOE handoff document</a> · <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Onboarding-Workflow-Saga-299386051.aspx">Workflow saga</a> (link only — do not re-host others’ diagrams).</p>
+
+    <footer class="page-meta">
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+    </footer>
+  </div>
+  <script src="assets/mermaid.min.js"></script>
+  <script src="assets/diagram-init.js"></script>
+</body>
+</html>

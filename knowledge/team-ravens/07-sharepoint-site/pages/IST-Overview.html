@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IST — Overview</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .app-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .app-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .app-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    h2{font-size:22px;margin:20px 0 10px} table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{background:#efe8d6}
+    .diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:12px 0}
+    .diagram pre.mermaid{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.45}
+    .diagram svg{max-width:none!important;height:auto!important;display:block;margin:0 auto}
+    .diagram figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--blue);background:var(--blue-bg);padding:14px 16px;margin:12px 0}
+    .note{font-size:15px;color:var(--muted)}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .meta{font-size:15px;color:var(--muted)}
+    .seq-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .seq-nav a{font-size:14px;padding:6px 12px;background:#efe8d6;border-radius:8px;text-decoration:none;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Investment Selection Tool (IST)</p>
+    <h1>What IST does</h1>
+    <p style="color:#e7eef6;max-width:72ch">After a plan <strong>investment</strong> exists, the advisor picks funds, models, QDIA (target date or single fund), and designated accounts — then reviews and downloads a PDF. It sits beside DOE; many Ravens stories touch both.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="app-nav" aria-label="Application guides">
+      <a href="QA-Home.html">← QA Home</a>
+      <a href="Application-Home.html">Application Home</a>
+      <a href="DOE-What-It-Is.html">DOE overview</a>
+      <a href="DOE-Group-1-Guide.html">DOE Group 1</a>
+      <a href="DOE-Group-2-and-2-2-Guide.html">DOE Group 2 &amp; 2.2</a>
+      <a href="IST-Overview.html" aria-current="page">IST overview</a>
+    </nav>
+
+    <h2>Why this application exists</h2>
+    <p>DOE captures plan legal and sponsor facts; <strong>IST</strong> captures <strong>how money is invested</strong> — fund menu, model portfolios, default for participants who do not choose, and where forfeitures and admin fee credits go. Wrong lineup data creates compliance and payroll issues; IST standardizes that wizard for advisors.</p>
+
+    <h2>Who uses it</h2>
+    <table>
+      <thead><tr><th>Who</th><th>How they arrive</th><th>What they leave with</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Financial advisor</strong></td><td>Portal link (token on <code>secure-qa</code> → Unqork <code>app/ist</code>)</td><td>Completed investment design + PDF on Review</td></tr>
+        <tr><td><strong>Partner ops</strong> (some paths)</td><td>Partner Dashboard → Digital IST plans</td><td>New IST record tied to a plan</td></tr>
+        <tr><td><strong>QA / dev</strong></td><td>Investments API or internal tooling</td><td>Reusable portal link for a command-center case</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How a session starts</h2>
+    <figure class="diagram">
+      <pre class="mermaid">
+flowchart LR
+  CC["Command center row<br>experience flags"] --> API["POST investment<br>GET portal link"]
+  API --> PORT["secure-qa portal<br>redirects to Unqork IST"]
+  PORT --> UQ["IST screens<br>auto-save progress"]
+  UQ --> REV["Review + PDF"]
+  classDef ist fill:#e5f0fb,stroke:#1d4f82,stroke-width:2px
+  class CC,PORT,UQ ist
+      </pre>
+    </figure>
+
+    <h2>Advisor wizard (typical full lineup)</h2>
+    <figure class="diagram" aria-label="IST screen flow">
+      <pre class="mermaid">
+flowchart TD
+  S1["1 Let's get started"] --> S2{"2 Lineup source?"}
+  S2 -->|Blank list| S4["4 Build fund lineup"]
+  S2 -->|Saved favorite| S3{"3 Edit favorite?"}
+  S3 -->|Yes| S4
+  S3 -->|No changes| S5
+  S4 --> S5{"5 Include model<br>portfolios?"}
+  S5 -->|Yes| S5Y["Configure models"]
+  S5 -->|No| S6
+  S5Y --> S6{"6 Participant default?"}
+  S6 -->|Target date series| S7["7 Create TDF series"]
+  S6 -->|Single fund| S6F["Pick QDIA fund"]
+  S7 --> S8["8 Designated accounts<br>Forfeiture + AFCA"]
+  S6F --> S8
+  S8 --> S9["9 Review the plan<br>Download PDF"]
+  S9 --> SUB{"Submit?"}
+  SUB -->|QA default: No| STOP["Stop — story may<br>say finish"]
+  SUB -->|Yes| DONE["Investment complete"]
+  classDef review fill:#e3f6eb,stroke:#14633b,stroke-width:2px
+  class S9,STOP review
+      </pre>
+      <figcaption>Some screens are hidden when command center flags are Fixed or NotAllowed.</figcaption>
+    </figure>
+    <p class="note">Portal links use SecureAuth in some paths — see <a href="QA-Home.html">QA Home</a> if token redirect fails with “Error processing request.”</p>
+
+    <h2>Screen checklist (table)</h2>
+    <table>
+      <thead><tr><th>Step</th><th>Screen</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Let's get started</td><td>Enter wizard</td></tr>
+        <tr><td>2</td><td>Fund lineup setup choice</td><td>Blank list vs saved favorite</td></tr>
+        <tr><td>3</td><td>Favorite usage</td><td>Edit favorite or use as-is</td></tr>
+        <tr><td>4</td><td>Build fund lineup</td><td>Search, browse, upload; remove funds</td></tr>
+        <tr><td>5</td><td>Model portfolios</td><td>Yes / No</td></tr>
+        <tr><td>6</td><td>Participant default</td><td>Target date series vs individual fund (QDIA)</td></tr>
+        <tr><td>7</td><td>Create target date series</td><td>Age bands, increment years, no-DOB default</td></tr>
+        <tr><td>8</td><td>Designated accounts</td><td>Forfeiture and AFCA fund picks</td></tr>
+        <tr><td>9</td><td>Review the plan</td><td>Summary tabs + PDF download</td></tr>
+      </tbody>
+    </table>
+    <p>Not every plan shows every screen. Experience flags (<strong>Custom</strong>, <strong>PickOne</strong>, <strong>Fixed</strong>, <strong>NotAllowed</strong>) on the command center row decide what appears — trust the API flags before filing a missing-screen defect.</p>
+
+    <h2>Command center baseline</h2>
+    <p>Maintenance and QA organize work around hundreds of <strong>command center combinations</strong> (partner, plan type, valuation, channel, models, target dates, etc.). The spreadsheet baseline is the catalog of allowed shapes; each story usually names one row or a small set.</p>
+
+    <h2>Relationship to DOE</h2>
+    <ul>
+      <li><strong>DOE</strong> can complete without IST when investments are fixed or out of scope.</li>
+      <li><strong>Group 2.2 Sales Portal</strong> is a DOE tool but shares QA staffing with IST-heavy sprints.</li>
+      <li>Some releases add IST modules to partner dashboards or tighten fund lineup rules that appear in both products.</li>
+    </ul>
+
+    <article class="card">
+      <h3 style="margin-top:0">QA pointers</h3>
+      <p>IST URLs and CC examples: <a href="QA-Product-Links.html">QA product links</a>. Naming and funds for release: <a href="QA-Release-Test-Data.html">Release test data</a>. Manual UI checks may appear in Ravens regression <strong>910112</strong> when IST is in scope.</p>
+    </article>
+
+    <footer class="page-meta">
+      <nav class="seq-nav"><a href="DOE-Group-2-and-2-2-Guide.html">← Group 2 &amp; 2.2</a><a href="Application-Home.html">Application Home</a></nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · 21 Dec 2026</p>
+    </footer>
+  </div>
+  <script src="assets/mermaid.min.js"></script>
+  <script src="assets/diagram-init.js"></script>
+</body>
+</html>

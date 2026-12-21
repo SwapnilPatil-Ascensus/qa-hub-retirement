@@ -181,7 +181,7 @@
           <li><strong>Run / Start QA Hub App:</strong> Uses the registered Windows URL handler (<code>qahub://start</code>) to start <code>Start-QaHub.ps1</code>, stop any stale QA Hub process cleanly, pick the next open port in <code>5090–5095</code>, and bind <code>http://qahub.localhost/</code>. First time in Chrome/Edge, tick <em>"Always allow..."</em> when prompted.</li>
           <li><strong>Enable http://qahub.localhost/:</strong> Click <strong>Enable http://qahub.localhost/ (Admin Once)</strong> above (or run <code>.\Setup-QaHubDomain.ps1</code> once as Administrator). Once configured, QA Hub runs on <code>http://qahub.localhost/</code> without UAC prompts.</li>
           <li><strong>Fallback Desktop / File Launcher:</strong> Double-click <code>QA Hub</code> on your Desktop or <code>C:\Development\workspace\qa-hub\Launch-QA-Hub.bat</code>.</li>
-          <li><strong>Updated:</strong> 2026-12-18 11:20</li>
+          <li><strong>Updated:</strong> 2026-12-21 15:11</li>
         </ul>
       </div>
     </details>
@@ -189,6 +189,90 @@
 </main>
 
 <script id="storiesJson" type="application/json">[
+    {
+        "key":  "907423",
+        "taskId":  "909117",
+        "folder":  "907423-ist-fund-lineup-add-search-trigger-fund-lookup-a",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "2026 sprint 113 / 907423-ist-fund-lineup-add-search-trigger-fund-lookup-a - IST QA release record",
+        "summary":  "Pass. Inline VFI/VTS and fund name 500 at 3 characters. Link matrix in 00-qa-link-matrix.md.",
+        "created":  "2026-12-21",
+        "lastTested":  "2026-12-21",
+        "verdict":  "PASS",
+        "verdictNote":  "Fund lineup add-search at 3 chars. Paste 909117 plan + results comments. Submit not clicked.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a",
+        "prodRelPath":  "releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a",
+        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.html",
+        "readme":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/README.md",
+        "evidence":  5,
+        "allHtmls":  [
+                         {
+                             "name":  "907423-Fund-Lineup-Three-Char-Search-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.html"
+                         },
+                         {
+                             "name":  "907423-ist-fund-lineup-add-search-trigger-fund-lookup-a.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a.html"
+                         },
+                         {
+                             "name":  "909117-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/909117-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "909117-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/909117-tfs-comment-results.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "907423-Fund-Lineup-Three-Char-Search-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/907423-ist-fund-lineup-add-search-trigger-fund-lookup-a/907423-Fund-Lineup-Three-Char-Search-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "905777",
+        "taskId":  "909063,909067",
+        "folder":  "905777-research",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "Glidepath Update - QDIA Age Band Update",
+        "summary":  "Research complete: QDIA screens (advisor+sponsor), 10 PDF templates, product matrix. Await QA promote 909066.",
+        "created":  "2026-12-18",
+        "lastTested":  "2026-12-18",
+        "verdict":  "RESEARCH",
+        "verdictNote":  "Pre-QA analysis for Aashay. No app walk until promote.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-112/stories/905777-research",
+        "prodRelPath":  "releases/2026/sprint-112/stories/905777-research",
+        "reportHtml":  "",
+        "reportDocx":  "",
+        "commentHtml":  "",
+        "readme":  "products/doe/releases/2026/sprint-112/stories/905777-research/README.md",
+        "evidence":  0,
+        "allHtmls":  [
+
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
     {
         "key":  "905777",
         "taskId":  "909063,909067",
@@ -226,39 +310,6 @@
                              "name":  "905777-QDIA-Age-Band-Research-Report.docx",
                              "path":  "products/doe/releases/2026/sprint-113/stories/905777-qdia-age-band-update/905777-QDIA-Age-Band-Research-Report.docx"
                          }
-                     ]
-    },
-    {
-        "key":  "905777",
-        "taskId":  "909063,909067",
-        "folder":  "905777-research",
-        "product":  "DOE",
-        "prodId":  "doe",
-        "year":  "2026",
-        "sprint":  "Sprint 113",
-        "title":  "Glidepath Update - QDIA Age Band Update",
-        "summary":  "Research complete: QDIA screens (advisor+sponsor), 10 PDF templates, product matrix. Await QA promote 909066.",
-        "created":  "2026-12-18",
-        "lastTested":  "2026-12-18",
-        "verdict":  "RESEARCH",
-        "verdictNote":  "Pre-QA analysis for Aashay. No app walk until promote.",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/doe/releases/2026/sprint-112/stories/905777-research",
-        "prodRelPath":  "releases/2026/sprint-112/stories/905777-research",
-        "reportHtml":  "",
-        "reportDocx":  "",
-        "commentHtml":  "",
-        "readme":  "products/doe/releases/2026/sprint-112/stories/905777-research/README.md",
-        "evidence":  0,
-        "allHtmls":  [
-
-                     ],
-        "allDocxs":  [
-
                      ]
     },
     {

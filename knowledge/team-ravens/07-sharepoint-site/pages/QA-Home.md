@@ -28,7 +28,7 @@
 
 | Issue | Impact | Status |
 | --- | --- | --- |
-| QA AuthServer / Bamboo SQL plans | Portal SSO → `Error processing request` on IST + BAML | Report to team; wait for Bamboo |
+| SecureAuth QA unavailable | BAML (`secure-qa`), Sales Portal / 2.2, some IST portal sign-ins → errors such as `Error processing request` | Environmental — wait for SecureAuth restore; not bad test data |
 
 ## People & sites
 

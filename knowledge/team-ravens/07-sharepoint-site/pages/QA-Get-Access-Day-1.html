@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA — Get access (Day 1)</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --muted:#3e4a5a; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --amber:#8a4e00; --amber-bg:#fff1d6; --red:#8d221c; --red-bg:#fde8e6; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7}
+    a{color:var(--blue);text-underline-offset:3px} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px 18px} header.top .wrap{padding-top:0;padding-bottom:0}
+    .kicker{font-size:14px;letter-spacing:.04em;color:#c5d4e4;margin:0 0 6px} h1{font-size:30px;margin:0 0 8px} .lead{margin:0;max-width:62ch;color:#e7eef6}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    h2{font-size:24px;margin:20px 0 12px} h3{font-size:18px;margin:0 0 6px}
+    .card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--blue);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+    .card.green{border-left-color:var(--green);background:var(--green-bg)} .card.amber{border-left-color:var(--amber);background:var(--amber-bg)} .card.red{border-left-color:var(--red);background:var(--red-bg)}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0} .steps li{counter-increment:step;position:relative;padding:0 0 20px 52px;max-width:68ch}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--nav);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px;margin:12px 0} th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)} th{background:#efe8d6}
+    .diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;overflow-x:auto}
+    .diagram pre.mermaid{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.45}
+    .diagram svg{max-width:none!important;height:auto!important;display:block;margin:0 auto}
+    .note{font-size:15px;color:var(--muted)} code{font-family:Consolas,monospace;font-size:.86em;background:#f3efe4;padding:1px 4px;border-radius:4px}
+    .checklist li{margin:0 0 8px}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .page-meta .meta{font-size:15px;color:var(--muted);margin:0 0 8px;max-width:none}
+    .seq-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px}
+    .seq-nav a{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:8px;background:#efe8d6;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">Team Ravens · QA setup</p>
+      <h1>Get access (Day 1)</h1>
+      <p class="lead">File your own Freshservice tickets, mirror a teammate, and verify each system. No passwords on this page.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="QA-Home.html">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html" aria-current="page">Get access</a>
+      <a href="QA-Product-Links.html">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="QA-Release-Test-Data.html">Release test data</a>
+      <a href="QA-Production-Readiness.html">Production readiness</a>
+    </nav>
+
+    <article class="card blue" style="border-left-color:var(--blue);background:var(--blue-bg)">
+      <h3>Before you start</h3>
+      <p>Use the <a href="https://servicedesk.ascensus.com/support/catalog/items/">Freshservice catalog</a> and put <strong>your Ascensus email</strong> on every ticket. If an internal URL fails off the corporate network, open a <strong>Report an Issue</strong> ticket and put <strong>NPA</strong> (Netskope Private Access) in the subject. Sample ticket screenshots live on Team White <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Onboarding-Project-Access-and-Application-Testing-References-380127076.aspx">Access and Application Testing References</a>.</p>
+    </article>
+
+    <h2>Your first week — at a glance</h2>
+    <figure class="diagram" aria-label="Day 1 to week 1 flow">
+      <pre class="mermaid">
+flowchart LR
+  N["Network / VPN<br>or NPA"] --> F["Freshservice<br>tickets"]
+  F --> B["BOSS + SQL<br>+ DCA"]
+  B --> C["Cliff + Chorus<br>+ ARK / Sybase"]
+  C --> D["Figma +<br>Unqork user"]
+  D --> V["Verify QA<br>URLs"]
+  classDef net fill:#e5f0fb,stroke:#1d4f82,stroke-width:2px
+  classDef core fill:#e3f6eb,stroke:#14633b,stroke-width:2px
+  classDef ops fill:#fff1d6,stroke:#8a4e00,stroke-width:2px
+  classDef done fill:#17324d,stroke:#17324d,color:#fff
+  class N,D net
+  class F,B core
+  class C ops
+  class V done
+      </pre>
+    </figure>
+
+    <h2>Step-by-step order</h2>
+    <ol class="steps">
+      <li><strong>Confirm network.</strong> Open an internal QA link (for example <a href="https://retsupport-qax.unqork.io/">retsupport-qax</a>). Request NPA if needed.</li>
+      <li><strong>SQL Server</strong> — one Freshservice ticket <strong>per environment</strong> for catalog item <a href="https://servicedesk.ascensus.com/support/catalog/items/469">469</a>. Database: <code>Msvc_Onboarding</code>. QA server <code>RDRE1-QDBBEC02,5100</code>; DEV <code>RDRE1-DDBBE01,2895</code>. DBA: Scott Kirkpatrick.</li>
+      <li><strong>Newport Test BOSS</strong> — catalog <a href="https://servicedesk.ascensus.com/support/catalog/items/214">214</a>. Ask for <strong>Test</strong> environment and <strong>Test Sponsor</strong> access (mirror a teammate such as your QA lead).</li>
+      <li><strong>Cliff QA</strong> — catalog <a href="https://servicedesk.ascensus.com/support/catalog/items/368">368</a>. URL: <a href="http://cliff.qa.internal.ascensus.com/edms/Main.aspx">cliff.qa.internal.ascensus.com</a>.</li>
+      <li><strong>Chorus BETA</strong> — catalog <a href="https://servicedesk.ascensus.com/support/catalog/items/215">215</a>. Clone a teammate who already has BETA.</li>
+      <li><strong>Sybase and ARK</strong> — catalog <a href="https://servicedesk.ascensus.com/support/catalog/items/460">460</a> (see also <a href="https://ascensus0.sharepoint.com/sites/SoftwareDelivery/SitePages/PSDO-Sybase-or-WystarARK-Access-Request-113885717.aspx">Software Delivery — Sybase/ARK request</a>). ARK QA: <a href="https://ark-qa.ascensus.com">ark-qa.ascensus.com</a>.</li>
+      <li><strong>DCA associate (2FA)</strong> — catalog <a href="https://servicedesk.ascensus.com/support/catalog/items/320">320</a>. Needed for sponsor/partner dashboard checks on DOE handoffs.</li>
+      <li><strong>Design and Unqork</strong> — request <strong>Figma</strong> access from Franklin Zabala (Onboarding Workflows). Request your <strong>own</strong> Unqork user on QA from Franklin, Irina Stensky, or Max Shakirov — do not use shared harness passwords.</li>
+    </ol>
+
+    <h2>What each ticket unlocks</h2>
+    <table>
+      <thead><tr><th>You need to…</th><th>System</th><th>Catalog</th></tr></thead>
+      <tbody>
+        <tr><td>Debug plan rows and sagas with developers</td><td>SQL <code>Msvc_Onboarding</code></td><td><a href="https://servicedesk.ascensus.com/support/catalog/items/469">469</a></td></tr>
+        <tr><td>Open the Newport <strong>partner dashboard</strong> in QA</td><td>Test BOSS → Test Sponsor → <a href="https://qa.newportgroup.com/partner/dashboard">qa.newportgroup.com/partner/dashboard</a></td><td><a href="https://servicedesk.ascensus.com/support/catalog/items/214">214</a></td></tr>
+        <tr><td>Confirm plan documents indexed</td><td>Cliff QA</td><td><a href="https://servicedesk.ascensus.com/support/catalog/items/368">368</a></td></tr>
+        <tr><td>Confirm operations work items</td><td>Chorus BETA</td><td><a href="https://servicedesk.ascensus.com/support/catalog/items/215">215</a></td></tr>
+        <tr><td>Validate ARK / legacy data paths</td><td>Sybase QA, ARK QA</td><td><a href="https://servicedesk.ascensus.com/support/catalog/items/460">460</a></td></tr>
+        <tr><td>Sign in as DCA associate for dashboard SSO paths</td><td>DCA</td><td><a href="https://servicedesk.ascensus.com/support/catalog/items/320">320</a></td></tr>
+        <tr><td>Review UI flows and match screens to stories</td><td>Figma</td><td>Ask Franklin</td></tr>
+        <tr><td>Run Unqork QA apps under your own login</td><td><code>retsupport-qax</code></td><td>Ask Unqork admins</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Verify after grants</h2>
+    <article class="card green">
+      <p class="checklist"><strong>Done when you can:</strong></p>
+      <ul class="checklist">
+        <li>Sign in to <a href="https://testboss.newportgroup.com/BOSSCoreMVC/Home">Test BOSS</a> and reach the <a href="https://qa.newportgroup.com/partner/dashboard">partner dashboard</a>.</li>
+        <li>Connect to <code>Msvc_Onboarding</code> on the QA SQL server with read access.</li>
+        <li>Open Cliff QA and Chorus BETA login pages without a generic network error.</li>
+        <li>Open one <strong>Group 1</strong> QA landing (see <a href="QA-Product-Links.html">QA Product links</a>).</li>
+        <li>Bookmark <a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html">Onboarding API Swagger (QA)</a>.</li>
+        <li>See TFS Portfolio and the Ravens manual test plan (see <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>).</li>
+      </ul>
+    </article>
+
+    <article class="card amber">
+      <h3>Build and deploy visibility (optional week 1)</h3>
+      <p>Team White also bookmarks <a href="https://teamcity.ascensus.com/project/Onboarding?mode=builds#all-projects">TeamCity — Onboarding</a> and <a href="https://octopus.ascensus.com/app#/Spaces-1?projectGroupId=ProjectGroups-541&projectName=Onboarding">Octopus — Onboarding</a>. You do not need deploy rights to run manual QA.</p>
+    </article>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <a href="QA-Home.html">← QA Home</a>
+        <a href="QA-Product-Links.html">Next: Product links →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta"><a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a></p>
+    </footer>
+  </div>
+  <script src="assets/mermaid.min.js"></script>
+  <script src="assets/diagram-init.js"></script>
+</body>
+</html>

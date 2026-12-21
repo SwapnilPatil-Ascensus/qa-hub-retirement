@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA — Production readiness</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --amber:#8a4e00; --amber-bg:#fff1d6; --red:#8d221c; --red-bg:#fde8e6; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:13px;padding:6px 10px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    h2{font-size:22px;margin:20px 0 10px} h3{font-size:18px;margin:12px 0 6px}
+    table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{background:#efe8d6}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--blue);background:var(--blue-bg);padding:14px 16px;margin:12px 0}
+    .card.red{border-left-color:var(--red);background:var(--red-bg)}
+    .card.green{border-left-color:var(--green);background:var(--green-bg)}
+    ol.check li{margin:0 0 10px;max-width:68ch} .note{font-size:15px;color:var(--muted)}
+    .lanes{display:grid;gap:8px;margin:12px 0} @media(min-width:700px){.lanes{grid-template-columns:repeat(6,1fr)}}
+    .lane{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;text-align:center}
+    .lane strong{display:block;font-size:12px;color:var(--nav)}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .page-meta .meta{font-size:15px;color:var(--muted);margin:0 0 8px}
+    .seq-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px}
+    .seq-nav a{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:8px;background:#efe8d6;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Team Ravens · Release &amp; PRO</p>
+    <h1>Production readiness</h1>
+    <p style="color:#e7eef6;max-width:72ch">What to finish before a release promotes: QA sign-off, regression, LogRocket masking, and — on checkout day — manual PRO validation with tagged test data.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="../00 - Start Here/Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="../00 - Start Here/QA-Home.html">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html">Get access</a>
+      <a href="QA-Product-Links.html">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="QA-Release-Test-Data.html">Release test data</a>
+      <a href="QA-Production-Readiness.html" aria-current="page">Production readiness</a>
+    </nav>
+
+    <div class="lanes" aria-label="Release timeline">
+      <div class="lane"><strong>1</strong>Stories tested in QA</div>
+      <div class="lane"><strong>2</strong>Regression</div>
+      <div class="lane"><strong>3</strong>LogRocket QA audit</div>
+      <div class="lane"><strong>4</strong>Deploy / TrakIT</div>
+      <div class="lane"><strong>5</strong>PRO checkout</div>
+      <div class="lane"><strong>6</strong>Ops cleanup</div>
+    </div>
+
+    <h2>Before deploy (QA environment)</h2>
+    <ol class="check">
+      <li>Every in-scope story tested on QA hosts with evidence in TFS (human comment).</li>
+      <li>Run slices from <a href="QA-Manual-Regression-Unqork.html">manual regression plan 910112</a> plus any White API / Playwright suites the release touches.</li>
+      <li>Spot-check <a href="QA-LogRocket-Privacy.html">LogRocket</a> sessions for masked fields on changed Unqork screens.</li>
+      <li>Confirm release notes / TrakIT page on Team Ravens or Team White lists QA scenarios and database scripts.</li>
+      <li>Align test data naming with <a href="QA-Release-Test-Data.html">Release test data</a> (unique EINs, no reuse).</li>
+    </ol>
+
+    <h2>LogRocket — production enablement</h2>
+    <p>Use when engineering plans to record <strong>production</strong> sessions (not only QA/DEV).</p>
+    <table>
+      <thead><tr><th>Topic</th><th>Question / action</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td>DOM masking</td><td>Are all PII inputs and custom Unqork controls covered?</td><td>Engineering + Aashay / Unqork config</td></tr>
+        <tr><td>Network</td><td>Are sensitive API bodies and headers redacted? (<a href="https://docs.logrocket.com/reference/network">LogRocket network docs</a>)</td><td>Engineering</td></tr>
+        <tr><td>QA proof</td><td>Random replays in <strong>smallbusinessonboarding-qa</strong> show masked values only</td><td>QA (Swapnil Patil until handoff)</td></tr>
+        <tr><td>Policy</td><td>Does Ascensus require notice or consent for PRO recording?</td><td>Compliance / management</td></tr>
+        <tr><td>Retention</td><td>Confirm tenant retention (often discussed ~30 days — verify in LogRocket settings)</td><td>Engineering</td></tr>
+        <tr><td>Access</td><td>Who may view PRO sessions? Audit trail?</td><td>Management</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Production checkout day</h2>
+    <article class="card red">
+      <h3 style="margin-top:0">Who opens PRO</h3>
+      <p><strong>Swapnil Patil</strong> runs production checkout manually today. Automation and agents stay on QA. PRO URLs live on Team White <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx">DOE Product Links</a> — not for daily practice.</p>
+    </article>
+
+    <h3>Checkout steps (high level)</h3>
+    <ol class="check">
+      <li>Read the TrakIT / implementation page for the release (Group 1, 2, 2.2, IST, or mix).</li>
+      <li>Build a plan list using <strong>PRO naming patterns</strong> on <a href="QA-Release-Test-Data.html">Release test data</a> (release code <code>MMDD</code>, SSN <code>999-PP-MMDD</code>, EIN <code>prefix-999MMDD</code>).</li>
+      <li>Execute only the scenarios the release lead requests (welcome mail template A/B, transfer vs startup, IST CC row, etc.).</li>
+      <li>Capture client / plan numbers and welcome-mail results for the checkout summary.</li>
+      <li>Send Ops the cleanup list (business names searchable as <code>QA SWP%</code>, SSN <code>999%</code>).</li>
+    </ol>
+
+    <h2>Welcome email templates (DOE)</h2>
+    <table>
+      <thead><tr><th>Template</th><th>When used (typical)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>Many Group 1 / Ascensus / partner startups — “Welcome to your Individual(k) plan”</td></tr>
+        <tr><td><strong>B</strong></td><td>Some transfer / partner-specific wordings (e.g. Ameriprise transfer checkout)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Compare against Erik Youdal / team samples referenced on release notes — do not guess branding on checkout day.</p>
+
+    <h2>Handoff when Swapnil is unavailable</h2>
+    <article class="card green">
+      <ul>
+        <li>Replace personal fields on <a href="QA-Release-Test-Data.html">Release test data</a> (open the <strong>Handoff — replace</strong> tab).</li>
+        <li>Release lead assigns <strong>PRO runner</strong> and approves PRO plan slots.</li>
+        <li>Do not change LogRocket PRO settings without engineering + management.</li>
+        <li>Still file TFS comments under <strong>your</strong> name with pass/fail and client numbers.</li>
+      </ul>
+    </article>
+
+    <h2>Done when (release)</h2>
+    <ul class="check">
+      <li>QA regression complete or waived in writing by lead.</li>
+      <li>LogRocket masking spot-check done for UI changes.</li>
+      <li>PRO checkout complete (if in scope) with client numbers documented.</li>
+      <li>Ops notified for test plan cleanup when PRO data was created.</li>
+    </ul>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <a href="QA-Release-Test-Data.html">← Release test data</a>
+        <a href="../00 - Start Here/QA-Home.html">Back to QA Home →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta"><a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a></p>
+    </footer>
+  </div>
+</body>
+</html>

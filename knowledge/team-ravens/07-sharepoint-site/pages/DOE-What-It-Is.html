@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DOE — What it is</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .app-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .app-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .app-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    h2{font-size:22px;margin:20px 0 10px} table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{background:#efe8d6}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--blue);background:var(--blue-bg);padding:14px 16px;margin:12px 0}
+    .diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:12px 0}
+    .diagram pre.mermaid{margin:0;white-space:pre-wrap;font-size:15px;line-height:1.45}
+    .diagram svg{max-width:none!important;height:auto!important;display:block;margin:0 auto}
+    .diagram figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+    .note{font-size:15px;color:var(--muted)} .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .meta{font-size:15px;color:var(--muted)}
+    .seq-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .seq-nav a{font-size:14px;padding:6px 12px;background:#efe8d6;border-radius:8px;text-decoration:none;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Digital Onboarding Experience (DOE)</p>
+    <h1>What it is</h1>
+    <p style="color:#e7eef6;max-width:72ch">Self-service retirement plan setup for advisors and business owners — fewer paper errors (NIGOs) and faster go-live (target about five business days after documents are signed).</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="app-nav" aria-label="Application guides">
+      <a href="QA-Home.html" style="font-weight:700">QA Home</a>
+      <a href="Application-Home.html">Application Home</a>
+      <a href="DOE-What-It-Is.html" aria-current="page">DOE overview</a>
+      <a href="DOE-Group-1-Guide.html">DOE Group 1</a>
+      <a href="DOE-Group-2-and-2-2-Guide.html">DOE Group 2 &amp; 2.2</a>
+      <a href="IST-Overview.html">IST overview</a>
+    </nav>
+
+    <h2>Why this application exists</h2>
+    <p>A small business needs a <strong>401(k)</strong> plan. Traditionally that meant phone calls, paper, and back-and-forth fixes. DOE lets a <strong>financial advisor</strong> (or, on some paths, the <strong>business owner</strong> alone) enter plan details online, generate plan documents, collect <strong>electronic signatures</strong>, and hand off to Ascensus operations to activate recordkeeping in <strong>ARK</strong>.</p>
+
+    <h2>Who uses it (personas)</h2>
+    <table>
+      <thead><tr><th>Who</th><th>Why they come</th><th>What they leave with</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Advisor / agent</strong></td><td>Partner-branded link (Group 1) or sales-assisted path (2.2)</td><td>Plan drafted, sponsor invited, fees and funds captured</td></tr>
+        <tr><td><strong>Plan sponsor</strong> (business owner)</td><td>Email to review business facts and sign</td><td>Signed adoption agreement; plan moves toward installation</td></tr>
+        <tr><td><strong>Business owner (BAML / ShareBuilder)</strong></td><td>Started on partner site, continues on Ascensus portal + Unqork</td><td>Same end state — plan in setup pipeline</td></tr>
+        <tr><td><strong>Internal sales / implementation</strong></td><td><strong>Sales Portal</strong> (Group 2.2) to generate correct welcome email</td><td>Sponsor/advisor emails with right product and installation type</td></tr>
+        <tr><td><strong>Operations</strong></td><td>Chorus work items, Cliff documents, dashboard in DCA</td><td>Installed plan, CRM updated, client ready to fund</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Four stages of every onboarding</h2>
+    <figure class="diagram" aria-label="Four DOE stages">
+      <pre class="mermaid">
+flowchart LR
+  S["1 Sales / discovery<br>Individual(k) or Group?<br>Startup or transfer?"] --> I["2 Plan initiation<br>Advisor or owner identity<br>CRD / dealer / contacts"]
+  I --> D["3 Plan design<br>Eligibility, fees, funds<br>Bank, transfer details"]
+  D --> C["4 Completion<br>PAS + DocuSign<br>ARK, Cliff, Chorus<br>Welcome email"]
+  classDef stage fill:#e5f0fb,stroke:#1d4f82,stroke-width:2px,color:#1c2430
+  classDef done fill:#e3f6eb,stroke:#14633b,stroke-width:2px,color:#1c2430
+  class S,I,D stage
+  class C done
+      </pre>
+      <figcaption>Every group follows the same four stages; only the front door changes.</figcaption>
+    </figure>
+
+    <h2>Delivery groups (what Ravens maintains)</h2>
+    <table>
+      <thead><tr><th>Group</th><th>Plan types</th><th>How people enter</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Group 1</strong></td><td>Individual(k) only</td><td>Partner QA URLs on Unqork (Victory, Ameriprise, Pershing, JPM, Ascensus variants, State Farm)</td></tr>
+        <tr><td><strong>Group 2</strong></td><td>Individual(k) + Group</td><td><code>secure-qa</code> BAML portal · ShareBuilder purchase API · QA purchase simulator</td></tr>
+        <tr><td><strong>Group 2.2</strong></td><td>IK + Group, more partners</td><td><strong>Sales Portal</strong> → welcome email → Unqork advisor/sponsor spine</td></tr>
+        <tr><td><strong>IST</strong> (related)</td><td>Investments on existing flow</td><td>Portal link after investment is created — see <a href="IST-Overview.html">IST overview</a></td></tr>
+      </tbody>
+    </table>
+    <p>Recordkeeping products: <strong>P4O</strong> (Individual(k)) and <strong>P4M</strong> (Group) in ARK.</p>
+
+    <h2>System landscape</h2>
+    <figure class="diagram" aria-label="DOE system landscape">
+      <pre class="mermaid">
+flowchart TB
+  subgraph Users["People"]
+    ADV["Advisor / agent"]
+    SPN["Plan sponsor<br>business owner"]
+    OPS["Ops / installation"]
+  end
+  subgraph Front["Unqork experience"]
+    EAPP["eapp — advisor flow"]
+    SIGN["Sponsor sign-in"]
+    SALESP["Sales Portal"]
+    SIM["Partner-site simulator"]
+  end
+  GW["Kong gateway<br>+ SecureAuth"]
+  subgraph MT["Team White middle tier"]
+    OAPI["Onboarding.Api"]
+    SAPI["Sales.Api"]
+    MSG["Messaging sagas"]
+    SETUP["Setup Plan API"]
+  end
+  subgraph Back["Back-end"]
+    ARK[("ARK recordkeeping")]
+    PAS["PAS documents"]
+    DS["DocuSign"]
+    CLIFF["Cliff EDMS"]
+    CHORUS["Chorus"]
+    SF["Salesforce"]
+    SQL[("Msvc_Onboarding SQL")]
+  end
+  ADV --> EAPP --> GW
+  SPN --> SIGN --> GW
+  SALESP --> SAPI --> OAPI
+  SIM -.->|QA purchase| OAPI
+  GW --> OAPI --> MSG
+  MSG --> SETUP --> ARK
+  SETUP --> PAS
+  MSG --> DS
+  MSG --> CLIFF
+  MSG --> CHORUS
+  MSG --> SF
+  OAPI --> SQL
+      </pre>
+      <figcaption>Arrows show request flow; dotted line = QA simulator only.</figcaption>
+    </figure>
+    <p class="note">Team Ravens enhances Unqork screens and integrations for Groups 1, 2, and 2.2. Team White owns middle-tier APIs and sagas; Team Archers owns Setup Plan / ARK steps.</p>
+
+    <h2>Data flow (happy path)</h2>
+    <figure class="diagram" aria-label="Advisor to live sequence">
+      <pre class="mermaid">
+flowchart TD
+  A["Advisor or owner<br>in Unqork"] --> B["Onboarding.Api<br>via Kong"]
+  B --> C["InitializePlanDesign<br>messaging saga"]
+  C --> D["ARK setup steps<br>plan id created"]
+  D --> E["PAS generates<br>plan documents"]
+  E --> F{"Sponsor signs<br>in DocuSign?"}
+  F -->|Yes| G["Cliff + Chorus<br>+ Salesforce"]
+  F -->|No| H["Reminders /<br>expiration path"]
+  G --> I["Welcome email<br>template A or B"]
+  C --> J[("SQL status<br>Msvc_Onboarding")]
+  B --> J
+  classDef user fill:#e3f6eb,stroke:#14633b,stroke-width:2px
+  classDef wait fill:#fff1d6,stroke:#8a4e00,stroke-width:2px
+  class A user
+  class H wait
+      </pre>
+    </figure>
+
+    <h2>Onboarding status (dashboard)</h2>
+    <figure class="diagram" aria-label="Plan status states">
+      <pre class="mermaid">
+stateDiagram-v2
+  [*] --> Started
+  Started --> InProgress: first save
+  InProgress --> FollowUp: duplicate EIN /<br/>hardstop / history
+  FollowUp --> InProgress: resolve hardstop
+  InProgress --> Completed: signed and established
+  InProgress --> Expired: no action
+  Expired --> InProgress: extend / reactivate
+  InProgress --> Cancelled: cancel
+  Completed --> [*]
+  Cancelled --> [*]
+      </pre>
+      <figcaption>Yes/No branches on the sponsor path (e.g. duplicate EIN) push plans to Follow up.</figcaption>
+    </figure>
+
+    <article class="card">
+      <h3 style="margin-top:0">What to test as QA</h3>
+      <p>Match the <strong>group</strong> on the story to a guide: <a href="DOE-Group-1-Guide.html">Group 1</a> · <a href="DOE-Group-2-and-2-2-Guide.html">Group 2 &amp; 2.2</a>. Use <a href="QA-Product-Links.html">QA product links</a> and <a href="QA-Manual-Regression-Unqork.html">manual regression</a> for repeatable checks.</p>
+    </article>
+
+    <footer class="page-meta">
+      <nav class="seq-nav"><a href="Application-Home.html">← Application Home</a><a href="DOE-Group-1-Guide.html">Next: Group 1 →</a></nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · 21 Dec 2026</p>
+    </footer>
+  </div>
+  <script src="assets/mermaid.min.js"></script>
+  <script src="assets/diagram-init.js"></script>
+</body>
+</html>

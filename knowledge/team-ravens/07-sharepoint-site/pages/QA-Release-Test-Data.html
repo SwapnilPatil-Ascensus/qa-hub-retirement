@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA — Release test data</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --amber:#8a4e00; --amber-bg:#fff1d6; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:13px;padding:6px 10px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+    nav.tabs button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+    nav.tabs button[aria-selected="true"]{background:var(--nav);color:#fff;border-color:var(--nav)}
+    .panel{display:none}.panel.active{display:block}
+    h2{font-size:22px;margin:16px 0 10px} table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px;margin:12px 0}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left} th{background:#efe8d6}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--amber);background:var(--amber-bg);padding:14px 16px;margin:12px 0}
+    .card.green{border-left-color:var(--green);background:var(--green-bg)}
+    .note{font-size:15px;color:var(--muted)} code{font-size:.86em;background:#f3efe4;padding:1px 4px;border-radius:4px}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .page-meta .meta{font-size:15px;color:var(--muted);margin:0 0 8px}
+    .seq-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px}
+    .seq-nav a{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:8px;background:#efe8d6;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Team Ravens · Synthetic data only</p>
+    <h1>Release test data</h1>
+    <p style="color:#e7eef6;max-width:70ch">Defaults used by <strong>Swapnil Patil</strong> for QA and release checkout. Someone else on the team must swap the fields marked in <strong>Handoff</strong>. Never post OTPs or portal <code>token=</code> links here.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="QA-Home.html">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html">Get access</a>
+      <a href="QA-Product-Links.html">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="QA-Release-Test-Data.html" aria-current="page">Release test data</a>
+      <a href="QA-Production-Readiness.html">Production readiness</a>
+    </nav>
+
+    <nav class="tabs" aria-label="Test data sections">
+      <button type="button" aria-selected="true" data-tab="person">Default person</button>
+      <button type="button" aria-selected="false" data-tab="handoff">Handoff — replace</button>
+      <button type="button" aria-selected="false" data-tab="doe">DOE (QA)</button>
+      <button type="button" aria-selected="false" data-tab="ist">IST (QA)</button>
+      <button type="button" aria-selected="false" data-tab="pro">PRO naming</button>
+    </nav>
+
+    <section id="person" class="panel active">
+      <h2>Swapnil Patil — default tester (QA)</h2>
+      <p>Use on <strong>retsupport-qax</strong> and <strong>secure-qa</strong> only unless you are on the appointed PRO checkout runner for that release.</p>
+      <table>
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Name</td><td>Swapnil Patil</td></tr>
+          <tr><td>Email (advisor / sponsor / business when allowed)</td><td>swapnil.patil@ascensus.com</td></tr>
+          <tr><td>Phone on forms</td><td>(714) 307-4266</td></tr>
+          <tr><td>Default address</td><td>1 Test Drive, Harrisburg, PA 17110</td></tr>
+          <tr><td>Advisor CRD (QA)</td><td>6249274</td></tr>
+          <tr><td>Dealer CRD (Group 2.2 fee forms — must differ from advisor)</td><td>7310482</td></tr>
+          <tr><td>Advisor CRD (PRO checkout — include leading zeros)</td><td>009211</td></tr>
+          <tr><td>Role habit</td><td>Same person as advisor and sponsor unless the case needs two people</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Banking (QA)</h2>
+      <table>
+        <thead><tr><th>Use</th><th>Routing</th><th>Account</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>Funding / ShareBuilder simulator default</td><td>011000138 (Bank of America)</td><td>333555222</td><td>Checking</td></tr>
+          <tr><td>Alternate routings</td><td colspan="3">062005690 · 211381990 · 301171285 · 021582934 · 021308671 · 021206676 · 021307054</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Fresh QA SSNs (area 900 — synthetic)</h2>
+      <p class="note">Do not reuse SSNs already tied to a live QA plan. Prefer: 900-70-1001 through 900-70-1005, 900-71-2001–2003, 900-72-3001–3002, 900-73-4001–4003.</p>
+    </section>
+
+    <section id="handoff" class="panel">
+      <article class="card">
+        <h2 style="margin-top:0;font-size:18px">If you are not Swapnil</h2>
+        <p>Keep the <strong>patterns</strong> (unique EIN each plan, <code>QA …</code> business names, area-900 SSN in QA). Replace personal fields with yours so mail, SSO, and audits land on the right person.</p>
+      </article>
+      <table>
+        <thead><tr><th>Field</th><th>Swapnil uses today</th><th>You should use</th></tr></thead>
+        <tbody>
+          <tr><td>Full name</td><td>Swapnil Patil</td><td><strong>Your legal name</strong> on advisor/sponsor screens</td></tr>
+          <tr><td>Email</td><td>swapnil.patil@ascensus.com</td><td><strong>Your @ascensus.com</strong> (and mailbox you can read for welcome mail)</td></tr>
+          <tr><td>Phone</td><td>(714) 307-4266</td><td><strong>Your mobile</strong> in E.164-style on forms</td></tr>
+          <tr><td>Unqork QA login</td><td>Personal Unqork user</td><td><strong>Your own</strong> retsupport-qax user (ask Franklin / Irina / Max)</td></tr>
+          <tr><td>Business name prefix</td><td><code>QA SWP …</code> or <code>QA KB …</code></td><td><code>QA &lt;your initials&gt; &lt;MMDD&gt; …</code> (still unique per run)</td></tr>
+          <tr><td>TFS / evidence</td><td>Signed “Swapnil Patil”</td><td><strong>Your name</strong> on test results and story comments</td></tr>
+          <tr><td>PRO checkout</td><td>Swapnil (manual only)</td><td><strong>Release lead assigns</strong> who opens PRO — do not “practice” on PRO</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Advisor/dealer CRDs: confirm with QA lead whether you keep team test CRDs (6249274 / 7310482) or values from the release sheet.</p>
+    </section>
+
+    <section id="doe" class="panel">
+      <h2>DOE — every QA run</h2>
+      <ul>
+        <li><strong>New sponsor EIN</strong> each plan — pattern <code>72-889XXXX</code> or team sequence; never reuse an EIN flagged “used” in the ledger.</li>
+        <li><strong>Business name</strong> unique — e.g. <code>QA SWP 1221 Ameriprise Smoke</code> (change date and partner).</li>
+        <li><strong>NAICS</strong> often <code>541511</code> (custom computer programming) for tech employers; match story if specified.</li>
+        <li><strong>Entity</strong> LLC · establishment <code>01/15/2018</code> · tax year end <code>12/31</code> · age/service <code>21 years and 12 months</code> when defaults apply.</li>
+        <li><strong>Group 2.2</strong> fee screen: advisor asset fee often <code>0.5</code> (= 50 bps) when required.</li>
+        <li><strong>BAML / Sales Portal</strong> sign-in: team test user — password from lead, not SharePoint.</li>
+      </ul>
+      <h2>Manual regression pack (aligned with TFS 910112)</h2>
+      <table>
+        <thead><tr><th>Field</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Advisor</td><td>Swapnil Patil · swapnil.patil@ascensus.com · (714) 307-4266</td></tr>
+          <tr><td>CRDs</td><td>Advisor 6249274 · Dealer 7310482</td></tr>
+          <tr><td>ACH</td><td>011000138 / 333555222 / Checking</td></tr>
+        </tbody>
+      </table>
+      <p>Links: <a href="QA-Product-Links.html">Product links</a> · <a href="QA-Manual-Regression-Unqork.html">Manual regression</a></p>
+    </section>
+
+    <section id="ist" class="panel">
+      <h2>IST — create link then advisor wizard</h2>
+      <table>
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Contact</td><td>Swapnil Patil · swapnil.patil@ascensus.com · (714) 307-4266</td></tr>
+          <tr><td>Business label</td><td><code>QA SWP &lt;MMDD&gt; IST C23 Startup</code> (unique each run)</td></tr>
+          <tr><td>Command center smoke</td><td>23 (confirm row for your story)</td></tr>
+          <tr><td>Funds (lineup ≥ 3)</td><td>VFIAX · VTSAX · VBTLX (type ticker + pick suggestion)</td></tr>
+          <tr><td>Optional 4th</td><td>VBILX</td></tr>
+          <tr><td>Submit on Review</td><td><strong>Stop</strong> unless story or release lead says finish</td></tr>
+        </tbody>
+      </table>
+      <p>Portal URL comes from API — do not file <code>token=</code> in TFS or email.</p>
+    </section>
+
+    <section id="pro" class="panel">
+      <h2>Production checkout naming (patterns only)</h2>
+      <article class="card green">
+        <p><strong>QA hosts</strong> use area-<strong>900</strong> SSNs and fresh <code>72-889…</code> EINs. <strong>PRO checkout</strong> uses a different pattern so Ops can find and purge test plans. Only the <strong>assigned</strong> tester opens PRO (Swapnil today).</p>
+      </article>
+      <table>
+        <thead><tr><th>Data</th><th>PRO pattern</th><th>Example (release <code>MMDD</code> = 1221, plan slot P1)</th></tr></thead>
+        <tbody>
+          <tr><td>Release code</td><td>Release date as <code>MMDD</code></td><td>1221</td></tr>
+          <tr><td>Business name</td><td><code>QA SWP &lt;MMDD&gt; &lt;Partner&gt; &lt;Scenario&gt;</code></td><td>QA SWP 1221 Ameriprise Transfer</td></tr>
+          <tr><td>SSN</td><td><code>999-&lt;PP&gt;-&lt;MMDD&gt;</code></td><td>999-01-1221</td></tr>
+          <tr><td>EIN</td><td><code>&lt;prefix&gt;-999&lt;MMDD&gt;</code> unique per plan</td><td>27-9991221</td></tr>
+          <tr><td>Account # if required</td><td><code>999&lt;MMDD&gt;&lt;P&gt;</code></td><td>99912211</td></tr>
+          <tr><td>Street</td><td><code>&lt;n&gt; Fake Drive</code></td><td>1 Fake Drive</td></tr>
+          <tr><td>DOB / establishment</td><td>Often <code>01/01/1980</code> / <code>01/01/2018</code></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>After PRO: record each <strong>client / plan number</strong> for the Ops cleanup note. Full checklist: <a href="QA-Production-Readiness.html">Production readiness</a>.</p>
+    </section>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <a href="QA-LogRocket-Privacy.html">← LogRocket</a>
+        <a href="QA-Production-Readiness.html">Next: Production readiness →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta"><a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a></p>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll("nav.tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", "false"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

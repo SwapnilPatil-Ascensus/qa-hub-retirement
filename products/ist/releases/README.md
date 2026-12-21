@@ -47,3 +47,4 @@ Templates live in `templates/release/`.
 | [2026 sprint 110](2026/sprint-110/README.md) | 2026-11-13 | 888043 | Pass with observations. Four cases not run. |
 | [2026 sprint 111](2026/sprint-111/README.md) | 2026-11-18 | 889482 | Draft |
 | [2026 sprint 112](2026/sprint-112/README.md) | 2026-12-07 | 901542 | Draft |
+| [2026 sprint 113](2026/sprint-113/README.md) | 2026-12-21 | 907423 | Draft |

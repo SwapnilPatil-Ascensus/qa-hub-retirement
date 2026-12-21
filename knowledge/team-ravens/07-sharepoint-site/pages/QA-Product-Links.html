@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA — Product links</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --muted:#3e4a5a; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --amber:#8a4e00; --amber-bg:#fff1d6; --red:#8d221c; --red-bg:#fde8e6; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} header.top .wrap{padding:0}
+    .kicker{font-size:14px;color:#c5d4e4;margin:0 0 6px} h1{font-size:30px;margin:0} .lead{color:#e7eef6;max-width:62ch}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+    nav.tabs button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+    nav.tabs button[aria-selected="true"]{background:var(--nav);color:#fff;border-color:var(--nav)}
+    .panel{display:none} .panel.active{display:block}
+    h2{font-size:22px;margin:8px 0 10px} table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} th{background:#efe8d6;text-align:left}
+    .card{border:1px solid var(--line);border-left:8px solid var(--amber);background:var(--amber-bg);border-radius:12px;padding:12px 16px;margin:12px 0}
+    .card.red{border-left-color:var(--red);background:var(--red-bg)} .note{font-size:15px;color:var(--muted)}
+    code{font-size:.86em;background:#f3efe4;padding:1px 4px;border-radius:4px}
+    .strip{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .strip span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px;background:#e5f0fb;color:var(--blue)}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .page-meta .meta{font-size:15px;color:var(--muted);margin:0 0 8px;max-width:none}
+    .seq-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px}
+    .seq-nav a{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:8px;background:#efe8d6;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p class="kicker">Team Ravens · QA environments only</p>
+    <h1>Product links</h1>
+    <p class="lead">Open the right QA URL for DOE Group 1, Group 2, Group 2.2, or IST. Full partner matrix (including PRO checkout) stays on Team White <a style="color:#c5e4ff" href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-_-DOE---Product-Links-310464363.aspx">DOE Product Links</a>.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="QA-Home.html">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html">Get access</a>
+      <a href="QA-Product-Links.html" aria-current="page">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="QA-Release-Test-Data.html">Release test data</a>
+      <a href="QA-Production-Readiness.html">Production readiness</a>
+    </nav>
+
+    <div class="strip" aria-hidden="true">
+      <span>QA = retsupport-qax</span><span>Portal = secure-qa</span><span>API = internal-api-qa</span>
+    </div>
+
+    <nav class="tabs" aria-label="Product groups">
+      <button type="button" aria-selected="true" data-tab="g1">Group 1</button>
+      <button type="button" aria-selected="false" data-tab="g2">Group 2</button>
+      <button type="button" aria-selected="false" data-tab="g22">Group 2.2</button>
+      <button type="button" aria-selected="false" data-tab="ist">IST</button>
+      <button type="button" aria-selected="false" data-tab="tools">APIs &amp; tools</button>
+    </nav>
+
+    <section id="g1" class="panel active">
+      <h2>Group 1 — Individual(k)</h2>
+      <p>Advisor-led solo plans. One Unqork app; each partner uses a different landing URL. Read-only landing checks are in the <a href="QA-Manual-Regression-Unqork.html">manual regression</a> plan.</p>
+      <table>
+        <thead><tr><th>Partner</th><th>QA landing</th></tr></thead>
+        <tbody>
+          <tr><td>Victory (Amundi Daily IK)</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=amundi#/display/67cf10aae89cad5001b1cdac?partner=amundi&amp;product=AmundiDailyIk">Open QA</a></td></tr>
+          <tr><td>Ameriprise Balance Forward IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ameriprise&amp;product=AmeripriseBalFwdIk">Open QA</a></td></tr>
+          <tr><td>Pershing Balance Forward IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=bny-pershing#/display/67cf10aae89cad5001b1cdac?partner=pershing&amp;product=PershingBalFwdIk">Open QA</a></td></tr>
+          <tr><td>J.P. Morgan Balance Forward IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=jpm#/display/67cf10aae89cad5001b1cdac?partner=jpmorgan&amp;product=JPMorganBalFwdIk">Open QA</a></td></tr>
+          <tr><td>Ascensus Balance Forward IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusBalFwdIk">Open QA</a></td></tr>
+          <tr><td>Ascensus Daily Level Comp IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusDailyLCIk">Open QA</a></td></tr>
+          <tr><td>Ascensus Daily Fee Based IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=ascensus#/display/67cf10aae89cad5001b1cdac?partner=ascensus&amp;product=AscensusDailyFBIk">Open QA</a></td></tr>
+          <tr><td>State Farm Daily IK</td><td><a href="https://retsupport-qax.unqork.io/app/eapp-1737642567136?style=statefarm#/display/67cf10aae89cad5001b1cdac?partner=statefarm&amp;product=StateFarmDailyIk">Open QA</a></td></tr>
+          <tr><td>Onboarding dashboard (read-only smoke)</td><td><a href="https://retsupport-qax.unqork.io/app/dashboard">Open QA dashboard</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="g2" class="panel">
+      <h2>Group 2 — BAML and ShareBuilder</h2>
+      <table>
+        <thead><tr><th>Flow</th><th>QA link</th></tr></thead>
+        <tbody>
+          <tr><td>BAML Individual(k) portal entry</td><td><a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=ik">secure-qa … plandesigntype=ik</a></td></tr>
+          <tr><td>BAML Group portal entry</td><td><a href="https://secure-qa.ascensus.com/onboarding/portal/baml/initialize?plandesigntype=group">secure-qa … plandesigntype=group</a></td></tr>
+          <tr><td>ShareBuilder purchase simulator (Unqork)</td><td><a href="https://retsupport-qax.unqork.io/app/partner-site">partner-site simulator</a></td></tr>
+          <tr><td>Newport partner dashboard</td><td><a href="https://qa.newportgroup.com/partner/dashboard">qa.newportgroup.com/partner/dashboard</a> (after Test BOSS + Test Sponsor — see <a href="QA-Get-Access-Day-1.html">Get access</a>)</td></tr>
+        </tbody>
+      </table>
+      <p class="note">BAML starts on <code>secure-qa.ascensus.com</code> and uses <strong>SecureAuth</strong> for sign-in. If SecureAuth QA is down, portal entry fails before Unqork — see <a href="QA-Home.html">QA Home</a> (environment callout). A brief “Hang tight” screen can appear even when auth is healthy. Phone OTP is a real step — use team-approved test data only.</p>
+    </section>
+
+    <section id="g22" class="panel">
+      <h2>Group 2.2 — Sales Portal</h2>
+      <p>Internal tool to generate <strong>welcome emails</strong> by plan type, partner, and installation type (startup vs transfer). Many sign-in paths use <strong>SecureAuth</strong>; if it is down, Sales Portal fails like BAML portal entry. Otherwise sign in with the team test user — password is not stored here; ask your lead.</p>
+      <p><a href="https://retsupport-qax.unqork.io/?style=Ascensus#/display/691ed077ede9587f69036d74"><strong>Open Sales Portal (QA)</strong></a></p>
+      <p class="note">Combination cases for partner + product + advisor/direct paths are filed under manual regression suites <em>DOE Group 2.2 — Sales Portal combinations</em> and <em>Welcome email smokes</em>.</p>
+    </section>
+
+    <section id="ist" class="panel">
+      <h2>IST — Investment Selection Tool</h2>
+      <p>Two entry paths: create an investment via <strong>Onboarding API (Swagger)</strong> or via the <strong>Partner Dashboard</strong> IST tab. Both produce a <strong>portal link</strong> for the advisor wizard on Unqork. Manual cases: suite <em>IST — Create investment link</em> and <em>IST advisor app</em>.</p>
+      <ul>
+        <li><a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html">Onboarding API Swagger (QA)</a> — POST investment, GET portal link.</li>
+        <li>Advisor wizard loads from the portal URL returned by the API — do <strong>not</strong> file or share <code>token=</code> links in tickets or SharePoint.</li>
+        <li><strong>Stop before Submit</strong> on Review unless the test case explicitly says to finish.</li>
+        <li>IST screens embedded only in the Partner Dashboard MFE are owned by Team White test plans — Ravens cases focus on the standalone advisor app path.</li>
+      </ul>
+    </section>
+
+    <section id="tools" class="panel">
+      <h2>APIs and QA tools</h2>
+      <table>
+        <thead><tr><th>Tool</th><th>QA URL</th></tr></thead>
+        <tbody>
+          <tr><td>Onboarding API base</td><td><a href="https://internal-api-qa.ascensus.com/onboarding/api/swagger/index.html">internal-api-qa.ascensus.com/onboarding/api</a></td></tr>
+          <tr><td>TFS Portfolio (stories &amp; tests)</td><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio">tfs.ascensus.com/tfs/PSG/Portfolio</a></td></tr>
+          <tr><td>Ravens manual regression plan</td><td><a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/execute?planId=910112&amp;suiteId=910113">Execute plan 910112</a></td></tr>
+          <tr><td>LogRocket QA project</td><td><a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">smallbusinessonboarding-qa sessions</a> (see <a href="QA-LogRocket-Privacy.html">LogRocket &amp; privacy</a>)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <article class="card red">
+      <h2 style="margin-top:0;font-size:18px">Production hosts</h2>
+      <p>Production Unqork (<code>retsupport.unqork.io</code>), production portal (<code>secure.ascensus.com</code>), and production API are for <strong>release checkout only</strong>. Do not use them for practice or automation. PRO URLs are listed on Team White Product Links for checkout day.</p>
+    </article>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <a href="QA-Get-Access-Day-1.html">← Get access</a>
+        <a href="QA-Manual-Regression-Unqork.html">Next: Manual regression →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta"><a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a></p>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll("nav.tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", "false"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

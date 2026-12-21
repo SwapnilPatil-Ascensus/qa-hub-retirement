@@ -1,0 +1,114 @@
+﻿{
+    "id":  907423,
+    "rev":  11,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 113",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-12-15T13:19:38.133Z",
+                   "System.CreatedBy":  "Palak Bhatt \u003cRSD\\pbhatt\u003e",
+                   "System.ChangedDate":  "2026-12-16T13:11:29.923Z",
+                   "System.ChangedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "IST Fund lineup add-search: trigger fund lookup at 3 characters",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1332021835.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  5.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003e\u003cspan\u003eAs a\u003c/span\u003e\u0026nbsp;IST user,\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003eI want\u003c/span\u003e\u0026nbsp;the inline “add fund” search to run after I enter\u0026nbsp;\u003cspan\u003e3 characters\u003c/span\u003e,\u003cbr\u003e\u003cspan\u003eSo that\u003c/span\u003e\u0026nbsp;I can find and add funds whose tickers are only 3 characters long without leaving the primary add flow.\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003ch2\u003eDescription / problem \u003c/h2\u003e\u003cp\u003eOn\u0026nbsp;\u003cspan\u003eBuild → fund lineup\u003c/span\u003e, when adding a fund via the main search/add control,\u0026nbsp;\u003cspan\u003esearch does not run until 4 characters\u003c/span\u003e\u0026nbsp;have been typed. Many fund tickers are shorter than four characters. Users can still add the fund by opening\u0026nbsp;\u003cspan\u003eAvailable funds\u003c/span\u003e, searching there, selecting the checkbox, and adding—but that path is slower and inconsistent with the available-funds search UX. \u003c/p\u003e\u003cspan\u003e\u003cb\u003eProduct goal:\u003c/b\u003e\u003c/span\u003e\u0026nbsp;Lower the minimum from\u0026nbsp;\u003cspan\u003e4\u003c/span\u003e\u0026nbsp;to\u0026nbsp;\u003cspan\u003e3\u003c/span\u003e\u0026nbsp;characters so the majority of short-ticker funds are discoverable in the primary add flow. (Two-character tickers may still need the Available funds path or a follow-up story—see notes.)\u003cbr\u003e \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003e\u003cul\u003e\u003cli\u003e3-character minimum\u0026nbsp;— On Build fund lineup add-fund search, results appear after\u0026nbsp;3\u0026nbsp;characters (ticker or name); a 4th character is not required. \u003c/li\u003e\u003cli\u003eLonger queries\u0026nbsp;—\u0026nbsp;4+\u0026nbsp;characters behave like production today (results, ranking, debounce). \u003c/li\u003e\u003cli\u003eMatch Available funds\u0026nbsp;— Any fund findable in Available funds with a\u0026nbsp;3-character\u0026nbsp;query is also findable from lineup add-search. \u003c/li\u003e\u003cli\u003eUnder 3 characters\u0026nbsp;— Same as today: no search until the minimum is met. \u003c/li\u003e\u003cli\u003ePerformance\u0026nbsp;—\u0026nbsp;3-character\u0026nbsp;search feels like\u0026nbsp;4-character\u0026nbsp;search (no meaningful extra lag or load). \u003c/li\u003e \u003c/ul\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/3b0e1629-31fa-4419-b881-281ccd8ae1ff?fileName=image%20%282%29.jpg\" alt=undefined style=\"width:637px;height:256px;\" width=637 height=256\u003e\u003cdiv\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/2f0254ac-168f-4ce0-adfe-b8cc70fdbbd3?fileName=image%20%283%29.jpg\" alt=\"image (3).jpg\"\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Tags":  "IST; Onboarding; Team Ravens",
+                   "System.Parent":  873254
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909105",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909117",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909071",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909088",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909075",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909113",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/873254",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/907423"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/907423/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/907423/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/907423/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/907423"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/907423"
+}

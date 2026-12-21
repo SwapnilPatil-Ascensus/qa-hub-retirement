@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA — LogRocket and privacy</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --red:#8d221c; --red-bg:#fde8e6; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    .compare{display:grid;gap:12px} @media(min-width:600px){.compare{grid-template-columns:1fr 1fr}}
+    .sample{border-radius:12px;padding:16px;border:2px solid var(--line);font-family:Consolas,monospace;font-size:16px}
+    .sample.good{border-color:var(--green);background:var(--green-bg)}
+    .sample.bad{border-color:var(--red);background:var(--red-bg)}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--blue);background:var(--blue-bg);padding:14px 16px;margin:12px 0}
+    h2{font-size:22px;margin:20px 0 10px} .note{font-size:15px;color:var(--muted)}
+    table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left} th{background:#efe8d6}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .page-meta .meta{font-size:15px;color:var(--muted);margin:0 0 8px;max-width:none}
+    .seq-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px}
+    .seq-nav a{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:8px;background:#efe8d6;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Team Ravens · Session replay</p>
+    <h1>LogRocket and privacy</h1>
+    <p style="color:#e7eef6;max-width:68ch">LogRocket records browser sessions for the Small Business Onboarding Unqork apps in DEV and QA. QA verifies that sensitive fields appear masked in replays.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="../00 - Start Here/Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="../00 - Start Here/QA-Home.html">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html">Get access</a>
+      <a href="QA-Product-Links.html">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-LogRocket-Privacy.html" aria-current="page">LogRocket</a>
+      <a href="QA-Release-Test-Data.html">Release test data</a>
+      <a href="QA-Production-Readiness.html">Production readiness</a>
+    </nav>
+
+    <article class="card">
+      <p><strong>QA project:</strong> <a href="https://app.logrocket.com/zid8eq/smallbusinessonboarding-qa/sessions">smallbusinessonboarding-qa</a><br>
+      <strong>Access:</strong> Request via Freshservice catalog item <a href="https://servicedesk.ascensus.com/support/catalog/items/505">505 LogRocket Analytics</a> (manager approval). VPN may be required.<br>
+      <strong>Integration details:</strong> Team White <a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/DCAF-LogRocket-Integration-Guide-346543346.aspx">LogRocket Integration Guide</a>.</p>
+    </article>
+
+    <h2>What you should see in a replay</h2>
+    <div class="compare" role="img" aria-label="Masked good versus cleartext bad">
+      <div class="sample good">
+        <strong style="font-family:Verdana">Masked (pass)</strong><br>
+        First name: ████████<br>
+        SSN: ███-██-████<br>
+        Account: ████████
+      </div>
+      <div class="sample bad">
+        <strong style="font-family:Verdana">Cleartext (fail — file a defect)</strong><br>
+        First name: Jane<br>
+        SSN: 123-45-6789<br>
+        Account: 987654321
+      </div>
+    </div>
+    <p class="note">Real masking may use placeholder-style dummy text after blur/focus. Any real participant data visible in the replay is a privacy defect.</p>
+
+    <h2>Manual audit steps</h2>
+    <ol>
+      <li>Open the QA sessions list for <strong>smallbusinessonboarding-qa</strong>.</li>
+      <li>Pick recent sessions across <strong>different flows</strong> (Group 1 landing, advisor steps, IST) — not always the same path.</li>
+      <li>Watch inputs after typical use (tab away, blur, submit). Confirm PII fields stay masked.</li>
+      <li>Check network sanitization when the story touches API calls — see <a href="https://docs.logrocket.com/reference/network">LogRocket network docs</a>.</li>
+      <li>Report failures with screen name and steps — never paste real PII or full session tokens into public tickets.</li>
+    </ol>
+
+    <h2>Production readiness (when PRO enablement is planned)</h2>
+    <p>Full release + PRO checklist: <a href="QA-Production-Readiness.html"><strong>Production readiness</strong></a> · Test data: <a href="QA-Release-Test-Data.html">Release test data</a>.</p>
+    <table>
+      <thead><tr><th>Topic</th><th>Question for engineering / compliance</th></tr></thead>
+      <tbody>
+        <tr><td>DOM masking</td><td>Are all PII inputs and custom Unqork controls covered?</td></tr>
+        <tr><td>Network</td><td>Are sensitive headers and bodies redacted?</td></tr>
+        <tr><td>Policy</td><td>Does Ascensus require notice or consent for PRO recording?</td></tr>
+        <tr><td>Retention</td><td>What is the retention window (often discussed ~30 days — confirm in tenant settings)?</td></tr>
+        <tr><td>Access</td><td>Who may view PRO sessions?</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Reference links</h2>
+    <ul>
+      <li><a href="https://docs.logrocket.com/reference/dom">Sanitize DOM</a></li>
+      <li><a href="https://docs.logrocket.com/reference/network">Sanitize network</a></li>
+      <li><a href="https://app.logrocket.com/">LogRocket app</a></li>
+    </ul>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <a href="QA-How-We-Test-a-Story.html">← How we test</a>
+        <a href="QA-Release-Test-Data.html">Next: Release test data →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta"><a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">Team Ravens CollabHome</a></p>
+    </footer>
+  </div>
+</body>
+</html>

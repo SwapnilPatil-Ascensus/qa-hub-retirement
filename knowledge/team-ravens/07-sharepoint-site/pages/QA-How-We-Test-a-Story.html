@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — QA — How we test a story</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --blue-bg:#e5f0fb; --green:#14633b; --green-bg:#e3f6eb; --amber:#8a4e00; --amber-bg:#fff1d6; --red:#8d221c; --red-bg:#fde8e6; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    .lanes{display:grid;gap:10px;margin:16px 0}
+    @media(min-width:700px){.lanes{grid-template-columns:repeat(5,1fr)}}
+    .lane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:15px}
+    .lane strong{display:block;font-size:13px;color:var(--nav);margin-bottom:4px}
+    .card{border-radius:12px;border:1px solid var(--line);padding:14px 16px;margin:12px 0;border-left:8px solid var(--blue)}
+    .card.green{border-left-color:var(--green);background:var(--green-bg)}
+    .card.red{border-left-color:var(--red);background:var(--red-bg)}
+    ol.steps li{margin:0 0 10px;max-width:68ch} h2{font-size:22px;margin:20px 0 10px} .note{font-size:15px;color:var(--muted)}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .page-meta .meta{font-size:15px;color:var(--muted);margin:0 0 8px;max-width:none}
+    .seq-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px}
+    .seq-nav a{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:8px;background:#efe8d6;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Team Ravens · Sprint QA</p>
+    <h1>How we test a story</h1>
+    <p style="color:#e7eef6;max-width:65ch">From TFS assignment to “ready for production checkout” — same rhythm every sprint.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="QA-Home.html">QA Home</a>
+      <a href="QA-Get-Access-Day-1.html">Get access</a>
+      <a href="QA-Product-Links.html">Product links</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-How-We-Test-a-Story.html" aria-current="page">How we test</a>
+      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
+      <a href="QA-Release-Test-Data.html">Release test data</a>
+      <a href="QA-Production-Readiness.html">Production readiness</a>
+    </nav>
+
+    <h2>Sprint flow</h2>
+    <div class="lanes" role="img" aria-label="Plan, build, test, regress, release">
+      <div class="lane"><strong>1</strong>Story in TFS</div>
+      <div class="lane"><strong>2</strong>Deploy to QA</div>
+      <div class="lane"><strong>3</strong>Test in QA</div>
+      <div class="lane"><strong>4</strong>Regression</div>
+      <div class="lane"><strong>5</strong>Release / PRO checkout</div>
+    </div>
+
+    <h2>Your steps on each story</h2>
+    <ol class="steps">
+      <li><strong>Read the work item</strong> — acceptance criteria, linked PBIs, partner/group (1, 2, 2.2, IST), and whether API, Unqork, or DCA dashboard changes.</li>
+      <li><strong>Find the right QA entry</strong> — <a href="QA-Product-Links.html">Product links</a>. For IST, create an investment first (Swagger or Partner Dashboard) per the story.</li>
+      <li><strong>Test in QA only</strong> — use disposable personas and fake bank/routing data your team approves. Do not use production hosts.</li>
+      <li><strong>Capture evidence</strong> — screenshots or short notes suitable for a TFS comment. No SSNs, OTPs, or live <code>token=</code> portal URLs in work items.</li>
+      <li><strong>Run regression slices</strong> — map the story to a suite in <a href="QA-Manual-Regression-Unqork.html">manual regression plan 910112</a> and/or White Playwright/API plans when the story touches those layers.</li>
+      <li><strong>Close the loop in TFS</strong> — a human pastes the test summary comment on the story or task. Definition of Done follows Team White sprint agreements plus Ravens rules below.</li>
+      <li><strong>Production</strong> — on release day, leads run checkout in PRO manually. Automation and agents stay on QA.</li>
+    </ol>
+
+    <article class="card green">
+      <h3 style="margin-top:0">Product-specific stops</h3>
+      <ul>
+        <li><strong>IST:</strong> Stop before <strong>Submit</strong> on Review unless the case or story tells you to complete.</li>
+        <li><strong>DOE Group 1/2:</strong> Many cases stop before final activation or ARK writes — read each manual case.</li>
+        <li><strong>Group 2.2:</strong> Welcome email and branding checks often need Outlook or approved mail access — ask your lead.</li>
+        <li><strong>LogRocket:</strong> When a story touches Unqork UI, spot-check session masking per <a href="QA-LogRocket-Privacy.html">LogRocket &amp; privacy</a>.</li>
+      </ul>
+    </article>
+
+    <article class="card red">
+      <h3 style="margin-top:0">Hard rules</h3>
+      <ul>
+        <li>QA hosts for daily work. PRO is checkout only.</li>
+        <li>No secrets on SharePoint, in git, or in chat archives — passwords, OTPs, portal tokens.</li>
+        <li>Manual test results for broader onboarding work may also be stored in Team White <a href="https://ascensus0.sharepoint.com/:f:/r/sites/TeamWhite/Shared%20Documents/General/Onboarding/Test%20Results?csf=1&amp;web=1&amp;e=AkETT0">Test Results</a> folder when leads ask.</li>
+      </ul>
+    </article>
+
+    <h2>Done when (per story)</h2>
+    <ul>
+      <li>Acceptance criteria exercised in QA with evidence.</li>
+      <li>Relevant regression suite(s) executed or explicitly waived with lead approval.</li>
+      <li>TFS comment posted by a person with pass/fail and notes.</li>
+      <li>Blocking defects filed and linked to the story.</li>
+    </ul>
+
+    <footer class="page-meta">
+      <nav class="seq-nav" aria-label="Guide sequence">
+        <a href="QA-Manual-Regression-Unqork.html">← Manual regression</a>
+        <a href="QA-LogRocket-Privacy.html">Next: LogRocket →</a>
+      </nav>
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Senior SDET, Team Ravens · <strong>Last updated:</strong> 21 Dec 2026</p>
+      <p class="meta"><a href="https://ascensus0.sharepoint.com/sites/TeamWhiteCF/SitePages/MTP-Architecture-294981599.aspx">Team White Architecture</a> · <a href="https://ascensus0.sharepoint.com/sites/TeamRavens/SitePages/CollabHome.aspx">CollabHome</a></p>
+    </footer>
+  </div>
+</body>
+</html>
