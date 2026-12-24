@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sprint evidence — 902978</title>
+<style>
+:root{--bg:#fbf8ef;--card:#fffdf8;--ink:#1c2430;--line:#d9d0bc;--nav:#17324d;--blue:#1d4f82;--muted:#3e4a5a}
+body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 48px}a{color:var(--blue)}
+.top{background:var(--nav);color:#f4f7fb;padding:18px 16px} h1{font-size:26px;margin:0}
+.nav{margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+.nav a{font-size:14px;padding:6px 12px;background:#efe8d6;border-radius:8px;text-decoration:none;color:var(--ink)}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.case img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.note{font-size:15px;color:var(--muted)} figure{margin:12px 0}
+.meta{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left} th{background:#efe8d6}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><p style="margin:0;font-size:13px;color:#c5d4e4">Team Ravens · Sprint evidence</p>
+<h1>Sprint evidence — 902978</h1></div></header>
+<div class="wrap">
+<nav class="nav">
+<a href="Sprint-112-Index.html">← Back</a>
+<a href="../../../00 - Start Here/QA-Home.html">QA Home</a>
+<a href="../../../00 - Start Here/Application-Home.html">Application Home</a>
+<a href="../../../01 - QA Guides/QA-Sprint-Release-Evidence.html">Sprint guide</a>
+<a href="../../../03 - Sprint QA Evidence/2026/Sprint-Evidence-Home.html">All sprints</a>
+</nav>
+<h2>Story 902978</h2>
+<p><strong>Product:</strong> IST · <strong>TFS:</strong> <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/902978">902978</a></p>
+<p class="note">QA environment only. Screenshots are masked; no portal tokens on this page.</p>
+<article class="case"><h3>TC-902978-001</h3>
+<div class="steps">## TC-902978-001 — More than two decimals cannot be typed<br/><br/>| | |<br/>| --- | --- |<br/>| AC | AC1, AC3 |<br/>| Command center | 23 (Custom models) |<br/>| Investment | `55f7cb40-ee59-4b9d-ad05-3e2884ac13e1` |<br/><br/><strong>Result:</strong> Pass  <br/><strong>Comment:</strong> Typing `20.12999999` left the focused value at `20.12`. Extra digits after `20.12` did not change it. The committed cell showed `20.12%`. Typing `33.33999` stayed `33.33` while focused.  <br/><strong>Evidence:</strong> `04-first-open-hard-stop-20-12.png`, `09-hard-stop-20-12.png`, `17-hard-stop-33-33.png`<br/><br/>#</div>
+<figure><img src="evidence/902978/04-first-open-hard-stop-20-12.png" alt="Evidence 04-first-open-hard-stop-20-12.png" loading="lazy"/><figcaption>04-first-open-hard-stop-20-12.png</figcaption></figure>
+<figure><img src="evidence/902978/17-hard-stop-33-33.png" alt="Evidence 17-hard-stop-33-33.png" loading="lazy"/><figcaption>17-hard-stop-33-33.png</figcaption></figure>
+<figure><img src="evidence/902978/09-hard-stop-20-12.png" alt="Evidence 09-hard-stop-20-12.png" loading="lazy"/><figcaption>09-hard-stop-20-12.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902978-002</h3>
+<div class="steps">## TC-902978-002 — Shorter decimals still work<br/><br/>| | |<br/>| --- | --- |<br/>| AC | AC2 |<br/>| Command center | 23 |<br/><br/><strong>Result:</strong> Pass  <br/><strong>Comment:</strong> `20` committed as `20%`, `20.1` as `20.1%`, and `20.12` as `20.12%`.  <br/><strong>Evidence:</strong> `05-committed-20.png`, `06-committed-20-1.png`, `08-committed-20-12.png`<br/><br/>#</div>
+<figure><img src="evidence/902978/06-committed-20-1.png" alt="Evidence 06-committed-20-1.png" loading="lazy"/><figcaption>06-committed-20-1.png</figcaption></figure>
+<figure><img src="evidence/902978/08-committed-20-12.png" alt="Evidence 08-committed-20-12.png" loading="lazy"/><figcaption>08-committed-20-12.png</figcaption></figure>
+<figure><img src="evidence/902978/05-committed-20.png" alt="Evidence 05-committed-20.png" loading="lazy"/><figcaption>05-committed-20.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902978-003</h3>
+<div class="steps">## TC-902978-003 — Longer entry does not keep extra digits<br/><br/>| | |<br/>| --- | --- |<br/>| AC | AC3 |<br/>| Command center | 23 |<br/><br/><strong>Result:</strong> Pass with observation  <br/><strong>Comment:</strong> Bulk entry of `33.456789` became `33.45` while the cell was still focused, then committed as `33.45%` with Conservative total `33.45%`. A real clipboard paste was not delivered by the automation, so paste itself was not independently shown.  <br/><strong>Evidence:</strong> `10-bulk-entry-33-45.png`, `11-total-33-45.png`<br/><br/>#</div>
+<figure><img src="evidence/902978/11-total-33-45.png" alt="Evidence 11-total-33-45.png" loading="lazy"/><figcaption>11-total-33-45.png</figcaption></figure>
+<figure><img src="evidence/902978/10-bulk-entry-33-45.png" alt="Evidence 10-bulk-entry-33-45.png" loading="lazy"/><figcaption>10-bulk-entry-33-45.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902978-004</h3>
+<div class="steps">## TC-902978-004 — Totals and continue<br/><br/>| | |<br/>| --- | --- |<br/>| AC | AC4 |<br/>| Command center | 23 |<br/><br/><strong>Result:</strong> Pass  <br/><strong>Comment:</strong> `0.1 + 0.2 + 99.7` displayed green `100%`. Three `33.33%` cells totaled red `99.99%`. `99.19%` and `98.19%` stayed red. `60% + 50%` totaled red `110%`. Save and continue stayed on the page while a used column was short of or over 100%. After four models totaled green 100%, Save and continue advanced. Submit was not clicked.  <br/><strong>Evidence:</strong> `16-total-green-100.png`, `18-growth-99-99-red.png`, `22-continue-blocked-over.png`, `25-continue-advanced.png`<br/><br/>#</div>
+<figure><img src="evidence/902978/16-total-green-100.png" alt="Evidence 16-total-green-100.png" loading="lazy"/><figcaption>16-total-green-100.png</figcaption></figure>
+<figure><img src="evidence/902978/25-continue-advanced.png" alt="Evidence 25-continue-advanced.png" loading="lazy"/><figcaption>25-continue-advanced.png</figcaption></figure>
+<figure><img src="evidence/902978/18-growth-99-99-red.png" alt="Evidence 18-growth-99-99-red.png" loading="lazy"/><figcaption>18-growth-99-99-red.png</figcaption></figure>
+<figure><img src="evidence/902978/22-continue-blocked-over.png" alt="Evidence 22-continue-blocked-over.png" loading="lazy"/><figcaption>22-continue-blocked-over.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902978-005</h3>
+<div class="steps">## TC-902978-005 — Fixed Review regression<br/><br/>| | |<br/>| --- | --- |<br/>| AC | AC5 |<br/>| Command center | 288 |<br/>| Investment | `b3a9197e-d54d-4ed6-83ab-ce7f0e134dcf` |<br/><br/><strong>Result:</strong> Pass  <br/><strong>Comment:</strong> Review model portfolios Growth is `4.8%`, `38.4%`, `20%`, `6.4%`, `9.6%`, `20.8%`. The total displays green `100%`. Page text has no `99.999`. Review lists the same Growth percentages. Submit was not clicked.  <br/><strong>Evidence:</strong> `31-c288-growth-green-100.png`, `32-c288-review-growth.png`<br/></div>
+<figure><img src="evidence/902978/31-c288-growth-green-100.png" alt="Evidence 31-c288-growth-green-100.png" loading="lazy"/><figcaption>31-c288-growth-green-100.png</figcaption></figure>
+<figure><img src="evidence/902978/32-c288-review-growth.png" alt="Evidence 32-c288-review-growth.png" loading="lazy"/><figcaption>32-c288-review-growth.png</figcaption></figure>
+</article>
+<figure><img src="evidence/902978/04-first-open-hard-stop-20-12.png" alt="04-first-open-hard-stop-20-12.png" loading="lazy"/><figcaption>04-first-open-hard-stop-20-12.png</figcaption></figure>
+<figure><img src="evidence/902978/09-hard-stop-20-12.png" alt="09-hard-stop-20-12.png" loading="lazy"/><figcaption>09-hard-stop-20-12.png</figcaption></figure>
+<figure><img src="evidence/902978/17-hard-stop-33-33.png" alt="17-hard-stop-33-33.png" loading="lazy"/><figcaption>17-hard-stop-33-33.png</figcaption></figure>
+<figure><img src="evidence/902978/05-committed-20.png" alt="05-committed-20.png" loading="lazy"/><figcaption>05-committed-20.png</figcaption></figure>
+<figure><img src="evidence/902978/06-committed-20-1.png" alt="06-committed-20-1.png" loading="lazy"/><figcaption>06-committed-20-1.png</figcaption></figure>
+<figure><img src="evidence/902978/08-committed-20-12.png" alt="08-committed-20-12.png" loading="lazy"/><figcaption>08-committed-20-12.png</figcaption></figure>
+<figure><img src="evidence/902978/10-bulk-entry-33-45.png" alt="10-bulk-entry-33-45.png" loading="lazy"/><figcaption>10-bulk-entry-33-45.png</figcaption></figure>
+<figure><img src="evidence/902978/11-total-33-45.png" alt="11-total-33-45.png" loading="lazy"/><figcaption>11-total-33-45.png</figcaption></figure>
+<figure><img src="evidence/902978/16-total-green-100.png" alt="16-total-green-100.png" loading="lazy"/><figcaption>16-total-green-100.png</figcaption></figure>
+<figure><img src="evidence/902978/18-growth-99-99-red.png" alt="18-growth-99-99-red.png" loading="lazy"/><figcaption>18-growth-99-99-red.png</figcaption></figure>
+<figure><img src="evidence/902978/22-continue-blocked-over.png" alt="22-continue-blocked-over.png" loading="lazy"/><figcaption>22-continue-blocked-over.png</figcaption></figure>
+<figure><img src="evidence/902978/25-continue-advanced.png" alt="25-continue-advanced.png" loading="lazy"/><figcaption>25-continue-advanced.png</figcaption></figure>
+<figure><img src="evidence/902978/31-c288-growth-green-100.png" alt="31-c288-growth-green-100.png" loading="lazy"/><figcaption>31-c288-growth-green-100.png</figcaption></figure>
+<figure><img src="evidence/902978/32-c288-review-growth.png" alt="32-c288-review-growth.png" loading="lazy"/><figcaption>32-c288-review-growth.png</figcaption></figure>
+<p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · Generated for SharePoint — no internal tool paths.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+﻿{
+    "id":  900248,
+    "rev":  10,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 113",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Aashay Bhargava \u003cRSD\\aabharga\u003e",
+                   "System.CreatedDate":  "2026-12-01T21:48:43.68Z",
+                   "System.CreatedBy":  "Jodi Morrison \u003cRSD\\jmorris\u003e",
+                   "System.ChangedDate":  "2026-12-22T20:33:03.293Z",
+                   "System.ChangedBy":  "Swapnil Patil \u003cRSD\\swpatil\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "IST Update - change minimum fund requirement for Cash Balance plans (Custom fund lineup)",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1332030104.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  5.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eAs an Advisor \u003c/div\u003e\u003cdiv\u003eI want to select only 1 fund for a cash balance plan \u003c/div\u003e\u003cdiv\u003eSo that I don\u0027t need to choose more than I need \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003ewhen \u003cb\u003eplanType - Cash Balance \u003c/b\u003e \u003c/div\u003e\u003cdiv\u003e\u003cu\u003eminimum number\u003c/u\u003e of \u003cb\u003etickers in the custom fund lineup\u003c/b\u003e should be \u003cb\u003e1 (is currently 3) \u003c/b\u003e \u003c/div\u003e\u003cdiv\u003e3 will remain the minimum for all other plan types \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "System.Tags":  "IST; Onboarding; Team Ravens",
+                   "System.Parent":  873254
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909115",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909119",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/873254",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909077",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909093",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909109",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/909073",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900248"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900248/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900248/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900248/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/900248"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900248"
+}

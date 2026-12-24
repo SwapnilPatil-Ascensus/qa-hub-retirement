@@ -178,17 +178,38 @@
     .page-meta .meta { font-size: 15px; color: var(--muted); margin: 0 0 8px; max-width: none; }
     .seq-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
     .seq-nav a { font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 8px; background: #efe8d6; color: var(--ink); }
+    .dash {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 0 0 20px;
+    }
+    .dash a.tile {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 8px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .dash a.tile strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .dash a.tile span { font-size: 15px; color: var(--muted); }
+    .dash a.tile.gold { border-left-color: var(--amber); background: var(--amber-bg); }
+    .dash a.tile.green { border-left-color: var(--green); background: var(--green-bg); }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <p class="kicker">Team Ravens · QA only · 21 Dec 2026</p>
+      <p class="kicker">Team Ravens · QA only · 22 Dec 2026</p>
       <h1>QA Home</h1>
       <p class="lead">One page for where to test, how to get access, and the rules. Passwords stay off this page.</p>
       <p class="header-cta">
         <a href="Application-Home.html">Learn the application — Application Home</a>
-        <a class="secondary" href="QA-Get-Access-Day-1.html">New here? Get access</a>
+        <a class="secondary" href="../01 - QA Guides/QA-Get-Access-Day-1.html">New here? Get access</a>
       </p>
     </div>
   </header>
@@ -196,13 +217,9 @@
     <nav class="hub-nav" aria-label="QA documentation">
       <a href="Application-Home.html" class="nav-app-home">Application Home</a>
       <a href="QA-Home.html" aria-current="page">QA Home</a>
-      <a href="QA-Get-Access-Day-1.html">Get access</a>
-      <a href="QA-Product-Links.html">Product links</a>
-      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
-      <a href="QA-How-We-Test-a-Story.html">How we test</a>
-      <a href="QA-LogRocket-Privacy.html">LogRocket</a>
-      <a href="QA-Release-Test-Data.html">Release test data</a>
-      <a href="QA-Production-Readiness.html">Production readiness</a>
+      <a href="../01 - QA Guides/QA-Get-Access-Day-1.html">Get access</a>
+      <a href="../01 - QA Guides/QA-Manual-Regression-Unqork.html">Regression</a>
+      <a href="../01 - QA Guides/QA-Sprint-Release-Evidence.html">Sprint evidence</a>
     </nav>
     <nav class="tabs" aria-label="QA Home sections">
       <button type="button" aria-selected="true" data-tab="start">Start here</button>
@@ -212,43 +229,28 @@
     </nav>
 
     <section id="start" class="panel active">
-      <h2>Start here</h2>
+      <h2>Dashboard</h2>
+      <div class="dash" role="navigation" aria-label="QA dashboard">
+        <a class="tile gold" href="Application-Home.html"><strong>Application</strong><span>DOE &amp; IST workflows</span></a>
+        <a class="tile" href="../03 - Sprint QA Evidence/2026/Sprint-Evidence-Home.html"><strong>Sprint evidence</strong><span>Proof packs · Sprint 110–113</span></a>
+        <a class="tile green" href="../01 - QA Guides/QA-Manual-Regression-Unqork.html"><strong>Manual regression</strong><span>TFS plan 910112</span></a>
+        <a class="tile" href="../01 - QA Guides/QA-Get-Access-Day-1.html"><strong>Get access</strong><span>Day 1 checklist</span></a>
+      </div>
       <div class="grid two">
         <article class="card green">
-          <span class="tag qa">Use this</span>
-          <h3>QA is the default</h3>
-          <p>Unqork <code>retsupport-qax</code>. Portal <code>secure-qa</code>. API <code>internal-api-qa</code>.</p>
+          <h3>QA environments</h3>
+          <p>Unqork <code>retsupport-qax</code> · Portal <code>secure-qa</code> · API <code>internal-api-qa</code>.</p>
         </article>
         <article class="card amber">
-          <span class="tag pro">Hands only</span>
-          <h3>PRO is not for practice</h3>
-          <p>Swapnil opens PRO by hand on release day. Agents and scripts stay on QA.</p>
-        </article>
-        <article class="card red">
-          <span class="tag stop">Environment</span>
-          <h3>SecureAuth outage — not your credentials</h3>
-          <p>Several QA flows sign in through <strong>SecureAuth</strong> (QA host <code>mfaqa.ascensus.com/secureauth21</code>) before Unqork loads. That includes <strong>BAML</strong> (Bank of America Merrill Lynch) via <code>secure-qa.ascensus.com</code>, many <strong>Group 2.2</strong> / <strong>Sales Portal</strong> entry paths, and some <strong>IST</strong> portal links. If the SecureAuth server is down, sign-in can fail with messages like “Error processing request.” This happens occasionally; retry after the platform team restores SecureAuth. Pure Group 1 landings on <code>retsupport-qax</code> often still work because they do not use the same portal hop.</p>
-        </article>
-        <article class="card" style="border-left-color:#8a4e00;background:#fff1d6">
-          <span class="tag dev">Product</span>
-          <h3>Application guides</h3>
-          <p>Workflows, personas, and data flow for <strong>DOE</strong> and <strong>IST</strong>. Open <a href="Application-Home.html"><strong>Application Home</strong></a> (gold button above).</p>
-        </article>
-        <article class="card">
-          <span class="tag dev">Pages</span>
-          <h3>Start on these guides</h3>
-          <ul>
-            <li><a href="QA-Get-Access-Day-1.html">Get access (Day 1)</a></li>
-            <li><a href="QA-Product-Links.html">Product links</a> (Group 1, 2, 2.2, IST)</li>
-            <li><a href="QA-Manual-Regression-Unqork.html">Manual regression</a> — TFS plan 910112</li>
-            <li><a href="QA-How-We-Test-a-Story.html">How we test a story</a></li>
-            <li><a href="QA-LogRocket-Privacy.html">LogRocket and privacy</a></li>
-            <li><a href="QA-Release-Test-Data.html">Release test data</a></li>
-            <li><a href="QA-Production-Readiness.html">Production readiness</a></li>
-          </ul>
-          <p class="note">Release notes and Erik’s Excel inventories stay on this SharePoint site as today.</p>
+          <h3>PRO</h3>
+          <p>Manual checkout only — not for everyday testing.</p>
         </article>
       </div>
+      <details>
+        <summary>SecureAuth sign-in issues</summary>
+        <p>BAML, Group 2.2, and some IST links use SecureAuth (<code>mfaqa.ascensus.com</code>). “Error processing request” is often a platform outage — retry later. Group 1 on <code>retsupport-qax</code> may still work.</p>
+      </details>
+      <p class="note">More: <a href="../01 - QA Guides/QA-Product-Links.html">Product links</a> · <a href="../01 - QA Guides/QA-How-We-Test-a-Story.html">How we test</a> · <a href="../01 - QA Guides/QA-Production-Readiness.html">Production readiness</a>.</p>
       <figure class="diagram" aria-label="QA environment map">
         <pre class="mermaid">
 flowchart LR

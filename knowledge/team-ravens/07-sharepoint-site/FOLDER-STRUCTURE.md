@@ -7,6 +7,7 @@
 | **00 - Start Here** | `QA-Home.html` · `Application-Home.html` |
 | **01 - QA Guides** | Access, product links, regression, test data, production readiness, … |
 | **02 - Application Guides** | DOE overview, Group 1, Group 2 & 2.2, IST overview |
+| **03 - Sprint QA Evidence** | Per sprint index + story proof (screenshots). See `QA-Sprint-Release-Evidence.html` |
 
 **Navigation**
 

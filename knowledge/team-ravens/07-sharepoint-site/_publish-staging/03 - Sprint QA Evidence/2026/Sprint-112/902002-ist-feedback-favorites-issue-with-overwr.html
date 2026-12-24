@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sprint evidence — 902002</title>
+<style>
+:root{--bg:#fbf8ef;--card:#fffdf8;--ink:#1c2430;--line:#d9d0bc;--nav:#17324d;--blue:#1d4f82;--muted:#3e4a5a}
+body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 48px}a{color:var(--blue)}
+.top{background:var(--nav);color:#f4f7fb;padding:18px 16px} h1{font-size:26px;margin:0}
+.nav{margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+.nav a{font-size:14px;padding:6px 12px;background:#efe8d6;border-radius:8px;text-decoration:none;color:var(--ink)}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.case img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.note{font-size:15px;color:var(--muted)} figure{margin:12px 0}
+.meta{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left} th{background:#efe8d6}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><p style="margin:0;font-size:13px;color:#c5d4e4">Team Ravens · Sprint evidence</p>
+<h1>Sprint evidence — 902002</h1></div></header>
+<div class="wrap">
+<nav class="nav">
+<a href="Sprint-112-Index.html">← Back</a>
+<a href="../../../00 - Start Here/QA-Home.html">QA Home</a>
+<a href="../../../00 - Start Here/Application-Home.html">Application Home</a>
+<a href="../../../01 - QA Guides/QA-Sprint-Release-Evidence.html">Sprint guide</a>
+<a href="../../../03 - Sprint QA Evidence/2026/Sprint-Evidence-Home.html">All sprints</a>
+</nav>
+<h2>Story 902002</h2>
+<p><strong>Product:</strong> IST · <strong>TFS:</strong> <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/902002">902002</a></p>
+<p class="note">QA environment only. Screenshots are masked; no portal tokens on this page.</p>
+<article class="case"><h3>TC-902002-001</h3>
+<div class="steps">## TC-902002-001 - Second open skips Use Saved Favorite<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 902002 / AC1, AC3 |<br/>| Type | Resume |<br/>| Priority | High |<br/>| Command Center row | 23 |<br/>| Link | investment `5ece3e3b-dcc8-4c05-bbc4-5e9e428e3d0b` (proposal `261207141103`) |<br/><br/><strong>Preconditions</strong><br/>- Favorite applied on first open; fund lineup edited; progress saved past lineup.<br/><br/><strong>Steps</strong><br/>1. Close / reopen the same investment (loadingpage → landing).<br/>2. Click Let&#39;s do it.<br/>3. Observe next route and page text.<br/><br/><strong>Expected</strong><br/>- No &quot;Use a Saved Favorite&quot; / &quot;Start with a blank fund list&quot;.<br/>- Lands on fund lineup (or equivalent post-favorite step).<br/><br/><strong>Actual</strong><br/>- Reopen showed landing only. After Let&#39;s do it, route was `istfundlineupopenarc`. No favorite-choice text. Confirmed again on a third open in the same session.<br/><br/><strong>Result:</strong> Pass  <br/><strong>Evidence:</strong> `01-second-open-landing-only.png`, `01b-second-open-skips-to-fund-lineup.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/902002/01b-second-open-skips-to-fund-lineup.png" alt="Evidence 01b-second-open-skips-to-fund-lineup.png" loading="lazy"/><figcaption>01b-second-open-skips-to-fund-lineup.png</figcaption></figure>
+<figure><img src="evidence/902002/01-second-open-landing-only.png" alt="Evidence 01-second-open-landing-only.png" loading="lazy"/><figcaption>01-second-open-landing-only.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902002-002</h3>
+<div class="steps">## TC-902002-002 - Edits preserved on reopen<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 902002 / AC1 |<br/>| Type | Positive |<br/>| Priority | High |<br/>| Command Center row | 23 |<br/><br/><strong>Expected</strong><br/>- Fund lineup still shows the edited funds (not blank / not overwritten by a re-applied favorite).<br/><br/><strong>Actual</strong><br/>- Fund lineup showed <strong>10 funds added</strong> (BlackRock LifePath Index series LIYIX…LINIX) after the skip.<br/><br/><strong>Result:</strong> Pass  <br/><strong>Evidence:</strong> `01b-second-open-skips-to-fund-lineup.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/902002/01b-second-open-skips-to-fund-lineup.png" alt="Evidence 01b-second-open-skips-to-fund-lineup.png" loading="lazy"/><figcaption>01b-second-open-skips-to-fund-lineup.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902002-003</h3>
+<div class="steps">## TC-902002-003 - First open still shows favorite choice<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 902002 / AC2 |<br/>| Type | Positive |<br/>| Priority | High |<br/>| Command Center row | 23 |<br/><br/><strong>Actual</strong><br/>- First open of this CC23 walk presented the favorite application path before fund lineup edits (invt12 / Use Favorite flow). Story skip only applied after edits on later opens. Reconfirmed on 902595 first open.<br/><br/><strong>Result:</strong> Pass  <br/><strong>Evidence:</strong> Walk notes; 902595 first-open path to invt12.<br/><br/>---<br/><br/>#</div>
+</article>
+<article class="case"><h3>TC-902002-004</h3>
+<div class="steps">## TC-902002-004 - Use favorite with no changes (control)<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 902002 / AC4 &#183; task 902595 |<br/>| Type | Boundary |<br/>| Priority | Medium |<br/>| Investment | `e6e1576e-65fd-4106-a9bf-13b7dbbc71f3` (proposal `261208145056`) |<br/><br/><strong>Steps</strong><br/>1. Use saved favorite → <strong>Use this favorite with no changes</strong> → continue to Review; no Submit.<br/>2. Reopen → Let&#39;s do it.<br/><br/><strong>Expected</strong><br/>- Favorite vs blank choice <strong>still shown</strong>.<br/><br/><strong>Actual</strong><br/>- Reopen showed *How would you like to set up your fund lineup…* with blank list + Use a saved favorite (invt12 selectable).<br/><br/><strong>Result:</strong> Pass (was Not run on 2026-12-07)  <br/><strong>Evidence:</strong> `902595-A1-review-after-no-changes.png`, `902595-A2-reopen-favorite-choice-still-shown.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/902002/902595-A1-review-after-no-changes.png" alt="Evidence 902595-A1-review-after-no-changes.png" loading="lazy"/><figcaption>902595-A1-review-after-no-changes.png</figcaption></figure>
+<figure><img src="evidence/902002/902595-A2-reopen-favorite-choice-still-shown.png" alt="Evidence 902595-A2-reopen-favorite-choice-still-shown.png" loading="lazy"/><figcaption>902595-A2-reopen-favorite-choice-still-shown.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-902002-005</h3>
+<div class="steps">## TC-902002-005 - Review without Submit<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | Standing IST rule |<br/>| Type | Regression |<br/>| Priority | Medium |<br/><br/><strong>Actual</strong><br/>- 902307 and 902595 both reached `istreview` (&quot;Review the plan&quot;). Submit was not clicked.<br/><br/><strong>Result:</strong> Pass  <br/><strong>Evidence:</strong> `04-review-stop-before-submit.png`, `902595-A1-review-after-no-changes.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/902002/04-review-stop-before-submit.png" alt="Evidence 04-review-stop-before-submit.png" loading="lazy"/><figcaption>04-review-stop-before-submit.png</figcaption></figure>
+<figure><img src="evidence/902002/902595-A1-review-after-no-changes.png" alt="Evidence 902595-A1-review-after-no-changes.png" loading="lazy"/><figcaption>902595-A1-review-after-no-changes.png</figcaption></figure>
+</article>
+<figure><img src="evidence/902002/01-second-open-landing-only.png" alt="01-second-open-landing-only.png" loading="lazy"/><figcaption>01-second-open-landing-only.png</figcaption></figure>
+<figure><img src="evidence/902002/01b-second-open-skips-to-fund-lineup.png" alt="01b-second-open-skips-to-fund-lineup.png" loading="lazy"/><figcaption>01b-second-open-skips-to-fund-lineup.png</figcaption></figure>
+<figure><img src="evidence/902002/902595-A1-review-after-no-changes.png" alt="902595-A1-review-after-no-changes.png" loading="lazy"/><figcaption>902595-A1-review-after-no-changes.png</figcaption></figure>
+<figure><img src="evidence/902002/902595-A2-reopen-favorite-choice-still-shown.png" alt="902595-A2-reopen-favorite-choice-still-shown.png" loading="lazy"/><figcaption>902595-A2-reopen-favorite-choice-still-shown.png</figcaption></figure>
+<figure><img src="evidence/902002/04-review-stop-before-submit.png" alt="04-review-stop-before-submit.png" loading="lazy"/><figcaption>04-review-stop-before-submit.png</figcaption></figure>
+<p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · Generated for SharePoint — no internal tool paths.</p>
+</div>
+</body>
+</html>

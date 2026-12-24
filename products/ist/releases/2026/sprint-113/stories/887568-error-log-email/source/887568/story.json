@@ -1,0 +1,146 @@
+{
+    "id":  887568,
+    "rev":  18,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 113",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Committed",
+                   "System.Reason":  "Commitment made by the team",
+                   "System.AssignedTo":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CreatedDate":  "2026-11-05T13:14:30.45Z",
+                   "System.CreatedBy":  "Palak Bhatt \u003cRSD\\pbhatt\u003e",
+                   "System.ChangedDate":  "2026-12-14T13:37:43.91Z",
+                   "System.ChangedBy":  "Paul Peca \u003cRSD\\ppeca\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "Configure UDLC error log alerts for onboarding API endpoints (Get / Save) For G1, G2 and G2.2",
+                   "System.BoardColumn":  "Committed",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.BacklogPriority":  1332014992.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  8.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Committed",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Committed",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003e\u003cspan\u003eAs a\u003c/span\u003e\u0026nbsp;Team Ravens member,\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003e \u003c/div\u003e\u003cdiv\u003e\u003cspan\u003eI want\u003c/span\u003e\u0026nbsp;\u003cspan\u003eLog\u003c/span\u003e\u0026nbsp;alerts on each approved\u0026nbsp;\u003cspan\u003eonboarding API\u003c/span\u003e\u0026nbsp;endpoint (\u003ccode\u003eGetOnboarding\u003c/code\u003e,\u0026nbsp;\u003ccode\u003eSaveOnboarding\u003c/code\u003e) for\u0026nbsp;\u003cspan\u003eGroup 1\u003c/span\u003e,\u0026nbsp;\u003cspan\u003eGroup 2\u003c/span\u003e, and\u0026nbsp;\u003cspan\u003eGroup 2.2\u003c/span\u003e\u003cbr\u003e\u003cspan\u003eSo that\u003c/span\u003e\u0026nbsp;API failures (4xx/5xx) email the onboarding team at\u0026nbsp;\u003cspan\u003e\u003ca href=\"mailto:DigitalOnboarding@ascensus.com\" target=_blank rel=\"noopener noreferrer\"\u003eDigitalOnboarding@ascensus.com\u003c/a\u003e\u003c/span\u003e\u0026nbsp;without manual Monitoring checks.\u003cbr\u003e\u003cbr\u003e\u003ch3\u003eOut of scope (this US) \u003c/h3\u003e\u003cul\u003e\u003cli\u003eDocuSign API alerts \u003c/li\u003e\u003cli\u003eOnboarding other endpoints like OTP, PAS document, etc \u003c/li\u003e \u003c/ul\u003e\u003cbr\u003eConfigure Alerts will be like below table:\u003cbr\u003e\u003cimg src=\"https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/attachments/81546b3a-3656-4ca8-ae51-2c3b27d1abf4?fileName=image.png\" alt=Image\u003e\u003cbr\u003e \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv style=\"margin-top:14px;margin-bottom:14px;\"\u003e\u003cp\u003e\u003cspan\u003e\u003c/span\u003e \u003c/p\u003e\u003col\u003e\u003cli\u003e\u003cspan\u003eGetOnboarding\u003c/span\u003e\u0026nbsp;and\u0026nbsp;\u003cspan\u003eSaveOnboarding\u003c/span\u003e\u0026nbsp;endpoint (Group 1, 2, 2.2) should have\u0026nbsp;\u003cspan\u003eError Log\u003c/span\u003e\u0026nbsp;alert with the correct\u0026nbsp;\u003cspan\u003eURL Path\u003c/span\u003e\u0026nbsp;and\u0026nbsp;\u003cspan\u003e\u003ca href=\"mailto:DigitalOnboarding@ascensus.com\" target=_blank rel=\"noopener noreferrer\"\u003eDigitalOnboarding@ascensus.com\u003c/a\u003e\u003c/span\u003e\u0026nbsp;as recipient. \u003c/li\u003e\u003cli\u003eAlert\u0026nbsp;\u003cspan\u003enames\u003c/span\u003e\u0026nbsp;follow the agreed naming convention and the correct\u0026nbsp;\u003cspan\u003eClient/Environment\u003c/span\u003e\u0026nbsp;is shown on the Alerts Dashboard. \u003c/li\u003e\u003col style=\"list-style:lower-alpha;\"\u003e\u003cli\u003eNaming examples\u003cul style=\"box-sizing:border-box;padding:0px 0px 0px 40px;\"\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003ccode style=\"box-sizing:border-box;\"\u003eretsupport-dev - Onboarding API - Group 1 - GetOnboarding - 4xx/5xx\u003c/code\u003e \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003ccode style=\"box-sizing:border-box;\"\u003eretsupport-dev - Onboarding API - Group 2 - SaveOnboarding - 4xx/5xx\u003c/code\u003e \u003c/li\u003e\u003cli style=\"box-sizing:border-box;\"\u003e\u003ccode style=\"box-sizing:border-box;\"\u003eretsupport-dev - Onboarding API - Group 2.2 - SaveOnboarding - 4xx/5xx\u003c/code\u003e \u003c/li\u003e \u003c/ul\u003e\u003cbr\u003e \u003c/li\u003e \u003c/ol\u003e\u003cli\u003eA test\u0026nbsp;\u003cspan\u003e4xx/5xx\u003c/span\u003e\u0026nbsp;on an onboarding API moves the alert to\u0026nbsp;\u003cspan\u003eAlert\u003c/span\u003e\u0026nbsp;status and updates\u0026nbsp;\u003cspan\u003eLast Triggered\u003c/span\u003e\u0026nbsp;within the threshold window. \u003c/li\u003e\u003cli\u003eWhen an alert fires,\u0026nbsp;\u003cspan\u003e\u003ca href=\"mailto:DigitalOnboarding@ascensus.com\" target=_blank rel=\"noopener noreferrer\"\u003eDigitalOnboarding@ascensus.com\u003c/a\u003e\u003c/span\u003e\u0026nbsp;receives email (or IT allowlisting is documented if mail is blocked). \u003c/li\u003e\u003cli\u003eA\u0026nbsp;\u003cspan\u003econfiguration matrix\u003c/span\u003e\u0026nbsp;lists every endpoint with URL Path, alert name, priority, threshold, and recipients. \u003c/li\u003e \u003c/ol\u003e\u003cp\u003e \u003c/p\u003e \u003c/div\u003e",
+                   "System.Tags":  "Onboarding; Team Ravens",
+                   "System.Parent":  809070
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/897106",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/897108",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/897110",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900475",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/897109",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/897112",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/897111",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/899962",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900477",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Reverse",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/809070",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Parent"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/900476",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887568"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887568/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887568/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887568/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/887568"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/887568"
+}

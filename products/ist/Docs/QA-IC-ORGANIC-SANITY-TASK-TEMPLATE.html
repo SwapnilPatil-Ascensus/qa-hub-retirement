@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IST — Organic sanity QA task (copy to any IC story)</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 640px; }
+    button { font: inherit; padding: 8px 14px; margin: 4px 8px 4px 0; cursor: pointer; }
+    #status { margin-left: 8px; color: #0a7d32; }
+    .box { background: #fff; border: 1px solid #d0d0d0; padding: 16px 20px; max-width: 640px; margin-bottom: 12px; }
+    .box h2 { margin: 0 0 8px; font-size: 12pt; color: #0f2942; }
+    p, li { margin: 0 0 6px; line-height: 1.35; }
+    ul, ol { margin: 0; padding-left: 22px; }
+    #titleText { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="note">
+  Reusable child task for any IST / IC story after <strong>Promote to QA</strong>. Create one task per sprint or per story as you prefer; paste title + description into TFS.
+    <div>
+      <button type="button" id="copyTitle">Copy title</button>
+      <button type="button" id="copyDesc">Copy description</button>
+      <span id="status"></span>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Title</h2>
+    <p id="titleText">QA — Organic sanity (Hub + investments + IST smoke after QA up)</p>
+  </div>
+  <div class="box" id="desc">
+    <h2>Description</h2>
+    <p>Run when QA Investment Selection and related builds are up (after promote). Quick organic pass — not a full story test.</p>
+    <ol>
+      <li><strong>QA Hub</strong> — Start hub; home and Stories load; IST registry / Create &amp; Links usable.</li>
+      <li><strong>Create investment</strong> — POST a familiar scenario (or new proposal); confirm <code>investmentId</code> and command center in registry.</li>
+      <li><strong>Deep links</strong> — Open <code>loadingpage</code> and fund lineup via retsupport-qax (no portal token); Unqork sign-in OK.</li>
+      <li><strong>IST smoke</strong> — Walk a short path (e.g. lineup or landing → next step); confirm no errors. Do not Submit unless the story requires it.</li>
+      <li><strong>Regression spot-check</strong> — Re-open one saved investment from the hub registry; confirm behaviour matches last known good.</li>
+    </ol>
+    <p>Record Pass / Fail and blockers in the task. If QA is down, stop and note environment — do not fail the story for SSO alone.</p>
+  </div>
+  <script>
+    function copyText(el, label) {
+      navigator.clipboard.writeText(el.innerText.trim()).then(() => {
+        document.getElementById('status').textContent = label + ' copied.';
+      }).catch(() => { document.getElementById('status').textContent = 'Copy failed.'; });
+    }
+    document.getElementById('copyTitle').onclick = () => copyText(document.getElementById('titleText'), 'Title');
+    document.getElementById('copyDesc').onclick = () => copyText(document.getElementById('desc'), 'Description');
+  </script>
+</body>
+</html>

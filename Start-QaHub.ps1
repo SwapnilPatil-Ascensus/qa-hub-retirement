@@ -750,6 +750,32 @@ while ($listener.IsListening) {
         Send-Json $ctx (New-ComboLink $body)
       }
     }
+    elseif ($path -eq '/api/ist/registry' -and $ctx.Request.HttpMethod -eq 'GET') {
+      $istRoot = Get-Root 'ist'
+      $regPath = Join-Path $istRoot 'Docs\qa-investment-registry.json'
+      if (-not (Test-Path $regPath)) { Send-Json $ctx @{ updated = $null; investments = @() } }
+      else {
+        $raw = Get-Content $regPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $base = 'https://retsupport-qax.unqork.io/app/ist?style=ist-ascensus'
+        $list = @($raw.investments) | ForEach-Object {
+          $id = $_.investmentId
+          $loadUrl = $base + '#/workflow/ist/loadingpage?investmentId=' + $id + '&userRole=Advisor'
+          $lineupUrl = $base + '#/workflow/ist/istfundlineupopenarc/submission/6b1b1c5104a2a1493d35942c?investmentId=' + $id + '&userRole=Advisor'
+          [pscustomobject]@{
+            scenarioKey         = $_.scenarioKey
+            commandCenterCode   = $_.commandCenterCode
+            proposalId          = $_.proposalId
+            investmentId        = $_.investmentId
+            purpose             = $_.purpose
+            created             = $_.created
+            status              = $_.status
+            loadingPageUrl      = $loadUrl
+            fundLineupUrl       = $lineupUrl
+          }
+        }
+        Send-Json $ctx @{ updated = $raw.updated; notes = $raw.notes; investments = $list }
+      }
+    }
     elseif ($path -eq '/api/ist/links') {
       if ($ctx.Request.HttpMethod -eq 'GET') {
         $istRoot = Get-Root 'ist'

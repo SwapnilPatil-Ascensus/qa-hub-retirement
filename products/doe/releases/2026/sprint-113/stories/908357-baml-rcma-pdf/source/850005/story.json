@@ -1,0 +1,97 @@
+﻿{
+    "id":  850005,
+    "rev":  21,
+    "fields":  {
+                   "System.AreaPath":  "Portfolio\\Team Ravens",
+                   "System.TeamProject":  "Portfolio",
+                   "System.IterationPath":  "Portfolio\\Team Raven 2026\\Sprint 105",
+                   "System.WorkItemType":  "Product Backlog Item",
+                   "System.State":  "Done",
+                   "System.Reason":  "Work finished",
+                   "System.AssignedTo":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CreatedDate":  "2026-08-26T14:01:48.693Z",
+                   "System.CreatedBy":  "Palak Bhatt \u003cRSD\\pbhatt\u003e",
+                   "System.ChangedDate":  "2026-09-09T11:10:10.11Z",
+                   "System.ChangedBy":  "Himanshu Mishra \u003cRSD\\himishra\u003e",
+                   "System.CommentCount":  0,
+                   "System.Title":  "New RCMA Document 9/18 Roll to pro",
+                   "System.BoardColumn":  "Done",
+                   "System.BoardColumnDone":  false,
+                   "Microsoft.VSTS.Common.ClosedDate":  "2026-09-09T11:10:10.11Z",
+                   "Microsoft.VSTS.Common.BacklogPriority":  1999999429.0,
+                   "Microsoft.VSTS.Scheduling.Effort":  3.0,
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column":  "Done",
+                   "Microsoft.VSTS.CMMI.RequirementType":  "Business",
+                   "WEF_8B3C127D8AFE476A90C6C9E32B075F4D_Kanban.Column.Done":  false,
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column":  "Done",
+                   "WEF_44FB7C5E7DA24A07A83B5684D32649A1_Kanban.Column.Done":  false,
+                   "System.Description":  "\u003cdiv\u003eReplace the RCMA Document\u0026nbsp; \u003c/div\u003e",
+                   "Microsoft.VSTS.Common.AcceptanceCriteria":  "\u003cdiv\u003eLink to updated document can be found here (too large to attach):\u0026nbsp;\u003ca href=\"https://ascensus0.sharepoint.com/sites/DigitalOnboarding/Lists/Group%201%20%20Ticket%20Tracking/DispForm.aspx?ID=62\u0026amp;e=03183p\"\u003eBAML Agreement Update (September 18 target)\u003c/a\u003e* \u003c/div\u003e\u003cdiv\u003ePer BAML, updates were made to the 408b(2), ADV2A and ADV2B \u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e \u003c/div\u003e\u003cdiv\u003eThey have asked for an implementation date of 9/18/2026 for this updated agreement. \u003cbr\u003e\u003cbr\u003e*search page 10 of the document (file page 12) \u003c/div\u003e"
+               },
+    "relations":  [
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/853961",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/853372",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/853375",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/853371",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      },
+                      {
+                          "rel":  "System.LinkTypes.Hierarchy-Forward",
+                          "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/853374",
+                          "attributes":  {
+                                             "isLocked":  false,
+                                             "name":  "Child"
+                                         }
+                      }
+                  ],
+    "_links":  {
+                   "self":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/850005"
+                            },
+                   "workItemUpdates":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/850005/updates"
+                                       },
+                   "workItemRevisions":  {
+                                             "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/850005/revisions"
+                                         },
+                   "workItemHistory":  {
+                                           "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/850005/history"
+                                       },
+                   "html":  {
+                                "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_workitems/edit/850005"
+                            },
+                   "workItemType":  {
+                                        "href":  "https://tfs.ascensus.com/tfs/PSG/a69d2178-e980-458b-8b33-9f83df5f2156/_apis/wit/workItemTypes/Product%20Backlog%20Item"
+                                    },
+                   "fields":  {
+                                  "href":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/fields"
+                              }
+               },
+    "url":  "https://tfs.ascensus.com/tfs/PSG/_apis/wit/workItems/850005"
+}

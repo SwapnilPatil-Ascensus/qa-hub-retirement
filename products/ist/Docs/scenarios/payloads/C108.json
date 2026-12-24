@@ -1,0 +1,16 @@
+{
+  "businessName": "QA 900248 CC108 Custom Cash Balance",
+  "salesProposalId": "REPLACE_EACH_RUN",
+  "productName": "DBCB Fund Account (Ascensus)",
+  "planType": "Cash Balance",
+  "installationType": "Startup",
+  "estimatedAssets": 500000,
+  "channel": "Advisor Sold",
+  "advisorCompensationModel": "Level Compensation",
+  "levelCompensationBPS": "25 bps",
+  "fiduciaryServiceType": "None",
+  "managedAccountProvider": "None",
+  "advisorFirstName": "Swapnil",
+  "advisorLastName": "Patil",
+  "advisorEmailAddress": "swapnil.patil@ascensus.com"
+}

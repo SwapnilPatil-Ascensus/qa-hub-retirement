@@ -1,0 +1,29 @@
+﻿[
+    {
+        "key":  "H1-2M",
+        "proposal":  "261222095132",
+        "investmentId":  "18486a40-fb51-49f4-8335-adf34c5ddab1",
+        "cc":  160,
+        "assets":  2000000,
+        "installation":  "Startup",
+        "planType":  null
+    },
+    {
+        "key":  "H3-999999",
+        "proposal":  "261222095138",
+        "investmentId":  "dee5a8a1-2fba-4af8-9682-32747e1ddbac",
+        "cc":  160,
+        "assets":  999999,
+        "installation":  "Transfer",
+        "planType":  "401(k)"
+    },
+    {
+        "key":  "H3-1M",
+        "proposal":  "261222095142",
+        "investmentId":  "b34f9d9f-4193-4a33-8e16-5ff56b6266f3",
+        "cc":  160,
+        "assets":  1000000,
+        "installation":  "Transfer",
+        "planType":  "401(k)"
+    }
+]

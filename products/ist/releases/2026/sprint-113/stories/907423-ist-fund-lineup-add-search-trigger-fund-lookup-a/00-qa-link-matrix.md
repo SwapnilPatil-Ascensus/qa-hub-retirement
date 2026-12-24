@@ -1,5 +1,7 @@
 # IST QA entry links (2026-12-21)
 
+Canonical workflow (create + deep link + registry): **`products/ist/Docs/QA-DEEP-LINK-WORKFLOW.md`** and **`products/ist/Docs/qa-investment-registry.json`**.
+
 Story **907423**. QA only. **No portal tokens in this file.**
 
 ## Why the deep fund-lineup link still works

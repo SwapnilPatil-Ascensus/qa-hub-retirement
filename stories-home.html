@@ -181,7 +181,7 @@
           <li><strong>Run / Start QA Hub App:</strong> Uses the registered Windows URL handler (<code>qahub://start</code>) to start <code>Start-QaHub.ps1</code>, stop any stale QA Hub process cleanly, pick the next open port in <code>5090–5095</code>, and bind <code>http://qahub.localhost/</code>. First time in Chrome/Edge, tick <em>"Always allow..."</em> when prompted.</li>
           <li><strong>Enable http://qahub.localhost/:</strong> Click <strong>Enable http://qahub.localhost/ (Admin Once)</strong> above (or run <code>.\Setup-QaHubDomain.ps1</code> once as Administrator). Once configured, QA Hub runs on <code>http://qahub.localhost/</code> without UAC prompts.</li>
           <li><strong>Fallback Desktop / File Launcher:</strong> Double-click <code>QA Hub</code> on your Desktop or <code>C:\Development\workspace\qa-hub\Launch-QA-Hub.bat</code>.</li>
-          <li><strong>Updated:</strong> 2026-12-21 15:11</li>
+          <li><strong>Updated:</strong> 2026-12-24 09:43</li>
         </ul>
       </div>
     </details>
@@ -189,6 +189,294 @@
 </main>
 
 <script id="storiesJson" type="application/json">[
+    {
+        "key":  "908357",
+        "taskId":  "909061",
+        "folder":  "908357-baml-rcma-pdf",
+        "product":  "DOE",
+        "prodId":  "doe",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "BAML RCMA Agreement Update effective 1/4/2027",
+        "summary":  "PDF-only PASS + ROLL TO PRO pack (2027-01-03): BAML IK E2E + RCMA PDF checklist.",
+        "created":  "2026-12-23",
+        "lastTested":  "2026-12-24",
+        "verdict":  "PASS",
+        "verdictNote":  "PDF-only Pass. PRO BAML IK walk pending 2027-01-03. See ROLL-TO-PRO-2027-01-03.md.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf",
+        "prodRelPath":  "releases/2026/sprint-113/stories/908357-baml-rcma-pdf",
+        "reportHtml":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/908357-BAML-RCMA-PDF-QA-Report.html",
+        "reportDocx":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/908357-BAML-RCMA-PDF-QA-Report.docx",
+        "commentHtml":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/909061-tfs-comment.html",
+        "readme":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/README.md",
+        "evidence":  32,
+        "allHtmls":  [
+                         {
+                             "name":  "908357-BAML-RCMA-PDF-QA-Report.html",
+                             "path":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/908357-BAML-RCMA-PDF-QA-Report.html"
+                         },
+                         {
+                             "name":  "909061-tfs-comment.html",
+                             "path":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/909061-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "908357-BAML-RCMA-PDF-QA-Report.docx",
+                             "path":  "products/doe/releases/2026/sprint-113/stories/908357-baml-rcma-pdf/908357-BAML-RCMA-PDF-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "887568",
+        "taskId":  "899962",
+        "folder":  "887568-error-log-email",
+        "product":  "DOE",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "UDLC error log alerts — Get/Save Onboarding (G1, G2, G2.2)",
+        "summary":  "QA pack ready: matrix, Walk A–C manual steps, dev .msg reference. Dashboard + mail walk NR.",
+        "created":  "2026-12-24",
+        "lastTested":  "2026-12-24",
+        "verdict":  "NR",
+        "verdictNote":  "Needs Unqork UDLC dashboard + trigger + DigitalOnboarding mail evidence.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-113/stories/887568-error-log-email",
+        "prodRelPath":  "releases/2026/sprint-113/stories/887568-error-log-email",
+        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/887568-error-log-email/887568-UDLC-Error-Log-QA-Report.html",
+        "reportDocx":  "",
+        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/887568-error-log-email/887568-UDLC-Error-Log-QA-Report.html",
+        "readme":  "products/ist/releases/2026/sprint-113/stories/887568-error-log-email/README.md",
+        "evidence":  2,
+        "allHtmls":  [
+                         {
+                             "name":  "887568-UDLC-Error-Log-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/887568-error-log-email/887568-UDLC-Error-Log-QA-Report.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "904412",
+        "taskId":  "905608",
+        "folder":  "904412-ist-favorites-model-portfolios-not-saved",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 112",
+        "title":  "IST Favorites | Model portfolios are not saved to the investment after Save and Continue",
+        "summary":  "QA Fail on Sprint 112 walk. Retest blocked — dev fix not in QA yet (Iman). 905608 parked.",
+        "created":  "2026-12-10",
+        "lastTested":  "2026-12-22",
+        "verdict":  "BLOCKED",
+        "verdictNote":  "Not in QA for Sprint 113 retest. Prior FAIL stands until promote.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved",
+        "prodRelPath":  "releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved",
+        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/905608-tfs-comment.html",
+        "readme":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/README.md",
+        "evidence":  16,
+        "allHtmls":  [
+                         {
+                             "name":  "904412-Favorites-Model-Portfolios-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.html"
+                         },
+                         {
+                             "name":  "905608-tfs-comment.html",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/905608-tfs-comment.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "904412-Favorites-Model-Portfolios-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "900248",
+        "taskId":  "909119",
+        "folder":  "900248-ist-cash-balance-custom-lineup-min-one-fund",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "IST Cash Balance Custom fund lineup — minimum 1 fund",
+        "summary":  "Jodi: CB Custom lineup min 1 (was 3). Dev tasks with Aashay; no TFS discussion yet. QA blocked on 909115 promote. CC108 investment + paste drafts ready.",
+        "created":  "2026-12-22",
+        "lastTested":  "2026-12-22",
+        "verdict":  "BLOCKED",
+        "verdictNote":  "Await 909115 promote · paste AC + story comment from story folder",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-113/stories/900248-ist-cash-balance-custom-lineup-min-one-fund",
+        "prodRelPath":  "releases/2026/sprint-113/stories/900248-ist-cash-balance-custom-lineup-min-one-fund",
+        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/900248-ist-cash-balance-custom-lineup-min-one-fund/900248-tfs-story-content.html",
+        "reportDocx":  "",
+        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/900248-ist-cash-balance-custom-lineup-min-one-fund/900248-tfs-comment-story.html",
+        "readme":  "",
+        "evidence":  4,
+        "allHtmls":  [
+                         {
+                             "name":  "900248-tfs-comment-story.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/900248-ist-cash-balance-custom-lineup-min-one-fund/900248-tfs-comment-story.html"
+                         },
+                         {
+                             "name":  "900248-tfs-story-content.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/900248-ist-cash-balance-custom-lineup-min-one-fund/900248-tfs-story-content.html"
+                         }
+                     ],
+        "allDocxs":  [
+
+                     ]
+    },
+    {
+        "key":  "895582",
+        "taskId":  "908622",
+        "folder":  "895582-ist-pick-one-custom-model-review-screen-display",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "2026 sprint 113 / 895582 — Pick One Review Model Portfolios (Focus Partners)",
+        "summary":  "Pick One Review regression complete on retsupport-qax deep links. Task 908622 ready to close after TFS paste.",
+        "created":  "2026-12-14",
+        "lastTested":  "2026-12-22",
+        "verdict":  "PASS",
+        "verdictNote":  "Follow-up 908622 Pass 2026-12-22. Paste 908622 plan + results. 401(k) regression + PDF after Tilt Plus; Cash Balance P107 Review. P112 same as prior pass — spot if needed. No Submit.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display",
+        "prodRelPath":  "releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display",
+        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/908622-tfs-comment-results.html",
+        "readme":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/README.md",
+        "evidence":  15,
+        "allHtmls":  [
+                         {
+                             "name":  "895582-ist-pick-one-custom-model-review-screen-display.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-ist-pick-one-custom-model-review-screen-display.html"
+                         },
+                         {
+                             "name":  "895582-PickOne-Review-Models-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html"
+                         },
+                         {
+                             "name":  "899280-followup-qa-task.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-followup-qa-task.html"
+                         },
+                         {
+                             "name":  "899280-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "899280-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-results.html"
+                         },
+                         {
+                             "name":  "908622-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/908622-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "908622-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/908622-tfs-comment-results.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895582-PickOne-Review-Models-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx"
+                         }
+                     ]
+    },
+    {
+        "key":  "895581",
+        "taskId":  "908623",
+        "folder":  "895581-ist-hide-models-portfolio-review-section-on-revi",
+        "product":  "IST",
+        "prodId":  "ist",
+        "year":  "2026",
+        "sprint":  "Sprint 113",
+        "title":  "2026 sprint 113 / 895581 — Hide Model Portfolios section on Review",
+        "summary":  "ML hide Model Portfolios on Review — regression + boundary links ready. Task 908623 ready to close after TFS paste.",
+        "created":  "2026-12-14",
+        "lastTested":  "2026-12-22",
+        "verdict":  "PASS",
+        "verdictNote":  "Follow-up 908623 Pass 2026-12-22. Boundary investments created. H1 hide re-verified on Review (no Model Portfolios accordion). Paste 908623 plan + results. Finish walks on new $2M/$999,999/$1M if not already at Review.",
+        "archived":  false,
+        "archivedAt":  "",
+        "archiveNote":  "",
+        "inProduction":  false,
+        "inProductionAt":  "",
+        "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi",
+        "prodRelPath":  "releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi",
+        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
+        "reportDocx":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx",
+        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/908623-tfs-comment-results.html",
+        "readme":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/README.md",
+        "evidence":  5,
+        "allHtmls":  [
+                         {
+                             "name":  "895581-Hide-Models-Review-Section-QA-Report.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html"
+                         },
+                         {
+                             "name":  "895581-ist-hide-models-portfolio-review-section-on-revi.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-ist-hide-models-portfolio-review-section-on-revi.html"
+                         },
+                         {
+                             "name":  "904493-followup-qa-task.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-followup-qa-task.html"
+                         },
+                         {
+                             "name":  "904493-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "904493-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-tfs-comment-results.html"
+                         },
+                         {
+                             "name":  "908623-tfs-comment-plan.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/908623-tfs-comment-plan.html"
+                         },
+                         {
+                             "name":  "908623-tfs-comment-results.html",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/908623-tfs-comment-results.html"
+                         }
+                     ],
+        "allDocxs":  [
+                         {
+                             "name":  "895581-Hide-Models-Review-Section-QA-Report.docx",
+                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx"
+                         }
+                     ]
+    },
     {
         "key":  "907423",
         "taskId":  "909117",
@@ -391,116 +679,6 @@
                      ]
     },
     {
-        "key":  "895582",
-        "taskId":  "908622",
-        "folder":  "895582-ist-pick-one-custom-model-review-screen-display",
-        "product":  "IST",
-        "prodId":  "ist",
-        "year":  "2026",
-        "sprint":  "Sprint 113",
-        "title":  "2026 sprint 113 / 895582 — Pick One Review Model Portfolios (Focus Partners)",
-        "summary":  "Parked in Sprint 113. 401(k) Pick One Review passed on 899280. Task 908622 still open: Cash Balance Review, PDF, regression, and negative.",
-        "created":  "2026-12-14",
-        "lastTested":  "2026-12-14",
-        "verdict":  "IN PROGRESS",
-        "verdictNote":  "Parked. Screen pass closed on 899280. Follow-up 908622 is To Do in Sprint 113. Wait until Investment Selection QA is up. Do not Submit.",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display",
-        "prodRelPath":  "releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display",
-        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html",
-        "reportDocx":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx",
-        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-followup-qa-task.html",
-        "readme":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/README.md",
-        "evidence":  13,
-        "allHtmls":  [
-                         {
-                             "name":  "895582-ist-pick-one-custom-model-review-screen-display.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-ist-pick-one-custom-model-review-screen-display.html"
-                         },
-                         {
-                             "name":  "895582-PickOne-Review-Models-QA-Report.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.html"
-                         },
-                         {
-                             "name":  "899280-followup-qa-task.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-followup-qa-task.html"
-                         },
-                         {
-                             "name":  "899280-tfs-comment-plan.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-plan.html"
-                         },
-                         {
-                             "name":  "899280-tfs-comment-results.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/899280-tfs-comment-results.html"
-                         }
-                     ],
-        "allDocxs":  [
-                         {
-                             "name":  "895582-PickOne-Review-Models-QA-Report.docx",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/895582-PickOne-Review-Models-QA-Report.docx"
-                         }
-                     ]
-    },
-    {
-        "key":  "895581",
-        "taskId":  "908623",
-        "folder":  "895581-ist-hide-models-portfolio-review-section-on-revi",
-        "product":  "IST",
-        "prodId":  "ist",
-        "year":  "2026",
-        "sprint":  "Sprint 113",
-        "title":  "2026 sprint 113 / 895581 — Hide Model Portfolios section on Review",
-        "summary":  "Parked in Sprint 113. Review section hide passed on 904493. Task 908623 still open: regression, asset boundaries, refresh, and Edit.",
-        "created":  "2026-12-14",
-        "lastTested":  "2026-12-14",
-        "verdict":  "IN PROGRESS",
-        "verdictNote":  "Parked. Screen pass closed on 904493. Follow-up 908623 is To Do in Sprint 113. Wait until Investment Selection QA is up. Do not Submit.",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi",
-        "prodRelPath":  "releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi",
-        "reportHtml":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html",
-        "reportDocx":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx",
-        "commentHtml":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-followup-qa-task.html",
-        "readme":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/README.md",
-        "evidence":  5,
-        "allHtmls":  [
-                         {
-                             "name":  "895581-Hide-Models-Review-Section-QA-Report.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.html"
-                         },
-                         {
-                             "name":  "895581-ist-hide-models-portfolio-review-section-on-revi.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-ist-hide-models-portfolio-review-section-on-revi.html"
-                         },
-                         {
-                             "name":  "904493-followup-qa-task.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-followup-qa-task.html"
-                         },
-                         {
-                             "name":  "904493-tfs-comment-plan.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-tfs-comment-plan.html"
-                         },
-                         {
-                             "name":  "904493-tfs-comment-results.html",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/904493-tfs-comment-results.html"
-                         }
-                     ],
-        "allDocxs":  [
-                         {
-                             "name":  "895581-Hide-Models-Review-Section-QA-Report.docx",
-                             "path":  "products/ist/releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/895581-Hide-Models-Review-Section-QA-Report.docx"
-                         }
-                     ]
-    },
-    {
         "key":  "roll-to-pro-2026-12-11",
         "taskId":  "905304",
         "folder":  "roll-to-pro-2026-12-11",
@@ -680,49 +858,6 @@
                      ],
         "allDocxs":  [
 
-                     ]
-    },
-    {
-        "key":  "904412",
-        "taskId":  "905608",
-        "folder":  "904412-ist-favorites-model-portfolios-not-saved",
-        "product":  "IST",
-        "prodId":  "ist",
-        "year":  "2026",
-        "sprint":  "Sprint 112",
-        "title":  "IST Favorites | Model portfolios are not saved to the investment after Save and Continue",
-        "summary":  "QA Fail. Favorite models show, then Save and Continue clears them. Default model list is empty and Back shows blank allocations.",
-        "created":  "2026-12-10",
-        "lastTested":  "2026-12-10",
-        "verdict":  "FAIL",
-        "verdictNote":  "Reproduced on CC 23. Submit not clicked. Use favorite as is not run.",
-        "archived":  false,
-        "archivedAt":  "",
-        "archiveNote":  "",
-        "inProduction":  false,
-        "inProductionAt":  "",
-        "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved",
-        "prodRelPath":  "releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved",
-        "reportHtml":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.html",
-        "reportDocx":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.docx",
-        "commentHtml":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/905608-tfs-comment.html",
-        "readme":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/README.md",
-        "evidence":  16,
-        "allHtmls":  [
-                         {
-                             "name":  "904412-Favorites-Model-Portfolios-QA-Report.html",
-                             "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.html"
-                         },
-                         {
-                             "name":  "905608-tfs-comment.html",
-                             "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/905608-tfs-comment.html"
-                         }
-                     ],
-        "allDocxs":  [
-                         {
-                             "name":  "904412-Favorites-Model-Portfolios-QA-Report.docx",
-                             "path":  "products/ist/releases/2026/sprint-112/stories/904412-ist-favorites-model-portfolios-not-saved/904412-Favorites-Model-Portfolios-QA-Report.docx"
-                         }
                      ]
     },
     {

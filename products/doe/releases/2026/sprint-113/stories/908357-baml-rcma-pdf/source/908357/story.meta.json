@@ -1,0 +1,64 @@
+﻿{
+    "id":  908357,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "BAML RCMA Agreement Update effective 1/4/2027",
+    "sprint":  "Sprint 113",
+    "assigned":  "Aashay Bhargava",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908357",
+    "parent":  {
+                   "id":  809069,
+                   "title":  "Group 02"
+               },
+    "children":  [
+                     {
+                         "id":  909058,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Make corrections and Replace PDF in Dev"
+                     },
+                     {
+                         "id":  909059,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Test PDF in Dev"
+                     },
+                     {
+                         "id":  909060,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Upload PDF in QA"
+                     },
+                     {
+                         "id":  909061,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Verification"
+                     },
+                     {
+                         "id":  909062,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Add task to Pro Deployment story"
+                     },
+                     {
+                         "id":  909311,
+                         "type":  "Task",
+                         "state":  "Done",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Analyze the PDF for changes and field mapings."
+                     },
+                     {
+                         "id":  911189,
+                         "type":  "Task",
+                         "state":  "In Progress",
+                         "assigned":  "Himanshu Mishra",
+                         "title":  "Stub testing in Dev and QA"
+                     }
+                 ]
+}

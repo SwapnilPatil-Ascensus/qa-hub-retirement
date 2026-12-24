@@ -1,0 +1,57 @@
+﻿{
+    "id":  900248,
+    "type":  "Product Backlog Item",
+    "state":  "Committed",
+    "title":  "IST Update - change minimum fund requirement for Cash Balance plans (Custom fund lineup)",
+    "sprint":  "Sprint 113",
+    "assigned":  "Aashay Bhargava",
+    "link":  "http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/900248",
+    "parent":  {
+                   "id":  873254,
+                   "title":  "Maintenance/ Enhancements"
+               },
+    "children":  [
+                     {
+                         "id":  909073,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Add task to Pro Promotion story"
+                     },
+                     {
+                         "id":  909077,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Analyze the changes required"
+                     },
+                     {
+                         "id":  909093,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Apply changes in Dev"
+                     },
+                     {
+                         "id":  909109,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Dev Testing"
+                     },
+                     {
+                         "id":  909115,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Aashay Bhargava",
+                         "title":  "Promote changes to QA"
+                     },
+                     {
+                         "id":  909119,
+                         "type":  "Task",
+                         "state":  "To Do",
+                         "assigned":  "Swapnil Patil",
+                         "title":  "QA Testing"
+                     }
+                 ]
+}

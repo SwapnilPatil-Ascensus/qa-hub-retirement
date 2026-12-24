@@ -822,11 +822,12 @@
       jget('/f/ist/IstStudio/App_Data/partner-dashboard.json'),
       jget('/f/ist/IstStudio/App_Data/dashboard-profile.json').catch(function () { return { missing: true }; }),
       jget('/f/ist/IstStudio/App_Data/dashboard-snapshot.json').catch(function () { return { count: 0, plans: [], missing: true }; }),
-      jget('/f/ist/IstStudio/App_Data/command-center-reference.json').catch(function () { return { missing: true }; })
+      jget('/f/ist/IstStudio/App_Data/command-center-reference.json').catch(function () { return { missing: true }; }),
+      jget('/api/ist/registry').catch(function () { return { investments: [] }; })
     ]).then(function (res) {
       var snapMap = {};
       ((res[4] && res[4].plans) || []).forEach(function (p) { snapMap[String(p.proposalId)] = p; });
-      state.istData = { rows: res[0] || [], links: Array.isArray(res[1]) ? res[1] : [], dashboard: res[2], profile: res[3], snapshot: res[4], snapshotMap: snapMap, reference: res[5] };
+      state.istData = { rows: res[0] || [], links: Array.isArray(res[1]) ? res[1] : [], dashboard: res[2], profile: res[3], snapshot: res[4], snapshotMap: snapMap, reference: res[5], registry: res[6] || { investments: [] } };
       return state.istData;
     });
   }
@@ -951,7 +952,21 @@
       '<p class="note">Product, channel, fiduciary and compensation come from the row. Use overrides only for the few fields the sheet leaves blank or the story explicitly changes.</p></div>' +
       '</div>' +
       '<div class="card"><h3>Links created on this machine</h3><p class="note">These links stay in the local runs store. Mark one Submitted when it was actually finished. Dashboard status comes from the last imported CSV export.</p>' +
-      '<div class="tw"><table><thead><tr><th>When</th><th>Proposal</th><th>Business</th><th>CC</th><th>Tracker</th><th>Dashboard</th><th>Open</th></tr></thead><tbody>' + historyRows + '</tbody></table></div></div>';
+      '<div class="tw"><table><thead><tr><th>When</th><th>Proposal</th><th>Business</th><th>CC</th><th>Tracker</th><th>Dashboard</th><th>Open</th></tr></thead><tbody>' + historyRows + '</tbody></table></div></div>' +
+      (function () {
+        var reg = (state.istData && state.istData.registry && state.istData.registry.investments) || [];
+        if (!reg.length) return '';
+        var regRows = reg.slice().reverse().slice(0, 40).map(function (row) {
+          return '<tr><td>' + esc(row.scenarioKey || '') + '</td><td>' + esc(row.commandCenterCode != null ? row.commandCenterCode : '') + '</td><td><code>' + esc(row.proposalId || '') + '</code></td><td><code>' + esc(row.investmentId || '') + '</code></td><td>' + esc(row.purpose || '') + '</td>' +
+            '<td class="no-read"><div class="row" style="margin:0">' +
+            (row.loadingPageUrl ? '<a class="btn pri sm" href="' + esc(row.loadingPageUrl) + '" target="_blank" rel="noopener">Loading</a>' : '') +
+            (row.fundLineupUrl ? '<a class="btn sm" href="' + esc(row.fundLineupUrl) + '" target="_blank" rel="noopener">Lineup</a>' : '') +
+            (row.loadingPageUrl ? '<button type="button" class="btn sm" data-copy-val="' + esc(row.loadingPageUrl) + '">Copy</button>' : '') +
+            '</div></td></tr>';
+        }).join('');
+        return '<div class="card tone-green"><h3>Reusable QA investments (registry)</h3><p class="note">No portal tokens. From <code>products/ist/Docs/qa-investment-registry.json</code>. Prefer loadingpage deep links on retsupport-qax.</p>' +
+          '<div class="tw"><table><thead><tr><th>Key</th><th>CC</th><th>Proposal</th><th>Investment</th><th>Purpose</th><th>Open</th></tr></thead><tbody>' + regRows + '</tbody></table></div></div>';
+      })();
     sub.innerHTML = formHtml;
     if ($('#btn-start-ist-service')) {
       $('#btn-start-ist-service').addEventListener('click', function () {
@@ -1326,12 +1341,12 @@
     var t = String(text || '');
     t = t.replace(/\[([^\]]+)\]\((?:\.\.\/)+[^)]+\)/g, '$1');
     t = t.replace(/\[([^\]]+)\]\(\/?f\/(?:test|hub|kb|ist|doe)\/[^)]+\)/g, '$1');
-    t = t.replace(/!\[[^\]]*\]\((?:\.\./)+[^)]+\)\s*/g, '');
+    t = t.replace(/!\[[^\]]*\]\((?:\.\.\/)+[^)]+\)\s*/g, '');
     t = t.replace(/^.*_shared\/reference-screens.*$/gm, '');
     t = t.replace(/^.*knowledge\/(?:team-ravens|onboarding-kb).*$/gm, '');
     t = t.replace(/^.*products\/ist.*$/gm, '');
-    t = t.replace(/(?s)\r?\n## Reference[^\n]*\r?\n.*?(?=\r?\n## |\z)/g, '');
-    t = t.replace(/(?m)^.*_shared\/.*\.md.*\r?\n/g, '');
+    t = t.replace(/\r?\n## Reference[^\n]*\r?\n[\s\S]*?(?=\r?\n## |$)/g, '');
+    t = t.replace(/^.*_shared\/.*\.md.*\r?\n/gm, '');
     return t.trim();
   }
 

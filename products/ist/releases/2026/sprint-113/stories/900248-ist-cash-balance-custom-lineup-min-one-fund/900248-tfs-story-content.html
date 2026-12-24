@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>900248 — TFS (simple)</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 720px; }
+    button { font: inherit; padding: 8px 14px; margin: 4px 8px 4px 0; cursor: pointer; }
+    #status { margin-left: 8px; color: #0a7d32; }
+    .box { background: #fff; border: 1px solid #d0d0d0; padding: 20px 24px; max-width: 720px; margin-bottom: 16px; }
+    .box h2 { margin: 0 0 10px; font-size: 13pt; color: #0f2942; }
+    .box p, .box li { margin: 0 0 8px; line-height: 1.4; }
+    .box ul { margin: 0; padding-left: 22px; }
+    img { max-width: 100%; border: 1px solid #94a3b8; margin: 8px 0; }
+    .cap { font-size: 9.5pt; color: #64748b; margin: 0 0 10px; }
+    table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10pt; }
+    th, td { border: 1px solid #8aa0b8; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #0f2942; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Story <a href="http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/900248">900248</a>.</strong>
+    Copy <strong>Description</strong> or <strong>Acceptance Criteria</strong>. Attach the three PNGs from <code>evidence/</code> on the story (Discussion or Description).
+    <div>
+      <button type="button" id="copyDesc">Copy Description</button>
+      <button type="button" id="copyAc">Copy Acceptance Criteria</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div class="box" id="desc">
+    <h2>Description</h2>
+    <p><strong>Who / what:</strong> Jodi Morrison, Sprint 113 (2026-12-01). Advisors on <strong>Cash Balance</strong> plans with a <strong>Custom fund lineup</strong> (Build a fund lineup).</p>
+    <p><strong>Problem (today):</strong> Screen says <em>You must select at least 3 investments.</em> Advisor cannot finish with only one fund.</p>
+    <p><strong>Goal:</strong> For <strong>Cash Balance + Custom lineup only</strong>, minimum is <strong>1</strong> ticker. Other plan types (e.g. 401(k)) stay at <strong>3</strong>.</p>
+    <p><strong>QA example:</strong> Cash Balance, command center <strong>108</strong> (Ascensus DBCB, Custom lineup). Investment <code>d8bb782a-22ab-404f-b978-278ba79ec501</code>.</p>
+
+    <table>
+      <tr><th></th><th>Today (before fix)</th><th>After fix</th></tr>
+      <tr><td>0 funds</td><td>No funds + <em>at least 3 investments</em></td><td>No funds + <em>at least 1 investment</em> (or same idea)</td></tr>
+      <tr><td>1 fund</td><td>Still shows <em>at least 3</em>; cannot treat lineup as complete</td><td><strong>Save and continue</strong> works with 1 fund at 100%</td></tr>
+      <tr><td>401(k) Custom</td><td>Still needs 3 funds</td><td>Still needs 3 funds</td></tr>
+    </table>
+
+    <p><strong>Screenshots (attach in TFS)</strong></p>
+    <p><img src="evidence/01-before-cash-balance-min-3.png" alt="Before — empty lineup, min 3"></p>
+    <p class="cap">Figure 1 — Cash Balance Custom (CC 108). Empty lineup. Message: at least <strong>3</strong> investments.</p>
+    <p><img src="evidence/02-today-one-fund-still-needs-3.png" alt="Before — one fund, still min 3"></p>
+    <p class="cap">Figure 2 — Same plan with <strong>one</strong> fund (DBLEX). Message still says <strong>3</strong> (this is the bug).</p>
+    <p><img src="evidence/03-expected-one-fund-ok.png" alt="Expected — one fund, min 1"></p>
+    <p class="cap">Figure 3 — <strong>Expected after 900248</strong> (mock until dev promotes): one fund, message <em>at least 1</em>, Save and continue allowed.</p>
+  </div>
+
+  <div class="box" id="ac">
+    <h2>Acceptance Criteria</h2>
+    <ul>
+      <li><strong>Cash Balance + Custom fund lineup — 1 fund is enough.</strong> With one ticker at 100%, <strong>Save and continue</strong> moves to the next IST step.</li>
+      <li><strong>Cash Balance + Custom — empty lineup.</strong> With zero funds, user still cannot continue. Message reflects minimum <strong>1</strong> (e.g. <em>You must select at least 1 investment.</em>), not 3.</li>
+      <li><strong>Other plan types unchanged.</strong> 401(k) and other non–Cash Balance Custom lineups still require <strong>3</strong> funds.</li>
+    </ul>
+  </div>
+
+  <script>
+    function copyHtml(el, label) {
+      const html = el.innerHTML;
+      const plain = el.innerText;
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([plain], { type: 'text/plain' })
+      })]).then(() => { document.getElementById('status').textContent = label + ' copied.'; })
+        .catch(() => { document.getElementById('status').textContent = 'Select the box and copy manually.'; });
+    }
+    document.getElementById('copyDesc').onclick = function () { copyHtml(document.getElementById('desc'), 'Description'); };
+    document.getElementById('copyAc').onclick = function () { copyHtml(document.getElementById('ac'), 'Acceptance Criteria'); };
+  </script>
+</body>
+</html>

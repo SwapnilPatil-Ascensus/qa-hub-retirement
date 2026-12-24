@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>908622 - Plan</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment td.pass { background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Task 908622 — comment 1 of 2 (plan).</strong> Click Copy comment and paste into Discussion. Yellow box does not paste.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>908622 — Plan. Pick One Review regression (895582 follow-up)</strong></p>
+    <p><strong>Verdict: Plan only.</strong> Result is the next comment.</p>
+    <p>Story <a href=""http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895582"">895582</a>. Re-run when QA Investment Selection is up: 401(k) Pick One regression (Back, Edit, set change, refresh, PDF), Cash Balance Ascensus and Vanguard Advisor through Review. No Submit.</p>
+    <p><strong>Open in QA</strong></p>
+    <p>Use <code>retsupport-qax.unqork.io</code> <strong>loadingpage</strong> with <code>investmentId</code> and <code>userRole=Advisor</code> (same as portal, without secure-qa when SSO is down).</p>
+    <table>
+      <tr><th>Plan</th><th>Proposal</th><th>Investment</th></tr>
+      <tr><td>401(k) P42 regression</td><td>261214113852</td><td>2b859808-083f-485d-a96a-6c0415cc0651</td></tr>
+      <tr><td>Cash Balance Ascensus P107</td><td>261214120518</td><td>35aa1e2f-8bda-4a96-a49a-20643adab1ea</td></tr>
+      <tr><td>Cash Balance Vanguard P112</td><td>261214113910</td><td>55a1e7e7-b8b1-4cbe-94a5-a9108c6a3541</td></tr>
+    </table>
+    <p><strong>Steps</strong> — per follow-up task 899280 description (401(k) Global Tilt → Back → Edit Global Tilt Plus → refresh → Download a copy; then both Cash Balance plans with ICR sets, cash allocation 100%, Review, Back, Edit, PDF).</p>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const plain = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied.';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed — select all in the comment box and copy manually.';
+      }
+    };
+  </script>
+</body></html>

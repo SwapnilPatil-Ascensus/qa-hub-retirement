@@ -23,4 +23,10 @@ Get-ChildItem $StagingRoot -Filter "*.html" -File | ForEach-Object {
     if (-not (Test-Path $destFolder)) { New-Item -ItemType Directory -Path $destFolder -Force | Out-Null }
     Move-Item -LiteralPath $_.FullName -Destination (Join-Path $destFolder $_.Name) -Force
 }
-Write-Host "Organized HTML into 00 / 01 / 02 folders under staging."
+$spEvidenceSrc = Join-Path $StagingRoot "sprint-evidence"
+if (Test-Path $spEvidenceSrc) {
+    $dest = Join-Path $StagingRoot "03 - Sprint QA Evidence"
+    if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+    Move-Item $spEvidenceSrc $dest -Force
+}
+Write-Host "Organized HTML into 00 / 01 / 02 / 03 folders under staging."

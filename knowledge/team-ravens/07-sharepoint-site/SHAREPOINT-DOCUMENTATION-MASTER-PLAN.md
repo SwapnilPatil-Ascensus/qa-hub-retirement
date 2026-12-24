@@ -1,6 +1,6 @@
 # Team Ravens SharePoint — documentation master plan
 
-**Status:** Phase 1 HTML drafts complete (21 Dec 2026) — ready for Swapnil publish to Team Ravens  
+**Status:** Phase 1–2 HTML + **Sprint QA evidence (110–113)** staged (22 Dec 2026) — Swapnil upload via `PUBLISH-AND-UPLOAD.md`  
 **Audience:** New Ravens QA, leads, anyone running manual regression — **not** developers only  
 **Site:** [Team Ravens](https://ascensus0.sharepoint.com/sites/TeamRavens)  
 **Updated:** 2026-12-21
@@ -74,8 +74,9 @@ Based on the prototype **QA Home** layout (cream background, navy header, pill t
 00 - Start Here/           ← published HTML/PDF one-pagers, printable checklists
 01 - New Hire & Access/    ← ticket screenshots (no secrets), org chart
 02 - QA Links & Matrices/  ← Excel inventories (Erik’s IST/Unqork files)
-03 - Visuals & Diagrams/   ← PNG/SVG exports from pages (for reuse in slides)
-04 - Onboarding & Process/ ← legacy Excel; don’t duplicate page content
+03 - Sprint QA Evidence/   ← per-sprint indexes + story proof (screenshots); TFS 910112 stays evergreen
+04 - Visuals & Diagrams/   ← PNG/SVG exports from pages (for reuse in slides)
+05 - Onboarding & Process/ ← legacy Excel; don’t duplicate page content
 ```
 
 ---

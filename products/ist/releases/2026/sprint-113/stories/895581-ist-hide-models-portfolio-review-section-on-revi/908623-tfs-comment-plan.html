@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>908623 - Plan</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment td.pass { background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Task 908623 — comment 1 of 2 (plan).</strong> Click Copy comment and paste into Discussion. Yellow box does not paste.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>908623 — Plan. ML hide Model Portfolios on Review (895581 follow-up)</strong></p>
+    <p><strong>Verdict: Plan only.</strong> Result is the next comment.</p>
+    <p>Story <a href=""http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581"">895581</a>. Regression plus Startup $2M, Transfer $999,999, and Transfer exactly $1,000,000. Open via <strong>loadingpage</strong> + <code>investmentId</code> on retsupport-qax. No Submit.</p>
+    <table>
+      <tr><th>Case</th><th>Investment</th><th>Assets</th></tr>
+      <tr><td>Regression Startup hide</td><td>c1401838-1fa5-456f-a79f-75ddf7a973cf</td><td>500,000</td></tr>
+      <tr><td>Regression Transfer hide</td><td>bc55f86a-6541-4f4f-ab51-4d7a40fe8821</td><td>500,000</td></tr>
+      <tr><td>Regression Transfer show</td><td>02a4f542-2fe6-4ed1-8e27-14f36a8d439b</td><td>2,000,000</td></tr>
+      <tr><td>Startup $2M</td><td>18486a40-fb51-49f4-8335-adf34c5ddab1</td><td>2,000,000</td></tr>
+      <tr><td>Transfer $999,999</td><td>dee5a8a1-2fba-4af8-9682-32747e1ddbac</td><td>999,999</td></tr>
+      <tr><td>Transfer $1M</td><td>b34f9d9f-4193-4a33-8e16-5ff56b6266f3</td><td>1,000,000</td></tr>
+    </table>
+    <p>Steps per follow-up task 904493 (fund lineup VFIAX/VTSAX/VBTLX, skip models when asked, Review card check, refresh, Edit Fund Lineup, optional Yes on $2M Transfer).</p>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const plain = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied.';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed — select all in the comment box and copy manually.';
+      }
+    };
+  </script>
+</body></html>

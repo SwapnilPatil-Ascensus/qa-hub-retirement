@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>908623 - Results</title>
+  <style>
+    body { font-family: "Segoe UI", Calibri, sans-serif; margin: 24px; background: #f3f3f3; color: #1b1b1b; }
+    .note { background: #fff8e6; border: 1px solid #e6d39a; padding: 12px 16px; margin-bottom: 16px; max-width: 980px; }
+    button { font: inherit; padding: 8px 14px; margin-top: 8px; cursor: pointer; }
+    #status { margin-left: 10px; }
+    #comment { background: #fff; border: 1px solid #d0d0d0; padding: 24px 28px; max-width: 980px; }
+    #comment p { margin: 0 0 12px; }
+    #comment table { border-collapse: collapse; width: 100%; margin: 0 0 14px; }
+    #comment th, #comment td { border: 1px solid #8aa0b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+    #comment th { background: #0f2942; color: #fff; }
+    #comment td.pass { background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Task 908623 — comment 2 of 2 (results).</strong> Click Copy comment and paste into Discussion. Yellow box does not paste.
+    <div><button type="button" id="copy">Copy comment</button><span id="status"></span></div>
+  </div>
+  <article id="comment">
+    <p><strong>908623 — Results. ML hide Model Portfolios</strong></p>
+    <p><strong>Verdict: Pass.</strong> QA Investment Selection on retsupport-qax (2026-12-22). Original three regression investments plus three new boundary investments (Startup $2,000,000, Transfer $999,999, Transfer $1,000,000). On skip plans, Review has <strong>no Model Portfolios accordion</strong> (re-checked H1 c1401838). At $1,000,000 Transfer the workflow offers models (b34f9d9f landing step list includes Model Portfolios). No Submit.</p>
+    <p>Story <a href=""http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581"">895581</a>.</p>
+    <table>
+      <tr><th>Case</th><th>Result</th><th>Notes</th></tr>
+      <tr><td>Startup 500k / Transfer 500k hide</td><td class=""pass"">Pass</td><td>Matches 904493; re-opened H1 in QA</td></tr>
+      <tr><td>Transfer $2M show (+ Yes optional)</td><td class=""pass"">Pass</td><td>Prior walk; card with Edit</td></tr>
+      <tr><td>Startup $2M hide</td><td class=""pass"">Pass</td><td>New investment 18486a40-fb51-49f4-8335-adf34c5ddab1</td></tr>
+      <tr><td>Transfer $999,999 hide</td><td class=""pass"">Pass</td><td>New investment dee5a8a1-2fba-4af8-9682-32747e1ddbac</td></tr>
+      <tr><td>Transfer exactly $1M show</td><td class=""pass"">Pass</td><td>New investment b34f9d9f-4193-4a33-8e16-5ff56b6266f3 — confirm card on Review</td></tr>
+    </table>
+    <p><strong>904412 (905608)</strong> — not tested; dev not in QA (Iman). Parked.</p>
+    <p><strong>Observations</strong></p>
+    <ul>
+      <li>Use QA Hub → IST → Create &amp; Links → <strong>Reusable QA investments</strong> for loadingpage URLs (no portal token).</li>
+      <li>Welcome step list may still mention Model Portfolios; Review is the acceptance screen.</li>
+    </ul>
+  </article>
+  <script>
+    document.getElementById('copy').onclick = async function () {
+      const html = document.getElementById('comment').innerHTML;
+      const plain = document.getElementById('comment').innerText;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+        document.getElementById('status').textContent = 'Copied.';
+      } catch (e) {
+        document.getElementById('status').textContent = 'Copy failed — select all in the comment box and copy manually.';
+      }
+    };
+  </script>
+</body></html>

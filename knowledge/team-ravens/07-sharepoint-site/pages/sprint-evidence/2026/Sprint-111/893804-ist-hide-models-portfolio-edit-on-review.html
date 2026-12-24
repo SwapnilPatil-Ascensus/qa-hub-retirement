@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sprint evidence — 893804</title>
+<style>
+:root{--bg:#fbf8ef;--card:#fffdf8;--ink:#1c2430;--line:#d9d0bc;--nav:#17324d;--blue:#1d4f82;--muted:#3e4a5a}
+body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 48px}a{color:var(--blue)}
+.top{background:var(--nav);color:#f4f7fb;padding:18px 16px} h1{font-size:26px;margin:0}
+.nav{margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+.nav a{font-size:14px;padding:6px 12px;background:#efe8d6;border-radius:8px;text-decoration:none;color:var(--ink)}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.case img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.note{font-size:15px;color:var(--muted)} figure{margin:12px 0}
+.meta{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left} th{background:#efe8d6}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><p style="margin:0;font-size:13px;color:#c5d4e4">Team Ravens · Sprint evidence</p>
+<h1>Sprint evidence — 893804</h1></div></header>
+<div class="wrap">
+<nav class="nav">
+<a href="Sprint-111-Index.html">← Back</a>
+<a href="../../../00 - Start Here/QA-Home.html">QA Home</a>
+<a href="../../../00 - Start Here/Application-Home.html">Application Home</a>
+<a href="../../../01 - QA Guides/QA-Sprint-Release-Evidence.html">Sprint guide</a>
+<a href="../../../03 - Sprint QA Evidence/2026/Sprint-Evidence-Home.html">All sprints</a>
+</nav>
+<h2>Story 893804</h2>
+<p><strong>Product:</strong> IST · <strong>TFS:</strong> <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_workitems/edit/893804">893804</a></p>
+<p class="note">QA environment only. Screenshots are masked; no portal tokens on this page.</p>
+<article class="case"><h3>TC-893804-001</h3>
+<div class="steps">## TC-893804-001 - S1 Startup, estimated assets 500,000<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC1 (task 894170, Scenario 1) |<br/>| Type | Positive |<br/>| Command Center row | 160 (ML -FAS) |<br/>| Link | Fresh link, first open. Investment `fbd1cffc-6389-4276-b101-9e16db4d67d7` |<br/><br/><strong>Steps</strong><br/>1. Create the investment with `installationType = Startup` and `estimatedAssets = 500000`.<br/>2. Open the link, press Let&#39;s do it, add VFIAX, VTSAX and VBTLX, continue.<br/>3. Confirm the workflow variable and the stepper, then walk to Review. Do not press Submit.<br/><br/><strong>Expected:</strong> `skipModelsCustomML = yes`. No Model Portfolios steps. On Review, no Edit on Model Portfolios.<br/><br/><strong>Actual:</strong> The variable was `yes`. The stepper had no Model steps. Review showed Model Portfolios &quot;Complete&quot; with no Edit. Fund Lineup, Plan Default and Designated Investment Account(s) kept Edit.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `08-s1-startup-500k-review-models-no-edit.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/08-s1-startup-500k-review-models-no-edit.png" alt="Evidence 08-s1-startup-500k-review-models-no-edit.png" loading="lazy"/><figcaption>08-s1-startup-500k-review-models-no-edit.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-002</h3>
+<div class="steps">## TC-893804-002 - S2 Startup, estimated assets 2,000,000<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC1 (Scenario 2) |<br/>| Type | Positive |<br/>| Command Center row | 160 |<br/>| Link | Fresh link, first open. Investment `dd60507c-311f-49a5-baac-48e664f737b5` |<br/><br/><strong>Steps:</strong> As TC-001 with `estimatedAssets = 2000000`.<br/><br/><strong>Expected:</strong> Models not offered. No Models Edit on Review.<br/><br/><strong>Actual:</strong> Variable `yes`, no Model steps, Models &quot;Complete&quot; with no Edit, other sections kept Edit.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `09-s2-startup-2m-review-models-no-edit.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/09-s2-startup-2m-review-models-no-edit.png" alt="Evidence 09-s2-startup-2m-review-models-no-edit.png" loading="lazy"/><figcaption>09-s2-startup-2m-review-models-no-edit.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-003</h3>
+<div class="steps">## TC-893804-003 - S3 Takeover, estimated assets 500,000<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC1 (Scenario 3) |<br/>| Type | Positive |<br/>| Command Center row | 160 |<br/>| Link | Fresh link. Investment `2a787071-7d23-4554-9962-93599e0bd641` (plan type 401(k), see O-1) |<br/><br/><strong>Steps</strong><br/>1. Create with `installationType = Transfer`, `estimatedAssets = 500000`, `planType = 401(k)`.<br/>2. Walk Fund Lineup, Plan Default, Forfeiture and AFCA, Save Favorite (No), Non-Liquid Assets (None of these), Plan Asset Conversion: Custom (Liquidate and re-enroll), then Review.<br/><br/><strong>Expected:</strong> Models not offered. No Models Edit on Review.<br/><br/><strong>Actual:</strong> Variable `yes`. The stepper listed 13 steps with no Model steps and four Transfer steps. Review showed Model Portfolios &quot;Complete&quot; with no Edit. Fund Lineup, Plan Default, Designated Investment Account(s) and Transfer Plan Details kept Edit.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `13-s3-takeover-500k-review-models-no-edit.png` (top of Review)<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/13-s3-takeover-500k-review-models-no-edit.png" alt="Evidence 13-s3-takeover-500k-review-models-no-edit.png" loading="lazy"/><figcaption>13-s3-takeover-500k-review-models-no-edit.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-004</h3>
+<div class="steps">## TC-893804-004 - S4 Takeover, 2,000,000, choose No<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC2 (Scenario 4) |<br/>| Type | Negative |<br/>| Command Center row | 160 |<br/>| Link | Fresh link. Investment `40402a50-f125-4f3a-98fc-5457ee7a8609` |<br/><br/><strong>Steps:</strong> Create with Transfer, 2,000,000, plan type 401(k). Walk to the Models question. Choose No. Continue to Review.<br/><br/><strong>Expected:</strong> Models offered. Models Edit shown on Review.<br/><br/><strong>Actual:</strong> Variable `no`. The stepper had Model steps. &quot;Do you want to include model portfolios in this plan?&quot; appeared with Yes and No. After No, Review showed Model Portfolios &quot;Complete&quot; with an Edit button.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `11-s4-takeover-2m-models-question-shown.png`, `14-s4-takeover-2m-models-no-review-models-edit-visible.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/11-s4-takeover-2m-models-question-shown.png" alt="Evidence 11-s4-takeover-2m-models-question-shown.png" loading="lazy"/><figcaption>11-s4-takeover-2m-models-question-shown.png</figcaption></figure>
+<figure><img src="evidence/893804/14-s4-takeover-2m-models-no-review-models-edit-visible.png" alt="Evidence 14-s4-takeover-2m-models-no-review-models-edit-visible.png" loading="lazy"/><figcaption>14-s4-takeover-2m-models-no-review-models-edit-visible.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-005</h3>
+<div class="steps">## TC-893804-005 - S5 Takeover, 2,000,000, choose Yes<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC2 (Scenario 5) |<br/>| Type | Negative |<br/>| Command Center row | 160 |<br/>| Link | Investment `08309bf5-8a31-4d1d-be0a-0aa4d0076b1c` (no plan type), then `5899eee8-870a-4a47-9199-bc2f1c860850` |<br/><br/><strong>Expected:</strong> Models offered. Choose Yes, build the models, Review shows Models Edit.<br/><br/><strong>Actual:</strong> The Models question appeared and Yes opened &quot;Create model portfolios&quot; (&quot;You must include at least three models&quot;, each column totalling 100%). The Review screen was <strong>not reached</strong>. The second attempt stopped at the fund lineup because the fund search modal stopped filtering.<br/><br/><strong>Result:</strong> Not run (Review step). The first half passed.<br/><strong>Evidence:</strong> `12-s5-takeover-2m-create-model-portfolios.png`<br/><strong>Notes:</strong> Needs one manual pass: three models, 100% per column, a rebalance frequency, then Review.<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/12-s5-takeover-2m-create-model-portfolios.png" alt="Evidence 12-s5-takeover-2m-create-model-portfolios.png" loading="lazy"/><figcaption>12-s5-takeover-2m-create-model-portfolios.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-006</h3>
+<div class="steps">## TC-893804-006 - CC 23 baseline, flag no<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC2 |<br/>| Type | Regression |<br/>| Command Center row | 23 |<br/>| Link | Fresh link. Investment `5a620f94-f9af-4b5e-9672-fbb3afcc17ec` |<br/><br/><strong>Expected:</strong> Behaves as today. Models steps present, Models Edit visible.<br/><br/><strong>Actual:</strong> Variable `no`. The stepper had the Model steps. All four Review sections had Edit.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `05-cc23-baseline-review-models-edit-visible.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/05-cc23-baseline-review-models-edit-visible.png" alt="Evidence 05-cc23-baseline-review-models-edit-visible.png" loading="lazy"/><figcaption>05-cc23-baseline-review-models-edit-visible.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-007</h3>
+<div class="steps">## TC-893804-007 - Other sections unchanged (AC3)<br/><br/>| | |<br/>| --- | --- |<br/>| Story / AC | 893804 / AC3 |<br/>| Type | Regression |<br/><br/><strong>Actual:</strong> With the flag yes, Fund Lineup, Plan Default, Designated Investment Account(s) and, on a Takeover, Transfer Plan Details all keep Edit. Only the Models block lost Edit.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `04-cc160-review-all-sections.png`, `08-...`, `09-...`, `13-...`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/04-cc160-review-all-sections.png" alt="Evidence 04-cc160-review-all-sections.png" loading="lazy"/><figcaption>04-cc160-review-all-sections.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-008</h3>
+<div class="steps">## TC-893804-008 - CC 160 first walk, no estimated assets<br/><br/>| | |<br/>| --- | --- |<br/>| Type | Positive |<br/>| Link | Fresh link. Investment `0eca231c-ea17-408f-b1ec-dba95bb127bf` |<br/><br/><strong>Actual:</strong> Variable `yes`. Plan Default had no model option. Review showed no Models Edit.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `01-cc160-first-open-landing.png`, `02-cc160-plan-default-no-model-option.png`, `03-cc160-review-top-models-no-edit.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/01-cc160-first-open-landing.png" alt="Evidence 01-cc160-first-open-landing.png" loading="lazy"/><figcaption>01-cc160-first-open-landing.png</figcaption></figure>
+<figure><img src="evidence/893804/03-cc160-review-top-models-no-edit.png" alt="Evidence 03-cc160-review-top-models-no-edit.png" loading="lazy"/><figcaption>03-cc160-review-top-models-no-edit.png</figcaption></figure>
+<figure><img src="evidence/893804/02-cc160-plan-default-no-model-option.png" alt="Evidence 02-cc160-plan-default-no-model-option.png" loading="lazy"/><figcaption>02-cc160-plan-default-no-model-option.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-009</h3>
+<div class="steps">## TC-893804-009 - Edit round trip<br/><br/><strong>Steps:</strong> On a CC 160 Review, click Edit on another section, make no change, return to Review.<br/><br/><strong>Actual:</strong> Models Edit stayed hidden. No Model step appeared.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `04-cc160-review-all-sections.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/04-cc160-review-all-sections.png" alt="Evidence 04-cc160-review-all-sections.png" loading="lazy"/><figcaption>04-cc160-review-all-sections.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-010</h3>
+<div class="steps">## TC-893804-010 - Refresh and reopen<br/><br/><strong>Steps:</strong> On a CC 160 Review, refresh the page. Open the same investment again.<br/><br/><strong>Actual:</strong> Models Edit stayed hidden after the refresh and after the reopen.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `03-cc160-review-top-models-no-edit.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/03-cc160-review-top-models-no-edit.png" alt="Evidence 03-cc160-review-top-models-no-edit.png" loading="lazy"/><figcaption>03-cc160-review-top-models-no-edit.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-011</h3>
+<div class="steps">## TC-893804-011 - Browser Back and Forward<br/><br/>| | |<br/>| --- | --- |<br/>| Type | Back/Forward |<br/>| Links | CC 160 Startup, CC 23, and the Takeover 1,000,000 investment `cbffd2ec-89c6-4857-8c9f-73903e39fa8e` |<br/><br/><strong>Steps</strong><br/>1. CC 160 Startup and CC 23: Back and Forward one step, and Back three then Forward three.<br/>2. (Covered by step 1 for CC 23.)<br/>3. Takeover 1,000,000: from Review, Back once (Plan Asset Conversion: Custom), Back again, then Forward twice.<br/><br/><strong>Expected:</strong> Steps in order. On CC 160 with the flag yes, no Models screen is ever visited. Models Edit unchanged when Review returns.<br/><br/><strong>Actual:</strong> Order was correct on all three. No Models screen on CC 160. After Forward the Takeover Review had Models Edit, same as before.<br/><br/><strong>Result:</strong> Pass<br/><strong>Evidence:</strong> `15-b1-takeover-1m-review-after-forward-models-edit-visible.png`<br/><strong>Notes:</strong> The second Back from the first Transfer step left the investment and opened an older URL in the same browser tab. That is a test-tab effect, not a story issue.<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/15-b1-takeover-1m-review-after-forward-models-edit-visible.png" alt="Evidence 15-b1-takeover-1m-review-after-forward-models-edit-visible.png" loading="lazy"/><figcaption>15-b1-takeover-1m-review-after-forward-models-edit-visible.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-012</h3>
+<div class="steps">## TC-893804-012 - Takeover with exactly 1,000,000<br/><br/>| | |<br/>| --- | --- |<br/>| Type | Boundary |<br/>| Link | Fresh link. Investment `cbffd2ec-89c6-4857-8c9f-73903e39fa8e` |<br/><br/><strong>Expected:</strong> The task says under 1,000,000 skips and over 1,000,000 offers models. Exactly 1,000,000 is not stated.<br/><br/><strong>Actual:</strong> Variable `no`. Models question shown. Chose No. Review showed Models Edit.<br/><br/><strong>Result:</strong> Pass (matches &quot;not under&quot;). Needs Erik to confirm.<br/><strong>Evidence:</strong> `15-b1-takeover-1m-review-after-forward-models-edit-visible.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/15-b1-takeover-1m-review-after-forward-models-edit-visible.png" alt="Evidence 15-b1-takeover-1m-review-after-forward-models-edit-visible.png" loading="lazy"/><figcaption>15-b1-takeover-1m-review-after-forward-models-edit-visible.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-013</h3>
+<div class="steps">## TC-893804-013 - CC 161 pick-one list<br/><br/>| | |<br/>| --- | --- |<br/>| Type | Data |<br/>| Link | Investment `bebc9b0f-e924-4a59-9b77-11cd9dcadc7d` |<br/><br/><strong>Actual:</strong> Variable `yes`. Plan Default required a fixed selection. Review had no Models section at all, because QA stamps model NotAllowed.<br/><br/><strong>Result:</strong> Pass. Recorded as O-3.<br/><strong>Evidence:</strong> `06-cc161-fixed-default-required-selection.png`, `07-cc161-review-no-models-section.png`<br/><br/>---<br/><br/>#</div>
+<figure><img src="evidence/893804/07-cc161-review-no-models-section.png" alt="Evidence 07-cc161-review-no-models-section.png" loading="lazy"/><figcaption>07-cc161-review-no-models-section.png</figcaption></figure>
+<figure><img src="evidence/893804/06-cc161-fixed-default-required-selection.png" alt="Evidence 06-cc161-fixed-default-required-selection.png" loading="lazy"/><figcaption>06-cc161-fixed-default-required-selection.png</figcaption></figure>
+</article>
+<article class="case"><h3>TC-893804-014</h3>
+<div class="steps">## TC-893804-014 - Takeover with no plan type<br/><br/>| | |<br/>| --- | --- |<br/>| Type | Data |<br/>| Link | Investments `00690623-8626-4787-be7b-ebbf6c3f492e`, `3508735b-0e2c-469e-8580-e883e5f170a2`, `08309bf5-8a31-4d1d-be0a-0aa4d0076b1c` |<br/><br/><strong>Actual:</strong> At Non-Liquid Assets, Save and continue returned HTTP 500: `No Gateway Result Found`, label `Check planType=&quot;Cash Balance&quot;`, path `exclusive-gateway-15`. &quot;None of these&quot; and &quot;Bonds&quot; both failed. A CC 23 Takeover passed the same step, and a CC 160 Takeover created with `planType = 401(k)` passed it.<br/><br/><strong>Result:</strong> Observation (O-1). Not a story defect.<br/><strong>Evidence:</strong> `10-takeover-cc160-no-plantype-no-gateway-result-error.png`<br/><br/>---<br/><br/>## Coverage check<br/><br/>| Acceptance criterion | Cases |<br/>| --- | --- |<br/>| AC1 flag yes hides Models Edit | TC-001, 002, 003, 008, 009, 010, 011 |<br/>| AC2 flag not yes behaves as today | TC-004, 005, 006, 012 |<br/>| AC3 other sections unchanged | TC-007 |<br/></div>
+<figure><img src="evidence/893804/10-takeover-cc160-no-plantype-no-gateway-result-error.png" alt="Evidence 10-takeover-cc160-no-plantype-no-gateway-result-error.png" loading="lazy"/><figcaption>10-takeover-cc160-no-plantype-no-gateway-result-error.png</figcaption></figure>
+</article>
+<figure><img src="evidence/893804/08-s1-startup-500k-review-models-no-edit.png" alt="08-s1-startup-500k-review-models-no-edit.png" loading="lazy"/><figcaption>08-s1-startup-500k-review-models-no-edit.png</figcaption></figure>
+<figure><img src="evidence/893804/09-s2-startup-2m-review-models-no-edit.png" alt="09-s2-startup-2m-review-models-no-edit.png" loading="lazy"/><figcaption>09-s2-startup-2m-review-models-no-edit.png</figcaption></figure>
+<figure><img src="evidence/893804/13-s3-takeover-500k-review-models-no-edit.png" alt="13-s3-takeover-500k-review-models-no-edit.png" loading="lazy"/><figcaption>13-s3-takeover-500k-review-models-no-edit.png</figcaption></figure>
+<figure><img src="evidence/893804/11-s4-takeover-2m-models-question-shown.png" alt="11-s4-takeover-2m-models-question-shown.png" loading="lazy"/><figcaption>11-s4-takeover-2m-models-question-shown.png</figcaption></figure>
+<figure><img src="evidence/893804/14-s4-takeover-2m-models-no-review-models-edit-visible.png" alt="14-s4-takeover-2m-models-no-review-models-edit-visible.png" loading="lazy"/><figcaption>14-s4-takeover-2m-models-no-review-models-edit-visible.png</figcaption></figure>
+<figure><img src="evidence/893804/12-s5-takeover-2m-create-model-portfolios.png" alt="12-s5-takeover-2m-create-model-portfolios.png" loading="lazy"/><figcaption>12-s5-takeover-2m-create-model-portfolios.png</figcaption></figure>
+<figure><img src="evidence/893804/05-cc23-baseline-review-models-edit-visible.png" alt="05-cc23-baseline-review-models-edit-visible.png" loading="lazy"/><figcaption>05-cc23-baseline-review-models-edit-visible.png</figcaption></figure>
+<figure><img src="evidence/893804/04-cc160-review-all-sections.png" alt="04-cc160-review-all-sections.png" loading="lazy"/><figcaption>04-cc160-review-all-sections.png</figcaption></figure>
+<figure><img src="evidence/893804/01-cc160-first-open-landing.png" alt="01-cc160-first-open-landing.png" loading="lazy"/><figcaption>01-cc160-first-open-landing.png</figcaption></figure>
+<figure><img src="evidence/893804/02-cc160-plan-default-no-model-option.png" alt="02-cc160-plan-default-no-model-option.png" loading="lazy"/><figcaption>02-cc160-plan-default-no-model-option.png</figcaption></figure>
+<figure><img src="evidence/893804/03-cc160-review-top-models-no-edit.png" alt="03-cc160-review-top-models-no-edit.png" loading="lazy"/><figcaption>03-cc160-review-top-models-no-edit.png</figcaption></figure>
+<figure><img src="evidence/893804/15-b1-takeover-1m-review-after-forward-models-edit-visible.png" alt="15-b1-takeover-1m-review-after-forward-models-edit-visible.png" loading="lazy"/><figcaption>15-b1-takeover-1m-review-after-forward-models-edit-visible.png</figcaption></figure>
+<figure><img src="evidence/893804/06-cc161-fixed-default-required-selection.png" alt="06-cc161-fixed-default-required-selection.png" loading="lazy"/><figcaption>06-cc161-fixed-default-required-selection.png</figcaption></figure>
+<figure><img src="evidence/893804/07-cc161-review-no-models-section.png" alt="07-cc161-review-no-models-section.png" loading="lazy"/><figcaption>07-cc161-review-no-models-section.png</figcaption></figure>
+<figure><img src="evidence/893804/10-takeover-cc160-no-plantype-no-gateway-result-error.png" alt="10-takeover-cc160-no-plantype-no-gateway-result-error.png" loading="lazy"/><figcaption>10-takeover-cc160-no-plantype-no-gateway-result-error.png</figcaption></figure>
+<p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · Generated for SharePoint — no internal tool paths.</p>
+</div>
+</body>
+</html>

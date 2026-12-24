@@ -1,11 +1,12 @@
 ﻿# State of work
 
-Updated 2026-12-14. Read this before claiming a screen, a table, or a defect. If a later walk contradicts a line here, the later walk wins and this file should be updated.
+Updated 2026-12-22. Read this before claiming a screen, a table, or a defect. If a later walk contradicts a line here, the later walk wins and this file should be updated.
 
 ## Latest
 
+- **IST QA entry (default 2026-12-22):** `POST /onboarding/api/investments` → `investmentId` → Unqork **deep link** on `retsupport-qax` (`loadingpage` or `istfundlineupopenarc`). Skip `secure-qa` portal when SecAuth is down. Doc: `Docs/QA-DEEP-LINK-WORKFLOW.md`. Reuse ids in `Docs/qa-investment-registry.json`. Helper: `scripts/Get-IstDeepLink.ps1`.
 - Story **907423** (QA task **909117**), 2026-12-21: **Pass**. Fund lineup inline add-search runs at **3** characters (ticker `VFI`/`VTS`, fund name `500`). Two characters still no lookup. `00-qa-link-matrix.md` in sprint-113 folder explains deep **istfundlineupopenarc** vs portal SSO. Submit not clicked. Paste `909117-tfs-comment-plan.html` then `909117-tfs-comment-results.html`.
-- **Parked 2026-12-16. Sprint 113. Not done.** IST Investment Selection in QA is down. Do not walk until Swapnil says it is up. Do not Submit.
+- **Sprint 113 follow-ups (deep-link OK when Unqork session is up):** Tasks **908622** / **908623** — regression only; primary QA tasks already closed. Do not Submit.
   - Story [895582](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895582). Closed QA task 899280 (screen pass). Open follow-up [908622](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908622) To Do, Swapnil Patil: Cash Balance Review, PDF after a set change, regression, negative. Record: `releases/2026/sprint-113/stories/895582-ist-pick-one-custom-model-review-screen-display/`.
   - Story [895581](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/895581). Closed QA task 904493 (screen pass). Open follow-up [908623](http://tfs.ascensus.com:8080/tfs/PSG/Portfolio/_workitems/edit/908623) To Do, Swapnil Patil: regression, Startup $2M, Transfer $999,999 and exactly $1,000,000, refresh, Edit. Record: `releases/2026/sprint-113/stories/895581-ist-hide-models-portfolio-review-section-on-revi/`.
 - **PROD issue (Jodi)** Target Date save blocked (2026-12-14): Aashay lead `errorDisplayTargetDateSeries` is `""` not `"no"`. Pack: `releases/2026/sprint-112/stories/prod-issue-target-date-save-blocked-errorDisplay/`. QA C23 `14ecb0f1-…` / proposal `261214180412` ready; Cursor browser blocked on Unqork SSO — need Swapnil sign-in to finish Walk A/B. **Dev try:** POST C23 on `internal-api-dev` → `843b70e7-…` / `261214181641`; Dev Unqork loadingpage → **Investment ID is not active or could not be found**; portal OIDC blank. PRO investment not opened by agent.

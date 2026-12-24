@@ -1,0 +1,123 @@
+{
+  "updated": "2026-12-22",
+  "notes": "QA only. No portal tokens. Deep link pattern in QA-DEEP-LINK-WORKFLOW.md. Re-open loadingpage or fund-lineup URL with same investmentId.",
+  "investments": [
+    {
+      "scenarioKey": "P42-regression",
+      "commandCenterCode": 42,
+      "proposalId": "261214113852",
+      "investmentId": "2b859808-083f-485d-a96a-6c0415cc0651",
+      "purpose": "895582 / 908622 — 401(k) Pick One regression (Global Tilt)",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "P107",
+      "commandCenterCode": 107,
+      "proposalId": "261214120518",
+      "investmentId": "35aa1e2f-8bda-4a96-a49a-20643adab1ea",
+      "purpose": "895582 Cash Balance Ascensus — ICR Pick One",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "P112",
+      "commandCenterCode": 112,
+      "proposalId": "261214113910",
+      "investmentId": "55a1e7e7-b8b1-4cbe-94a5-a9108c6a3541",
+      "purpose": "895582 Cash Balance Vanguard Advisor",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "H1-regression",
+      "commandCenterCode": 160,
+      "proposalId": "261214133039",
+      "investmentId": "c1401838-1fa5-456f-a79f-75ddf7a973cf",
+      "purpose": "895581 Startup 500k — hide Model Portfolios on Review",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "H3-regression",
+      "commandCenterCode": 160,
+      "proposalId": "261214133043",
+      "investmentId": "bc55f86a-6541-4f4f-ab51-4d7a40fe8821",
+      "purpose": "895581 Transfer 500k — hide models",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "H3-2M-show",
+      "commandCenterCode": 160,
+      "proposalId": "261214133047",
+      "investmentId": "02a4f542-2fe6-4ed1-8e27-14f36a8d439b",
+      "purpose": "895581 Transfer $2M — show Model Portfolios card",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "H1-2M",
+      "commandCenterCode": 160,
+      "proposalId": "261222095132",
+      "investmentId": "18486a40-fb51-49f4-8335-adf34c5ddab1",
+      "purpose": "908623 Startup $2M — must hide models",
+      "created": "2026-12-22",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "H3-999999",
+      "commandCenterCode": 160,
+      "proposalId": "261222095138",
+      "investmentId": "dee5a8a1-2fba-4af8-9682-32747e1ddbac",
+      "purpose": "908623 Transfer $999,999 — hide models",
+      "created": "2026-12-22",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "H3-1M",
+      "commandCenterCode": 160,
+      "proposalId": "261222095142",
+      "investmentId": "b34f9d9f-4193-4a33-8e16-5ff56b6266f3",
+      "purpose": "908623 Transfer exactly $1M — show models",
+      "created": "2026-12-22",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "C23",
+      "commandCenterCode": 23,
+      "proposalId": "261222093939",
+      "investmentId": "d03ef472-9626-4bc5-a00d-58038d767d45",
+      "purpose": "Generic CC23 Custom — fund lineup, models, favorites",
+      "created": "2026-12-22",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "C23",
+      "commandCenterCode": 23,
+      "proposalId": "261221150514",
+      "investmentId": "c193c07d-dfa5-43e0-b71f-00c3cd42672a",
+      "purpose": "Story 907423 three-char search walk",
+      "created": "2026-12-21",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "reuse",
+      "commandCenterCode": 23,
+      "proposalId": null,
+      "investmentId": "77e8ec9b-65bb-41a3-b67c-c8fcb124060a",
+      "purpose": "Existing CC23 — favorites/models (904412 when QA ready)",
+      "created": "prior",
+      "status": "available"
+    },
+    {
+      "scenarioKey": "P108",
+      "commandCenterCode": 108,
+      "proposalId": "261222153747",
+      "investmentId": "d8bb782a-22ab-404f-b978-278ba79ec501",
+      "purpose": "900248 — Cash Balance Custom fund lineup (min 1 after promote)",
+      "created": "2026-12-22",
+      "status": "available"
+    }
+  ]
+}

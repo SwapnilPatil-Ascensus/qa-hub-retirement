@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Ravens — Sprint and release testing</title>
+  <style>
+    :root { --bg:#fbf8ef; --card:#fffdf8; --ink:#1c2430; --line:#d9d0bc; --nav:#17324d; --blue:#1d4f82; --green:#14633b; --green-bg:#e3f6eb; --muted:#3e4a5a; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Verdana,"Segoe UI",sans-serif;font-size:18px;line-height:1.7;color:var(--ink)}
+    a{color:var(--blue)} .wrap{max-width:980px;margin:0 auto;padding:20px 18px 64px}
+    header.top{background:var(--nav);color:#f4f7fb;padding:22px 18px} h1{font-size:30px;margin:0}
+    .hub-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .hub-nav a{font-size:14px;padding:6px 11px;border-radius:8px;text-decoration:none;background:#efe8d6;color:var(--ink)}
+    .hub-nav a[aria-current="page"]{background:var(--nav);color:#fff}
+    .hub-nav a.nav-app-home{background:#8a4e00;color:#fff;font-weight:700}
+    h2{font-size:22px;margin:20px 0 10px} table{width:100%;border-collapse:collapse;background:var(--card);font-size:16px}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{background:#efe8d6}
+    .card{border-radius:12px;border:1px solid var(--line);border-left:8px solid var(--green);background:var(--green-bg);padding:14px 16px;margin:12px 0}
+    .note{font-size:15px;color:var(--muted)}
+    .page-meta{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)} .meta{font-size:15px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <p style="font-size:14px;color:#c5d4e4;margin:0">Team Ravens · QA</p>
+    <h1>Sprint and release testing</h1>
+    <p style="color:#e7eef6;max-width:72ch">What we file in TFS vs what we publish here each sprint — with screenshots as proof.</p>
+  </div></header>
+  <div class="wrap">
+    <nav class="hub-nav" aria-label="QA documentation">
+      <a href="../00 - Start Here/Application-Home.html" class="nav-app-home">Application Home</a>
+      <a href="../00 - Start Here/QA-Home.html">QA Home</a>
+      <a href="QA-How-We-Test-a-Story.html">How we test</a>
+      <a href="QA-Manual-Regression-Unqork.html">Manual regression</a>
+      <a href="QA-Sprint-Release-Evidence.html" aria-current="page">Sprint evidence</a>
+    </nav>
+
+    <article class="card">
+      <h2 style="margin-top:0">Open sprint proof packs</h2>
+      <p><a href="../03 - Sprint QA Evidence/2026/Sprint-Evidence-Home.html"><strong>Sprint QA Evidence — 2026</strong></a> (indexes from Sprint 110 onward; story pages include screenshots).</p>
+    </article>
+
+    <h2>Three layers — do not duplicate</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Where</th><th>When to use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Evergreen regression</strong></td><td>TFS plan <a href="https://tfs.ascensus.com/tfs/PSG/Portfolio/_testPlans/define?planId=910112&amp;suiteId=910113">910112</a></td><td>Reuse <strong>RAV-***</strong> cases every sprint when the story touches that area. Update the plan when steps change — not a new copy per sprint.</td></tr>
+        <tr><td><strong>2. Sprint / story tests</strong></td><td>TFS — new cases or suites linked to the PBI/task</td><td><strong>New</strong> acceptance criteria only. Name like <code>S113-907423-fund-search-3char</code>. Manual regression pack on <a href="QA-Manual-Regression-Unqork.html">QA Manual regression</a>.</td></tr>
+        <tr><td><strong>3. Proof on SharePoint</strong></td><td><code>03 - Sprint QA Evidence / &lt;year&gt; / Sprint-&lt;n&gt;</code></td><td>Steps, expected, actual, <strong>screenshots</strong> for anyone asking “what did Ravens test in Sprint 113?”</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Each sprint folder contains</h2>
+    <ul>
+      <li><strong>Sprint-&lt;n&gt;-Index.html</strong> — table of stories tested that sprint (TFS links).</li>
+      <li><strong>&lt;storyId&gt;-&lt;short-title&gt;.html</strong> — test cases with inline proof images (when QA finished the story).</li>
+      <li><strong>evidence/</strong> — PNG files referenced by those pages (masked, no secrets).</li>
+    </ul>
+
+    <h2>Rules for pages on this site</h2>
+    <ul>
+      <li><strong>No</strong> private tool paths, git, or personal report folders — only TFS links, QA environment names, and SharePoint-safe screenshots.</li>
+      <li><strong>No</strong> portal <code>token=</code> URLs, OTPs, or real SSNs in text or images.</li>
+      <li><strong>Reuse</strong> plan 910112 cases in TFS; do not re-type the full regression catalog into each sprint folder.</li>
+      <li>IST: stop before <strong>Submit</strong> on Review unless the story says to finish.</li>
+    </ul>
+
+    <h2>Per-story rhythm (same every sprint)</h2>
+    <ol>
+      <li>Read story in TFS → map to Group 1 / 2 / 2.2 / IST.</li>
+      <li>Run new cases; re-run 910112 slices that the story touches.</li>
+      <li>Capture PNGs at each important step (fund lineup, email, DocuSign, etc.).</li>
+      <li>Publish proof: refresh sprint HTML before SharePoint publish (Team Ravens authors).</li>
+      <li>Paste results comment on the TFS task (human) — summary + link to this SharePoint story page if helpful.</li>
+    </ol>
+
+    <p class="note">Formalized from <strong>Sprint 110 (2026)</strong>. Current sprint tracks in TFS iteration <strong>Sprint 113</strong>.</p>
+
+    <footer class="page-meta">
+      <p class="meta"><strong>Author:</strong> Swapnil Patil · Team Ravens · 22 Dec 2026</p>
+    </footer>
+  </div>
+</body>
+</html>
